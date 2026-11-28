@@ -211,12 +211,12 @@ def test_onboard_writes_the_map_and_injects_it(tmp_path: Path) -> None:
     (tmp_path / "app" / "util.py").write_text("def go():\n    pass\n", encoding="utf-8")
     (tmp_path / "app" / "__init__.py").write_text("", encoding="utf-8")
     (tmp_path / "README.md").write_text("# Demo\n", encoding="utf-8")
-    run(path=str(tmp_path), mindmap="svg", footer=False)
+    run(path=str(tmp_path), mindmap="svg", inject_mindmap=True, footer=False)
     svg = (tmp_path / ".gnost" / "mindmap.svg").read_text(encoding="utf-8")
     assert "main.py" in svg and 'class="e"' in svg
     readme = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "(./.gnost/mindmap.svg)" in readme
-    run(path=str(tmp_path), mindmap="mermaid", footer=False)
+    run(path=str(tmp_path), mindmap="mermaid", inject_mindmap=True, footer=False)
     readme = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "```mermaid\nmindmap" in readme and readme.count("## Project map") == 1
 
@@ -275,7 +275,7 @@ def test_onboard_falls_back_to_the_svg_without_pillow(
     (tmp_path / ".git").mkdir()
     (tmp_path / "main.py").write_text("print(1)\n", encoding="utf-8")
     (tmp_path / "README.md").write_text("# Demo\n", encoding="utf-8")
-    run(path=str(tmp_path), mindmap="gif", footer=False)
+    run(path=str(tmp_path), mindmap="gif", inject_mindmap=True, footer=False)
     assert "gnost[media]" in capsys.readouterr().err
     assert (tmp_path / ".gnost" / "mindmap.svg").exists()
     assert not (tmp_path / ".gnost" / "mindmap.gif").exists()
@@ -289,9 +289,81 @@ def test_onboard_writes_and_injects_the_gif(tmp_path: Path) -> None:
     (tmp_path / ".git").mkdir()
     (tmp_path / "main.py").write_text("print(1)\n", encoding="utf-8")
     (tmp_path / "README.md").write_text("# Demo\n", encoding="utf-8")
-    run(path=str(tmp_path), mindmap="gif", footer=False)
+    run(path=str(tmp_path), mindmap="gif", inject_mindmap=True, footer=False)
     gif = (tmp_path / ".gnost" / "mindmap.gif").read_bytes()
     assert gif[:6] == b"GIF89a"
     assert "(./.gnost/mindmap.gif)" in (tmp_path / "README.md").read_text(
         encoding="utf-8"
     )
+
+
+# ---- issue #44: the map without a README, and never the README of a remote run ----
+
+
+def _small_project(root: Path) -> None:
+    (root / ".git").mkdir(exist_ok=True)
+    (root / "main.py").write_text("print(1)\n", encoding="utf-8")
+    (root / "README.md").write_text("# Demo\n", encoding="utf-8")
+
+
+def test_mindmap_writes_the_map_and_leaves_the_readme_alone(tmp_path: Path) -> None:
+    from gnost.cli.commands.onboard import run
+
+    _small_project(tmp_path)
+    run(path=str(tmp_path), mindmap="svg", footer=False)
+    assert (tmp_path / ".gnost" / "mindmap.svg").exists()
+    assert (tmp_path / "README.md").read_text(encoding="utf-8") == "# Demo\n"
+    run(path=str(tmp_path), mindmap="mermaid", footer=False)
+    mmd = (tmp_path / ".gnost" / "mindmap.mmd").read_text(encoding="utf-8")
+    assert mmd.startswith("mindmap\n")
+    assert (tmp_path / "README.md").read_text(encoding="utf-8") == "# Demo\n"
+
+
+def test_a_remote_run_never_edits_the_readme_of_the_current_folder(
+    tmp_path: Path, capsys: pytest.CaptureFixture
+) -> None:
+    from gnost.cli.commands.onboard import run
+
+    clone, here = tmp_path / "clone", tmp_path / "my-project"
+    clone.mkdir()
+    here.mkdir()
+    _small_project(clone)
+    (here / "README.md").write_text("# Mine\n", encoding="utf-8")
+    run(
+        path=str(clone),
+        output_root=str(here),
+        source="https://github.com/owner/repo",
+        inject=True,
+        mindmap="svg",
+        inject_mindmap=True,
+        footer=False,
+    )
+    assert (here / "README.md").read_text(encoding="utf-8") == "# Mine\n"
+    out = capsys.readouterr().out
+    assert out.count("README.md not changed: this is a remote repository") == 2
+    assert list(here.glob(".gnost/**/mindmap.svg"))  # the map is still written
+
+
+@pytest.mark.parametrize(
+    "flags, expected",
+    [
+        ([], None),
+        (["--mindmap"], "svg"),
+        (["--inject-mindmap"], "svg"),
+        (["--mindmap-format", "gif"], "gif"),  # on its own it writes the map too
+        (["--mindmap", "--mindmap-format", "mermaid"], "mermaid"),
+    ],
+)
+def test_any_map_flag_asks_for_a_map(flags: List[str], expected: str) -> None:
+    import argparse
+
+    from gnost.cli.app import _mindmap_format
+
+    args = argparse.Namespace(
+        mindmap="--mindmap" in flags,
+        inject_mindmap="--inject-mindmap" in flags,
+        mindmap_format=flags[flags.index("--mindmap-format") + 1]
+        if "--mindmap-format" in flags
+        else None,
+    )
+    assert _mindmap_format(args) == expected

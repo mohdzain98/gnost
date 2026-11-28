@@ -173,6 +173,14 @@ public class MojoCommandTest {
     }
 
     @Test
+    public void onboardCanWriteTheMapWithoutTouchingTheReadme() {
+        OnboardMojo m = new OnboardMojo();
+        m.mindmap = true;
+        m.mindmapFormat = "gif";
+        assertEquals(Arrays.asList("g", "onboard", ".", "--mindmap", "--mindmap-format", "gif"), m.command("g"));
+    }
+
+    @Test
     public void summaryCanCountLikeGitHub() {
         SummaryMojo m = new SummaryMojo();
         m.git = true;

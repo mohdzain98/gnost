@@ -106,7 +106,7 @@ def build(name: str, url: str, analysis_only: bool = False) -> bool:
                 "onboard",
                 url,
                 "--no-html",
-                "--inject-mindmap",  # no README in the work folder: only writes the SVG
+                "--mindmap",  # the project map (mindmap.svg), no README edited
             ],
             cwd=work,
             env=dict(os.environ, GNOST_NO_UPDATE_CHECK="1"),

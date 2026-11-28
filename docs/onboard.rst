@@ -164,10 +164,12 @@ Options
   by default when run in a terminal, so a long run is never a blank screen. It stays quiet in CI, in pipes
   and when ``CI`` or ``GNOST_NO_PROGRESS`` is set. Everything goes to stderr, so stdout stays clean.
 - ``--progress``: show progress indicators.
-- ``--inject``: inject onboarding link into repository README.
+- ``--inject``: inject onboarding link into repository README (not for a remote repository: see below).
 - ``--3d``: also write the 3D view of the flow (see `The 3D view`_).
-- ``--inject-mindmap``: put the project map at the end of the README (see `The project map in your README`_).
-  ``--mindmap-format gif`` writes a rotating 3D image, ``mermaid`` a Mermaid block.
+- ``--mindmap``: write the project map, ``.gnost/mindmap.svg``, and change no README.
+- ``--inject-mindmap``: write the project map and put it at the end of the README (see
+  `The project map in your README`_). ``--mindmap-format gif`` writes a rotating 3D image, ``mermaid`` a Mermaid
+  diagram; on its own, ``--mindmap-format`` writes the map like ``--mindmap``.
 - ``--layered``: generate layered flow (Entry -> Core -> Leaf).
 - ``--depth N``: limit execution depth.
 - ``--json FILE``: write the insights JSON to ``FILE`` instead of ``.gnost/insights.json`` (which is always written).
@@ -351,9 +353,10 @@ The project map in your README
 
 .. code-block:: bash
 
-   gnost onboard . --inject-mindmap
+   gnost onboard . --inject-mindmap   # the map, added to README.md
+   gnost onboard . --mindmap          # only the map file, no README change
 
-writes ``.gnost/mindmap.svg``, the mind map from the explorer as a static image, and adds it at the end of
+``--inject-mindmap`` writes ``.gnost/mindmap.svg``, the mind map from the explorer as a static image, and adds it at the end of
 ``README.md`` under a "Project map" heading. Folders are branches and files are leaves. Entry points are green,
 with lines to what they import, and the most imported files are amber. The image follows the reader's light or
 dark theme. Running it again replaces the block instead of adding a second one.
@@ -365,9 +368,12 @@ dark theme. Running it again replaces the block instead of adding a second one.
   (one turn every 6.6 seconds, 600 pixels, about 1 to 2.5 MB, dark background). It is drawn by GNOST itself, the same image
   every time for the same project. It needs Pillow: ``pip install "gnost[media]"`` (the binaries and Docker
   image include it); without it GNOST says so and writes the SVG.
-- ``--mindmap-format mermaid`` writes the same tree as a Mermaid ``mindmap`` block inside the README instead.
-  GitHub draws it, so there is no image file to commit, but Mermaid uses its own layout and has no sizes or
-  colours (entry points are marked with a star).
+- ``--mindmap-format mermaid`` writes the same tree as a Mermaid ``mindmap`` diagram (``.gnost/mindmap.mmd``),
+  and ``--inject-mindmap`` puts it inside the README as a block. GitHub draws it, so there is no image file to
+  commit, but Mermaid uses its own layout and has no sizes or colours (entry points are marked with a star).
+- **A remote repository's map** (``gnost onboard https://github.com/owner/repo --mindmap``) is written to
+  ``.gnost/<repo>/`` in the folder you run GNOST from. GNOST never edits that folder's README for a remote
+  repository, with ``--inject-mindmap`` or ``--inject``; it says so and writes the map anyway.
 
 Publish the explorer on GitHub Pages
 ------------------------------------

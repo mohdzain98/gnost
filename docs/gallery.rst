@@ -43,4 +43,4 @@ Make one for your own project:
    npx gnost-cli onboard .                                   # the folder you are in
 
 Each guide was made with the command above on the project's default branch, using the GNOST version shown at
-the end of the file. The project map is the image ``gnost onboard . --inject-mindmap`` adds to a README.
+the end of the file. The project map is the image ``gnost onboard . --mindmap`` writes (``--inject-mindmap`` adds it to a README).

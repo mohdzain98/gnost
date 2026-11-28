@@ -201,9 +201,12 @@ Options for every goal:
    * - ``gnost.threeD``
      - ``--3d``
      - Also write the 3D view of the flow (``.gnost/flow-3d.html``).
+   * - ``gnost.mindmap``
+     - ``--mindmap``
+     - Write the project map (``.gnost/mindmap.svg``) without changing any README.
    * - ``gnost.injectMindmap``
      - ``--inject-mindmap``
-     - Put the project map at the end of ``README.md``.
+     - Write the project map and put it at the end of ``README.md``.
    * - ``gnost.mindmapFormat``
      - ``--mindmap-format F``
      - ``svg`` (default), ``gif`` (turning in 3D) or ``mermaid``.
