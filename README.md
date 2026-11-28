@@ -47,7 +47,7 @@ Pick the channel you already use. The same version is published to all of them.
 | uv / pipx | `uvx gnost onboard .` or `pipx run gnost onboard .` | Python 3.9+ |
 | npm | `npx gnost-cli onboard .` | Node 18+ (no Python) |
 | Docker | `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo ghcr.io/mohdzain98/gnost onboard /repo` | Docker (no Python) |
-| Maven | `mvn io.github.mohdzain98:gnost-maven-plugin:0.8.0:onboard` | Java 8+, Maven 3.6.3+ (no Python) |
+| Maven | `mvn io.github.mohdzain98:gnost-maven-plugin:0.8.1:onboard` | Java 8+, Maven 3.6.3+ (no Python) |
 
 The npm package carries a standalone binary for macOS (Apple silicon), Linux (x86_64) and Windows (x86_64).
 The Maven plugin is small: it uses a matching `gnost` found on your `PATH`, or downloads the same binary once from the
@@ -111,6 +111,7 @@ Big projects turn the full import graph into a hairball. 0.8.0 adds three ways t
 - **A map in your README**: `gnost onboard . --inject-mindmap` adds the map as an image at the end of `README.md`
   (`.gnost/mindmap.svg`, light or dark with the reader's theme). `--mindmap-format gif` makes it turn in 3D
   (needs `pip install "gnost[media]"`; the npm, Maven and Docker builds include it), `mermaid` writes a Mermaid block.
+  `--mindmap` writes only the map file, without touching any README.
 
 | Mind map (a file clicked) | 3D view (a file clicked) |
 | --- | --- |
@@ -152,7 +153,7 @@ Run it on every pull request with the GitHub Action (a comment with the blast ra
 ```yaml
 - uses: actions/checkout@v4
   with: { fetch-depth: 0 }        # full history, for hotspots and `gnost changes`
-- uses: mohdzain98/gnost@v0.8.0
+- uses: mohdzain98/gnost@v0.8.1
   with: { comment: "true", fail-under: "7.5" }   # needs `pull-requests: write`
 ```
 

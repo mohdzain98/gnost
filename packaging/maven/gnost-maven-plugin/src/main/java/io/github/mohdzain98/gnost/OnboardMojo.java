@@ -24,7 +24,11 @@ public class OnboardMojo extends RepositoryMojo {
     @Parameter(property = "gnost.threeD", defaultValue = "false")
     boolean threeD;
 
-    /** Put the project map at the end of README.md. */
+    /** Write the project map (.gnost/mindmap.svg) without changing any README. */
+    @Parameter(property = "gnost.mindmap", defaultValue = "false")
+    boolean mindmap;
+
+    /** Write the project map and put it at the end of README.md. */
     @Parameter(property = "gnost.injectMindmap", defaultValue = "false")
     boolean injectMindmap;
 
@@ -72,6 +76,7 @@ public class OnboardMojo extends RepositoryMojo {
         flag(cmd, layered, "--layered");
         flag(cmd, inject, "--inject");
         flag(cmd, threeD, "--3d");
+        flag(cmd, mindmap, "--mindmap");
         flag(cmd, injectMindmap, "--inject-mindmap");
         option(cmd, mindmapFormat, "--mindmap-format");
         flag(cmd, progress, "--progress");

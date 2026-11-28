@@ -264,6 +264,16 @@ def _open_3d(layout: OutputLayout, args: argparse.Namespace) -> int:
     return 0
 
 
+def _mindmap_format(args: argparse.Namespace) -> Optional[str]:
+    """The project map format to write, or None when no map was asked for.
+
+    Any of --mindmap, --inject-mindmap or --mindmap-format asks for one; svg is the default.
+    """
+    fmt = getattr(args, "mindmap_format", None)
+    wanted = getattr(args, "mindmap", False) or getattr(args, "inject_mindmap", False)
+    return (fmt or "svg") if wanted or fmt else None
+
+
 def _summary_git(args: argparse.Namespace) -> int:
     """`gnost summary --git`: the language shares GitHub shows for the last commit."""
     from gnost.vcs.linguist import GitError, LinguistCounter
@@ -383,7 +393,8 @@ def main():
             "    --mermaid            Generate only Mermaid flow diagram\n"
             "    --inject             Inject onboarding link into README.md\n"
             "    --3d                 Also write the 3D view of the flow (.gnost/flow-3d.html)\n"
-            "    --inject-mindmap     Put the project map (.gnost/mindmap.svg) at the end of README.md\n"
+            "    --mindmap            Write the project map (.gnost/mindmap.svg); no README is changed\n"
+            "    --inject-mindmap     Write the project map and add it to the end of README.md\n"
             "    --mindmap-format F   svg (default), gif (turning in 3D, needs gnost[media]) or mermaid\n"
             "    --layered            Produce Layered mermaid as Entry -> Core -> Leaf\n"
             "    --depth DEPTH        Limit execution flow depth (e.g. --depth 2)\n"
@@ -516,16 +527,21 @@ def main():
         help="Also write the 3D view of the flow (.gnost/flow-3d.html)",
     )
     onboard.add_argument(
+        "--mindmap",
+        action="store_true",
+        help="Write the project map (.gnost/mindmap.svg); no README is changed",
+    )
+    onboard.add_argument(
         "--inject-mindmap",
         action="store_true",
-        help="Put the project map (.gnost/mindmap.svg) at the end of README.md",
+        help="Write the project map and put it at the end of README.md (not for a remote repository)",
     )
     onboard.add_argument(
         "--mindmap-format",
         choices=("svg", "gif", "mermaid"),
-        default="svg",
-        help="Project map format for --inject-mindmap: svg (default), gif (turning in 3D, "
-        'needs "gnost[media]") or mermaid',
+        default=None,
+        help="Project map format: svg (default), gif (turning in 3D, needs "
+        '"gnost[media]") or mermaid; on its own it writes the map like --mindmap',
     )
     onboard.add_argument(
         "--layered",
@@ -965,11 +981,8 @@ def _dispatch(args: argparse.Namespace) -> int:
                 architecture=config.architecture_settings(),
                 pages=pages,
                 three_d=getattr(args, "three_d", False),
-                mindmap=(
-                    getattr(args, "mindmap_format", "svg")
-                    if getattr(args, "inject_mindmap", False)
-                    else None
-                ),
+                mindmap=_mindmap_format(args),
+                inject_mindmap=getattr(args, "inject_mindmap", False),
             )
         except PagesError as exc:
             print(f"gnost: {exc}", file=sys.stderr)

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.8.1] — 2026-11-29
+
+### Fixed
+
+- **`onboard` on a remote repository no longer edits the README of the folder you run it from** (#44). The output of `gnost onboard https://github.com/owner/repo` lands in the current folder, so `--inject` and `--inject-mindmap` used to change *your* `README.md`. Now GNOST says so and leaves it alone; the map is still written.
+- **`--mindmap-format` on its own now writes the map** instead of doing nothing silently.
+
+### Added
+
+- **`--mindmap`: only the project map file, no README change** (`.gnost/mindmap.svg`, or `.gif` / `.mmd` with `--mindmap-format`). The right flag for a remote repository and for the docs gallery. `--mindmap-format mermaid` now also writes `.gnost/mindmap.mmd`. Maven: `gnost.mindmap`.
+
 ## [0.8.0] — 2026-11-28
 
 ### Added

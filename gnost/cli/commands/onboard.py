@@ -82,10 +82,14 @@ def _mind_map(scan: Any, graph: Any, scan_root: str, source: Optional[str]) -> M
     )
 
 
-def _inject_mindmap(
-    mind: MindMap, layout: OutputLayout, output_root: str, fmt: str
-) -> None:
-    """Write the map (SVG by default, a GIF, or Mermaid) and put it at the end of README.md.
+REMOTE_README = (
+    "README.md not changed: this is a remote repository, so GNOST does not edit the README "
+    "of the folder you are in"
+)
+
+
+def _write_mindmap(mind: MindMap, layout: OutputLayout, fmt: str) -> str:
+    """Write the project map file (SVG, GIF or Mermaid) and return the format written.
 
     The GIF needs Pillow (`gnost[media]`); without it GNOST says so and writes the SVG.
     """
@@ -96,23 +100,40 @@ def _inject_mindmap(
             file=sys.stderr,
         )
         fmt = "svg"
+    os.makedirs(layout.folder, exist_ok=True)
+    if fmt == "gif":
+        path = layout.mindmap_gif
+        with open(path, "wb") as handle:
+            handle.write(MindMapGif(mind).render())
+    else:
+        path = layout.mindmap_mmd if fmt == "mermaid" else layout.mindmap_svg
+        text = (
+            MindMapMermaid(mind).render()
+            if fmt == "mermaid"
+            else MindMapSvg(mind).render()
+        )
+        with open(path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+    print(f"Project map written to {path}")
+    return fmt
+
+
+def _inject_mindmap(
+    mind: MindMap, layout: OutputLayout, output_root: str, fmt: str, remote: bool
+) -> None:
+    """Write the map and put it at the end of README.md (never for a remote repository).
+
+    A remote repository's output lands in the folder you run GNOST from, whose README is yours.
+    """
+    fmt = _write_mindmap(mind, layout, fmt)
+    if remote:
+        print(f"ℹ️  {REMOTE_README}.")
+        return
     if fmt == "mermaid":
         injector = MindMapInjector(output_root, mermaid=MindMapMermaid(mind).render())
-    elif fmt == "gif":
-        os.makedirs(layout.folder, exist_ok=True)
-        with open(layout.mindmap_gif, "wb") as handle:
-            handle.write(MindMapGif(mind).render())
-        print(f"Project map written to {layout.mindmap_gif}")
-        injector = MindMapInjector(
-            output_root, image=f"./{layout.relative_name}/mindmap.gif"
-        )
     else:
-        os.makedirs(layout.folder, exist_ok=True)
-        with open(layout.mindmap_svg, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(MindMapSvg(mind).render())
-        print(f"Project map written to {layout.mindmap_svg}")
         injector = MindMapInjector(
-            output_root, image=f"./{layout.relative_name}/mindmap.svg"
+            output_root, image=f"./{layout.relative_name}/mindmap.{fmt}"
         )
     if not injector.inject():
         print("ℹ️  README.md not found, skipping the project map")
@@ -271,12 +292,14 @@ def run(
     pages: Optional[PagesRequest] = None,
     mindmap: Optional[str] = None,
     three_d: bool = False,
+    inject_mindmap: bool = False,
 ) -> None:
     """Onboard a codebase: write the guide, diagrams, insights JSON and explorer page.
 
     Everything goes into the output folder (`.gnost/`, see OutputLayout). `diagram_only` writes only the diagram.
     `pages` also copies the explorer where GitHub Pages serves it; raises PagesError instead of overwriting.
-    `mindmap` ("svg" or "mermaid") also puts the project map at the end of README.md.
+    `mindmap` ("svg", "gif" or "mermaid") writes the project map; `inject_mindmap` also puts it
+    at the end of README.md. A remote repository's README is never edited (`inject` included).
     `three_d` also writes flow-3d.html, the 3D view, and links it from the explorer.
     """
     scan_root = os.path.abspath(path or ".")
@@ -702,7 +725,9 @@ def run(
                 # Pages serves only the explorer, so its copy has no 3D link
                 published = publisher.publish(build_page(mmd, meta=meta))
 
-        if inject:
+        if inject and source:
+            print(f"ℹ️  {REMOTE_README}.")
+        elif inject:
             injector = ReadmeInjector(
                 output_root, link=f"./{layout.relative_name}/ONBOARD.md"
             )
@@ -714,12 +739,11 @@ def run(
                 print("ℹ️  README.md not found, skipping injection")
 
         if mindmap:
-            _inject_mindmap(
-                _mind_map(scan_result, graph, scan_root, source),
-                layout,
-                output_root,
-                mindmap,
-            )
+            mind = _mind_map(scan_result, graph, scan_root, source)
+            if inject_mindmap:
+                _inject_mindmap(mind, layout, output_root, mindmap, bool(source))
+            else:
+                _write_mindmap(mind, layout, mindmap)
 
         bar.advance()
 

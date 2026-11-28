@@ -30,8 +30,9 @@ that explains a codebase: where it starts, how it flows and which files matter.
 | `changes/` | The report from `gnost changes BASE`: changed files, blast radius, risk (`changes.md`, `changes.json`) |
 | `baseline.json` | Known findings, from `gnost analyze --write-baseline`, so CI can report only new ones |
 | `badge.svg` | The final score as a README badge, from `gnost analyze --badge` |
-| `mindmap.svg` | The project map for the README, from `gnost onboard --inject-mindmap` |
-| `mindmap.gif` | The same map turning in 3D, from `--inject-mindmap --mindmap-format gif` |
+| `mindmap.svg` | The project map, from `gnost onboard --mindmap` (`--inject-mindmap` also adds it to the README) |
+| `mindmap.gif` | The same map turning in 3D, from `--mindmap-format gif` |
+| `mindmap.mmd` | The same map as a Mermaid diagram, from `--mindmap-format mermaid` |
 
 It is safe to commit this folder. The `.html` pages are ignored (see `.gitignore` here)
 because they are large and can be rebuilt.
@@ -72,6 +73,7 @@ class OutputLayout:
         self.badge_svg = os.path.join(self.folder, "badge.svg")
         self.mindmap_svg = os.path.join(self.folder, "mindmap.svg")
         self.mindmap_gif = os.path.join(self.folder, "mindmap.gif")
+        self.mindmap_mmd = os.path.join(self.folder, "mindmap.mmd")
 
     # The places GNOST wrote to before 0.6.0.
     @property
