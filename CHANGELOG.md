@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.8.2] — Unreleased
+
+### Changed
+
+- **`gnost analyze` is about 4.5 times faster on Python projects**, with the same findings and scores. Measured on full runs: GNOST's own code 47.8 s → 10.6 s, Flask 18.2 s → 4.2 s.
+  - **Bandit runs once per batch of files** instead of once per file, and only the two checks GNOST reports (B110, B113). A batch with no readable report is retried file by file. A file Bandit cannot parse now gets a warning, like the other analyzers already give.
+  - **The per-file maintainability diagnostics use Radon in-process** instead of starting four Radon commands per low-scoring file. Each file is read once. This step now uses Radon's defaults, not a `radon.cfg`.
+
 ## [0.8.1] — 2026-11-29
 
 ### Fixed
