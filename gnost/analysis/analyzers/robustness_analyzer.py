@@ -34,6 +34,8 @@ from gnost.analysis.core.models import (
 logger = AppLogger.get_logger(__name__)
 
 MYPY_CONFIG = Path(__file__).resolve().parent.parent / "config" / "mypy.ini"
+BANDIT_TESTS = ("B110", "B113")
+BANDIT_MAX_ARG_CHARS = 24_000  # Windows caps a command line at 32,767
 
 
 class RobustnessAnalyzer(QualityAnalyzer):
@@ -281,51 +283,108 @@ class RobustnessAnalyzer(QualityAnalyzer):
         """Find all Python files under the given path, excluding virtual environments."""
         return find_python_files(path, exclude_test_files=False)
 
-    async def _run_bandit_check(self, files: List[str]) -> List[UnifiedFinding]:
-        """Run Bandit security checks and return findings for B110 and B113 test IDs."""
-        findings = []
+    @staticmethod
+    def _batch_files(files: List[str]) -> List[List[str]]:
+        """Split files into batches that fit on one command line.
 
+        A single path longer than the limit still gets a batch of its own.
+        """
+        batches: List[List[str]] = []
+        batch: List[str] = []
+        size = 0
         for file_path in files:
+            cost = len(file_path) + 3  # quotes and separator
+            if batch and size + cost > BANDIT_MAX_ARG_CHARS:
+                batches.append(batch)
+                batch, size = [], 0
+            batch.append(file_path)
+            size += cost
+        if batch:
+            batches.append(batch)
+        return batches
+
+    async def _bandit_output(self, files: List[str]) -> str:
+        """Run Bandit once over the files, limited to the checks GNOST keeps.
+
+        Returns stdout, or stderr when stdout is empty.
+        """
+        proc = await asyncio.create_subprocess_exec(
+            *tool_command("bandit"),
+            "-f",
+            "json",
+            "-q",
+            "-t",
+            ",".join(BANDIT_TESTS),
+            *files,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        stdout, stderr = await proc.communicate()
+        return stdout.decode() if stdout else stderr.decode()
+
+    async def _bandit_batch(self, files: List[str]) -> List[UnifiedFinding]:
+        """Return findings for one batch, in the order the files were given.
+
+        If the batch gives no readable report, each file is retried on its own.
+        """
+        output = ""
+        unique = {os.path.normpath(f): f for f in files}  # scan each file once
+        try:
+            output = await self._bandit_output(list(unique.values()))
+            if not output:
+                return []
+            data = json.loads(output)
+        except FileNotFoundError:
+            raise
+        except Exception as e:
+            if len(files) > 1:
+                findings: List[UnifiedFinding] = []
+                for file_path in files:
+                    findings.extend(await self._bandit_batch([file_path]))
+                return findings
+            if isinstance(e, json.JSONDecodeError):
+                if any(test_id in output for test_id in BANDIT_TESTS):
+                    finding = self._create_generic_bandit_finding(files[0], output)
+                    return [finding] if finding else []
+                return []
+            logger.warning(f"Bandit error for {files[0]}: {str(e)}")
+            return []
+
+        for error in data.get("errors", []):
+            logger.warning(
+                f"Bandit skipped {error.get('filename')}: {error.get('reason')}"
+            )
+
+        issues: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        for issue in data.get("results", []):
+            if issue.get("test_id") in BANDIT_TESTS:
+                issues[os.path.normpath(issue.get("filename", ""))].append(issue)
+
+        findings = []
+        for file_path in files:
+            for issue in issues.get(os.path.normpath(file_path), []):
+                finding = self._create_bandit_finding(issue, file_path)
+                if finding:
+                    findings.append(finding)
+        return findings
+
+    async def _run_bandit_check(self, files: List[str]) -> List[UnifiedFinding]:
+        """Run Bandit security checks and return findings for B110 and B113 test IDs.
+
+        Files are checked in batches, so Bandit starts once per batch.
+        """
+        findings: List[UnifiedFinding] = []
+
+        for batch in self._batch_files(files):
             try:
-                result = await asyncio.create_subprocess_exec(
-                    *tool_command("bandit"),
-                    "-f",
-                    "json",
-                    "-q",
-                    file_path,
-                    stdout=asyncio.subprocess.PIPE,
-                    stderr=asyncio.subprocess.PIPE,
-                )
-                stdout, stderr = await result.communicate()
-
-                output = stdout.decode() if stdout else stderr.decode()
-
-                if not output:
-                    continue
-
-                try:
-                    data = json.loads(output)
-                    results = data.get("results", [])
-                    for issue in results:
-                        test_id = issue.get("test_id", "")
-                        if test_id in ["B110", "B113"]:
-                            finding = self._create_bandit_finding(issue, file_path)
-                            if finding:
-                                findings.append(finding)
-
-                except json.JSONDecodeError:
-                    if "B110" in output or "B113" in output:
-                        finding = self._create_generic_bandit_finding(file_path, output)
-                        if finding:
-                            findings.append(finding)
-
+                findings.extend(await self._bandit_batch(batch))
             except FileNotFoundError:
                 logger.error(
                     "Bandit not found. Please install with: pip install bandit"
                 )
                 break
             except Exception as e:
-                logger.warning(f"Bandit error for {file_path}: {str(e)}")
+                logger.warning(f"Bandit error: {str(e)}")
 
         return findings
 

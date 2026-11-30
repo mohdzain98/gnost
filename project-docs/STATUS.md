@@ -81,6 +81,7 @@ See `project-docs/tasks/ROADMAP.md` for the full ladder and `project-docs/tasks/
 - **0.7.2**: released 2026-11-28. SARIF upload fix for code scanning, line counts in `gnost changes`, troubleshooting page.
 - **0.8.0**: released 2026-11-28 (final tag after the PR merges; rc1 2026-11-28). Mind map view in the explorer, 3D view (`onboard --3d`, `open flow --3d`), README project map (`onboard --inject-mindmap`: SVG, rotating GIF with the `gnost[media]` extra, or Mermaid), `summary --git` (GitHub's language bar), `score = "average"` removed. Plan: `project-docs/tasks/PLAN_0.8.0.md`.
 - **0.8.1**: released 2026-11-29. `onboard` on a remote repository no longer edits the README of the current folder; new `--mindmap` (only the map file); `--mindmap-format` alone writes the map (#44).
+- **0.8.2**: released 2026-11-30. `gnost analyze` 2.6 to 4.5 times faster on Python projects (Bandit in batches, Radon in-process), same findings and scores.
 - **0.9.0**: GNOST for AI agents (`gnost learn`, quality/style/project skills, bring-your-own-agent); first step: parse each file once into `FileFacts`.
 - **0.10.0**: Jupyter notebooks, HTML and CSS in `stats` and the summary; optional Rust core `gnost-core`.
 - **0.11.0**: one new full language; Go first (written in the Rust core), then Kotlin, C#, Rust.
