@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.9.0] — Unreleased
+
+### Changed
+
+- **The score formulas are typeset** on the [How the Score Works](https://gnost.readthedocs.io/en/latest/scoring.html) page (density, score and the worked example), instead of plain text.
+- **The pages' JavaScript lives in its own files** (`graph_viewer.js`, `flow_3d.js`, `analysis_report.js` in `gnost/reporters/templates/`), still inlined into each page so they stay single self-contained files. Every script is checked with Node in the tests. Nothing changes in the pages themselves.
+
 ## [0.8.2] — 2026-11-30
 
 ### Changed
