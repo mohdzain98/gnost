@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional
 from gnost.analysis.core.interfaces import AnalysisResult, BaseAnalyzer
 from gnost.analysis.core.models import AnalysisConfiguration, AnalysisMetrics
 from gnost.analysis.languages import AnalysisLanguages
+from gnost.analysis.rules.base import RuleSettings
 from gnost.analysis.rules.runner import RuleRun, RuleRunner
 
 
@@ -64,10 +65,17 @@ class PolyglotAnalyzer(BaseAnalyzer):
             python_result = await self.inner.analyze(
                 dataclasses.replace(config, files=python)
             )
-        rules = self.runner.run(others, self.name, self._root(config.target_path))
+        runner = self._runner_for(config)
+        rules = runner.run(others, self.name, self._root(config.target_path))
         return self._merge(python_result, rules)
 
     # ------------------------------------------------------------ internals
+
+    def _runner_for(self, config: AnalysisConfiguration) -> RuleRunner:
+        """The runner, with the run's limits when it asks for any (else the one it was built with)."""
+        if not config.rule_limits:
+            return self.runner
+        return self.runner.with_settings(RuleSettings.from_mapping(config.rule_limits))
 
     def _merge(
         self, python: Optional[AnalysisResult], rules: RuleRun

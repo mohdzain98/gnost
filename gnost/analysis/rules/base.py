@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import re
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
-from typing import Iterable, List, Optional, Tuple
+from dataclasses import dataclass, field, fields
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 from gnost.analysis.core.models import (
     CodeLocation,
@@ -27,9 +27,17 @@ TEST_PATH = re.compile(
 )
 
 
+class LimitError(ValueError):
+    """A limit name or value that cannot be used; the message says what is accepted."""
+
+
 @dataclass(frozen=True)
 class RuleSettings:
-    """The thresholds the rules use (fixed in 0.7.0)."""
+    """The thresholds the JavaScript, TypeScript and Java rules use.
+
+    The defaults are GNOST's own; `.gnost.toml` (`[analyze.limits]`), `--limit` and the
+    GitHub Action's `limits` input change them through `from_mapping`.
+    """
 
     max_complexity: int = 10
     max_function_lines: int = 60
@@ -38,6 +46,47 @@ class RuleSettings:
     max_parameters: int = 5
     max_class_methods: int = 30
     max_line_length: int = 120
+
+    @classmethod
+    def names(cls) -> List[str]:
+        """The limits that can be changed, in the order they are documented."""
+        return [f.name for f in fields(cls)]
+
+    @classmethod
+    def from_mapping(cls, given: Mapping[str, Any]) -> "RuleSettings":
+        """The defaults with `given` laid over them; raises LimitError for a bad name or value."""
+        values: Dict[str, int] = {}
+        for name, value in given.items():
+            if name not in cls.names():
+                raise LimitError(
+                    f"unknown limit '{name}' (known: {', '.join(cls.names())})"
+                )
+            if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+                raise LimitError(f"limit '{name}' must be a whole number of 1 or more")
+            values[name] = value
+        return cls(**values)
+
+    @classmethod
+    def parse_overrides(cls, pairs: Iterable[str]) -> Dict[str, int]:
+        """`["max_function_lines=100", ...]` as a dict, checked like `from_mapping`.
+
+        This is the form of `--limit` and of the Action's `limits` input. Each item may hold
+        several pairs, separated by new lines, spaces or commas; later pairs win.
+        """
+        found: Dict[str, Any] = {}
+        for pair in (p for item in pairs for p in re.split(r"[\s,]+", item) if p):
+            name, sep, text = pair.partition("=")
+            name, text = name.strip(), text.strip()
+            if not sep or not name:
+                raise LimitError(f"'{pair}' should look like max_function_lines=100")
+            try:
+                found[name] = int(text)
+            except ValueError:
+                raise LimitError(
+                    f"limit '{name}' must be a whole number, not '{text}'"
+                ) from None
+        cls.from_mapping(found)  # the same name and range checks
+        return {k: int(v) for k, v in found.items()}
 
 
 @dataclass(frozen=True)

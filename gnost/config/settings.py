@@ -118,7 +118,7 @@ SCHEMA: Dict[Optional[str], Dict[str, Any]] = {
     },
     "architecture": {"layers": list, "rules": list, "fail": bool},
 }
-_TABLES = {"caution.weights", "caution.ranges"}
+_TABLES = {"caution.weights", "caution.ranges", "analyze.limits"}
 
 
 @dataclass
@@ -155,6 +155,10 @@ class GnostConfig:
         if cli_value is not None:
             return cli_value
         return self.get(section, key, default)
+
+    def rule_limits(self) -> Dict[str, int]:
+        """The `[analyze.limits]` table: limits for the JavaScript, TypeScript and Java rules."""
+        return dict(self.values.get("analyze", {}).get("limits", {}))
 
     def risk_settings(self) -> RiskSettings:
         """Risk settings: the [risk] table over the defaults."""
@@ -381,9 +385,36 @@ def _validate_section(
     return out
 
 
+def _validate_limits(
+    where: str, raw: Dict[str, Any], config: GnostConfig
+) -> Dict[str, int]:
+    """`[analyze.limits]`: known limit names with whole numbers of 1 or more."""
+    from gnost.analysis.rules.base import LimitError, RuleSettings
+
+    out: Dict[str, int] = {}
+    for name, value in raw.items():
+        full = f"analyze.limits.{name}"
+        if name not in RuleSettings.names():
+            config.warnings.append(
+                f"{where}: unknown setting '{full}' (ignored; known: "
+                f"{', '.join(RuleSettings.names())})"
+            )
+            continue
+        try:
+            RuleSettings.from_mapping({name: value})
+        except LimitError:
+            raise ConfigError(
+                f"{where}: '{full}' must be a whole number of 1 or more"
+            ) from None
+        out[name] = value
+    return out
+
+
 def _validate_table(
     where: str, dotted: str, raw: Dict[str, Any], config: GnostConfig
 ) -> Dict[str, Any]:
+    if dotted == "analyze.limits":
+        return _validate_limits(where, raw, config)
     signals = (
         set(DEFAULT_WEIGHTS) if dotted.endswith("weights") else set(DEFAULT_RANGES)
     )

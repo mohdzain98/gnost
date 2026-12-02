@@ -28,6 +28,7 @@ from gnost.analysis.core.models import (
     SeverityLevel,
 )
 from gnost.analysis.languages import AnalysisLanguages
+from gnost.analysis.rules.base import LimitError, RuleSettings
 from gnost.utils.progress import ProgressPolicy
 from gnost.cli.commands.init import InitCommand
 from gnost.cli.commands.remote import RemoteTarget
@@ -698,6 +699,13 @@ def main():
         help="Write the findings as SARIF 2.1.0 (default file: .gnost/analysis/analysis.sarif)",
     )
     analyze.add_argument(
+        "--limit",
+        action="append",
+        metavar="NAME=VALUE",
+        help="Change a limit of the JavaScript, TypeScript and Java rules, e.g. "
+        "--limit max_function_lines=100 (repeatable; also [analyze.limits] in .gnost.toml)",
+    )
+    analyze.add_argument(
         "--badge",
         nargs="?",
         const="",
@@ -1020,6 +1028,14 @@ def _dispatch(args: argparse.Namespace) -> int:
                 f"choose from {', '.join(AnalysisLanguages.names())}"
             )
             return ExitCode.USAGE
+        try:
+            rule_limits = {
+                **config.rule_limits(),
+                **RuleSettings.parse_overrides(args.limit or []),
+            }
+        except LimitError as exc:
+            logger.error(f"Error: {exc}")
+            return ExitCode.USAGE
         collect_options: Dict[str, Any] = {}
         if config.exclude:
             collect_options["exclude"] = config.exclude
@@ -1047,6 +1063,7 @@ def _dispatch(args: argparse.Namespace) -> int:
             target_path=target_path,
             enabled_analyzers=enabled_analyzers,
             severity_threshold=SeverityLevel.INFO,
+            rule_limits=rule_limits,
             parallel_execution=bool(
                 args.parallel or config.get("analyze", "parallel", False)
             ),

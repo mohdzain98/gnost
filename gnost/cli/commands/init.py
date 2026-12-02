@@ -106,6 +106,14 @@ exclude_authors = [{authors}]   # patterns; bots do not count as people
 timeout = {ANALYZE_TIMEOUT}          # seconds each analyzer may run
 max_findings = {ANALYZE_MAX_FINDINGS}     # most findings kept per analyzer
 parallel = false     # run the analyzers at the same time
+# [analyze.limits]   # the JavaScript, TypeScript and Java rules; Python uses its own tools' scales
+# max_function_lines = 60    # "Function is too long"
+# max_complexity = 10        # cyclomatic complexity of one function
+# max_file_lines = 500
+# max_nesting = 4            # nested blocks in one function
+# max_parameters = 5
+# max_class_methods = 30     # Java
+# max_line_length = 120
 """
 
     @staticmethod
