@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.9.1] — Unreleased
+
+### Added
+
+- **Fewer alerts in GitHub code scanning: `--sarif-min-level`.** Only findings at the level you choose or above go in the SARIF file: `warning` (medium and above) or `error` (high and critical); the default `note` keeps everything, as before. On the GitHub Action it is the `sarif-min-level` input, in `.gnost.toml` `[analyze] sarif_min_level`. The full report still lists every finding, and alerts that are no longer uploaded close by themselves on the next scan. On a real project this took 105 results to 30, and to 21 with two raised limits.
+- **The limits of the JavaScript, TypeScript and Java rules can be changed.** "Function is too long (limit 60)" and the other limits (`max_function_lines`, `max_complexity`, `max_file_lines`, `max_nesting`, `max_parameters`, `max_class_methods`, `max_line_length`) are set in `.gnost.toml` under `[analyze.limits]`, with `--limit NAME=VALUE` (repeatable, wins over the file), or on the GitHub Action with the `limits` input (one `name=value` per line). A misspelled name is a warning that lists the valid names; a bad value stops the run with a message.
+- **Maven:** `gnost.sarifMinLevel` and `gnost.limit`.
+- **The CI page has a new section, "Too many alerts in code scanning?"**, with every way to reduce them.
+
 ## [0.8.2] — 2026-11-30
 
 ### Changed

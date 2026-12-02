@@ -290,6 +290,12 @@ Options for every goal:
    * - ``gnost.sarif``
      - ``--sarif [FILE]``
      - Write the findings as SARIF (``true`` = ``.gnost/analysis/analysis.sarif``).
+   * - ``gnost.sarifMinLevel``
+     - ``--sarif-min-level``
+     - Only findings at this level or above go in the SARIF file: ``note`` (all), ``warning`` or ``error``.
+   * - ``gnost.limit``
+     - ``--limit``
+     - Limits of the JavaScript, TypeScript and Java rules, for example ``max_function_lines=100,max_complexity=15``.
    * - ``gnost.badge``
      - ``--badge [FILE]``
      - Write a README badge with the final score (``true`` = ``.gnost/badge.svg``).

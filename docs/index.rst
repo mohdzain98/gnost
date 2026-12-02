@@ -112,6 +112,8 @@ Complete CLI usage::
         --write-baseline [FILE] Save today's findings as the baseline
         --fail-on-new           With a baseline, exit with code 3 on new findings
         --sarif [FILE]          Write the findings as SARIF (for GitHub code scanning)
+        --sarif-min-level L     Only findings at this level or above go in the SARIF file (note, warning, error)
+        --limit NAME=VALUE      Change a limit of the JavaScript, TypeScript and Java rules (repeatable)
         --badge [FILE]          Write a README badge with the final score (.gnost/badge.svg)
 
     files:

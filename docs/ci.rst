@@ -93,6 +93,33 @@ SARIF and GitHub code scanning
 shows it as alerts on pull requests and in the Security tab. Each result carries a stable fingerprint,
 so an alert is not reopened every time the line moves. Paths are relative to the repository root.
 
+Too many alerts in code scanning?
+---------------------------------
+
+Every finding becomes an alert, so a project with many low-severity findings can fill the Security tab. You can
+cut it down, from the biggest effect to the smallest (GNOST 0.9.1 for the first two):
+
+1. **Send only the serious findings.** ``--sarif-min-level warning`` (or ``sarif-min-level: warning`` on the
+   action, or ``sarif_min_level = "warning"`` in ``.gnost.toml``) keeps findings of level *warning* and *error*
+   (medium, high and critical) and leaves out the *notes* (low and info). In a real project this took 105
+   results to 30, because three quarters of them were notes; raising two limits as well (``max_function_lines=100``,
+   ``max_complexity=15``) took it to 21. The full report (``analysis.html`` and
+   ``analysis.json``) still lists everything. Alerts that are no longer in the upload **close by themselves** on
+   the next scan of the main branch.
+2. **Change the limits.** Many alerts come from a limit that does not suit your code, for example "Function is
+   too long (limit 60)". Raise it with ``[analyze.limits]`` in ``.gnost.toml`` or the ``limits`` input; see
+   :doc:`analyze`.
+3. **Only report what is new.** Save a baseline once (``gnost analyze . --write-baseline``, commit it) and use
+   ``baseline: .gnost/baseline.json``. Only findings that are not in it reach code scanning, so existing debt
+   stays out of the Security tab and the gate guards against new problems.
+4. **Leave folders out.** ``exclude = ["scripts", "build"]`` in ``.gnost.toml`` skips folders that need no
+   checking.
+5. **Dismiss in bulk.** In the Security tab, filter by rule (for example ``rule:observability/OBS-SWALLOWED-ERROR``),
+   select the alerts and dismiss them. Dismissals stay across scans.
+
+GNOST keeps one alert per finding on purpose. GitHub can filter and dismiss by rule only when each alert has its
+own rule and location, so grouping many findings into one alert per rule, or per file, would remove those tools.
+
 The GitHub Action
 -----------------
 
@@ -121,6 +148,17 @@ The GitHub Action
              fail-under: "7.5"
              baseline: .gnost/baseline.json
              fail-on-new: "true"
+
+Both can be set in the workflow, with no extra file:
+
+.. code-block:: yaml
+
+         - uses: mohdzain98/gnost@v0.9.1
+           with:
+             sarif-min-level: warning
+             limits: |
+               max_function_lines=100
+               max_complexity=15
 
 The action runs GNOST's Docker image, writes the SARIF file and uploads it, adds the score to the job
 summary, and then fails the job if the gate failed. Pinning ``@v0.8.2`` also pins the GNOST version.
@@ -154,6 +192,15 @@ so that branch needs scans of its own. Workflows written by an older ``gnost ini
    * - ``sarif``
      - ``true``
      - Upload the findings to code scanning. Set ``false`` if your repository does not have code scanning.
+   * - ``sarif-min-level``
+     - ``note`` (all)
+     - Upload only findings at this level or above: ``warning`` (medium and above) or ``error`` (high and
+       critical). Needs GNOST 0.9.1 or later (``@v0.9.1``).
+   * - ``limits``
+     - none
+     - Change the limits of the JavaScript, TypeScript and Java rules, one ``name=value`` per line (see
+       :doc:`analyze`). The same as ``[analyze.limits]`` in ``.gnost.toml``, which the action also reads. Needs
+       GNOST 0.9.1 or later.
    * - ``onboard``
      - ``false``
      - Also write the onboarding guide and attach it to the run.
