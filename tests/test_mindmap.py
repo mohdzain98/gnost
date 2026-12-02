@@ -1,7 +1,7 @@
 """Tests for the mind map: the model, the radial layout and its parity with the explorer.
 
 The parity test runs the explorer's own layout code (between the mind-layout markers in
-graph_viewer.html) under Node and compares every position with the Python layout.
+graph_viewer.js) under Node and compares every position with the Python layout.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ TEMPLATE = (
     / "gnost"
     / "reporters"
     / "templates"
-    / "graph_viewer.html"
+    / "graph_viewer.js"
 )
 
 
