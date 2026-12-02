@@ -181,6 +181,18 @@ public class MojoCommandTest {
     }
 
     @Test
+    public void analyzeCanLimitWhatGoesToCodeScanningAndChangeTheLimits() {
+        AnalyzeMojo m = new AnalyzeMojo();
+        m.sarif = "true";
+        m.sarifMinLevel = "warning";
+        m.limit = "max_function_lines=100,max_complexity=15";
+        assertEquals(
+                Arrays.asList("g", "analyze", ".", "--sarif", "--sarif-min-level", "warning",
+                        "--limit", "max_function_lines=100,max_complexity=15"),
+                m.command("g"));
+    }
+
+    @Test
     public void summaryCanCountLikeGitHub() {
         SummaryMojo m = new SummaryMojo();
         m.git = true;

@@ -30,6 +30,12 @@ inputs:
   fork-comments:
     description: "On pull requests from forks, hand the report to the comment workflow written by `gnost init --github-action --fork-comments` (as the `gnost-comment` artifact), which posts it."
     default: "false"
+  sarif-min-level:
+    description: "Put only findings at this level or above in code scanning: `note` (all, the default), `warning` (medium and above) or `error` (high and critical). Alerts below it are left out, and existing ones close on the next scan. Needs GNOST 0.9.1 or later. Empty uses `sarif_min_level` from .gnost.toml."
+    default: ""
+  limits:
+    description: "Change the limits of the JavaScript, TypeScript and Java rules, one `name=value` per line, for example `max_function_lines=100`. The same as [analyze.limits] in .gnost.toml (names: max_complexity, max_function_lines, max_file_lines, max_nesting, max_parameters, max_class_methods, max_line_length). Needs GNOST 0.9.1 or later."
+    default: ""
   version:
     description: "GNOST version (Docker image tag). Defaults to the version of this action, or latest."
     default: ""
@@ -50,6 +56,8 @@ runs:
         INPUT_BASELINE: ${{ inputs.baseline }}
         INPUT_FAIL_ON_NEW: ${{ inputs.fail-on-new }}
         INPUT_SARIF: ${{ inputs.sarif }}
+        INPUT_SARIF_MIN_LEVEL: ${{ inputs.sarif-min-level }}
+        INPUT_LIMITS: ${{ inputs.limits }}
         INPUT_ONBOARD: ${{ inputs.onboard }}
         INPUT_VERSION: ${{ inputs.version }}
         INPUT_COMMENT: ${{ inputs.comment }}
@@ -71,6 +79,9 @@ runs:
 
         ARGS=(analyze "/repo/$INPUT_PATH" -o --no-progress)
         [ "$INPUT_SARIF" = "true" ] && ARGS+=(--sarif)
+        [ -n "$INPUT_SARIF_MIN_LEVEL" ] && ARGS+=(--sarif-min-level "$INPUT_SARIF_MIN_LEVEL")
+        # one argument, however many lines: GNOST splits it (and rejects a bad name or value)
+        [ -n "$INPUT_LIMITS" ] && ARGS+=(--limit "$INPUT_LIMITS")
         [ -n "$INPUT_FAIL_UNDER" ] && ARGS+=(--fail-under "$INPUT_FAIL_UNDER")
         if [ -n "$INPUT_BASELINE" ]; then
           ARGS+=(--baseline "/repo/$INPUT_BASELINE")
