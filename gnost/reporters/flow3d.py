@@ -10,7 +10,13 @@ from __future__ import annotations
 import os
 from typing import Any, Dict, List, Set
 
-from gnost.reporters.diagram_viewer import TEMPLATES_DIR, _fill, _inline, _js_json
+from gnost.reporters.diagram_viewer import (
+    TEMPLATES_DIR,
+    _fill,
+    _inline,
+    _js_json,
+    template_script,
+)
 
 LIBRARY = "3d-force-graph.min.js"
 
@@ -116,5 +122,6 @@ class Flow3dPage:
                 "__TITLE__": title,
                 "__LIBS__": _inline(LIBRARY),
                 "__DATA__": _js_json(self.data),
+                "__APP__": template_script("flow_3d.js"),
             },
         )
