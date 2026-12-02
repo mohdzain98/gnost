@@ -115,10 +115,12 @@ SCHEMA: Dict[Optional[str], Dict[str, Any]] = {
         "baseline": str,
         "score": str,
         "badge": _SWITCH_OR_TEXT,
+        "sarif_min_level": str,
     },
     "architecture": {"layers": list, "rules": list, "fail": bool},
 }
 _TABLES = {"caution.weights", "caution.ranges", "analyze.limits"}
+SARIF_LEVELS = ("note", "warning", "error")  # lowest first
 
 
 @dataclass
@@ -371,6 +373,11 @@ def _validate_section(
         and not 0 <= out["fail_under"] <= 10
     ):
         raise ConfigError(f"{where}: 'analyze.fail_under' must be between 0 and 10")
+    if section == "analyze" and out.get("sarif_min_level", "note") not in SARIF_LEVELS:
+        raise ConfigError(
+            f"{where}: 'analyze.sarif_min_level' must be one of "
+            f"{', '.join(SARIF_LEVELS)}"
+        )
     if section == "analyze" and out.get("score") == "average":
         config.warnings.append(
             f'{where}: analyze.score = "average" was removed in 0.8.0; '

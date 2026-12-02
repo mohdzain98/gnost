@@ -103,6 +103,7 @@ exclude_authors = [{authors}]   # patterns; bots do not count as people
 # fail_under = 7.5   # CI: exit with code 3 when the final score (0 to 10) is lower
 # badge = true       # write .gnost/badge.svg with the score for the README (or a path)
 # baseline = ".gnost/baseline.json"   # report only findings that are not in this file
+# sarif_min_level = "warning"   # code scanning gets only this level and above: note (all, default), warning, error
 timeout = {ANALYZE_TIMEOUT}          # seconds each analyzer may run
 max_findings = {ANALYZE_MAX_FINDINGS}     # most findings kept per analyzer
 parallel = false     # run the analyzers at the same time

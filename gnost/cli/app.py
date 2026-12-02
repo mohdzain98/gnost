@@ -699,6 +699,13 @@ def main():
         help="Write the findings as SARIF 2.1.0 (default file: .gnost/analysis/analysis.sarif)",
     )
     analyze.add_argument(
+        "--sarif-min-level",
+        choices=("note", "warning", "error"),
+        default=None,
+        help="Put only findings at this level or above in the SARIF file "
+        "(note = all, the default; warning = medium and above; error = high and critical)",
+    )
+    analyze.add_argument(
         "--limit",
         action="append",
         metavar="NAME=VALUE",

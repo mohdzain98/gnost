@@ -33,18 +33,33 @@ class SarifWriter:
         SeverityLevel.LOW: "note",
         SeverityLevel.INFO: "note",
     }
+    ORDER = ("note", "warning", "error")  # lowest first
     MESSAGE_LIMIT = 500
 
-    def __init__(self, resolver: PathResolver, fingerprint: FindingFingerprint) -> None:
+    def __init__(
+        self,
+        resolver: PathResolver,
+        fingerprint: FindingFingerprint,
+        min_level: str = "note",
+    ) -> None:
+        """`min_level` keeps only findings at that SARIF level or above ("note" keeps all)."""
+        if min_level not in self.ORDER:
+            raise ValueError(f"min_level must be one of {', '.join(self.ORDER)}")
         self.resolver = resolver
         self.fingerprint = fingerprint
+        self.min_level = min_level
+
+    def kept(self, findings: Sequence[UnifiedFinding]) -> List[UnifiedFinding]:
+        """The findings at or above the minimum level, in their original order."""
+        floor = self.ORDER.index(self.min_level)
+        return [f for f in findings if self.ORDER.index(self._level(f)) >= floor]
 
     def build(self, findings: Sequence[UnifiedFinding]) -> Dict[str, Any]:
         """The SARIF log as a dict."""
         rules: Dict[str, Dict[str, Any]] = {}
         results = []
         notes = []
-        for finding in sorted(findings, key=self._sort_key):
+        for finding in sorted(self.kept(findings), key=self._sort_key):
             rule_id = self.rule_id(finding)
             location = self._location(finding)
             if not location:
@@ -72,12 +87,13 @@ class SarifWriter:
             ]
         return {"$schema": SCHEMA_URL, "version": "2.1.0", "runs": [run]}
 
-    def write(self, path: str, findings: Sequence[UnifiedFinding]) -> None:
-        """Write the SARIF log to path (creating its folder)."""
+    def write(self, path: str, findings: Sequence[UnifiedFinding]) -> int:
+        """Write the SARIF log to path (creating its folder); returns how many findings it holds."""
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(self.build(findings), f, indent=2)
             f.write("\n")
+        return len(self.kept(findings))
 
     @staticmethod
     def rule_id(finding: UnifiedFinding) -> str:
