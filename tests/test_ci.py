@@ -382,6 +382,26 @@ def test_sarif_output_is_ordered_and_can_be_written(tmp_path: Path) -> None:
     assert places == [("src/a.py", 2), ("src/a.py", 30), ("src/b.py", 5)]
 
 
+def test_sarif_min_level_keeps_only_findings_at_or_above_it(tmp_path: Path) -> None:
+    findings = [
+        finding(line=1, severity=SeverityLevel.INFO),
+        finding(line=2, severity=SeverityLevel.MEDIUM),
+        finding(line=3, severity=SeverityLevel.HIGH),
+    ]
+
+    def levels(minimum: str) -> list:
+        log = SarifWriter(resolver(), fingerprint(), minimum).build(findings)
+        return [r["level"] for r in log["runs"][0]["results"]]
+
+    assert levels("note") == ["note", "warning", "error"]
+    assert levels("warning") == ["warning", "error"]
+    assert levels("error") == ["error"]
+    writer = SarifWriter(resolver(), fingerprint(), "warning")
+    assert writer.write(str(tmp_path / "a.sarif"), findings) == 2  # how many it holds
+    with pytest.raises(ValueError, match="note, warning, error"):
+        SarifWriter(resolver(), fingerprint(), "loud")
+
+
 def test_an_empty_sarif_is_valid() -> None:
     log = SarifWriter(resolver(), fingerprint()).build([])
     assert (
