@@ -865,6 +865,26 @@ def main():
         "--dry-run", action="store_true", help="Show what would be written"
     )
 
+    learn_cmd = sub.add_parser(
+        "learn",
+        help="Learn a repository's coding style (counts only) for the style skill",
+    )
+    learn_cmd.add_argument(
+        "path", nargs="?", default=".", help="Project folder or repository address"
+    )
+    learn_cmd.add_argument(
+        "--as",
+        dest="name",
+        help="Keep it as a reference profile with this name (default: your own, named by its folder)",
+    )
+    learn_cmd.add_argument("--ref", help="For an address: the branch or tag to clone")
+    learn_cmd.add_argument(
+        "--list", action="store_true", help="List what has been learned"
+    )
+    learn_cmd.add_argument(
+        "--forget", metavar="NAME", help="Delete the profiles of this name"
+    )
+
     args = parser.parse_args()
     return _run_remote_or_local(args)
 
@@ -932,6 +952,19 @@ def _dispatch(args: argparse.Namespace) -> int:
             args.writer or (),
             args.language or (),
             args.dry_run,
+        )
+
+    if args.cmd == "learn":
+        from gnost.cli.commands.learn import run as learn_run
+
+        return learn_run(
+            args.path,
+            args.name,
+            args.list,
+            args.forget,
+            remote=remote,
+            source=getattr(args, "source", None),
+            slug=repo_slug,
         )
 
     if args.cmd == "mcp":

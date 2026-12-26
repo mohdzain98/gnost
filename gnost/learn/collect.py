@@ -1,0 +1,43 @@
+"""Reading a repository for `gnost learn`: style counts of its Python files and its GNOST score.
+
+Files are only parsed, never imported or run. A file that does not parse, and generated
+files, are left out of the counts.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Sequence
+from pathlib import Path
+
+from gnost.facts import FactsStore, PythonFactsExtractor, StyleCounts, merge_counts
+from gnost.scanner.filters import is_gitignored, load_gitignore
+from gnost.utils.layout import OutputLayout
+
+
+def read_counts(files: Sequence[str], root: Path) -> tuple[StyleCounts, int]:
+    """The summed style counts and the number of files they come from.
+
+    Files the repository's .gitignore covers (a `build/lib` copy, say) are not counted twice.
+    """
+    store = FactsStore([PythonFactsExtractor(style=True)])
+    ignored = load_gitignore(str(root))
+    parts = []
+    for path in files:
+        if is_gitignored(path, str(root), ignored):
+            continue
+        facts = store.get(path)
+        if facts is not None and facts.style is not None and not facts.generated:
+            parts.append(facts.style)
+    return merge_counts(parts), len(parts)
+
+
+def read_score(root: Path, output_dir: str | None = None) -> float | None:
+    """The final score of the last `gnost analyze -o`, or None when there is none."""
+    path = Path(OutputLayout(str(root), output_dir).analysis_json)
+    try:
+        score = json.loads(path.read_text(encoding="utf-8"))["summary"]["final_score"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    ok = isinstance(score, (int, float)) and not isinstance(score, bool)
+    return float(score) if ok and 0 <= score <= 10 else None
