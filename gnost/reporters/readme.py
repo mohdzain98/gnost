@@ -7,8 +7,9 @@ writes the project map (`onboard --inject-mindmap`).
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
+
+from gnost.utils.markers import replace_block
 
 GNOST_START = "<!-- GNOST:ONBOARDING:START -->"
 GNOST_END = "<!-- GNOST:ONBOARDING:END -->"
@@ -56,20 +57,11 @@ class ReadmeInjector:
         if not self.readme_path.exists():
             return False
         content = self.readme_path.read_text(encoding="utf-8")
-        if self.START in content and self.END in content:
-            updated = self._update_block(content)
-        else:
+        updated = replace_block(content, self.START, self.END, self.block)
+        if updated is None:
             updated = self._insert(content)
         self.readme_path.write_text(updated, encoding="utf-8")
         return True
-
-    def _update_block(self, content: str) -> str:
-        return re.sub(
-            rf"{re.escape(self.START)}.*?{re.escape(self.END)}\n?",
-            lambda _match: self.block,
-            content,
-            flags=re.DOTALL,
-        )
 
     def _insert(self, content: str) -> str:
         """Insert the block before the first H2 (##) heading, or append it."""
