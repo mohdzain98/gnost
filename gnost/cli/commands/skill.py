@@ -15,7 +15,7 @@ from gnost.analysis.languages import AnalysisLanguages
 from gnost.ci.exit_codes import ExitCode
 from gnost.cli.commands.analysis import Analysis
 from gnost.config.settings import ConfigError, GnostConfig, load_config
-from gnost.learn import learned_rules
+from gnost.learn import learned_rules, project_id
 from gnost.skills import (
     ALL,
     KINDS,
@@ -100,7 +100,7 @@ def _context(
         read_insights(root, config.output_dir),
         config.architecture_settings(),
         read_findings(root, config.output_dir),
-        learned_rules() if kind == "style" else None,
+        learned_rules(project=project_id(root)) if kind == "style" else None,
     )
 
 

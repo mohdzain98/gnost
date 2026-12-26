@@ -33,8 +33,8 @@ from gnost.learn import (
     read_sent_file,
     read_tooling,
     repo_id,
+    repository_address,
 )
-from gnost.vcs.git import GitError, GitRunner
 
 DEFAULT_MAX_FILES = 10  # files sent to the agent
 
@@ -106,7 +106,7 @@ def _learn(
     profile = StyleProfile(
         name=options.name or (options.slug if remote and options.slug else root.name),
         role="reference" if reference else "me",
-        repo_id=repo_id(options.source or _address(root)),
+        repo_id=repo_id(options.source or repository_address(root)),
         files=len(parts),
         score=None if remote else read_score(root, output_dir),
         counts=counts,
@@ -188,16 +188,6 @@ def _report(profile: StyleProfile) -> None:
     print(
         "  Only counts and validated patterns were kept (no code). Use: gnost skill --kind style"
     )
-
-
-def _address(root: Path) -> str:
-    """The repository's `origin` address, or its path when it has none."""
-    try:
-        return GitRunner().run(
-            ["config", "--get", "remote.origin.url"], str(root)
-        ).strip() or str(root)
-    except GitError:
-        return str(root)
 
 
 def _list(store: ProfileStore) -> int:

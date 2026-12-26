@@ -5,6 +5,7 @@
 """
 
 from gnost.learn.collect import read_counts, read_parts, read_score
+from gnost.learn.identity import project_id, repository_address
 from gnost.learn.merge import MergedStyle, merge_profiles, weight
 from gnost.learn.model import (
     AgentPattern,
@@ -39,6 +40,7 @@ __all__ = [
     "SentFile",
     "build_request",
     "closest_to_typical",
+    "project_id",
     "read_parts",
     "read_sent_file",
     "validate_patterns",
@@ -47,6 +49,7 @@ __all__ = [
     "ProfileError",
     "ProfileStore",
     "StyleProfile",
+    "repository_address",
     "StyleRule",
     "StyleRules",
     "derive_rules",
