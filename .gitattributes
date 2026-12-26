@@ -1,0 +1,2 @@
+# The skills benchmark is a test tool, not part of GNOST: keep it out of GitHub's language statistics.
+benchmarks/** linguist-vendored
