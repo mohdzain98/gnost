@@ -890,6 +890,16 @@ def main():
         "--forget", metavar="NAME", help="Delete the profiles of this name"
     )
 
+    agent_cmd = sub.add_parser(
+        "agent",
+        help="Choose the agent CLI GNOST may call (list, use NAME, off)",
+    )
+    agent_cmd.add_argument("action", choices=["list", "use", "off"])
+    agent_cmd.add_argument("name", nargs="?", help="Agent name, for `use`")
+    agent_cmd.add_argument(
+        "--yes", action="store_true", help="Agree without asking (scripts)"
+    )
+
     args = parser.parse_args()
     return _run_remote_or_local(args)
 
@@ -959,6 +969,11 @@ def _dispatch(args: argparse.Namespace) -> int:
             args.dry_run,
             args.user,
         )
+
+    if args.cmd == "agent":
+        from gnost.cli.commands.agent import run as agent_run
+
+        return agent_run(args.action, args.name, args.yes)
 
     if args.cmd == "learn":
         from gnost.cli.commands.learn import run as learn_run
