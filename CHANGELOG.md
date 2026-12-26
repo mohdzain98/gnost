@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **`gnost onboard` reads and parses each Python file once instead of six times**, and is about 15 to 40% faster (GNOST's own code 1.79 s to 1.11 s, Flask 0.48 s to 0.33 s, FastAPI 3.72 s to 3.18 s). The entry points, imports, routes, call graph and caution scores now come from one shared set of file facts (new package `gnost.facts`); the output is byte-for-byte the same on GNOST, Flask and FastAPI.
 - **The pages' JavaScript lives in its own files** (`graph_viewer.js`, `flow_3d.js`, `analysis_report.js` in `gnost/reporters/templates/`), still inlined into each page so they stay single self-contained files. Every script is checked with Node in the tests. Nothing changes in the pages themselves.
 
+### Fixed
+
+- **`gnost onboard` writes the same files every time.** The folder boxes in the Mermaid diagrams (`flow/*.mmd`, `flow/FLOW-full.md` and the diagram inside `ONBOARD.md`) came out in a different order from run to run, because they followed set order. A guide committed to a repository, or the gallery, changed on every rebuild for no reason. They are now sorted.
+
 ## [0.8.2] — 2026-11-30
 
 ### Changed
