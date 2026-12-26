@@ -223,6 +223,30 @@ public class MojoCommandTest {
     }
 
     @Test
+    public void learnAndSkillPassTheAgent() {
+        LearnMojo learn = new LearnMojo();
+        learn.agent = "claude";
+        learn.maxFiles = 4;
+        assertEquals(
+                Arrays.asList("g", "learn", ".", "--agent", "claude", "--max-files", "4"), learn.command("g"));
+        SkillMojo skill = new SkillMojo();
+        skill.agent = "gemini";
+        assertEquals(Arrays.asList("g", "skill", ".", "--agent", "gemini"), skill.command("g"));
+    }
+
+    @Test
+    public void agentTakesAnActionAndAName() {
+        AgentMojo m = new AgentMojo();
+        m.action = "use";
+        m.name = "claude";
+        m.yes = true;
+        assertEquals(Arrays.asList("g", "agent", "use", "claude", "--yes"), m.command("g"));
+        AgentMojo listing = new AgentMojo();
+        listing.action = "list";
+        assertEquals(Arrays.asList("g", "agent", "list"), listing.command("g"));
+    }
+
+    @Test
     public void skillWithoutOptionsRunsWithTheDefaults() {
         assertEquals(Arrays.asList("g", "skill", "."), new SkillMojo().command("g"));
     }

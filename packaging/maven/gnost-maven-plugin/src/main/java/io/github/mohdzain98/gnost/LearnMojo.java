@@ -20,6 +20,14 @@ public class LearnMojo extends RepositoryMojo {
     @Parameter(property = "gnost.forget")
     String forget;
 
+    /** Also ask this agent (claude, codex or gemini) for patterns the numbers miss. */
+    @Parameter(property = "gnost.agent")
+    String agent;
+
+    /** With an agent: how many representative files to send. */
+    @Parameter(property = "gnost.maxFiles")
+    Integer maxFiles;
+
     @Override
     String subcommand() {
         return "learn";
@@ -31,5 +39,7 @@ public class LearnMojo extends RepositoryMojo {
         option(cmd, as, "--as");
         flag(cmd, list, "--list");
         option(cmd, forget, "--forget");
+        option(cmd, agent, "--agent");
+        option(cmd, maxFiles == null ? null : String.valueOf(maxFiles), "--max-files");
     }
 }

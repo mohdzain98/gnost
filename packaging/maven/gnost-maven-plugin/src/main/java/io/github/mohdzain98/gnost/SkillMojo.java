@@ -12,7 +12,7 @@ public class SkillMojo extends AbstractGnostMojo {
     @Parameter(property = "gnost.kind")
     String kind;
 
-    /** Comma-separated targets: agent-skills (default), claude-rules, cursor, agents-folder, agents-md or all. */
+    /** Comma-separated targets: agent-skills and agents-skills (default), claude-rules, cursor, agents-md or all. */
     @Parameter(property = "gnost.writer")
     String writer;
 
@@ -28,6 +28,10 @@ public class SkillMojo extends AbstractGnostMojo {
     @Parameter(property = "gnost.user", defaultValue = "false")
     boolean user;
 
+    /** Reword the skills with this agent (claude, codex or gemini); the answer is checked. */
+    @Parameter(property = "gnost.agent")
+    String agent;
+
     @Override
     String subcommand() {
         return "skill";
@@ -38,6 +42,7 @@ public class SkillMojo extends AbstractGnostMojo {
         option(cmd, kind, "--kind");
         flag(cmd, dryRun, "--dry-run");
         flag(cmd, user, "--user");
+        option(cmd, agent, "--agent");
         repeat(cmd, writer, "--writer");
         repeat(cmd, language, "--language");
     }
