@@ -89,6 +89,30 @@ Complete CLI usage::
     mcp:
         path                    Project folder (default: .); needs `gnost onboard` run first
 
+    skill:
+        path                    Project folder (default: .)
+        --kind KIND             all (default), quality, project or style
+        --writer NAME           Where to write it, repeatable (default: agent-skills and agents-skills;
+                                all = agent-skills, claude-rules, cursor, agents-skills, agents-md)
+        --language NAME         Languages to cover, repeatable (default: those found in the project)
+        --dry-run               Show what would be written
+        --agent [NAME]          Reword the skills with your agent (NAME, or the one set by `gnost agent use`)
+        --user                  With --kind style: write it to your home folder, for every project
+
+    learn:
+        path                    Project folder or repository address (default: .)
+        --as NAME               Keep it as a reference profile with this name
+        --ref REF               For an address: the branch or tag to clone
+        --list                  List what has been learned
+        --forget NAME           Delete the profiles of this name
+        --agent [NAME]          Also ask your agent for patterns the numbers miss
+        --max-files N           With --agent: how many representative files to send (default 10)
+
+    agent:
+        action                  list, use or off
+        name                    Agent name, for `use` (claude, codex or gemini)
+        --yes                   Agree without asking (scripts)
+
     open|show:
         target                  report (default), flow, or a .mmd / .md / .html file
                                 (`show` takes only a file)
@@ -146,6 +170,9 @@ Subcommand usage::
     gnost changes BASE[..HEAD] [path] [--depth N] [--format text|markdown|json] [--findings] [--no-cycles] [--no-write] [--fail-on-violations]
     gnost init [path] [--print] [--force] [--dry-run] [--pom] [--npm] [--github-action [--fork-comments]] [--agents]
     gnost mcp [path]
+    gnost skill [path] [--kind all|quality|project|style] [--writer NAME] [--language NAME] [--dry-run] [--agent [NAME]] [--user]
+    gnost learn [path|address] [--as NAME] [--ref REF] [--list] [--forget NAME] [--agent [NAME]] [--max-files N]
+    gnost agent list|use NAME|off [--yes]
     gnost open report|rpt
     gnost version
 

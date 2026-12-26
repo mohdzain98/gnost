@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **The help text lists every command.** `gnost --help` and the usage page now show the options of `mcp`, `skill`, `learn` and `agent`, and the `analyze` options for `--language`, `--fail-under`, the baseline and SARIF.
 - **The score formulas are typeset** on the [How the Score Works](https://gnost.readthedocs.io/en/latest/scoring.html) page (density, score and the worked example), instead of plain text.
 - **`gnost onboard` reads and parses each Python file once instead of six times**, and is about 15 to 40% faster (GNOST's own code 1.79 s to 1.11 s, Flask 0.48 s to 0.33 s, FastAPI 3.72 s to 3.18 s). The entry points, imports, routes, call graph and caution scores now come from one shared set of file facts (new package `gnost.facts`); the output is byte-for-byte the same on GNOST, Flask and FastAPI.
 - **The pages' JavaScript lives in its own files** (`graph_viewer.js`, `flow_3d.js`, `analysis_report.js` in `gnost/reporters/templates/`), still inlined into each page so they stay single self-contained files. Every script is checked with Node in the tests. Nothing changes in the pages themselves.
