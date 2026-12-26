@@ -20,8 +20,8 @@ from gnost.cli.commands.onboard import resolve_repo_root
 from gnost.config.settings import ConfigError, load_config
 from gnost.facts import StyleCounts, merge_counts
 from gnost.learn import (
-    AgentPattern,
     PatternFinder,
+    PatternResult,
     ProfileStore,
     StyleProfile,
     build_request,
@@ -116,8 +116,9 @@ def _learn(
     problem = ""
     if adapter is not None:
         try:
-            patterns = _find_patterns(adapter, profile, parts, root, options.max_files)
-            profile = replace(profile, patterns=patterns)
+            result = _find_patterns(adapter, profile, parts, root, options.max_files)
+            profile = replace(profile, patterns=result.kept)
+            _show_verdicts(result)
         except AgentError as exc:
             problem = str(exc)
     store.save(profile)
@@ -136,8 +137,8 @@ def _find_patterns(
     parts: list[tuple[str, StyleCounts]],
     root: Path,
     max_files: int,
-) -> tuple[AgentPattern, ...]:
-    """Ask the agent about representative files; returns only validated patterns."""
+) -> PatternResult:
+    """Ask the agent about representative files; the result holds kept and dropped patterns."""
     measured = [r.text for r in derive_rules(merge_profiles([profile])).rules]
     sent = []
     for path in closest_to_typical(parts, profile.counts, max_files * 2):
@@ -152,6 +153,21 @@ def _find_patterns(
         f"{adapter.name}, which keeps them under your own account. Waiting for its answer..."
     )
     return PatternFinder(AgentRunner(adapter)).find(request)
+
+
+def _show_verdicts(result: PatternResult) -> None:
+    """Print what the agent proposed: each pattern kept, and each dropped with its reason."""
+    total = len(result.kept) + len(result.dropped)
+    print(
+        f"The agent proposed {total} patterns; {len(result.kept)} passed GNOST's checks."
+    )
+    for pattern in result.kept:
+        places = ", ".join(f"{e.file}:{e.line}" for e in pattern.evidence)
+        print(f"  kept     [{pattern.area}] {pattern.text} ({places})")
+    for item in result.dropped:
+        print(
+            f"  dropped  {item.text or '(no text)'}\n           because {item.reason}"
+        )
 
 
 def _report(profile: StyleProfile) -> None:

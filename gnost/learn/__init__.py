@@ -14,7 +14,9 @@ from gnost.learn.model import (
     repo_id,
 )
 from gnost.learn.patterns import (
+    Dropped,
     PatternFinder,
+    PatternResult,
     PatternRequest,
     SentFile,
     build_request,
@@ -30,7 +32,9 @@ from gnost.learn.tooling import read_tooling
 __all__ = [
     "AgentPattern",
     "Evidence",
+    "Dropped",
     "PatternFinder",
+    "PatternResult",
     "PatternRequest",
     "SentFile",
     "build_request",

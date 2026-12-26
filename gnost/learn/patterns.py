@@ -1,8 +1,8 @@
 """Patterns that statistics cannot see, found by the user's own agent and checked by GNOST.
 
 The agent gets the measured rules and a few representative files with numbered lines. Its answer
-must be JSON, in an allowed area, with evidence that exists in what was sent; anything else is
-refused whole. Files that look like secrets are never sent, and secret values are masked.
+must be JSON. A pattern with a weak area, topic or evidence is dropped with its reason; unsafe text
+(a link, code, markup) refuses the whole answer. Secret-looking files are never sent, values masked.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ MAX_CHARS = 30_000  # about 8,000 tokens in all
 CHARS_PER_TOKEN = 4  # a rough estimate, enough to show the size of a run
 MEASURED = re.compile(
     r"snake[_ ]?case|camel[_ ]?case|pascal[_ ]?case|upper[_ ]snake|docstring|type[- ]?hint"
-    r"|annotat|f-string|%[- ]?format|\bOptional\b",
+    r"|annotat|f-string|%[- ]?format|\bOptional\[|typing\.Optional",
     re.IGNORECASE,
 )  # GNOST measures these itself; an agent's word on them is not wanted
 SECRET_FILE = re.compile(
@@ -161,55 +161,85 @@ def build_request(measured: Sequence[str], files: Sequence[SentFile]) -> Pattern
     return PatternRequest("\n".join(parts) + "\n", tuple(chosen))
 
 
-def validate_patterns(
-    answer: str, files: Sequence[SentFile]
-) -> tuple[AgentPattern, ...]:
-    """The patterns of an answer; raises AgentError for anything that is not what was asked."""
+@dataclass(frozen=True)
+class Dropped:
+    """A pattern the agent proposed that GNOST did not keep, and why."""
+
+    text: str
+    reason: str
+
+
+@dataclass(frozen=True)
+class PatternResult:
+    """The validated patterns of an answer and the ones that were dropped."""
+
+    kept: tuple[AgentPattern, ...] = ()
+    dropped: tuple[Dropped, ...] = ()
+
+
+class _Weak(Exception):
+    """A pattern that fails a check on its content; only this pattern is dropped."""
+
+
+def validate_patterns(answer: str, files: Sequence[SentFile]) -> PatternResult:
+    """Check an answer pattern by pattern; raises AgentError when it is not JSON or its text is unsafe."""
     data = parse_json_object(answer)
     raw = data.get("patterns")
-    if not isinstance(raw, list) or len(raw) > MAX_PATTERNS:
-        raise AgentError(f"patterns must be a list of at most {MAX_PATTERNS}")
+    if not isinstance(raw, list):
+        raise AgentError("patterns must be a list")
     sizes = {item.path: len(item.lines) for item in files}
     found: dict[str, AgentPattern] = {}
+    dropped: list[Dropped] = []
     for index, item in enumerate(raw, 1):
-        pattern = _pattern(item, f"pattern {index}", sizes)
+        label = f"pattern {index}"
+        if index > MAX_PATTERNS:
+            dropped.append(
+                Dropped(_text_of(item), f"more than {MAX_PATTERNS} patterns")
+            )
+            continue
+        try:
+            pattern = _pattern(item, label, sizes)
+        except _Weak as weak:
+            dropped.append(Dropped(_text_of(item), str(weak)))
+            continue
         found.setdefault(pattern.text, pattern)
-    return tuple(found.values())
+    return PatternResult(tuple(found.values()), tuple(dropped))
+
+
+def _text_of(item: object) -> str:
+    text = item.get("text") if isinstance(item, dict) else None
+    return text[:MAX_TEXT] if isinstance(text, str) else ""
 
 
 def _pattern(item: object, label: str, sizes: Mapping[str, int]) -> AgentPattern:
     if not isinstance(item, dict):
-        raise AgentError(f"{label} must be an object")
-    text = check_text(item.get("text"), f"{label} text", MAX_TEXT)
+        raise _Weak("it is not an object")
+    text = check_text(item.get("text"), f"{label} text", MAX_TEXT)  # unsafe: refuse all
     if len(text) < MIN_TEXT:
-        raise AgentError(f"{label} text is too short to say anything")
+        raise _Weak("the text is too short to say anything")
     if MEASURED.search(text):
-        raise AgentError(f"{label} is about something GNOST measures itself")
+        raise _Weak("it is about something GNOST measures itself")
     area = item.get("area")
     if area not in AREAS:
-        raise AgentError(f"{label} area must be one of {', '.join(AREAS)}")
-    return AgentPattern(text, str(area), _evidence(item.get("evidence"), label, sizes))
+        raise _Weak(f"the area must be one of {', '.join(AREAS)}")
+    return AgentPattern(text, str(area), _evidence(item.get("evidence"), sizes))
 
 
-def _evidence(
-    raw: object, label: str, sizes: Mapping[str, int]
-) -> tuple[Evidence, ...]:
+def _evidence(raw: object, sizes: Mapping[str, int]) -> tuple[Evidence, ...]:
     if not isinstance(raw, list) or not 1 <= len(raw) <= MAX_EVIDENCE:
-        raise AgentError(f"{label} needs 1 to {MAX_EVIDENCE} evidence places")
+        raise _Weak(f"it needs 1 to {MAX_EVIDENCE} evidence places")
     places = []
     for place in raw:
         file = place.get("file") if isinstance(place, dict) else None
         line = place.get("line") if isinstance(place, dict) else None
         if file not in sizes:
-            raise AgentError(f"{label} cites a file that was not sent: {file!r}")
+            raise _Weak(f"it cites a file that was not sent: {file!r}")
         if (
             isinstance(line, bool)
             or not isinstance(line, int)
             or not 1 <= line <= sizes[file]
         ):
-            raise AgentError(
-                f"{label} cites a line that does not exist: {file}:{line!r}"
-            )
+            raise _Weak(f"it cites a line that does not exist: {file}:{line!r}")
         places.append(Evidence(file, line))
     return tuple(places)
 
@@ -220,6 +250,6 @@ class PatternFinder:
     def __init__(self, runner: AgentRunner) -> None:
         self.runner = runner
 
-    def find(self, request: PatternRequest) -> tuple[AgentPattern, ...]:
-        """Run the agent on the request; raises AgentError when it fails or answers badly."""
+    def find(self, request: PatternRequest) -> PatternResult:
+        """Run the agent on the request; raises AgentError when it fails or its answer is unsafe."""
         return validate_patterns(self.runner.ask(request.prompt), request.files)
