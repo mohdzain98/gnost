@@ -33,15 +33,34 @@ Find patterns: ``gnost learn --agent``
 
 The agent reads the files closest to your typical style (10 by default, 150 lines each) and returns patterns
 the numbers cannot show: how code is structured, how errors and tests are handled, how an API is shaped.
-GNOST keeps an answer only when **all** of this holds, otherwise it keeps none of it:
+GNOST checks the answer one pattern at a time and shows you each verdict, so you can see what the agent
+proposed and why a pattern was dropped. A pattern is **kept** when all of this holds:
 
-* it is one JSON object, with at most 8 patterns of one plain sentence each (no code, links or markup);
-* each pattern is in an allowed area (design, architecture, error-handling, testing, api, domain-naming)
-  and says nothing about naming, type hints, docstrings or string formatting, which GNOST measures itself;
-* each cites one to three ``file:line`` places that exist in the files that were sent.
+* it is one plain sentence (no code, links or markup);
+* it is in an allowed area (design, architecture, error-handling, testing, api, domain-naming, other) and says
+  nothing about naming, type hints, docstrings or string formatting, which GNOST measures itself;
+* it cites one to three ``file:line`` places that exist in the files that were sent.
+
+A pattern that fails one of these is **dropped** with the reason; the others are kept (at most 8 in all).
+The whole answer is refused only when it is not one JSON object or when a pattern's text is unsafe (a link,
+code or markup), because that points to an answer someone tampered with. ``gnost learn`` prints::
+
+   The agent proposed 8 patterns; 7 passed GNOST's checks.
+     kept     [architecture] Navigation is driven by a central page registry ... (src/app.py:49, ...)
+     dropped  Optional data is modelled as None results ...
+              because it is about something GNOST measures itself
 
 The measured counts are saved in any case. Patterns are stored marked ``source: agent`` and appear in the
 style skill under "Patterns your agent found", each with its first place of evidence.
+
+With and without an agent
+-------------------------
+
+``gnost learn`` and ``gnost skill`` work both ways. Without an agent they use only the counts, which are exact
+for what GNOST measures (naming, type hints, docstrings, sizes, library choices). With an agent the skill
+also gets the patterns above, because the agent reads the code and can describe how it is structured, which
+counts cannot do. GNOST has not measured whether an agent writes better code with those extra lines, so
+treat them as extra context, not as a promise of accuracy.
 
 Reword a skill: ``gnost skill --agent``
 ----------------------------------------

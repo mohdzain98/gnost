@@ -23,8 +23,10 @@ Learning the same repository again replaces its profile. Files that ``.gitignore
 generated files are left out. If you ran ``gnost analyze -o`` in the repository first, the profile is
 weighted by its score (a clean repository counts more than a messy one); otherwise it counts half.
 
-Profiles are kept in ``~/.gnost/.learn/profiles/`` (set ``GNOST_LEARN_DIR`` to move them) as JSON that
-follows ``style-profile.schema.json``. A cloned repository's own ``.gnost.toml`` is never read.
+Profiles are kept in ``~/.gnost/.learn/profiles/`` (set ``GNOST_LEARN_DIR`` to move them), one file per
+repository named by a 12-character id, as JSON that follows ``style-profile.schema.json``: the repository name,
+its file count and score, the counts per habit, the tooling it found (such as the ruff line length) and, with
+``--agent``, the validated patterns. It never holds source code. A cloned repository's own ``.gnost.toml`` is never read.
 
 Write the skill
 ---------------

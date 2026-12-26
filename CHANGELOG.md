@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **`gnost learn --agent` keeps the good patterns and shows each verdict.** A pattern with a weak area, a topic GNOST measures itself or evidence that does not exist is now dropped with its reason; the others are kept, where one weak pattern used to discard the whole answer. The word "optional" alone no longer counts as a type-hint topic. Text with a link, code or markup, or an answer that is not one JSON object, still refuses the whole answer. The docs now say that `skill` and `learn` work with and without an agent.
 - **The help text lists every command.** `gnost --help` and the usage page now show the options of `mcp`, `skill`, `learn` and `agent`, and the `analyze` options for `--language`, `--fail-under`, the baseline and SARIF.
 - **The score formulas are typeset** on the [How the Score Works](https://gnost.readthedocs.io/en/latest/scoring.html) page (density, score and the worked example), instead of plain text.
 - **`gnost onboard` reads and parses each Python file once instead of six times**, and is about 15 to 40% faster (GNOST's own code 1.79 s to 1.11 s, Flask 0.48 s to 0.33 s, FastAPI 3.72 s to 3.18 s). The entry points, imports, routes, call graph and caution scores now come from one shared set of file facts (new package `gnost.facts`); the output is byte-for-byte the same on GNOST, Flask and FastAPI.
