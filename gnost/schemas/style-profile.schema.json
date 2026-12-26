@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GNOST style profile",
+  "description": "What `gnost learn` keeps about one repository: counts per choice, never source text.",
+  "type": "object",
+  "required": ["schema_version", "name", "role", "repo_id", "files", "score", "learned", "tooling", "counts"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "name": {"type": "string", "minLength": 1},
+    "role": {"enum": ["me", "reference"]},
+    "repo_id": {"type": "string", "minLength": 1},
+    "files": {"type": "integer", "minimum": 0},
+    "score": {"type": ["number", "null"], "minimum": 0, "maximum": 10},
+    "learned": {"type": "string", "format": "date"},
+    "tooling": {"type": "object", "additionalProperties": {"type": "string"}},
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}
