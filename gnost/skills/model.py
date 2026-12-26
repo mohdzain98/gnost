@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from gnost.core.architecture import ArchitectureSettings
+from gnost.learn import StyleRules
 
 MAX_BODY_LINES = 60
 
@@ -27,6 +28,7 @@ class SkillContext:
     insights: Mapping[str, Any] | None = None
     architecture: ArchitectureSettings | None = None
     findings: Sequence[Mapping[str, Any]] | None = None  # from the last `analyze`
+    style: StyleRules | None = None  # what `gnost learn` learned about the developer
 
 
 @dataclass(frozen=True)

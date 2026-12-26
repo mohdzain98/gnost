@@ -864,6 +864,11 @@ def main():
     skill_cmd.add_argument(
         "--dry-run", action="store_true", help="Show what would be written"
     )
+    skill_cmd.add_argument(
+        "--user",
+        action="store_true",
+        help="Write the style skill to your home folder, for every project (with --kind style)",
+    )
 
     learn_cmd = sub.add_parser(
         "learn",
@@ -952,6 +957,7 @@ def _dispatch(args: argparse.Namespace) -> int:
             args.writer or (),
             args.language or (),
             args.dry_run,
+            args.user,
         )
 
     if args.cmd == "learn":

@@ -1,0 +1,82 @@
+"""The style skill: the developer's own conventions, learned by `gnost learn`.
+
+Short imperative rules, each with its evidence. Habits that GNOST's quality rules flag are
+listed apart, with quality winning. Conventions that do not fit the body go to the reference.
+"""
+
+from __future__ import annotations
+
+from gnost.learn import StyleRule, StyleRules
+from gnost.skills.model import MAX_BODY_LINES, SkillDocument, SkillError
+
+FIXED_LINES = 14  # what the body spends besides the conventions list
+
+
+class StyleSkill:
+    """Builds the style skill from derived style rules."""
+
+    name = "gnost-style"
+
+    def __init__(self, rules: StyleRules) -> None:
+        self.rules = rules
+
+    def build(self) -> SkillDocument:
+        """The skill; raises SkillError when nothing clear was learned."""
+        found = self.rules
+        if not (found.rules or found.conflicts or found.sizes or found.tooling):
+            raise SkillError(
+                "no clear conventions yet; learn more code (a convention needs 20 cases)"
+            )
+        room = MAX_BODY_LINES - FIXED_LINES - len(found.conflicts) - len(found.sizes)
+        shown, more = found.rules[: max(room, 0)], found.rules[max(room, 0) :]
+        body = [
+            *self._intro(),
+            *_section("Conventions", [_line(r) for r in shown]),
+            *_section("Sizes", list(found.sizes)),
+            *_section("Tooling", list(found.tooling)),
+            *_section(
+                "Where your habits and GNOST's rules disagree (quality wins)",
+                [f"- {r.text}" for r in found.conflicts],
+            ),
+        ]
+        return SkillDocument(
+            name=self.name,
+            title="Your coding style",
+            description=(
+                "The developer's own Python conventions, learned from their repositories. "
+                "Use when writing or editing Python code."
+            ),
+            refresh="gnost skill --kind style",
+            body=tuple(body[:-1] if body and body[-1] == "" else body),
+            reference=tuple(_reference(more)),
+            paths=("**/*.py",),
+        )
+
+    def _intro(self) -> list[str]:
+        found = self.rules
+        return [
+            f"Your habits, learned by `gnost learn` from {found.profiles} {'repository' if found.profiles == 1 else 'repositories'}. A "
+            "convention appears only when at least 80% of its cases agree over at least 20 cases"
+            + (
+                f"; {found.left_out} less clear ones are left out."
+                if found.left_out
+                else "."
+            ),
+            "Precedence: this project's own rules, then GNOST's quality rules, then this style.",
+            "",
+        ]
+
+
+def _reference(more: tuple[StyleRule, ...]) -> list[str]:
+    """The conventions that did not fit the body."""
+    if not more:
+        return []
+    return ["# More conventions", "", *(_line(rule) for rule in more)]
+
+
+def _line(rule: StyleRule) -> str:
+    return f"- {rule.text} ({rule.share:.0%} of {rule.cases:,})"
+
+
+def _section(title: str, lines: list[str]) -> list[str]:
+    return [f"## {title}", *lines, ""] if lines else []

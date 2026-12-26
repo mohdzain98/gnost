@@ -1,6 +1,6 @@
 """Which skills exist and how to build each from a `SkillContext`.
 
-`GENERATORS` maps a kind to a function; a new skill is one entry. `build_skills` runs the
+`GENERATORS` maps a kind to a function; a new skill is one entry. `all` leaves out the personal ones. `build_skills` runs the
 chosen kinds: an explicit kind that cannot be built is an error, while `all` skips it and says why.
 """
 
@@ -14,6 +14,7 @@ from typing import Any
 from gnost.skills.model import SkillContext, SkillDocument, SkillError
 from gnost.skills.project import ProjectSkill
 from gnost.skills.quality import QualitySkill
+from gnost.skills.style import StyleSkill
 from gnost.utils.layout import OutputLayout
 
 ALL = "all"
@@ -31,10 +32,19 @@ def _project(context: SkillContext) -> SkillDocument:
     return ProjectSkill(context.insights, context.architecture).build()
 
 
+def _style(context: SkillContext) -> SkillDocument:
+    """The style skill; needs something learned with `gnost learn`."""
+    if context.style is None:
+        raise SkillError("nothing learned yet; run `gnost learn .` first")
+    return StyleSkill(context.style).build()
+
+
 GENERATORS: dict[str, Callable[[SkillContext], SkillDocument]] = {
     "quality": _quality,
     "project": _project,
+    "style": _style,
 }
+PERSONAL = frozenset({"style"})  # your habits: written only when asked for by name
 KINDS = (ALL, *GENERATORS)
 
 
@@ -66,7 +76,7 @@ def build_skills(
     skills: list[SkillDocument] = []
     skipped: list[str] = []
     for name, generate in GENERATORS.items():
-        if kind not in (ALL, name):
+        if kind not in (ALL, name) or (kind == ALL and name in PERSONAL):
             continue
         try:
             skills.append(generate(context))
