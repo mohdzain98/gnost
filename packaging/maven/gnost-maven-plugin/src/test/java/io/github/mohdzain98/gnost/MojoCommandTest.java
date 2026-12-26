@@ -188,6 +188,24 @@ public class MojoCommandTest {
     }
 
     @Test
+    public void skillRepeatsWriterAndLanguageOptions() {
+        SkillMojo m = new SkillMojo();
+        m.kind = "quality";
+        m.writer = "cursor, agents-md";
+        m.language = "python,java";
+        m.dryRun = true;
+        assertEquals(
+                Arrays.asList("g", "skill", ".", "--kind", "quality", "--dry-run", "--writer", "cursor",
+                        "--writer", "agents-md", "--language", "python", "--language", "java"),
+                m.command("g"));
+    }
+
+    @Test
+    public void skillWithoutOptionsRunsWithTheDefaults() {
+        assertEquals(Arrays.asList("g", "skill", "."), new SkillMojo().command("g"));
+    }
+
+    @Test
     public void analyzeRepeatsTheLanguageOption() {
         AnalyzeMojo m = new AnalyzeMojo();
         m.language = "typescript, javascript";

@@ -36,7 +36,7 @@ public class InitMojo extends AbstractGnostMojo {
     @Parameter(property = "gnost.forkComments", defaultValue = "false")
     boolean forkComments;
 
-    /** Write AGENTS.md that points coding agents to the .gnost/ folder. */
+    /** Write AGENTS.md that points coding agents to the .gnost/ folder, and the GNOST skills for them. */
     @Parameter(property = "gnost.agents", defaultValue = "false")
     boolean agents;
 
