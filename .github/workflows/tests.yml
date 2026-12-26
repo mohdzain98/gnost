@@ -44,6 +44,34 @@ jobs:
       - run: pip install -e ".[test]"
       - run: pytest -q
 
+  rust:
+    # The Rust core is built and tested here only; it is not part of any release.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pinned Rust toolchain
+        working-directory: rust
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - name: Format, lint and test
+        working-directory: rust
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+      - name: Build the extension and check parity with Python
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          pip install -e ".[test]" maturin
+          maturin develop --release -m rust/Cargo.toml
+          pytest tests/test_rust_parity.py -q
+
   installed-package:
     # Builds the wheel, installs it non-editable outside the repo, and runs the CLI.
     runs-on: ubuntu-24.04
