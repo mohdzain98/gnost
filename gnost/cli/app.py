@@ -30,6 +30,7 @@ from gnost.analysis.core.models import (
 from gnost.analysis.languages import AnalysisLanguages
 from gnost.utils.progress import ProgressPolicy
 from gnost.cli.commands.init import InitCommand
+from gnost.cli.commands import skill as skill_commands
 from gnost.cli.commands.remote import RemoteTarget
 from gnost.vcs.remote import RemoteError
 from gnost.cli.commands.onboard import run as onboard_run
@@ -837,6 +838,33 @@ def main():
     )
     mcp_cmd.add_argument("path", nargs="?", default=".", help="Project folder")
 
+    skill_cmd = sub.add_parser(
+        "skill",
+        help="Write skills that tell coding agents how to work in this project",
+    )
+    skill_cmd.add_argument("path", nargs="?", default=".", help="Project folder")
+    skill_cmd.add_argument(
+        "--kind",
+        choices=skill_commands.KINDS,
+        default="all",
+        help="Which skill to write (default: all)",
+    )
+    skill_cmd.add_argument(
+        "--writer",
+        action="append",
+        choices=["all", *skill_commands.WRITERS],
+        help="Where to write it, repeatable (default: agent-skills; all = every target)",
+    )
+    skill_cmd.add_argument(
+        "--language",
+        action="append",
+        choices=AnalysisLanguages.names(),
+        help="Languages to cover, repeatable (default: those found in the project)",
+    )
+    skill_cmd.add_argument(
+        "--dry-run", action="store_true", help="Show what would be written"
+    )
+
     args = parser.parse_args()
     return _run_remote_or_local(args)
 
@@ -892,6 +920,18 @@ def _dispatch(args: argparse.Namespace) -> int:
             remote=remote,
             output_subdir=repo_slug,
             fail_on_violations=args.fail_on_violations,
+        )
+
+    if args.cmd == "skill":
+        if remote:
+            print("gnost: skill writes into a local project folder", file=sys.stderr)
+            return ExitCode.USAGE
+        return skill_commands.run(
+            args.path,
+            args.kind,
+            args.writer or (),
+            args.language or (),
+            args.dry_run,
         )
 
     if args.cmd == "mcp":

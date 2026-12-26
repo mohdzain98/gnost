@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -18,6 +20,8 @@ from gnost.analysis.analyzers import RobustnessAnalyzer
 from gnost.analysis.core.models import SeverityLevel
 from gnost.analysis.languages import AnalysisLanguages
 from gnost.analysis.rules import RuleSettings, default_registry
+from gnost.cli.commands import skill as skill_command
+from gnost.cli.commands.onboard import run as onboard
 from gnost.core.architecture import ArchitectureSettings, ForbiddenImportRule
 from gnost.skills import (
     MAX_BODY_LINES,
@@ -375,3 +379,92 @@ class TestRefreshInstalled:
 
 def test_replacing_a_block_that_is_missing_returns_none() -> None:
     assert replace_block("no markers", "<!-- a -->", "<!-- b -->", "x") is None
+
+
+class TestSkillCommand:
+    def project(self, root: Path) -> Path:
+        (root / "app.py").write_text("def f():\n    return 1\n", encoding="utf-8")
+        (root / "ui.js").write_text("function a() {}\n", encoding="utf-8")
+        return root
+
+    def test_writes_the_default_skill_for_the_languages_found(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        assert skill_command.run(str(self.project(tmp_path))) == 0
+        skill = tmp_path / ".claude" / "skills" / "gnost-quality" / "SKILL.md"
+        text = skill.read_text(encoding="utf-8")
+        assert "Python and JavaScript code" in text and "## Java:" not in text
+        assert "created" in capsys.readouterr().out
+
+    def test_all_writers_and_a_chosen_language(self, tmp_path: Path) -> None:
+        self.project(tmp_path)
+        skill_command.run(str(tmp_path), writers=["all"], languages=["java"])
+        assert (tmp_path / "AGENTS.md").exists() and (
+            tmp_path / ".cursor" / "rules"
+        ).is_dir()
+        assert "## Java:" in (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
+
+    def test_after_onboard_the_project_skill_is_written_too(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        (tmp_path / ".git").mkdir()
+        self.project(tmp_path)
+        onboard(path=str(tmp_path), progress=False)
+        capsys.readouterr()
+        assert skill_command.run(str(tmp_path)) == 0
+        skill = tmp_path / ".claude" / "skills" / "gnost-project" / "SKILL.md"
+        assert "Languages: javascript (1 files), python (1 files)" in skill.read_text(
+            encoding="utf-8"
+        )
+        assert "skipped" not in capsys.readouterr().out
+        assert skill_command.run(str(tmp_path), kind="project") == 0
+
+    def test_onboard_writes_no_skill_when_none_exists(self, tmp_path: Path) -> None:
+        (tmp_path / ".git").mkdir()
+        self.project(tmp_path)
+        onboard(path=str(tmp_path), progress=False)
+        assert sorted(p.name for p in tmp_path.iterdir()) == [
+            ".git",
+            ".gnost",
+            "app.py",
+            "ui.js",
+        ]
+
+    def test_a_named_project_skill_without_onboard_is_a_usage_error(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        self.project(tmp_path)
+        assert skill_command.run(str(tmp_path), kind="project") == 2
+        assert "gnost onboard" in capsys.readouterr().err
+        assert not (tmp_path / ".claude").exists()
+
+    def test_a_dry_run_writes_nothing(self, tmp_path: Path) -> None:
+        self.project(tmp_path)
+        skill_command.run(str(tmp_path), dry_run=True)
+        assert sorted(p.name for p in tmp_path.iterdir()) == ["app.py", "ui.js"]
+
+    def test_a_missing_folder_or_an_empty_project_is_a_usage_error(
+        self, tmp_path: Path
+    ) -> None:
+        assert skill_command.run(str(tmp_path / "nope")) == 2
+        assert skill_command.run(str(tmp_path)) == 2
+
+    def test_the_real_cli_accepts_the_options(self, tmp_path: Path) -> None:
+        self.project(tmp_path)
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "gnost.cli.app",
+                "skill",
+                str(tmp_path),
+                "--writer",
+                "cursor",
+                "--dry-run",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        assert proc.returncode == 0, proc.stderr
+        assert "would create" in proc.stdout and "gnost-quality.mdc" in proc.stdout
