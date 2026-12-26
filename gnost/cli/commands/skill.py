@@ -22,14 +22,16 @@ from gnost.skills import (
     SkillContext,
     SkillError,
     build_skills,
+    hints,
     publish,
     read_findings,
     read_insights,
 )
 
-DEFAULT_WRITERS = ("agent-skills",)
+DEFAULT_WRITERS = ("agent-skills", "agents-skills")  # Claude Code; Codex and Gemini CLI
 USER_WRITERS = (
     "agent-skills",
+    "agents-skills",
     "claude-rules",
 )  # the targets that have a user-level place
 MCP_HINT = "Let the agent call GNOST: claude mcp add gnost -- gnost mcp .  (see gnost.readthedocs.io/en/latest/agents.html)"
@@ -65,9 +67,10 @@ def run(
     except SkillError as exc:
         print(f"gnost: {exc}", file=sys.stderr)
         return int(ExitCode.USAGE)
-    for result in publish(skills, _writer_names(writers), root, dry_run):
+    names = _writer_names(writers)
+    for result in publish(skills, names, root, dry_run):
         print(f"{result.status:13} {_shown(result.path, root)}")
-    for note in skipped:
+    for note in [*skipped, *hints(names)]:
         print(f"note: {note}")
     print(MCP_HINT)
     return int(ExitCode.OK)

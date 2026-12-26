@@ -20,6 +20,7 @@ from gnost.skills.writers import (
     WRITERS,
     SkillWriter,
     WriteResult,
+    hints,
     publish,
     refresh_installed,
 )
@@ -39,6 +40,7 @@ __all__ = [
     "StyleSkill",
     "WriteResult",
     "build_skills",
+    "hints",
     "publish",
     "refresh_installed",
     "read_findings",

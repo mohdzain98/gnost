@@ -32,6 +32,7 @@ class SkillWriter(ABC):
 
     name = ""
     help = ""
+    hint = ""  # a note shown after the writer ran, for what the agent needs besides the files
 
     @abstractmethod
     def files(self, skills: Sequence[SkillDocument], root: Path) -> dict[Path, str]:
@@ -107,11 +108,12 @@ class AgentSkillsWriter(SkillWriter):
 
     name = "agent-skills"
     help = "Agent Skills: .claude/skills/<name>/SKILL.md (Claude Code and compatible agents)"
+    base = (".claude", "skills")
 
     def files(self, skills: Sequence[SkillDocument], root: Path) -> dict[Path, str]:
         out: dict[Path, str] = {}
         for skill in skills:
-            folder = root / ".claude" / "skills" / skill.name
+            folder = root.joinpath(*self.base, skill.name)
             head = _frontmatter({"name": skill.name, "description": skill.description})
             link = (
                 "The full list is in [reference.md](reference.md)."
@@ -164,25 +166,16 @@ class CursorWriter(SkillWriter):
         return out
 
 
-class AgentsFolderWriter(SkillWriter):
-    """`.agents/gnost/<name>.md`, the cross-agent folder (reference alongside)."""
+class AgentsSkillsWriter(AgentSkillsWriter):
+    """`.agents/skills/<name>/SKILL.md`: the folder Codex reads, which Gemini CLI accepts as an alias."""
 
-    name = "agents-folder"
-    help = "Cross-agent folder: .agents/gnost/<name>.md"
-
-    def files(self, skills: Sequence[SkillDocument], root: Path) -> dict[Path, str]:
-        out: dict[Path, str] = {}
-        for skill in skills:
-            folder = root / ".agents" / "gnost"
-            link = (
-                f"The full list is in [{skill.name}.reference.md]({skill.name}.reference.md)."
-                if skill.reference
-                else ""
-            )
-            out[folder / f"{skill.name}.md"] = _page(skill, link)
-            if skill.reference:
-                out[folder / f"{skill.name}.reference.md"] = _reference_page(skill)
-        return out
+    name = "agents-skills"
+    help = "Agent Skills for Codex and Gemini CLI: .agents/skills/<name>/SKILL.md"
+    base = (".agents", "skills")
+    hint = (
+        "Gemini CLI loads project skills only in a trusted folder (run /trust there). "
+        "Codex may list only skill names, so GNOST's skill names say what they are for."
+    )
 
 
 def section_markers(skill: SkillDocument) -> tuple[str, str]:
@@ -226,7 +219,7 @@ WRITERS: dict[str, type[SkillWriter]] = {
         AgentSkillsWriter,
         ClaudeRulesWriter,
         CursorWriter,
-        AgentsFolderWriter,
+        AgentsSkillsWriter,
         AgentsMdWriter,
     )
 }
@@ -243,6 +236,12 @@ def publish(
     for name in writer_names:
         results.extend(WRITERS[name]().write(skills, root, dry_run))
     return results
+
+
+def hints(writer_names: Sequence[str]) -> list[str]:
+    """The notes of the named writers, without repeats."""
+    found = (WRITERS[name].hint for name in writer_names)
+    return list(dict.fromkeys(hint for hint in found if hint))
 
 
 def refresh_installed(skill: SkillDocument, root: Path) -> list[WriteResult]:

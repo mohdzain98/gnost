@@ -853,7 +853,7 @@ def main():
         "--writer",
         action="append",
         choices=["all", *skill_commands.WRITERS],
-        help="Where to write it, repeatable (default: agent-skills; all = every target)",
+        help="Where to write it, repeatable (default: agent-skills and agents-skills; all = every target)",
     )
     skill_cmd.add_argument(
         "--language",

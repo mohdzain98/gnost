@@ -32,6 +32,7 @@ from gnost.skills import (
     SkillDocument,
     SkillError,
     build_skills,
+    hints,
     publish,
     read_findings,
     refresh_installed,
@@ -381,6 +382,38 @@ def test_replacing_a_block_that_is_missing_returns_none() -> None:
     assert replace_block("no markers", "<!-- a -->", "<!-- b -->", "x") is None
 
 
+class TestAgentsSkillsWriter:
+    def test_it_writes_the_same_skill_into_the_agents_folder(
+        self, tmp_path: Path
+    ) -> None:
+        publish([SAMPLE], ["agent-skills", "agents-skills"], tmp_path)
+        claude = tmp_path / ".claude/skills/gnost-sample"
+        agents = tmp_path / ".agents/skills/gnost-sample"
+        for name in ("SKILL.md", "reference.md"):
+            assert (agents / name).read_text() == (claude / name).read_text()
+
+    def test_it_reads_back_as_yaml(self, tmp_path: Path) -> None:
+        publish([TestFrontmatter.TRICKY], ["agents-skills"], tmp_path)
+        text = (tmp_path / ".agents/skills/gnost-tricky/SKILL.md").read_text()
+        fields = yaml.safe_load(text.split("---\n")[1])
+        assert fields["description"] == TestFrontmatter.TRICKY.description
+
+    def test_a_refresh_follows_the_skill_into_the_agents_folder(
+        self, tmp_path: Path
+    ) -> None:
+        publish([SAMPLE], ["agents-skills"], tmp_path)
+        changed = SkillDocument(**{**SAMPLE.__dict__, "body": ("new text",)})
+        refresh_installed(changed, tmp_path)
+        text = (tmp_path / ".agents/skills/gnost-sample/SKILL.md").read_text()
+        assert "new text" in text
+        assert not (tmp_path / ".claude").exists()
+
+    def test_the_trust_and_name_hint_is_given_once(self) -> None:
+        found = hints(["agent-skills", "agents-skills", "agents-skills"])
+        assert len(found) == 1 and "/trust" in found[0]
+        assert hints(["agent-skills", "cursor"]) == []
+
+
 class TestSkillCommand:
     def project(self, root: Path) -> Path:
         (root / "app.py").write_text("def f():\n    return 1\n", encoding="utf-8")
@@ -395,6 +428,14 @@ class TestSkillCommand:
         text = skill.read_text(encoding="utf-8")
         assert "Python and JavaScript code" in text and "## Java:" not in text
         assert "created" in capsys.readouterr().out
+
+    def test_the_default_writes_both_agent_folders_and_prints_the_hint(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        skill_command.run(str(self.project(tmp_path)))
+        assert (tmp_path / ".claude/skills/gnost-quality/SKILL.md").is_file()
+        assert (tmp_path / ".agents/skills/gnost-quality/SKILL.md").is_file()
+        assert "/trust" in capsys.readouterr().out
 
     def test_all_writers_and_a_chosen_language(self, tmp_path: Path) -> None:
         self.project(tmp_path)
