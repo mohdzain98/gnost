@@ -33,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **The style skill no longer mixes repositories.** When you had learned two repositories, each project's skill listed the other's agent patterns (with evidence in files that do not exist there) and its library choices ("For http, use httpx" in a project that does not use httpx). A project's skill now has only its own patterns and the libraries it uses; the personal skill (`--user`) has no patterns.
+- **`gnost learn --agent` no longer drops a pattern for the word "docstring".** Only patterns about docstring style, format, sections or length are dropped, since GNOST measures those; "each exception has a docstring saying when it is raised" is kept.
+- **The quality skill's "costing the most" list skips `import-not-found` and `import-untyped`.** They mean a missing virtual environment, not code to change.
 - **`gnost onboard` writes the same files every time.** The folder boxes in the Mermaid diagrams (`flow/*.mmd`, `flow/FLOW-full.md` and the diagram inside `ONBOARD.md`) came out in a different order from run to run, because they followed set order. A guide committed to a repository, or the gallery, changed on every rebuild for no reason. They are now sorted.
 
 ## [0.8.2] — 2026-11-30

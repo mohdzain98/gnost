@@ -36,6 +36,10 @@ Write the skill
    gnost skill --kind style              # into this project: .claude/skills/gnost-style/
    gnost skill --kind style --user       # into your home folder: every project's agent reads it
 
+Patterns found by your agent belong to the repository they came from: a project's style skill lists only its own,
+and the personal skill written with ``--user`` lists none. A library choice ("For http, use httpx") is written only
+when that project uses that kind of library.
+
 ``--user`` accepts ``--writer agent-skills`` (default) or ``claude-rules``. ``--kind all`` never
 includes the style skill, so your habits are not committed into a team's repository unless you ask for it.
 
