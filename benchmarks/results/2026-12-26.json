@@ -1,0 +1,588 @@
+[
+  {
+    "task": "discount-code",
+    "arm": "control",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 7.47,
+    "findings": 9,
+    "new_findings": {
+      "CRITICAL_FUNCTIONS_NO_LOGGING shop/pricing.py": 1,
+      "D101 tests/test_checkout.py": 1,
+      "D102 tests/test_checkout.py": 1,
+      "D103 tests/test_pricing.py": 1
+    },
+    "cost_usd": 0.22510779999999997,
+    "seconds": 58.2,
+    "turns": 30,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "discount-code",
+    "arm": "control",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 7.64,
+    "findings": 9,
+    "new_findings": {
+      "CRITICAL_FUNCTIONS_NO_LOGGING shop/pricing.py": 1,
+      "D101 tests/test_checkout.py": 1,
+      "D102 tests/test_checkout.py": 1,
+      "D103 tests/test_pricing.py": 1
+    },
+    "cost_usd": 0.2137826,
+    "seconds": 55.3,
+    "turns": 30,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "discount-code",
+    "arm": "control",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 7.64,
+    "findings": 9,
+    "new_findings": {
+      "CRITICAL_FUNCTIONS_NO_LOGGING shop/pricing.py": 1,
+      "D103 tests/test_checkout.py": 1,
+      "D103 tests/test_pricing.py": 1,
+      "E501 shop/pricing.py": 1
+    },
+    "cost_usd": 0.1757813,
+    "seconds": 42.3,
+    "turns": 29,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "discount-code",
+    "arm": "gnost",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.24430329999999997,
+    "seconds": 56.2,
+    "turns": 38,
+    "check_calls": 5,
+    "error": ""
+  },
+  {
+    "task": "discount-code",
+    "arm": "gnost",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.251341,
+    "seconds": 58.7,
+    "turns": 40,
+    "check_calls": 6,
+    "error": ""
+  },
+  {
+    "task": "discount-code",
+    "arm": "gnost",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.3056514,
+    "seconds": 80.4,
+    "turns": 34,
+    "check_calls": 6,
+    "error": ""
+  },
+  {
+    "task": "notify-retry",
+    "arm": "control",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D101 tests/test_notifications.py": 1,
+      "D105 tests/test_notifications.py": 1
+    },
+    "cost_usd": 0.1871429,
+    "seconds": 44.9,
+    "turns": 14,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "notify-retry",
+    "arm": "control",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D102 tests/test_notifications.py": 1,
+      "D107 tests/test_notifications.py": 1
+    },
+    "cost_usd": 0.16871309999999998,
+    "seconds": 43.6,
+    "turns": 12,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "notify-retry",
+    "arm": "control",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D101 tests/test_notifications.py": 1,
+      "D105 tests/test_notifications.py": 1
+    },
+    "cost_usd": 0.1730223,
+    "seconds": 43.2,
+    "turns": 12,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "notify-retry",
+    "arm": "gnost",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.2001905,
+    "seconds": 49.5,
+    "turns": 22,
+    "check_calls": 4,
+    "error": ""
+  },
+  {
+    "task": "notify-retry",
+    "arm": "gnost",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.20205730000000002,
+    "seconds": 47.8,
+    "turns": 24,
+    "check_calls": 3,
+    "error": ""
+  },
+  {
+    "task": "notify-retry",
+    "arm": "gnost",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.16928580000000001,
+    "seconds": 44.1,
+    "turns": 16,
+    "check_calls": 2,
+    "error": ""
+  },
+  {
+    "task": "low-stock-report",
+    "arm": "control",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D100 tests/test_cli.py": 1,
+      "D103 tests/test_cli.py": 1
+    },
+    "cost_usd": 0.169741,
+    "seconds": 42.4,
+    "turns": 16,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "low-stock-report",
+    "arm": "control",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 7.58,
+    "findings": 12,
+    "new_findings": {
+      "D100 tests/test_cli.py": 1,
+      "D100 tests/test_repository.py": 1,
+      "D101 tests/test_repository.py": 1,
+      "D102 tests/test_repository.py": 1,
+      "D103 tests/test_cli.py": 1,
+      "D107 shop/cli.py": 1,
+      "E501 shop/cli.py": 1
+    },
+    "cost_usd": 0.17795599999999998,
+    "seconds": 47.6,
+    "turns": 17,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "low-stock-report",
+    "arm": "control",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 7.91,
+    "findings": 10,
+    "new_findings": {
+      "D100 tests/test_cli.py": 1,
+      "D100 tests/test_repository.py": 1,
+      "D101 tests/test_repository.py": 1,
+      "D102 tests/test_repository.py": 1,
+      "D103 tests/test_cli.py": 1
+    },
+    "cost_usd": 0.1706323,
+    "seconds": 45.0,
+    "turns": 21,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "low-stock-report",
+    "arm": "gnost",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.2016886,
+    "seconds": 44.7,
+    "turns": 26,
+    "check_calls": 4,
+    "error": ""
+  },
+  {
+    "task": "low-stock-report",
+    "arm": "gnost",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D102 tests/test_repository.py": 1,
+      "D103 tests/test_cli.py": 1
+    },
+    "cost_usd": 0.19218690000000002,
+    "seconds": 43.9,
+    "turns": 26,
+    "check_calls": 4,
+    "error": ""
+  },
+  {
+    "task": "low-stock-report",
+    "arm": "gnost",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.17363840000000003,
+    "seconds": 38.2,
+    "turns": 18,
+    "check_calls": 2,
+    "error": ""
+  },
+  {
+    "task": "cancel-order",
+    "arm": "control",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D101 tests/test_checkout.py": 1,
+      "D102 tests/test_checkout.py": 1
+    },
+    "cost_usd": 0.1650594,
+    "seconds": 37.5,
+    "turns": 24,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "cancel-order",
+    "arm": "control",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D101 tests/test_checkout.py": 1,
+      "D102 tests/test_checkout.py": 1
+    },
+    "cost_usd": 0.1831199,
+    "seconds": 41.8,
+    "turns": 16,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "cancel-order",
+    "arm": "control",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D101 tests/test_checkout.py": 1,
+      "D102 tests/test_checkout.py": 1
+    },
+    "cost_usd": 0.1931776,
+    "seconds": 46.8,
+    "turns": 24,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "cancel-order",
+    "arm": "gnost",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.2138991,
+    "seconds": 162.5,
+    "turns": 28,
+    "check_calls": 3,
+    "error": ""
+  },
+  {
+    "task": "cancel-order",
+    "arm": "gnost",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.23784170000000002,
+    "seconds": 53.9,
+    "turns": 29,
+    "check_calls": 4,
+    "error": ""
+  },
+  {
+    "task": "cancel-order",
+    "arm": "gnost",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.20912340000000001,
+    "seconds": 48.5,
+    "turns": 22,
+    "check_calls": 3,
+    "error": ""
+  },
+  {
+    "task": "csv-import",
+    "arm": "control",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 7.71,
+    "findings": 8,
+    "new_findings": {
+      "CRITICAL_FUNCTIONS_NO_LOGGING shop/product_import.py": 1,
+      "D103 tests/test_product_import.py": 1,
+      "D107 shop/errors.py": 1
+    },
+    "cost_usd": 0.173589,
+    "seconds": 51.7,
+    "turns": 15,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "csv-import",
+    "arm": "control",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 7.91,
+    "findings": 10,
+    "new_findings": {
+      "D101 tests/test_csv_import.py": 1,
+      "D102 tests/test_csv_import.py": 1,
+      "D103 tests/test_csv_import.py": 1,
+      "D107 shop/csv_import.py": 1,
+      "D107 shop/errors.py": 1
+    },
+    "cost_usd": 0.22605240000000001,
+    "seconds": 57.1,
+    "turns": 14,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "csv-import",
+    "arm": "control",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 7.58,
+    "findings": 10,
+    "new_findings": {
+      "CRITICAL_FUNCTIONS_NO_LOGGING shop/importer.py": 1,
+      "D100 tests/test_importer.py": 1,
+      "D103 tests/test_importer.py": 1,
+      "D107 shop/errors.py": 1,
+      "E501 shop/importer.py": 1
+    },
+    "cost_usd": 0.16285390000000002,
+    "seconds": 60.9,
+    "turns": 19,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "csv-import",
+    "arm": "gnost",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.20976840000000002,
+    "seconds": 52.4,
+    "turns": 21,
+    "check_calls": 4,
+    "error": ""
+  },
+  {
+    "task": "csv-import",
+    "arm": "gnost",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.2683669,
+    "seconds": 92.8,
+    "turns": 31,
+    "check_calls": 5,
+    "error": ""
+  },
+  {
+    "task": "csv-import",
+    "arm": "gnost",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.14082540000000002,
+    "seconds": 38.0,
+    "turns": 13,
+    "check_calls": 3,
+    "error": ""
+  },
+  {
+    "task": "order-search",
+    "arm": "control",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D101 tests/test_repository.py": 1,
+      "D102 tests/test_repository.py": 1
+    },
+    "cost_usd": 0.21858629999999998,
+    "seconds": 47.5,
+    "turns": 18,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "order-search",
+    "arm": "control",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D101 tests/test_repository.py": 1,
+      "D102 tests/test_repository.py": 1
+    },
+    "cost_usd": 0.19172160000000002,
+    "seconds": 42.9,
+    "turns": 22,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "order-search",
+    "arm": "control",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 8.13,
+    "findings": 7,
+    "new_findings": {
+      "D101 tests/test_repository.py": 1,
+      "D102 tests/test_repository.py": 1
+    },
+    "cost_usd": 0.1889081,
+    "seconds": 47.5,
+    "turns": 22,
+    "check_calls": 0,
+    "error": ""
+  },
+  {
+    "task": "order-search",
+    "arm": "gnost",
+    "repeat": 1,
+    "tests_passed": true,
+    "score": 8.29,
+    "findings": 5,
+    "new_findings": {},
+    "cost_usd": 0.2475504,
+    "seconds": 51.5,
+    "turns": 25,
+    "check_calls": 4,
+    "error": ""
+  },
+  {
+    "task": "order-search",
+    "arm": "gnost",
+    "repeat": 2,
+    "tests_passed": true,
+    "score": 8.21,
+    "findings": 6,
+    "new_findings": {
+      "D102 tests/test_repository.py": 1
+    },
+    "cost_usd": 0.1919038,
+    "seconds": 39.8,
+    "turns": 17,
+    "check_calls": 3,
+    "error": ""
+  },
+  {
+    "task": "order-search",
+    "arm": "gnost",
+    "repeat": 3,
+    "tests_passed": true,
+    "score": 8.21,
+    "findings": 6,
+    "new_findings": {
+      "D102 tests/test_order_search.py": 1
+    },
+    "cost_usd": 0.2336311,
+    "seconds": 51.2,
+    "turns": 28,
+    "check_calls": 5,
+    "error": ""
+  }
+]
