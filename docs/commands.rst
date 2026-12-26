@@ -56,6 +56,11 @@ What runs where
      - yes
      - yes
      - yes (``gnost:learn``)
+   * - ``agent`` (:doc:`agent`)
+     - yes
+     - yes
+     - yes
+     - yes (``gnost:agent``)
    * - ``stats``, ``folders``, ``files``
      - yes
      - yes
@@ -148,7 +153,7 @@ Running a command
          mvn gnost:<goal>            # when the plugin is in your pom.xml
 
       There is a goal for every command: ``onboard``, ``analyze``, ``changes``, ``summary``,
-      ``stats``, ``folders``, ``files``, ``open``, ``init``, ``skill``, ``learn``, ``version`` and ``help`` (``mvn gnost:help``
+      ``stats``, ``folders``, ``files``, ``open``, ``init``, ``skill``, ``learn``, ``agent``, ``version`` and ``help`` (``mvn gnost:help``
       lists them). Use the latest version number from
       `Maven Central <https://central.sonatype.com/artifact/io.github.mohdzain98/gnost-maven-plugin>`_.
 
@@ -398,7 +403,7 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
      - ``quality``, ``project``, ``style`` or ``all`` (default; ``all`` leaves ``style`` out).
    * - ``gnost.writer``
      - ``--writer``
-     - Comma-separated targets: ``agent-skills`` (default), ``claude-rules``, ``cursor``, ``agents-folder``,
+     - Comma-separated targets: ``agent-skills`` and ``agents-skills`` (default), ``claude-rules``, ``cursor``,
        ``agents-md`` or ``all``.
    * - ``gnost.language``
      - ``--language``
@@ -409,6 +414,9 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
    * - ``gnost.user``
      - ``--user``
      - Write the style skill to your home folder (with ``gnost.kind=style``).
+   * - ``gnost.agent``
+     - ``--agent``
+     - Reword the skills with this agent; the answer is checked.
 
 ``gnost:learn`` (same as ``gnost learn``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -432,6 +440,32 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
    * - ``gnost.forget``
      - ``--forget``
      - Forget the profile with this name.
+   * - ``gnost.agent``
+     - ``--agent``
+     - Also ask this agent for patterns (``claude``, ``codex`` or ``gemini``).
+   * - ``gnost.maxFiles``
+     - ``--max-files``
+     - With an agent: how many representative files to send (default 10).
+
+``gnost:agent`` (same as ``gnost agent``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 20 55
+
+   * - Property
+     - Flag
+     - What it does
+   * - ``gnost.action``
+     - ``list``, ``use``, ``off``
+     - What to do (default ``list``).
+   * - ``gnost.name``
+     - NAME
+     - The agent for ``use``.
+   * - ``gnost.yes``
+     - ``--yes``
+     - Agree without being asked, since a build cannot answer.
 
 ``gnost:open``, ``gnost:init`` and ``gnost:version``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

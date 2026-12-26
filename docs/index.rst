@@ -48,6 +48,7 @@ Complete CLI usage::
         mcp       Serve this project's GNOST facts to coding agents (MCP over stdio, read-only)
         skill     Write skills that tell coding agents how to work in this project
         learn     Learn a repository's coding style (counts only) for the style skill
+        agent     Choose the agent CLI GNOST may call (list, use NAME, off)
 
     Command Options:
     summary|stats|folders|files:
@@ -182,6 +183,9 @@ Key Commands
 ``learn``
     Learn your coding style from your repositories (counts only); see :doc:`learn`.
 
+``agent``
+    Choose which of your own agent CLIs GNOST may call; see :doc:`agent`.
+
 ``open``
     Open the analysis report, the flow explorer or a diagram in the browser.
 
@@ -309,6 +313,7 @@ Use dedicated pages for details:
    ci
    agents
    learn
+   agent
 
 Options
 -------

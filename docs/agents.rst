@@ -67,7 +67,7 @@ Skills: tell the agent the rules before it writes code
 ``gnost skill`` writes short instruction files that agents read on their own, so they avoid the findings
 ``gnost analyze`` would report instead of learning them from a failed check::
 
-   gnost skill .                        # Agent Skills: .claude/skills/gnost-quality/
+   gnost skill .                        # .claude/skills/ (Claude Code) and .agents/skills/ (Codex, Gemini CLI)
    gnost skill . --writer all           # every target below
    gnost skill . --language python      # only these languages (default: those found in the project)
    gnost skill . --dry-run              # show what would be written
@@ -88,11 +88,16 @@ length, complexity, nesting) and the rules that cost the most in each language, 
      - ``.claude/rules/gnost-quality.md``, limited to the project's source files
    * - ``cursor``
      - ``.cursor/rules/gnost-quality.mdc``
-   * - ``agents-folder``
-     - ``.agents/gnost/gnost-quality.md`` and its reference
+   * - ``agents-skills`` (default, with ``agent-skills``)
+     - ``.agents/skills/gnost-quality/SKILL.md`` and ``reference.md``: the folder Codex reads and Gemini CLI
+       accepts
    * - ``agents-md``
      - One section per skill in ``AGENTS.md``, between ``<!-- GNOST:SKILL:<name>:START -->`` and ``...:END -->``
        markers; the rest of the file is yours
+
+Gemini CLI loads project skills only in a trusted folder (run ``/trust`` in it), and ``gnost skill`` says so
+when it writes ``.agents/skills/``. Codex may list only the skill names to the model, so GNOST's names
+(``gnost-quality``, ``gnost-project``, ``gnost-style``) say what each is for.
 
 Every file says it is generated and which command refreshes it. A file is rewritten only when its text
 changes, so running the command again is safe.

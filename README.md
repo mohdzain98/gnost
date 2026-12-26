@@ -63,6 +63,7 @@ The Maven goals run the same commands as the CLI:
 | `mvn gnost:changes -Dgnost.refs=origin/main` | `gnost changes` |
 | `mvn gnost:skill` | `gnost skill` |
 | `mvn gnost:learn` | `gnost learn` |
+| `mvn gnost:agent` | `gnost agent` |
 | `mvn gnost:open`, `gnost:init`, `gnost:version` | the same commands |
 | `mvn gnost:help` | lists the goals and their options |
 
