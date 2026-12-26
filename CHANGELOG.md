@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [0.9.0] — Unreleased
 
+### Added
+
+- **`gnost_check` and `gnost_rules` for coding agents** (`gnost mcp`). `gnost_check` checks one Python, JavaScript, TypeScript or Java file and returns its findings, worst first, with the fix for each, so an agent can check its own edit. It is quick by default (about 0.2 s for a Python file; `full=true` adds the mypy type check, about 0.7 s), needs no `gnost onboard`, and answers an unchanged file from a cache. `gnost_rules` lists what GNOST checks per language, with severity and fix, so the agent can write code that passes. Both are read-only and refuse paths outside the project. See [Use GNOST with Coding Agents](https://gnost.readthedocs.io/en/latest/agents.html).
+
 ### Changed
 
 - **The score formulas are typeset** on the [How the Score Works](https://gnost.readthedocs.io/en/latest/scoring.html) page (density, score and the worked example), instead of plain text.

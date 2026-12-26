@@ -5,9 +5,9 @@ Use GNOST with Coding Agents
 coding agent (Claude Code, Codex, Cursor, VS Code, Windsurf and others) can ask GNOST about your project instead of
 reading hundreds of files to find the entry point.
 
-It is **read-only**: it reads ``.gnost/insights.json`` and, for ``gnost_changes``, your git history. It never
-writes files, never runs project code and never uses the network. Paths an agent asks about must stay inside
-the project.
+It is **read-only**: it reads ``.gnost/insights.json``, your git history (``gnost_changes``) and the one file
+an agent asks ``gnost_check`` to check. It never writes files, never runs project code and never uses the
+network. Paths an agent asks about must stay inside the project.
 
 Set it up
 ---------
@@ -49,8 +49,16 @@ Tools
      - One file: what it imports, who imports it, its layer, caution areas
    * - ``gnost_changes``
      - Impact of a change (``main`` or ``main..HEAD``): changed files with risk, dependents, routes, cycles
+   * - ``gnost_check``
+     - Findings for one Python, JavaScript, TypeScript or Java file, worst first, with the fix for each. Quick
+       by default (about 0.2 s for a Python file: ruff, bandit, radon and GNOST's rules); ``full=true`` adds the
+       slower mypy type check. Needs no ``onboard``, and an unchanged file is answered from a cache
+   * - ``gnost_rules``
+     - What GNOST checks, per language (``language`` and ``analyzer`` narrow it): rule ids, severity and how to fix
+       each, so an agent can write code that passes ``gnost_check``
 
-If ``insights.json`` is missing the tool says to run ``gnost onboard`` (the server does not create it). It is
+If ``insights.json`` is missing the tools that read it say to run ``gnost onboard`` (the server does not create
+it); ``gnost_check`` and ``gnost_rules`` work without it. It is
 read again when the file changes, so an agent sees fresh facts after you re-run ``onboard``.
 
 Notes
