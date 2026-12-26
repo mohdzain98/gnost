@@ -10,6 +10,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from gnost.agents import AgentAdapter, AgentError, AgentRunner, AgentSettings
 from gnost.analysis.languages import AnalysisLanguages
 from gnost.ci.exit_codes import ExitCode
 from gnost.cli.commands.analysis import Analysis
@@ -20,6 +21,8 @@ from gnost.skills import (
     KINDS,
     WRITERS,
     SkillContext,
+    SkillDocument,
+    SkillRewriter,
     SkillError,
     build_skills,
     hints,
@@ -45,10 +48,21 @@ def run(
     languages: Sequence[str] = (),
     dry_run: bool = False,
     user: bool = False,
+    agent: str | None = None,
 ) -> int:
-    """Write the skills; returns an exit code. `user` writes the style skill to your home."""
+    """Write the skills; returns an exit code. `user` writes the style skill to your home.
+
+    `agent` rewords the skills with your agent ("" is the saved choice); None leaves them as generated.
+    """
+    adapter = None
+    if agent is not None:
+        try:
+            adapter = AgentSettings().resolve(agent)
+        except AgentError as exc:
+            print(f"gnost: {exc}", file=sys.stderr)
+            return int(ExitCode.USAGE)
     if user:
-        return _write_user_style(kind, writers, dry_run)
+        return _write_user_style(kind, writers, dry_run, adapter)
     root = Path(path).resolve()
     if not root.is_dir():
         print(f"gnost: not a folder: {root}", file=sys.stderr)
@@ -67,10 +81,11 @@ def run(
     except SkillError as exc:
         print(f"gnost: {exc}", file=sys.stderr)
         return int(ExitCode.USAGE)
+    skills, refused = _reword(skills, adapter)
     names = _writer_names(writers)
     for result in publish(skills, names, root, dry_run):
         print(f"{result.status:13} {_shown(result.path, root)}")
-    for note in [*skipped, *hints(names)]:
+    for note in [*skipped, *refused, *hints(names)]:
         print(f"note: {note}")
     print(MCP_HINT)
     return int(ExitCode.OK)
@@ -89,7 +104,32 @@ def _context(
     )
 
 
-def _write_user_style(kind: str, writers: Sequence[str], dry_run: bool) -> int:
+def _reword(
+    skills: list[SkillDocument], adapter: AgentAdapter | None
+) -> tuple[list[SkillDocument], list[str]]:
+    """The skills with the agent's wording where it passed the checks, and a note for each that did not."""
+    if adapter is None:
+        return skills, []
+    print(
+        f"Asking {adapter.name} to reword {len(skills)} skill(s); it sees only their text..."
+    )
+    rewriter = SkillRewriter(AgentRunner(adapter))
+    out: list[SkillDocument] = []
+    notes: list[str] = []
+    for skill in skills:
+        try:
+            out.append(rewriter.reword(skill))
+        except AgentError as exc:
+            out.append(skill)
+            notes.append(
+                f"{skill.name}: the agent's wording was refused ({exc}); kept the generated one"
+            )
+    return out, notes
+
+
+def _write_user_style(
+    kind: str, writers: Sequence[str], dry_run: bool, adapter: AgentAdapter | None
+) -> int:
     """Put the style skill in your home folder, where every project's agent reads it."""
     chosen = list(writers) or list(DEFAULT_WRITERS)
     if kind != "style" or not set(chosen) <= set(USER_WRITERS):
@@ -103,9 +143,12 @@ def _write_user_style(kind: str, writers: Sequence[str], dry_run: bool) -> int:
     except SkillError as exc:
         print(f"gnost: {exc}", file=sys.stderr)
         return int(ExitCode.USAGE)
+    skills, refused = _reword(skills, adapter)
     home = Path.home()
     for result in publish(skills, chosen, home, dry_run):
         print(f"{result.status:13} {_shown(result.path, home)} (in your home folder)")
+    for note in refused:
+        print(f"note: {note}")
     return int(ExitCode.OK)
 
 

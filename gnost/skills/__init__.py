@@ -15,6 +15,7 @@ from gnost.skills.generators import (
 from gnost.skills.model import MAX_BODY_LINES, SkillContext, SkillDocument, SkillError
 from gnost.skills.project import ProjectSkill
 from gnost.skills.quality import QualitySkill
+from gnost.skills.reword import SkillRewriter, validate_rewrite
 from gnost.skills.style import StyleSkill
 from gnost.skills.writers import (
     WRITERS,
@@ -36,12 +37,14 @@ __all__ = [
     "SkillContext",
     "SkillDocument",
     "SkillError",
+    "SkillRewriter",
     "SkillWriter",
     "StyleSkill",
     "WriteResult",
     "build_skills",
     "hints",
     "publish",
+    "validate_rewrite",
     "refresh_installed",
     "read_findings",
     "read_insights",

@@ -865,6 +865,13 @@ def main():
         "--dry-run", action="store_true", help="Show what would be written"
     )
     skill_cmd.add_argument(
+        "--agent",
+        nargs="?",
+        const="",
+        metavar="NAME",
+        help="Reword the skills with your agent (NAME, or the one chosen with `gnost agent use`)",
+    )
+    skill_cmd.add_argument(
         "--user",
         action="store_true",
         help="Write the style skill to your home folder, for every project (with --kind style)",
@@ -981,6 +988,7 @@ def _dispatch(args: argparse.Namespace) -> int:
             args.language or (),
             args.dry_run,
             args.user,
+            args.agent,
         )
 
     if args.cmd == "agent":
