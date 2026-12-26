@@ -5,11 +5,13 @@ A `Rule` looks at one parsed file and reports hits; `RuleRegistry` keeps the rul
 scores, SARIF and baselines work for every language without changes.
 """
 
+from gnost.analysis.rules.analyzer import PolyglotAnalyzer
 from gnost.analysis.rules.base import Rule, RuleContext, RuleHit, RuleSettings
 from gnost.analysis.rules.registry import RuleRegistry, default_registry
 from gnost.analysis.rules.runner import RuleRunner
 
 __all__ = [
+    "PolyglotAnalyzer",
     "Rule",
     "RuleContext",
     "RuleHit",
