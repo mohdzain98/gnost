@@ -79,6 +79,7 @@ class FileChecker:
         return self._cache[key]
 
     def _run(self, file: Path, full: bool) -> CheckResult:
+        """Run the analyzers on one file; `full` keeps mypy on."""
         config = AnalysisConfiguration(
             target_path=str(file),
             files=[str(file)],
@@ -111,6 +112,7 @@ def _summarize(finding: UnifiedFinding) -> CheckFinding:
 
 
 def _build_registry() -> AnalyzerRegistry:
+    """The four analyzers, each wrapped to also cover JS, TS and Java."""
     registry = AnalyzerRegistry()
     for analyzer in (
         RobustnessAnalyzer(),

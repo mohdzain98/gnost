@@ -38,6 +38,7 @@ def describe_rules(
 
 
 def _python_section(analyzer: str | None) -> str:
+    """Python's analyzers from the guides (empty when `analyzer` matches none)."""
     guides = json.loads(GUIDES.read_text(encoding="utf-8"))["analyzers"]
     lines = ["python: checked by external tools; rule ids are the tools' own codes"]
     for name, guide in guides.items():
@@ -55,6 +56,7 @@ def _python_section(analyzer: str | None) -> str:
 
 
 def _rules_section(registry: RuleRegistry, language: str, analyzer: str | None) -> str:
+    """One language's rules with the limits, or empty when it has none."""
     rules = registry.rules_for(language, analyzer)
     if not rules:
         return ""
@@ -69,4 +71,5 @@ def _rules_section(registry: RuleRegistry, language: str, analyzer: str | None) 
 
 
 def _rule_line(rule: Rule) -> str:
+    """One rule as a line: id, severity, analyzer, title and fix."""
     return f"  {rule.id} [{rule.severity.value}, {rule.analyzer}] {rule.title}. Fix: {rule.remediation}"
