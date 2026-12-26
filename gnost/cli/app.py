@@ -889,6 +889,19 @@ def main():
     learn_cmd.add_argument(
         "--forget", metavar="NAME", help="Delete the profiles of this name"
     )
+    learn_cmd.add_argument(
+        "--agent",
+        nargs="?",
+        const="",
+        metavar="NAME",
+        help="Also ask your agent for patterns the numbers miss (NAME, or the one chosen with `gnost agent use`)",
+    )
+    learn_cmd.add_argument(
+        "--max-files",
+        type=int,
+        default=10,
+        help="With --agent: how many representative files to send (default 10)",
+    )
 
     agent_cmd = sub.add_parser(
         "agent",
@@ -976,16 +989,21 @@ def _dispatch(args: argparse.Namespace) -> int:
         return agent_run(args.action, args.name, args.yes)
 
     if args.cmd == "learn":
+        from gnost.cli.commands.learn import LearnOptions
         from gnost.cli.commands.learn import run as learn_run
 
         return learn_run(
             args.path,
-            args.name,
-            args.list,
-            args.forget,
-            remote=remote,
-            source=getattr(args, "source", None),
-            slug=repo_slug,
+            LearnOptions(
+                name=args.name,
+                list_only=args.list,
+                forget=args.forget,
+                remote=remote,
+                source=getattr(args, "source", None),
+                slug=repo_slug,
+                agent=args.agent,
+                max_files=args.max_files,
+            ),
         )
 
     if args.cmd == "mcp":

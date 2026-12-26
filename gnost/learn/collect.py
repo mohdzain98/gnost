@@ -16,20 +16,26 @@ from gnost.utils.layout import OutputLayout
 
 
 def read_counts(files: Sequence[str], root: Path) -> tuple[StyleCounts, int]:
-    """The summed style counts and the number of files they come from.
+    """The summed style counts and the number of files they come from."""
+    parts = read_parts(files, root)
+    return merge_counts(counts for _, counts in parts), len(parts)
+
+
+def read_parts(files: Sequence[str], root: Path) -> list[tuple[str, StyleCounts]]:
+    """The style counts of each readable file, by path.
 
     Files the repository's .gitignore covers (a `build/lib` copy, say) are not counted twice.
     """
     store = FactsStore([PythonFactsExtractor(style=True)])
     ignored = load_gitignore(str(root))
-    parts = []
+    parts: list[tuple[str, StyleCounts]] = []
     for path in files:
         if is_gitignored(path, str(root), ignored):
             continue
         facts = store.get(path)
         if facts is not None and facts.style is not None and not facts.generated:
-            parts.append(facts.style)
-    return merge_counts(parts), len(parts)
+            parts.append((path, facts.style))
+    return parts
 
 
 def read_score(root: Path, output_dir: str | None = None) -> float | None:

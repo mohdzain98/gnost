@@ -10,7 +10,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
-from gnost.learn.model import StyleProfile
+from gnost.learn.model import AgentPattern, StyleProfile
 
 UNSCORED_WEIGHT = 0.5  # a repository that was never analyzed
 MIN_WEIGHT = 0.1  # even a very low score keeps a voice
@@ -24,6 +24,7 @@ class MergedStyle:
     cases: Mapping[str, int]
     tooling: Mapping[str, str]
     profiles: int
+    patterns: tuple[AgentPattern, ...] = ()
 
 
 def weight(profile: StyleProfile) -> float:
@@ -49,7 +50,17 @@ def merge_profiles(profiles: Iterable[StyleProfile]) -> MergedStyle:
         dict(cases),
         _agreed(p.tooling for p in chosen),
         len(chosen),
+        _patterns(chosen),
     )
+
+
+def _patterns(profiles: Iterable[StyleProfile]) -> tuple[AgentPattern, ...]:
+    """The agent patterns of every profile, the same text once."""
+    seen: dict[str, AgentPattern] = {}
+    for profile in profiles:
+        for pattern in profile.patterns:
+            seen.setdefault(pattern.text, pattern)
+    return tuple(seen.values())
 
 
 def _agreed(settings: Iterable[Mapping[str, str]]) -> dict[str, str]:

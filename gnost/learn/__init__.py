@@ -4,15 +4,40 @@
 `merge_profiles` weights it by GNOST score and `derive_rules` keeps only clear conventions.
 """
 
-from gnost.learn.collect import read_counts, read_score
+from gnost.learn.collect import read_counts, read_parts, read_score
 from gnost.learn.merge import MergedStyle, merge_profiles, weight
-from gnost.learn.model import ProfileError, StyleProfile, repo_id
+from gnost.learn.model import (
+    AgentPattern,
+    Evidence,
+    ProfileError,
+    StyleProfile,
+    repo_id,
+)
+from gnost.learn.patterns import (
+    PatternFinder,
+    PatternRequest,
+    SentFile,
+    build_request,
+    closest_to_typical,
+    read_sent_file,
+    validate_patterns,
+)
 from gnost.learn.rules import StyleRule, StyleRules, derive_rules
 from gnost.learn.store import LoadedProfiles, ProfileStore, learn_home
 from gnost.learn.style import learned_rules
 from gnost.learn.tooling import read_tooling
 
 __all__ = [
+    "AgentPattern",
+    "Evidence",
+    "PatternFinder",
+    "PatternRequest",
+    "SentFile",
+    "build_request",
+    "closest_to_typical",
+    "read_parts",
+    "read_sent_file",
+    "validate_patterns",
     "LoadedProfiles",
     "MergedStyle",
     "ProfileError",

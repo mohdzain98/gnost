@@ -14,6 +14,32 @@
     "score": {"type": ["number", "null"], "minimum": 0, "maximum": 10},
     "learned": {"type": "string", "format": "date"},
     "tooling": {"type": "object", "additionalProperties": {"type": "string"}},
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "area", "evidence", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "area": {"type": "string", "minLength": 1},
+          "source": {"const": "agent"},
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["file", "line"],
+              "additionalProperties": false,
+              "properties": {
+                "file": {"type": "string", "minLength": 1},
+                "line": {"type": "integer", "minimum": 1}
+              }
+            }
+          }
+        }
+      }
+    },
     "counts": {
       "type": "object",
       "additionalProperties": {

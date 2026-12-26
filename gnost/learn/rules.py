@@ -10,6 +10,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from gnost.learn.merge import MergedStyle
+from gnost.learn.model import AgentPattern
 
 MIN_SHARE = 0.8
 MIN_CASES = 20
@@ -127,6 +128,7 @@ class StyleRules:
     tooling: tuple[str, ...]
     left_out: int  # groups with enough cases but no clearly dominant choice
     profiles: int = 0  # how many repositories it was learned from
+    patterns: tuple[AgentPattern, ...] = ()  # found by the user's agent, with evidence
 
 
 def derive_rules(merged: MergedStyle) -> StyleRules:
@@ -155,6 +157,7 @@ def derive_rules(merged: MergedStyle) -> StyleRules:
         _tooling(merged.tooling),
         left_out,
         merged.profiles,
+        merged.patterns,
     )
 
 

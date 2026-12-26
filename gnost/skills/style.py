@@ -6,7 +6,7 @@ listed apart, with quality winning. Conventions that do not fit the body go to t
 
 from __future__ import annotations
 
-from gnost.learn import StyleRule, StyleRules
+from gnost.learn import AgentPattern, StyleRule, StyleRules
 from gnost.skills.model import MAX_BODY_LINES, SkillDocument, SkillError
 
 FIXED_LINES = 14  # what the body spends besides the conventions list
@@ -23,15 +23,30 @@ class StyleSkill:
     def build(self) -> SkillDocument:
         """The skill; raises SkillError when nothing clear was learned."""
         found = self.rules
-        if not (found.rules or found.conflicts or found.sizes or found.tooling):
+        if not (
+            found.rules
+            or found.conflicts
+            or found.sizes
+            or found.tooling
+            or found.patterns
+        ):
             raise SkillError(
                 "no clear conventions yet; learn more code (a convention needs 20 cases)"
             )
-        room = MAX_BODY_LINES - FIXED_LINES - len(found.conflicts) - len(found.sizes)
+        room = (
+            MAX_BODY_LINES
+            - FIXED_LINES
+            - len(found.conflicts)
+            - len(found.sizes)
+            - len(found.patterns)
+        )
         shown, more = found.rules[: max(room, 0)], found.rules[max(room, 0) :]
         body = [
             *self._intro(),
             *_section("Conventions", [_line(r) for r in shown]),
+            *_section(
+                "Patterns your agent found", [_pattern(p) for p in found.patterns]
+            ),
             *_section("Sizes", list(found.sizes)),
             *_section("Tooling", list(found.tooling)),
             *_section(
@@ -76,6 +91,12 @@ def _reference(more: tuple[StyleRule, ...]) -> list[str]:
 
 def _line(rule: StyleRule) -> str:
     return f"- {rule.text} ({rule.share:.0%} of {rule.cases:,})"
+
+
+def _pattern(pattern: AgentPattern) -> str:
+    """A pattern with its first place of evidence."""
+    first = pattern.evidence[0]
+    return f"- {pattern.text} ({first.file}:{first.line})"
 
 
 def _section(title: str, lines: list[str]) -> list[str]:

@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from gnost.cli.commands import learn as learn_command
+from gnost.cli.commands.learn import LearnOptions
 from gnost.cli.commands import skill as skill_command
 from gnost.learn import (
     ProfileStore,
@@ -111,7 +112,7 @@ class TestLearnCommand:
         assert "Learned 25 Python files as 'a'" in capsys.readouterr().out
 
     def test_as_makes_it_a_reference(self, tmp_path: Path) -> None:
-        learn_command.run(str(repo(tmp_path / "a")), name="flask")
+        learn_command.run(str(repo(tmp_path / "a")), LearnOptions(name="flask"))
         (found,) = profiles()
         assert (found.name, found.role) == ("flask", "reference")
 
@@ -120,7 +121,8 @@ class TestLearnCommand:
     ) -> None:
         url = "https://github.com/pallets/flask"
         learn_command.run(
-            str(repo(tmp_path / "a")), remote=True, source=url, slug="pallets-flask"
+            str(repo(tmp_path / "a")),
+            LearnOptions(remote=True, source=url, slug="pallets-flask"),
         )
         (found,) = profiles()
         assert (found.name, found.role, found.score) == (
@@ -168,16 +170,16 @@ class TestLearnCommand:
     ) -> None:
         learn_command.run(str(repo(tmp_path / "a")))
         capsys.readouterr()
-        assert learn_command.run(list_only=True) == 0
+        assert learn_command.run(options=LearnOptions(list_only=True)) == 0
         assert "a " in capsys.readouterr().out
-        assert learn_command.run(forget="a") == 0
+        assert learn_command.run(options=LearnOptions(forget="a")) == 0
         assert profiles() == []
-        assert learn_command.run(forget="a") == 2
+        assert learn_command.run(options=LearnOptions(forget="a")) == 2
 
     def test_list_says_when_nothing_was_learned(
         self, capsys: pytest.CaptureFixture[str]
     ) -> None:
-        learn_command.run(list_only=True)
+        learn_command.run(options=LearnOptions(list_only=True))
         assert "Nothing learned yet" in capsys.readouterr().out
 
 
@@ -186,7 +188,7 @@ class TestLearnedRules:
         assert learned_rules() is None
 
     def test_references_do_not_count_as_your_style(self, tmp_path: Path) -> None:
-        learn_command.run(str(repo(tmp_path / "a")), name="flask")
+        learn_command.run(str(repo(tmp_path / "a")), LearnOptions(name="flask"))
         assert learned_rules() is None
 
     def test_your_repositories_give_rules(self, tmp_path: Path) -> None:

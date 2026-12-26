@@ -10,51 +10,80 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from dataclasses import dataclass, replace
+
+from gnost.agents import AgentAdapter, AgentError, AgentRunner, AgentSettings
 from gnost.analysis.languages import AnalysisLanguages
 from gnost.ci.exit_codes import ExitCode
 from gnost.cli.commands.analysis import Analysis
 from gnost.cli.commands.onboard import resolve_repo_root
 from gnost.config.settings import ConfigError, load_config
+from gnost.facts import StyleCounts, merge_counts
 from gnost.learn import (
+    AgentPattern,
+    PatternFinder,
     ProfileStore,
     StyleProfile,
-    read_counts,
+    build_request,
+    closest_to_typical,
+    derive_rules,
+    merge_profiles,
+    read_parts,
     read_score,
+    read_sent_file,
     read_tooling,
     repo_id,
 )
 from gnost.vcs.git import GitError, GitRunner
 
+DEFAULT_MAX_FILES = 10  # files sent to the agent
 
-def run(
-    path: str = ".",
-    name: str | None = None,
-    list_only: bool = False,
-    forget: str | None = None,
-    remote: bool = False,
-    source: str | None = None,
-    slug: str | None = None,
-) -> int:
+
+@dataclass(frozen=True)
+class LearnOptions:
+    """What the command line asked for besides the folder.
+
+    `agent` is None for no agent, "" for the saved choice, or an agent name.
+    """
+
+    name: str | None = None
+    list_only: bool = False
+    forget: str | None = None
+    remote: bool = False
+    source: str | None = None
+    slug: str | None = None
+    agent: str | None = None
+    max_files: int = DEFAULT_MAX_FILES
+
+
+def run(path: str = ".", options: LearnOptions | None = None) -> int:
     """Learn a repository, list the profiles or forget one; returns an exit code."""
+    options = options or LearnOptions()
     store = ProfileStore()
-    if forget is not None:
-        return _forget(store, forget)
-    if list_only:
+    if options.forget is not None:
+        return _forget(store, options.forget)
+    if options.list_only:
         return _list(store)
-    return _learn(store, Path(path), name, remote, source, slug)
+    adapter = None
+    if options.agent is not None:
+        try:
+            adapter = AgentSettings().resolve(options.agent, options.remote)
+        except AgentError as exc:
+            print(f"gnost: {exc}", file=sys.stderr)
+            return int(ExitCode.USAGE)
+    return _learn(store, Path(path), options, adapter)
 
 
 def _learn(
     store: ProfileStore,
     path: Path,
-    name: str | None,
-    remote: bool,
-    source: str | None,
-    slug: str | None,
+    options: LearnOptions,
+    adapter: AgentAdapter | None,
 ) -> int:
     if not path.is_dir():
         print(f"gnost: not a folder: {path}", file=sys.stderr)
         return int(ExitCode.USAGE)
+    remote = options.remote
     root = path.resolve() if remote else Path(resolve_repo_root(str(path)))
     exclude = []
     output_dir = None
@@ -68,24 +97,61 @@ def _learn(
     files, _ = Analysis().collect_code_files(
         str(root), exclude=exclude, languages=AnalysisLanguages(["python"])
     )
-    counts, used = read_counts(files, root)
-    if not used:
+    parts = read_parts(files, root)
+    if not parts:
         print("gnost: no Python files to learn from", file=sys.stderr)
         return int(ExitCode.USAGE)
-    reference = remote or name is not None
+    counts = merge_counts(part for _, part in parts)
+    reference = remote or options.name is not None
     profile = StyleProfile(
-        name=name or (slug if remote and slug else root.name),
+        name=options.name or (options.slug if remote and options.slug else root.name),
         role="reference" if reference else "me",
-        repo_id=repo_id(source or _address(root)),
-        files=used,
+        repo_id=repo_id(options.source or _address(root)),
+        files=len(parts),
         score=None if remote else read_score(root, output_dir),
         counts=counts,
         tooling=read_tooling(root),
         learned=date.today().isoformat(),
     )
+    problem = ""
+    if adapter is not None:
+        try:
+            patterns = _find_patterns(adapter, profile, parts, root, options.max_files)
+            profile = replace(profile, patterns=patterns)
+        except AgentError as exc:
+            problem = str(exc)
     store.save(profile)
     _report(profile)
+    if problem:
+        print(
+            f"gnost: the agent's patterns were not stored: {problem}", file=sys.stderr
+        )
+        return int(ExitCode.ERROR)
     return int(ExitCode.OK)
+
+
+def _find_patterns(
+    adapter: AgentAdapter,
+    profile: StyleProfile,
+    parts: list[tuple[str, StyleCounts]],
+    root: Path,
+    max_files: int,
+) -> tuple[AgentPattern, ...]:
+    """Ask the agent about representative files; returns only validated patterns."""
+    measured = [r.text for r in derive_rules(merge_profiles([profile])).rules]
+    sent = []
+    for path in closest_to_typical(parts, profile.counts, max_files * 2):
+        item = read_sent_file(path, root)
+        if item is not None:
+            sent.append(item)
+        if len(sent) == max_files:
+            break
+    request = build_request(measured, sent)
+    print(
+        f"Sending {len(request.files)} files (about {request.tokens:,} tokens) to "
+        f"{adapter.name}, which keeps them under your own account. Waiting for its answer..."
+    )
+    return PatternFinder(AgentRunner(adapter)).find(request)
 
 
 def _report(profile: StyleProfile) -> None:
@@ -99,7 +165,13 @@ def _report(profile: StyleProfile) -> None:
     )
     if profile.score is None:
         print("  Run `gnost analyze . -o` first to weight this profile by its score.")
-    print("  Only counts were kept (no code). Use: gnost skill --kind style")
+    if profile.patterns:
+        print(
+            f"  {len(profile.patterns)} patterns from your agent were checked and kept."
+        )
+    print(
+        "  Only counts and validated patterns were kept (no code). Use: gnost skill --kind style"
+    )
 
 
 def _address(root: Path) -> str:
