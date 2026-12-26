@@ -48,6 +48,7 @@ def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     user_home.mkdir()
     monkeypatch.setenv("GNOST_LEARN_DIR", str(learn_home))
     monkeypatch.setenv("HOME", str(user_home))
+    monkeypatch.setenv("USERPROFILE", str(user_home))  # Path.home() on Windows
     monkeypatch.setenv("GNOST_NO_UPDATE_CHECK", "1")
     return user_home
 

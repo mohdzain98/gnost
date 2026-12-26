@@ -28,7 +28,7 @@ def _onboard(project: Path, seed: str) -> dict[str, str]:
     )
     out = project / ".gnost"
     return {
-        str(p.relative_to(out)): p.read_text(encoding="utf-8")
+        p.relative_to(out).as_posix(): p.read_text(encoding="utf-8")
         for p in sorted(out.rglob("*"))
         if p.is_file()
     }
