@@ -4,8 +4,7 @@ import os
 import re
 from typing import List, Optional
 
-from gnost.facts.imports import FrameworkSignals
-from gnost.facts.store import FactsStore
+from gnost.facts import FactsStore, FrameworkSignals
 from gnost.utils.paths import base
 from gnost.languages.base import LanguageAdapter, EntryPoint, ImportEdge
 from gnost.languages.manifests import find_manifests, read_text

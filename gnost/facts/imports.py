@@ -9,7 +9,6 @@ from __future__ import annotations
 import ast
 import re
 from dataclasses import dataclass
-from typing import FrozenSet, List, Tuple
 
 from gnost.languages.base import ImportEdge
 
@@ -20,8 +19,8 @@ _MAIN_GUARD_RE = re.compile(r"""if\s+__name__\s*==\s*['"]__main__['"]""")
 class FrameworkSignals:
     """What a file imports (top-level module names) and which calls it makes, for a framework guess."""
 
-    imported: FrozenSet[str]
-    called: FrozenSet[str]
+    imported: frozenset[str]
+    called: frozenset[str]
 
 
 def is_main_guard(test: ast.expr) -> bool:
@@ -50,7 +49,7 @@ def call_name(call: ast.Call) -> str:
     return ""
 
 
-def read_signals(tree: ast.AST) -> Tuple[bool, FrameworkSignals]:
+def read_signals(tree: ast.AST) -> tuple[bool, FrameworkSignals]:
     """(has a `__main__` guard, framework signals) from one walk of the tree."""
     guard = False
     imported: set = set()
@@ -67,9 +66,9 @@ def read_signals(tree: ast.AST) -> Tuple[bool, FrameworkSignals]:
     return guard, FrameworkSignals(frozenset(imported), frozenset(called))
 
 
-def entry_reasons(guard: bool, signals: FrameworkSignals) -> Tuple[str, ...]:
+def entry_reasons(guard: bool, signals: FrameworkSignals) -> tuple[str, ...]:
     """Why a file starts the app. Real syntax only: text that merely mentions `Flask(` does not count."""
-    reasons: List[str] = []
+    reasons: list[str] = []
     if guard:
         reasons.append("__main__ guard")
     if "FastAPI" in signals.called:
@@ -81,7 +80,7 @@ def entry_reasons(guard: bool, signals: FrameworkSignals) -> Tuple[str, ...]:
     return tuple(reasons)
 
 
-def entry_reasons_regex(content: str) -> Tuple[str, ...]:
+def entry_reasons_regex(content: str) -> tuple[str, ...]:
     """The entry reasons of a file that does not parse, from its text."""
     reasons = []
     if _MAIN_GUARD_RE.search(content):
@@ -102,7 +101,7 @@ def _is_type_checking(test: ast.expr) -> bool:
     )
 
 
-def _collect(node: ast.AST, path: str, deferred: bool, out: List[ImportEdge]) -> None:
+def _collect(node: ast.AST, path: str, deferred: bool, out: list[ImportEdge]) -> None:
     """Walk the tree, remembering whether an import runs at module load."""
     for child in ast.iter_child_nodes(node):
         if isinstance(child, ast.Import):
@@ -129,17 +128,17 @@ def _collect(node: ast.AST, path: str, deferred: bool, out: List[ImportEdge]) ->
             _collect(child, path, deferred, out)
 
 
-def read_imports(path: str, tree: ast.AST) -> List[ImportEdge]:
+def read_imports(path: str, tree: ast.AST) -> list[ImportEdge]:
     """The imports of a parsed file, sorted by target."""
-    imports: List[ImportEdge] = []
+    imports: list[ImportEdge] = []
     _collect(tree, path, False, imports)
     imports.sort(key=lambda e: e.target)
     return imports
 
 
-def imports_regex(path: str, content: str) -> List[ImportEdge]:
+def imports_regex(path: str, content: str) -> list[ImportEdge]:
     """Imports of a file that does not parse (syntax errors, Python 2), from its text."""
-    imports: List[ImportEdge] = []
+    imports: list[ImportEdge] = []
     for match in re.findall(r"^\s*import\s+([a-zA-Z0-9_\.]+)", content, re.MULTILINE):
         imports.append(ImportEdge(source=path, target=match))
     for dots, module in re.findall(

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import ast
-from typing import Optional
 
 from gnost.facts.imports import (
     entry_reasons,
@@ -37,7 +36,7 @@ class PythonFactsExtractor:
             "generated": is_generated(path, content),
             "estimated_complexity": estimated_complexity(content),
         }
-        tree = self._parse(content)
+        tree = _parse(content)
         if tree is None:
             return FileFacts(
                 has_error=True,
@@ -57,10 +56,10 @@ class PythonFactsExtractor:
             **common,  # type: ignore[arg-type]
         )
 
-    @staticmethod
-    def _parse(content: str) -> Optional[ast.AST]:
-        """The syntax tree of the text, or None when it is not valid Python."""
-        try:
-            return ast.parse(content)
-        except (SyntaxError, ValueError):
-            return None
+
+def _parse(content: str) -> ast.AST | None:
+    """The syntax tree of the text, or None when it is not valid Python."""
+    try:
+        return ast.parse(content)
+    except (SyntaxError, ValueError):
+        return None

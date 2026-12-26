@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import ast
 from dataclasses import dataclass
-from typing import Optional
 
 try:  # radon is a dependency, but never let a parsing hiccup stop an onboarding run
     from radon.complexity import cc_visit_ast
@@ -31,7 +30,7 @@ _LOG_NAMES = {
 class PythonMeasures:
     """Highest cyclomatic complexity of a function (None if radon failed) and silent handlers."""
 
-    complexity: Optional[float]
+    complexity: float | None
     silent_handlers: int
 
 
@@ -51,7 +50,7 @@ def handler_reports(handler: ast.ExceptHandler) -> bool:
 
 def read_measures(tree: ast.AST) -> PythonMeasures:
     """The complexity and the silent except blocks of a parsed file."""
-    complexity: Optional[float] = None
+    complexity: float | None = None
     if cc_visit_ast is not None:
         try:
             blocks = cc_visit_ast(tree)

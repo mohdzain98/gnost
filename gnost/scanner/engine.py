@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 from typing import Dict, List, Optional
 
-from gnost.facts.store import FactsStore
+from gnost.facts import FactsStore
 from gnost.languages.base import EntryPoint, LanguageAdapter
 from gnost.scanner.filters import (
     is_excluded,

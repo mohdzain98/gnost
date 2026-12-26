@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from gnost.languages.base import EntryPoint, ImportEdge
 
 if TYPE_CHECKING:
-    from gnost.facts.store import FactsStore
+    from gnost.facts import FactsStore
     from gnost.routes.models import Route
 
 
@@ -33,7 +33,7 @@ class ScanResult:
     def facts_store(self) -> "FactsStore":
         """The scan's facts store, or a new empty one when this result was built without a scan."""
         if self.facts is None:
-            from gnost.facts.store import FactsStore
+            from gnost.facts import FactsStore
 
             self.facts = FactsStore()
         return self.facts

@@ -8,7 +8,6 @@ implementation (the Rust core planned for 0.10.0) can fill the same fields.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Tuple
 
 from gnost.facts.imports import FrameworkSignals
 from gnost.facts.measures import PythonMeasures
@@ -21,8 +20,8 @@ from gnost.languages.base import ImportEdge
 class FileFacts:
     """The facts of one file.
 
-    `has_error` means it did not parse: imports and entry reasons then come from text
-    patterns, and the fields that need a tree (`signals`, `routes`, `symbols`, `measures`) are None.
+    `has_error` means it did not parse: imports and entry reasons come from text patterns,
+    and the tree-based fields (`signals`, `routes`, `symbols`, `measures`) are None.
     """
 
     path: str
@@ -31,9 +30,9 @@ class FileFacts:
     loc: int
     generated: bool
     estimated_complexity: float
-    imports: Tuple[ImportEdge, ...]
-    entry_reasons: Tuple[str, ...]
-    signals: Optional[FrameworkSignals] = None
-    routes: Optional[RouteFacts] = None
-    symbols: Optional[FileSymbols] = None
-    measures: Optional[PythonMeasures] = None
+    imports: tuple[ImportEdge, ...]
+    entry_reasons: tuple[str, ...]
+    signals: FrameworkSignals | None = None
+    routes: RouteFacts | None = None
+    symbols: FileSymbols | None = None
+    measures: PythonMeasures | None = None

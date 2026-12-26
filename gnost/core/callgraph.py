@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
 from gnost.core.resolver import ImportResolver
-from gnost.facts.symbols import (
+from gnost.facts import (
     MAIN,
     MODULE,  # noqa: F401  (re-exported: callers and tests import it from here)
     CallRef,

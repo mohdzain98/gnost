@@ -26,8 +26,7 @@ from gnost.core.cycles import IMPORT_TIME, Cycle
 from gnost.core.graph import DependencyGraph
 from gnost.scanner.models import ScanResult
 
-from gnost.facts.measures import read_measures
-from gnost.facts.text import count_lines, estimated_complexity, is_generated
+from gnost.facts import count_lines, estimated_complexity, is_generated, read_measures
 
 SIGNALS = ("cycles", "size", "impact", "coupling", "complexity", "observability")
 

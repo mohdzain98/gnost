@@ -12,7 +12,7 @@ import ast
 from typing import Dict, List, Optional, Set, Tuple
 
 from gnost.core.resolver import ImportResolver
-from gnost.facts.routes import (
+from gnost.facts import (
     Ref,
     RouteFacts,
     read_routes,

@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, List, Optional
 
 if TYPE_CHECKING:
-    from gnost.facts.store import FactsStore
+    from gnost.facts import FactsStore
 
 
 class EntryPoint:

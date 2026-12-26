@@ -7,8 +7,8 @@ files into a graph stays in `gnost.core.callgraph`.
 from __future__ import annotations
 
 import ast
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
 
 MODULE = "<module>"  # code that runs when the file is imported
 MAIN = "<main>"  # the body of `if __name__ == "__main__":`
@@ -16,26 +16,32 @@ MAIN = "<main>"  # the body of `if __name__ == "__main__":`
 
 @dataclass
 class CallRef:
+    """A call site: how it is written (name, attr, self), its base and line."""
+
     kind: str  # "name", "attr" or "self"
-    base: Optional[str]
+    base: str | None
     name: str
     line: int
 
 
 @dataclass
 class FuncInfo:
+    """A function or method with the calls it makes."""
+
     file: str
     qualname: str
     line: int
-    calls: List[CallRef] = field(default_factory=list)
+    calls: list[CallRef] = field(default_factory=list)
 
 
 @dataclass
 class FileSymbols:
+    """The functions, classes and imports of one file, for the call graph."""
+
     path: str
-    functions: Dict[str, FuncInfo] = field(default_factory=dict)
-    classes: Dict[str, List[str]] = field(default_factory=dict)  # class -> base names
-    imports: Dict[str, Tuple[str, Optional[str], int]] = field(default_factory=dict)
+    functions: dict[str, FuncInfo] = field(default_factory=dict)
+    classes: dict[str, list[str]] = field(default_factory=dict)  # class -> base names
+    imports: dict[str, tuple[str, str | None, int]] = field(default_factory=dict)
 
 
 # -------------------------
@@ -43,7 +49,8 @@ class FileSymbols:
 # -------------------------
 
 
-def _call_ref(call: ast.Call) -> Optional[CallRef]:
+def _call_ref(call: ast.Call) -> CallRef | None:
+    """The call as a `CallRef`, or None for calls the graph cannot follow."""
     func = call.func
     if isinstance(func, ast.Name):
         return CallRef("name", None, func.id, call.lineno)
@@ -54,8 +61,9 @@ def _call_ref(call: ast.Call) -> Optional[CallRef]:
     return None
 
 
-def _calls_in(nodes) -> List[CallRef]:
-    refs: List[CallRef] = []
+def _calls_in(nodes: Iterable[ast.AST]) -> list[CallRef]:
+    """The call sites under the nodes, in line order."""
+    refs: list[CallRef] = []
     for top in nodes:
         for node in ast.walk(top):
             if isinstance(node, ast.Call):
@@ -67,6 +75,7 @@ def _calls_in(nodes) -> List[CallRef]:
 
 
 def _is_main_guard(node: ast.AST) -> bool:
+    """True for `if __name__ == "__main__":`."""
     if not isinstance(node, ast.If):
         return False
     test = node.test
@@ -99,8 +108,8 @@ def read_symbols(path: str, tree: ast.AST) -> FileSymbols:
                     node.level,
                 )
 
-    module_level: List[ast.AST] = []
-    main_level: List[ast.AST] = []
+    module_level: list[ast.AST] = []
+    main_level: list[ast.AST] = []
     for node in tree.body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             symbols.functions[node.name] = FuncInfo(

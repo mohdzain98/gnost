@@ -6,8 +6,8 @@ finder, the call graph and the caution scorer all share it.
 
 from __future__ import annotations
 
-import os
-from typing import Dict, Optional, Sequence, Tuple
+from pathlib import Path
+from collections.abc import Sequence
 
 from gnost.facts.models import FileFacts
 from gnost.facts.python import PythonFactsExtractor
@@ -16,34 +16,33 @@ from gnost.facts.python import PythonFactsExtractor
 class FactsStore:
     """Caches `FileFacts` by path.
 
-    `get(path)` reads the file (UTF-8, undecodable bytes ignored, like every consumer did);
-    `get(path, content)` uses the text it is given. Facts are re-extracted only when the
-    text for that path differs from what was cached.
+    `get(path)` reads the file (UTF-8, undecodable bytes ignored); `get(path, content)` uses
+    the text given. Facts are re-extracted only when the text for a path changes.
     """
 
     def __init__(
-        self, extractors: Optional[Sequence[PythonFactsExtractor]] = None
+        self, extractors: Sequence[PythonFactsExtractor] | None = None
     ) -> None:
-        self._by_extension: Dict[str, PythonFactsExtractor] = {}
+        self._by_extension: dict[str, PythonFactsExtractor] = {}
         for extractor in extractors or [PythonFactsExtractor()]:
             for extension in extractor.extensions:
                 self._by_extension[extension] = extractor
-        self._cache: Dict[str, Tuple[Tuple[int, int], FileFacts]] = {}
+        self._cache: dict[str, tuple[tuple[int, int], FileFacts]] = {}
 
     def handles(self, path: str) -> bool:
         """True for files with an extractor (today, `.py`)."""
-        return os.path.splitext(path)[1] in self._by_extension
+        return Path(path).suffix in self._by_extension
 
-    def get(self, path: str, content: Optional[str] = None) -> Optional[FileFacts]:
+    def get(self, path: str, content: str | None = None) -> FileFacts | None:
         """The facts of a file, or None when there is no extractor or it cannot be read."""
-        extractor = self._by_extension.get(os.path.splitext(path)[1])
+        extractor = self._by_extension.get(Path(path).suffix)
         if extractor is None:
             return None
         if content is None:
             cached = self._cache.get(path)
             if cached:
                 return cached[1]
-            content = self._read(path)
+            content = _read(path)
             if content is None:
                 return None
         key = (len(content), hash(content))
@@ -54,11 +53,10 @@ class FactsStore:
         self._cache[path] = (key, facts)
         return facts
 
-    @staticmethod
-    def _read(path: str) -> Optional[str]:
-        """The file's text, or None when it cannot be opened."""
-        try:
-            with open(path, "r", encoding="utf-8", errors="ignore") as handle:
-                return handle.read()
-        except OSError:
-            return None
+
+def _read(path: str) -> str | None:
+    """The file's text, or None when it cannot be opened."""
+    try:
+        return Path(path).read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return None
