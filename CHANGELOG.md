@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **`gnost skill` writes skills that tell coding agents how to work in your project.** Each is a short file (at most 60 lines, plus a reference with the full lists):
+  - **Quality skill:** how the score works, the loop to follow after each edit (`gnost_check`), the limits, the rules that cost the most in each language, and, once you have run `gnost analyze -o`, the rules *this* project breaks most.
+  - **Project skill** (needs `gnost onboard`): run and test commands, entry points, `[architecture]` rules, the files everything imports, and the files that need care. `gnost onboard` refreshes it wherever it was written.
+  - **Targets** (`--writer`): Agent Skills `.claude/skills/` (the default), Claude Code rules `.claude/rules/`, Cursor, `.agents/`, or one marked section per skill in `AGENTS.md`. Also `--kind`, `--language` and `--dry-run`. Files are rewritten only when they change, and every file says it is generated.
+  - **Elsewhere:** `gnost init --agents` writes them too, and the Maven goal is `gnost:skill`.
 - **`gnost_check` and `gnost_rules` for coding agents** (`gnost mcp`). `gnost_check` checks one Python, JavaScript, TypeScript or Java file and returns its findings, worst first, with the fix for each, so an agent can check its own edit. It is quick by default (about 0.2 s for a Python file; `full=true` adds the mypy type check, about 0.7 s), needs no `gnost onboard`, and answers an unchanged file from a cache. `gnost_rules` lists what GNOST checks per language, with severity and fix, so the agent can write code that passes. Both are read-only and refuse paths outside the project. See [Use GNOST with Coding Agents](https://gnost.readthedocs.io/en/latest/agents.html).
 
 ### Changed

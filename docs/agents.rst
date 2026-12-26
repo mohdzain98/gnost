@@ -61,6 +61,42 @@ If ``insights.json`` is missing the tools that read it say to run ``gnost onboar
 it); ``gnost_check`` and ``gnost_rules`` work without it. It is
 read again when the file changes, so an agent sees fresh facts after you re-run ``onboard``.
 
+Skills: tell the agent the rules before it writes code
+-------------------------------------------------------
+
+``gnost skill`` writes short instruction files that agents read on their own, so they avoid the findings
+``gnost analyze`` would report instead of learning them from a failed check::
+
+   gnost skill .                        # Agent Skills: .claude/skills/gnost-quality/
+   gnost skill . --writer all           # every target below
+   gnost skill . --language python      # only these languages (default: those found in the project)
+   gnost skill . --dry-run              # show what would be written
+
+The **quality skill** says how the score works (a high finding costs six times a low one), the loop to follow
+(after each edit call ``gnost_check``, or run ``gnost analyze <file>``, and fix new findings), the limits (function
+length, complexity, nesting) and the rules that cost the most in each language, taken from the same rule list
+``analyze`` uses. The full list goes in a reference file. Each body stays under 60 lines.
+
+.. list-table::
+   :header-rows: 1
+
+   * - ``--writer``
+     - Writes
+   * - ``agent-skills`` (default)
+     - ``.claude/skills/gnost-quality/SKILL.md`` and ``reference.md``
+   * - ``claude-rules``
+     - ``.claude/rules/gnost-quality.md``, limited to the project's source files
+   * - ``cursor``
+     - ``.cursor/rules/gnost-quality.mdc``
+   * - ``agents-folder``
+     - ``.agents/gnost/gnost-quality.md`` and its reference
+   * - ``agents-md``
+     - One section per skill in ``AGENTS.md``, between ``<!-- GNOST:SKILL:<name>:START -->`` and ``...:END -->``
+       markers; the rest of the file is yours
+
+Every file says it is generated and which command refreshes it. A file is rewritten only when its text
+changes, so running the command again is safe.
+
 Notes
 -----
 

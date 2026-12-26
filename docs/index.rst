@@ -46,6 +46,7 @@ Complete CLI usage::
         show      Same as `open FILE` (shorter name)
         init      Write a complete .gnost.toml and optionally add GNOST to your build
         mcp       Serve this project's GNOST facts to coding agents (MCP over stdio, read-only)
+        skill     Write skills that tell coding agents how to work in this project
 
     Command Options:
     summary|stats|folders|files:
@@ -81,7 +82,7 @@ Complete CLI usage::
         --npm                   Add a "gnost" script to package.json
         --github-action         Write .github/workflows/gnost.yml
         --fork-comments         With --github-action: also write gnost-comment.yml (comments on PRs from forks)
-        --agents                Write AGENTS.md pointing coding agents to the .gnost/ folder
+        --agents                Write AGENTS.md and the GNOST skills (.claude/skills/) for coding agents
 
     mcp:
         path                    Project folder (default: .); needs `gnost onboard` run first
@@ -173,6 +174,9 @@ Key Commands
 
 ``mcp``
     Serve project facts to coding agents over MCP (read-only); see :doc:`agents`.
+
+``skill``
+    Write the quality skill for coding agents (what GNOST flags and how to avoid it); see :doc:`agents`.
 
 ``open``
     Open the analysis report, the flow explorer or a diagram in the browser.

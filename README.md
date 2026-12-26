@@ -61,6 +61,7 @@ The Maven goals run the same commands as the CLI:
 | `mvn gnost:analyze` | `gnost analyze` |
 | `mvn gnost:summary`, `gnost:stats`, `gnost:folders`, `gnost:files` | the same commands |
 | `mvn gnost:changes -Dgnost.refs=origin/main` | `gnost changes` |
+| `mvn gnost:skill` | `gnost skill` |
 | `mvn gnost:open`, `gnost:init`, `gnost:version` | the same commands |
 | `mvn gnost:help` | lists the goals and their options |
 
