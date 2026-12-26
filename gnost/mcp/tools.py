@@ -8,9 +8,13 @@ from __future__ import annotations
 
 import contextlib
 import io
+from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
+from gnost.analysis.rules import default_registry
+from gnost.mcp.checker import CheckFinding, FileChecker
 from gnost.mcp.project import ProjectData, ProjectError
+from gnost.mcp.rules import describe_rules
 
 LIMIT_DEFAULT = 10
 LIMIT_MAX = 50
@@ -237,6 +241,83 @@ class ChangesTool(Tool):
         return out.getvalue() or "No changes."
 
 
+def _finding_line(finding: CheckFinding) -> str:
+    where = f"line {finding.line}" if finding.line else "file"
+    text = f"[{finding.severity.value}] {where}: {finding.rule}: {finding.message or finding.title}"
+    return f"{text[:300]} Fix: {finding.fix[:200]}" if finding.fix else text[:300]
+
+
+class CheckTool(Tool):
+    """Findings for one file, quick enough to run after every edit."""
+
+    name = "gnost_check"
+    description = (
+        "Check one file (Python, JavaScript, TypeScript or Java) and list its findings, worst "
+        "first, with the fix to apply. Quick by default; `full` adds the slower mypy type check."
+    )
+    properties = {
+        "file": {"type": "string", "description": "Path relative to the project root"},
+        "full": {
+            "type": "boolean",
+            "description": "Also run the mypy type check on Python files (slower)",
+        },
+        **LIMIT_PROPERTY,
+    }
+    required = ["file"]
+
+    def __init__(self, checker: Optional[FileChecker] = None) -> None:
+        self._checker = checker or FileChecker()
+
+    def run(self, project: ProjectData, args: Dict[str, Any]) -> str:
+        rel = project.resolve(args.get("file", ""))
+        full = args.get("full", False)
+        if not isinstance(full, bool):
+            raise ProjectError("`full` must be true or false")
+        path = Path(project.root) / rel
+        if not path.is_file():
+            raise ProjectError(f"{rel} is not a file in the project")
+        result = self._checker.check(path, full)
+        shown = result.findings[: self.limit(args)]
+        mode = (
+            "full, with mypy"
+            if full
+            else "quick, mypy skipped; pass full=true for types"
+        )
+        lines = [
+            f"{rel}: {len(result.findings)} finding(s) ({mode}, {result.seconds:.1f}s)"
+        ]
+        lines.extend(_finding_line(f) for f in shown)
+        if len(result.findings) > len(shown):
+            lines.append(f"... {len(result.findings) - len(shown)} more; raise `limit`")
+        return "\n".join(lines)
+
+
+class RulesTool(Tool):
+    """What GNOST checks, so the agent can write code that passes."""
+
+    name = "gnost_rules"
+    description = (
+        "The checks GNOST applies, per language, with severity and how to fix each. Read it "
+        "before writing code so it passes `gnost_check`."
+    )
+    properties = {
+        "language": {
+            "type": "string",
+            "description": "python, javascript, typescript or java (default: all)",
+        },
+        "analyzer": {
+            "type": "string",
+            "description": "robustness, maintainability, observability or readability",
+        },
+    }
+
+    def run(self, project: ProjectData, args: Dict[str, Any]) -> str:
+        language, analyzer = args.get("language"), args.get("analyzer")
+        if not all(v is None or isinstance(v, str) for v in (language, analyzer)):
+            raise ProjectError("`language` and `analyzer` must be text")
+        return describe_rules(default_registry(), language, analyzer)
+
+
 class ToolRegistry:
     """The tools by name; `call` runs one and turns problems into tool errors."""
 
@@ -275,5 +356,7 @@ def default_tools() -> ToolRegistry:
             RiskTool(),
             FileTool(),
             ChangesTool(),
+            CheckTool(),
+            RulesTool(),
         ]
     )
