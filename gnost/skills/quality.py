@@ -165,6 +165,11 @@ class QualitySkill:
         return [n for n in self.languages if n != "python"]
 
 
+ENVIRONMENT_RULES = frozenset(
+    {"import-not-found", "import-untyped"}
+)  # a missing venv, not code
+
+
 def _costly_findings(
     findings: Sequence[Mapping[str, Any]],
 ) -> list[tuple[str, int, float, str]]:
@@ -172,9 +177,9 @@ def _costly_findings(
     weights = {level.value: w for level, w in ScoreCard.SEVERITY_WEIGHTS.items()}
     groups: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
     for finding in findings:
-        groups[finding.get("rule_id") or finding.get("title") or "unknown"].append(
-            finding
-        )
+        rule = finding.get("rule_id") or finding.get("title") or "unknown"
+        if rule not in ENVIRONMENT_RULES:
+            groups[rule].append(finding)
     rows = [
         (
             rule,

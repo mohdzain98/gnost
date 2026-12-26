@@ -160,6 +160,16 @@ class TestQualitySkill:
             "- D100: 1 findings (weight 0.1).",
         )
 
+    def test_a_missing_environment_is_not_a_cost_of_the_code(self) -> None:
+        findings = [
+            {"rule_id": "import-not-found", "severity": "high"},
+            {"rule_id": "import-untyped", "severity": "high"},
+            {"rule_id": "MNT-B", "severity": "low"},
+        ]
+        text = "\n".join(build(findings=findings).body)
+        assert "MNT-B" in text and "import-not-found" not in text
+        assert "import-untyped" not in text
+
     def test_the_project_section_is_cut_and_keeps_the_line_cap(self) -> None:
         findings = [{"rule_id": f"R{i}", "severity": "low"} for i in range(30)]
         skill = build(findings=findings)
