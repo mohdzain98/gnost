@@ -11,6 +11,7 @@ from gnost.facts.models import FileFacts
 from gnost.facts.python import PythonFactsExtractor
 from gnost.facts.routes import Ref, RouteFacts, read_routes
 from gnost.facts.store import FactsStore
+from gnost.facts.style import StyleCounts, merge_counts, read_style
 from gnost.facts.symbols import (
     MAIN,
     MODULE,
@@ -34,10 +35,13 @@ __all__ = [
     "PythonMeasures",
     "Ref",
     "RouteFacts",
+    "StyleCounts",
     "count_lines",
     "estimated_complexity",
     "is_generated",
+    "merge_counts",
     "read_measures",
     "read_routes",
+    "read_style",
     "read_symbols",
 ]

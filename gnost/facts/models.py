@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from gnost.facts.imports import FrameworkSignals
 from gnost.facts.measures import PythonMeasures
 from gnost.facts.routes import RouteFacts
+from gnost.facts.style import StyleCounts
 from gnost.facts.symbols import FileSymbols
 from gnost.languages.base import ImportEdge
 
@@ -36,3 +37,4 @@ class FileFacts:
     routes: RouteFacts | None = None
     symbols: FileSymbols | None = None
     measures: PythonMeasures | None = None
+    style: StyleCounts | None = None  # only when the extractor was asked for it

@@ -14,6 +14,7 @@ from gnost.facts.imports import (
 from gnost.facts.measures import read_measures
 from gnost.facts.models import FileFacts
 from gnost.facts.routes import read_routes
+from gnost.facts.style import read_style
 from gnost.facts.symbols import read_symbols
 from gnost.facts.text import count_lines, estimated_complexity, is_generated
 
@@ -26,6 +27,9 @@ class PythonFactsExtractor:
 
     language = "python"
     extensions = (".py",)
+
+    def __init__(self, style: bool = False) -> None:
+        self.style = style  # also count the style choices (`gnost learn`)
 
     def extract(self, path: str, content: str) -> FileFacts:
         """The facts of one file."""
@@ -53,6 +57,7 @@ class PythonFactsExtractor:
             routes=read_routes(path, tree),
             symbols=read_symbols(path, tree),
             measures=read_measures(tree),
+            style=read_style(tree, common["loc"]) if self.style else None,  # type: ignore[arg-type]
             **common,  # type: ignore[arg-type]
         )
 
