@@ -137,6 +137,7 @@ class TestValidatePatterns:
             ({"text": "Functions use snake_case names everywhere."}, "measures"),
             ({"text": "Uses type hints on every parameter."}, "measures"),
             ({"text": "Results come back as typing.Optional values."}, "measures"),
+            ({"text": "Docstrings follow the Google style with sections."}, "measures"),
             ({"text": "too short"}, "too short"),
             ({"evidence": [{"file": "b.py", "line": 1}]}, "not sent"),
             ({"evidence": [{"file": "a.py", "line": 4}]}, "does not exist"),
@@ -154,6 +155,18 @@ class TestValidatePatterns:
         assert len(result.kept) == 1
         (dropped,) = result.dropped
         assert message in dropped.reason
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "Each exception class has a docstring saying when it is raised.",
+            "Comments and docstrings record why a choice was made.",
+        ],
+    )
+    def test_a_docstring_topic_that_is_not_their_format_is_kept(
+        self, text: str
+    ) -> None:
+        assert validate_patterns(answer([good(text=text)]), SENT).kept
 
     def test_the_word_optional_alone_is_not_about_type_hints(self) -> None:
         text = "Optional data is modelled as None results, so pages hide views."
