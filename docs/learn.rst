@@ -1,0 +1,48 @@
+Learn Your Coding Style
+=======================
+
+``gnost learn`` reads your Python repositories and keeps what it finds as **counts**: how often you
+name things in snake_case, write ``X | None`` or ``Optional[X]``, use f-strings, and so on. No code
+and no names are stored. ``gnost skill --kind style`` then turns the counts into a short skill, so a
+coding agent writes the way you do in every project.
+
+It works for Python only. Files are parsed, never run.
+
+Learn
+-----
+
+::
+
+   gnost learn .                 # a repository of yours (your own style, named by its folder)
+   gnost learn . --as work       # keep it as a reference under this name
+   gnost learn https://github.com/pallets/flask     # someone else's: a reference, named flask
+   gnost learn --list            # what has been learned
+   gnost learn --forget work     # remove a profile
+
+Learning the same repository again replaces its profile. Files that ``.gitignore`` covers and
+generated files are left out. If you ran ``gnost analyze -o`` in the repository first, the profile is
+weighted by its score (a clean repository counts more than a messy one); otherwise it counts half.
+
+Profiles are kept in ``~/.gnost/.learn/profiles/`` (set ``GNOST_LEARN_DIR`` to move them) as JSON that
+follows ``style-profile.schema.json``. A cloned repository's own ``.gnost.toml`` is never read.
+
+Write the skill
+---------------
+
+::
+
+   gnost skill --kind style              # into this project: .claude/skills/gnost-style/
+   gnost skill --kind style --user       # into your home folder: every project's agent reads it
+
+``--user`` accepts ``--writer agent-skills`` (default) or ``claude-rules``. ``--kind all`` never
+includes the style skill, so your habits are not committed into a team's repository unless you ask for it.
+
+A convention is written only when at least 80% of its cases agree over at least 20 cases (5 for a
+library choice); each line shows its evidence, such as ``(97% of 1,204)``. Only your own profiles
+count; references are for comparison. Habits that GNOST's quality rules flag, such as ``print`` for
+output, are listed apart with the note that quality wins. Function and file sizes are given as a
+typical value and a 90% limit. The formatter, line length and strict mypy are read from
+``pyproject.toml`` or ``ruff.toml`` and kept only where your repositories agree.
+
+Maven: ``mvn gnost:learn -Dgnost.as=flask`` (also ``-Dgnost.list=true`` and ``-Dgnost.forget=NAME``) and
+``mvn gnost:skill -Dgnost.kind=style -Dgnost.user=true``.

@@ -51,6 +51,11 @@ What runs where
      - yes
      - yes
      - yes (``gnost:skill``)
+   * - ``learn`` (:doc:`learn`)
+     - yes
+     - yes
+     - yes
+     - yes (``gnost:learn``)
    * - ``stats``, ``folders``, ``files``
      - yes
      - yes
@@ -143,7 +148,7 @@ Running a command
          mvn gnost:<goal>            # when the plugin is in your pom.xml
 
       There is a goal for every command: ``onboard``, ``analyze``, ``changes``, ``summary``,
-      ``stats``, ``folders``, ``files``, ``open``, ``init``, ``skill``, ``version`` and ``help`` (``mvn gnost:help``
+      ``stats``, ``folders``, ``files``, ``open``, ``init``, ``skill``, ``learn``, ``version`` and ``help`` (``mvn gnost:help``
       lists them). Use the latest version number from
       `Maven Central <https://central.sonatype.com/artifact/io.github.mohdzain98/gnost-maven-plugin>`_.
 
@@ -390,7 +395,7 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
      - What it does
    * - ``gnost.kind``
      - ``--kind``
-     - ``quality``, ``project`` or ``all`` (default).
+     - ``quality``, ``project``, ``style`` or ``all`` (default; ``all`` leaves ``style`` out).
    * - ``gnost.writer``
      - ``--writer``
      - Comma-separated targets: ``agent-skills`` (default), ``claude-rules``, ``cursor``, ``agents-folder``,
@@ -401,6 +406,32 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
    * - ``gnost.dryRun``
      - ``--dry-run``
      - Show what would be written.
+   * - ``gnost.user``
+     - ``--user``
+     - Write the style skill to your home folder (with ``gnost.kind=style``).
+
+``gnost:learn`` (same as ``gnost learn``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 20 55
+
+   * - Property
+     - Flag
+     - What it does
+   * - ``gnost.as``
+     - ``--as``
+     - Keep it as a reference under this name.
+   * - ``gnost.ref``
+     - ``--ref``
+     - For a repository address: the branch or tag to clone.
+   * - ``gnost.list``
+     - ``--list``
+     - List what was learned.
+   * - ``gnost.forget``
+     - ``--forget``
+     - Forget the profile with this name.
 
 ``gnost:open``, ``gnost:init`` and ``gnost:version``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -447,3 +478,4 @@ Examples
    mvn gnost:open -Dgnost.target=flow -Dgnost.open=false
    mvn gnost:init -Dgnost.pom=true -Dgnost.dryRun=true
    mvn gnost:skill -Dgnost.writer=cursor,agents-md
+   mvn gnost:learn -Dgnost.as=flask

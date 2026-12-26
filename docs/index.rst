@@ -47,6 +47,7 @@ Complete CLI usage::
         init      Write a complete .gnost.toml and optionally add GNOST to your build
         mcp       Serve this project's GNOST facts to coding agents (MCP over stdio, read-only)
         skill     Write skills that tell coding agents how to work in this project
+        learn     Learn a repository's coding style (counts only) for the style skill
 
     Command Options:
     summary|stats|folders|files:
@@ -178,6 +179,9 @@ Key Commands
 ``skill``
     Write the quality skill for coding agents (what GNOST flags and how to avoid it); see :doc:`agents`.
 
+``learn``
+    Learn your coding style from your repositories (counts only); see :doc:`learn`.
+
 ``open``
     Open the analysis report, the flow explorer or a diagram in the browser.
 
@@ -304,6 +308,7 @@ Use dedicated pages for details:
 
    ci
    agents
+   learn
 
 Options
 -------
