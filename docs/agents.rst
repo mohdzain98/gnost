@@ -9,6 +9,37 @@ It is **read-only**: it reads ``.gnost/insights.json``, your git history (``gnos
 an agent asks ``gnost_check`` to check. It never writes files, never runs project code and never uses the
 network. Paths an agent asks about must stay inside the project.
 
+What GNOST gives an agent
+-------------------------
+
+* **Facts and checks** over MCP (this page): the project's entry points, imports, risky files and what a change
+  touches, and ``gnost_check`` to check one file right after an edit.
+* **Skills** (below): short instruction files that tell the agent the rules before it writes code, so it avoids
+  the findings ``gnost analyze`` would report.
+* **Your own style** (:doc:`learn`): ``gnost learn`` keeps counts of how you write Python, and
+  ``gnost skill --kind style`` turns them into a skill, so an agent writes the way you do.
+* **Your own agent** (:doc:`agent`): GNOST can call your Claude Code, Codex or Gemini CLI, with your consent, to
+  find patterns the numbers cannot show and to reword a skill, checking every answer.
+
+Does it help?
+-------------
+
+We gave Claude Code 6 small feature tasks, each twice: once with nothing from GNOST, and once with the quality
+and project skills and ``gnost_check``. Then ``gnost analyze`` measured what it wrote. Over 36 runs (3 per task
+and arm) the tests passed every time, and the findings the agent added were:
+
+========================== =============== ==============
+\                          Without GNOST   With GNOST
+========================== =============== ==============
+New findings per run       3.17            0.22
+Runs with no new finding   0 of 18         15 of 18
+Cost per run               $0.19           $0.22
+========================== =============== ==============
+
+The agent added findings such as missing docstrings and missing logging. It is one small app and GNOST grades
+with its own rules, so read this as a first signal. The method, the raw numbers and the limits are in
+``benchmarks/`` in the repository.
+
 Set it up
 ---------
 

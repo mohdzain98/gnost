@@ -174,6 +174,21 @@ See [Use GNOST in CI](https://gnost.readthedocs.io/en/latest/ci.html), or run `g
 
 GNOST reads Python with `ast` and JavaScript, TypeScript and Java with tree-sitter, so imports in comments and strings are never counted and Java's same-package references show up in the graph.
 
+## Does it help coding agents? (benchmark)
+
+We gave Claude Code the same 6 small feature tasks twice, once without GNOST and once with the GNOST skill and
+`gnost_check`, then ran `gnost analyze` on what it wrote. 36 runs, 3 per task and arm:
+
+| | Without GNOST | With GNOST |
+|---|---|---|
+| New findings per run (missing docstrings, missing logging) | 3.17 | 0.22 |
+| Runs with no new finding | 0 of 18 | 15 of 18 |
+| Tests passed | 18 of 18 | 18 of 18 |
+| Cost per run | $0.19 | $0.22 |
+
+It is one small subject app and GNOST grades with its own rules, so read it as a first signal, not proof. Method,
+raw numbers and limits: [benchmarks/](benchmarks/README.md).
+
 ## 🎯 Who Is This For?
 - Developers joining a new team
 - Engineers reviewing legacy code

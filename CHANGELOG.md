@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **`gnost skill` also writes Gemini CLI and Codex skills.** `.agents/skills/` is written beside `.claude/skills/` by default (writer `agents-skills`, which replaces the unreleased `agents-folder`), with a note about Gemini's trusted folders.
 - **`gnost_check` and `gnost_rules` for coding agents** (`gnost mcp`). `gnost_check` checks one Python, JavaScript, TypeScript or Java file and returns its findings, worst first, with the fix for each, so an agent can check its own edit. It is quick by default (about 0.2 s for a Python file; `full=true` adds the mypy type check, about 0.7 s), needs no `gnost onboard`, and answers an unchanged file from a cache. `gnost_rules` lists what GNOST checks per language, with severity and fix, so the agent can write code that passes. Both are read-only and refuse paths outside the project. See [Use GNOST with Coding Agents](https://gnost.readthedocs.io/en/latest/agents.html).
 
+- **A benchmark of the skills** (`benchmarks/`, a test tool that is not shipped). Claude Code does 6 small tasks on a sample app, with and without the GNOST skills and `gnost_check`, and `gnost analyze` measures what it added. Over 36 runs it added 3.17 new findings per run without GNOST and 0.22 with it (15 of 18 runs added none), with every test passing, for about 15% more cost. One small app, and GNOST grades with its own rules. See [Use GNOST with Coding Agents](https://gnost.readthedocs.io/en/latest/agents.html).
+
 ### Changed
 
 - **The help text lists every command.** `gnost --help` and the usage page now show the options of `mcp`, `skill`, `learn` and `agent`, and the `analyze` options for `--language`, `--fail-under`, the baseline and SARIF.
