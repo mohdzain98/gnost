@@ -8,7 +8,7 @@ import org.apache.maven.plugins.annotations.Parameter;
 @Mojo(name = "skill", requiresProject = false, aggregator = true, threadSafe = true)
 public class SkillMojo extends AbstractGnostMojo {
 
-    /** Which skill to write: quality, project or all (default: all). */
+    /** Which skill to write: quality, project, style or all (default: all). */
     @Parameter(property = "gnost.kind")
     String kind;
 
@@ -24,6 +24,10 @@ public class SkillMojo extends AbstractGnostMojo {
     @Parameter(property = "gnost.dryRun", defaultValue = "false")
     boolean dryRun;
 
+    /** Write the style skill to your home folder, for every project (with kind style). */
+    @Parameter(property = "gnost.user", defaultValue = "false")
+    boolean user;
+
     @Override
     String subcommand() {
         return "skill";
@@ -33,6 +37,7 @@ public class SkillMojo extends AbstractGnostMojo {
     void addOptions(List<String> cmd) {
         option(cmd, kind, "--kind");
         flag(cmd, dryRun, "--dry-run");
+        flag(cmd, user, "--user");
         repeat(cmd, writer, "--writer");
         repeat(cmd, language, "--language");
     }

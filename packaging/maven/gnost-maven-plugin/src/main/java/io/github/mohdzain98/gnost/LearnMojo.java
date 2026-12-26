@@ -1,0 +1,35 @@
+package io.github.mohdzain98.gnost;
+
+import java.util.List;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
+
+/** Learns the coding style of a repository and keeps only its counts (gnost learn). */
+@Mojo(name = "learn", requiresProject = false, aggregator = true, threadSafe = true)
+public class LearnMojo extends RepositoryMojo {
+
+    /** Keep it as a reference under this name, not as your own style. */
+    @Parameter(property = "gnost.as")
+    String as;
+
+    /** List what was learned and learn nothing. */
+    @Parameter(property = "gnost.list", defaultValue = "false")
+    boolean list;
+
+    /** Forget the profile with this name. */
+    @Parameter(property = "gnost.forget")
+    String forget;
+
+    @Override
+    String subcommand() {
+        return "learn";
+    }
+
+    @Override
+    void addOptions(List<String> cmd) {
+        super.addOptions(cmd);
+        option(cmd, as, "--as");
+        flag(cmd, list, "--list");
+        option(cmd, forget, "--forget");
+    }
+}

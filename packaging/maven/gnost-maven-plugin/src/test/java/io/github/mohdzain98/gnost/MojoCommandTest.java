@@ -201,6 +201,28 @@ public class MojoCommandTest {
     }
 
     @Test
+    public void skillCanWriteTheStyleSkillToTheHomeFolder() {
+        SkillMojo m = new SkillMojo();
+        m.kind = "style";
+        m.user = true;
+        assertEquals(Arrays.asList("g", "skill", ".", "--kind", "style", "--user"), m.command("g"));
+    }
+
+    @Test
+    public void learnPassesTheNameTheRepositoryAndTheMode() {
+        LearnMojo m = new LearnMojo();
+        m.as = "flask";
+        m.ref = "3.0.x";
+        assertEquals(Arrays.asList("g", "learn", ".", "--ref", "3.0.x", "--as", "flask"), m.command("g"));
+        LearnMojo listing = new LearnMojo();
+        listing.list = true;
+        assertEquals(Arrays.asList("g", "learn", ".", "--list"), listing.command("g"));
+        LearnMojo forgetting = new LearnMojo();
+        forgetting.forget = "flask";
+        assertEquals(Arrays.asList("g", "learn", ".", "--forget", "flask"), forgetting.command("g"));
+    }
+
+    @Test
     public void skillWithoutOptionsRunsWithTheDefaults() {
         assertEquals(Arrays.asList("g", "skill", "."), new SkillMojo().command("g"));
     }
