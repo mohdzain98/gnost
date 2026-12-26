@@ -24,15 +24,16 @@ def find_routes(scan: ScanResult) -> List[Route]:
     """Routes from every supported framework, sorted by path then method."""
     resolver = ImportResolver(scan.root, scan.files)
 
-    py_facts: Dict[str, python.FileFacts] = {}
+    py_facts: Dict[str, python.RouteFacts] = {}
+    store = scan.facts_store()
     js_facts: Dict[str, javascript.JsFacts] = {}
     routes: List[Route] = []
 
     for info in scan.files:
         if info.language == "python":
-            facts = python.extract(info.path, _read(info.path))
-            if facts:
-                py_facts[info.path] = facts
+            file_facts = store.get(info.path)
+            if file_facts is not None and file_facts.routes is not None:
+                py_facts[info.path] = file_facts.routes
         elif info.language in ("javascript", "typescript"):
             facts = javascript.extract(info.path, _read(info.path))
             if facts:

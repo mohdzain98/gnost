@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from typing import Dict, List, Optional
 
+from gnost.facts.store import FactsStore
 from gnost.languages.base import EntryPoint, LanguageAdapter
 from gnost.scanner.filters import (
     is_excluded,
@@ -33,6 +34,11 @@ class ScannerEngine:
     # -------------------------
 
     def scan(self, root: str) -> ScanResult:
+        facts = (
+            FactsStore()
+        )  # one per scan: every file is read and parsed once, never stale
+        for adapter in self.adapters:
+            adapter.facts = facts
         gitignore = load_gitignore(root)
         files = [
             f
@@ -95,6 +101,7 @@ class ScannerEngine:
             files=detected_files,
             entry_points=entry_points,
             framework=", ".join(self._drop_fallbacks(frameworks)) or None,
+            facts=facts,
         )
 
     # -------------------------
