@@ -419,6 +419,25 @@ class TestSkillCommand:
         assert "skipped" not in capsys.readouterr().out
         assert skill_command.run(str(tmp_path), kind="project") == 0
 
+    def test_onboard_refreshes_the_project_skill_where_it_was_written(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        (tmp_path / ".git").mkdir()
+        self.project(tmp_path)
+        onboard(path=str(tmp_path), progress=False)
+        skill_command.run(str(tmp_path), kind="project", writers=["cursor"])
+        (tmp_path / "more.py").write_text("def g():\n    return 2\n", encoding="utf-8")
+        capsys.readouterr()
+        onboard(path=str(tmp_path), progress=False)
+        assert "Refreshed the project skill" in capsys.readouterr().out
+        text = (tmp_path / ".cursor/rules/gnost-project.mdc").read_text(
+            encoding="utf-8"
+        )
+        assert "python (2 files)" in text
+        assert not (
+            tmp_path / ".claude"
+        ).exists()  # never written where it was not asked for
+
     def test_onboard_writes_no_skill_when_none_exists(self, tmp_path: Path) -> None:
         (tmp_path / ".git").mkdir()
         self.project(tmp_path)

@@ -439,7 +439,7 @@ class AgentsIntegration(CreatesFile):
     """Writes AGENTS.md so coding agents find the GNOST files instead of re-reading everything."""
 
     flag = "agents"
-    help = "Write AGENTS.md pointing coding agents to the .gnost/ folder"
+    help = "Write AGENTS.md and the GNOST skills (.claude/skills/) for coding agents"
     label = "AGENTS.md"
     relative_path = "AGENTS.md"
 
