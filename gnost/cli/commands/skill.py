@@ -6,10 +6,14 @@ agent reads them (`gnost.skills` writers). Existing files are rewritten only whe
 
 from __future__ import annotations
 
+import shlex
+import shutil
+import subprocess
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from gnost import __version__
 from gnost.agents import AgentAdapter, AgentError, AgentRunner, AgentSettings
 from gnost.analysis.languages import AnalysisLanguages
 from gnost.ci.exit_codes import ExitCode
@@ -42,7 +46,7 @@ USER_WRITERS = (
     "agents-skills",
     "claude-rules",
 )  # the targets that have a user-level place
-MCP_HINT = "Let the agent call GNOST: claude mcp add gnost -- gnost mcp .  (see gnost.readthedocs.io/en/latest/agents.html)"
+MCP_DOCS = "see gnost.readthedocs.io/en/latest/agents.html"
 __all__ = ["KINDS", "WRITERS", "canonical_writer", "run"]
 
 
@@ -93,8 +97,40 @@ def run(
         print(f"{result.status:13} {_shown(result.path, root)}")
     for note in [*skipped, *refused, *hints(names)]:
         print(f"note: {note}")
-    print(MCP_HINT)
+    print(mcp_hint(root))
     return int(ExitCode.OK)
+
+
+def mcp_hint(root: Path) -> str:
+    """The command that lets Claude Code call GNOST, one that works where `gnost` may be old or off the PATH."""
+    command = ["gnost", "mcp", "."]
+    uvx = shutil.which("uvx")
+    if uvx and not _runs_from_path() and _final(__version__):
+        command = [uvx, f"gnost@{__version__}", "mcp", str(root)]
+    line = _quoted(["claude", "mcp", "add", "gnost", "--", *command])
+    return (
+        f"Let the agent call GNOST: run `{line}` inside the project, then check /mcp "
+        f"in a new session ({MCP_DOCS})"
+    )
+
+
+def _runs_from_path() -> bool:
+    """True when the `gnost` on the PATH is the program running now (not an older install or uvx's copy)."""
+    on_path = shutil.which("gnost")
+    running = shutil.which(sys.argv[0]) or sys.argv[0]
+    return bool(on_path) and Path(on_path).resolve() == Path(running).resolve()
+
+
+def _final(version: str) -> bool:
+    """True for a release (0.9.1), false for a pre-release such as 0.9.1rc1."""
+    return version.replace(".", "").isdigit()
+
+
+def _quoted(words: Sequence[str]) -> str:
+    """The words as one shell command line."""
+    if sys.platform == "win32":
+        return subprocess.list2cmdline(list(words))
+    return shlex.join(words)
 
 
 def _context(

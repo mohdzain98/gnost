@@ -58,7 +58,16 @@ Set it up
       }
 
    Without a global install use ``"command": "npx", "args": ["gnost-cli", "mcp", "."]`` or
-   ``"command": "uvx", "args": ["gnost", "mcp", "."]``. In Claude Code: ``claude mcp add gnost -- gnost mcp .``
+   ``"command": "uvx", "args": ["gnost", "mcp", "."]``.
+
+   In Claude Code, run this **inside the project** (the entry is saved per folder), then check ``/mcp`` in a new
+   session. ``gnost skill`` prints the exact line for your machine: with ``uvx`` it gives the full path to ``uvx``, a
+   pinned ``gnost@VERSION`` and the full project path, which works when the ``gnost`` on your PATH is an old install
+   or your editor does not see your shell's PATH::
+
+      claude mcp add gnost -- /full/path/to/uvx gnost@0.9.1 mcp /full/path/to/project
+
+   With an up-to-date ``gnost`` on the PATH it is ``claude mcp add gnost -- gnost mcp .``.
 
 Tools
 -----
