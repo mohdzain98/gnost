@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,8 @@ from gnost.cli.commands import learn as learn_command
 from gnost.cli.commands.learn import LearnOptions
 from gnost.cli.commands import skill as skill_command
 from gnost.learn import (
+    AgentPattern,
+    Evidence,
     ProfileStore,
     StyleProfile,
     StyleRule,
@@ -176,6 +179,48 @@ class TestLearnCommand:
         assert learn_command.run(options=LearnOptions(forget="a")) == 0
         assert profiles() == []
         assert learn_command.run(options=LearnOptions(forget="a")) == 2
+
+    def with_patterns(self, tmp_path: Path) -> None:
+        """Learn a repository called `a` and give it two agent patterns."""
+        learn_command.run(str(repo(tmp_path / "a")))
+        (profile,) = profiles()
+        found = (
+            AgentPattern("Handlers stay thin.", "design", (Evidence("a.py", 3),)),
+            AgentPattern(
+                "Errors carry a code.", "error-handling", (Evidence("b.py", 9),)
+            ),
+        )
+        ProfileStore().save(replace(profile, patterns=found))
+
+    def test_patterns_are_shown_with_numbers_and_evidence(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        self.with_patterns(tmp_path)
+        capsys.readouterr()
+        assert learn_command.run(options=LearnOptions(patterns="a")) == 0
+        out = capsys.readouterr().out
+        assert "1. [design] Handlers stay thin." in out and "a.py:3" in out
+        assert "2. [error-handling] Errors carry a code." in out
+
+    def test_one_pattern_can_be_removed_by_its_number(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        self.with_patterns(tmp_path)
+        assert learn_command.run(options=LearnOptions(patterns="a", remove=1)) == 0
+        assert "Removed pattern 1: Handlers stay thin." in capsys.readouterr().out
+        assert [p.text for p in profiles()[0].patterns] == ["Errors carry a code."]
+        assert profiles()[0].counts.groups  # the counts are untouched
+
+    def test_a_number_that_does_not_exist_changes_nothing(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        self.with_patterns(tmp_path)
+        assert learn_command.run(options=LearnOptions(patterns="a", remove=3)) == 2
+        assert "there is no number 3" in capsys.readouterr().err
+        assert len(profiles()[0].patterns) == 2
+
+    def test_patterns_of_an_unknown_profile_is_a_usage_error(self) -> None:
+        assert learn_command.run(options=LearnOptions(patterns="nope")) == 2
 
     def test_list_says_when_nothing_was_learned(
         self, capsys: pytest.CaptureFixture[str]

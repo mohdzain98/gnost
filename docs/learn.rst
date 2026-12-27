@@ -18,6 +18,8 @@ Learn
    gnost learn https://github.com/pallets/flask     # someone else's: a reference, named flask
    gnost learn --list            # what has been learned
    gnost learn --forget work     # remove a profile
+   gnost learn --patterns work   # the agent patterns kept for it, numbered, with their evidence
+   gnost learn --patterns work --remove 3   # remove pattern 3 (the counts stay)
 
 Learning the same repository again replaces its profile. Files that ``.gitignore`` covers and
 generated files are left out. If you ran ``gnost analyze -o`` in the repository first, the profile is
@@ -52,5 +54,5 @@ output, are listed apart with the note that quality wins. Function and file size
 typical value and a 90% limit. The formatter, line length and strict mypy are read from
 ``pyproject.toml`` or ``ruff.toml`` and kept only where your repositories agree.
 
-Maven: ``mvn gnost:learn -Dgnost.as=flask`` (also ``-Dgnost.list=true`` and ``-Dgnost.forget=NAME``) and
+Maven: ``mvn gnost:learn -Dgnost.as=flask`` (also ``-Dgnost.list=true``, ``-Dgnost.forget=NAME``, ``-Dgnost.patterns=NAME`` and ``-Dgnost.remove=N``) and
 ``mvn gnost:skill -Dgnost.kind=style -Dgnost.user=true``.

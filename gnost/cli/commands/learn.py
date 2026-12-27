@@ -49,6 +49,8 @@ class LearnOptions:
     name: str | None = None
     list_only: bool = False
     forget: str | None = None
+    patterns: str | None = None  # a profile name: show its agent patterns
+    remove: int | None = None  # with `patterns`: the number of the one to remove
     remote: bool = False
     source: str | None = None
     slug: str | None = None
@@ -64,6 +66,8 @@ def run(path: str = ".", options: LearnOptions | None = None) -> int:
         return _forget(store, options.forget)
     if options.list_only:
         return _list(store)
+    if options.patterns is not None:
+        return _patterns(store, options.patterns, options.remove)
     adapter = None
     if options.agent is not None:
         try:
@@ -202,6 +206,39 @@ def _list(store: ProfileStore) -> int:
         print("Nothing learned yet. Run: gnost learn .")
     for problem in loaded.problems:
         print(f"warning: {problem}", file=sys.stderr)
+    return int(ExitCode.OK)
+
+
+def _patterns(store: ProfileStore, name: str, remove: int | None) -> int:
+    """Show the agent patterns stored for a profile, or remove the numbered one."""
+    matches = [p for p in store.load().profiles if p.name == name]
+    if len(matches) != 1:
+        found = "no profile" if not matches else "several profiles"
+        print(f"gnost: {found} named '{name}'", file=sys.stderr)
+        return int(ExitCode.USAGE)
+    profile = matches[0]
+    if remove is None:
+        return _show_patterns(profile)
+    if not 1 <= remove <= len(profile.patterns):
+        print(
+            f"gnost: '{name}' has {len(profile.patterns)} patterns; there is no number {remove}",
+            file=sys.stderr,
+        )
+        return int(ExitCode.USAGE)
+    kept = tuple(p for n, p in enumerate(profile.patterns, 1) if n != remove)
+    store.save(replace(profile, patterns=kept))
+    print(f"Removed pattern {remove}: {profile.patterns[remove - 1].text}")
+    return int(ExitCode.OK)
+
+
+def _show_patterns(profile: StyleProfile) -> int:
+    """Print each pattern with its number, area and evidence."""
+    if not profile.patterns:
+        print(f"'{profile.name}' has no agent patterns. Run: gnost learn . --agent")
+    for number, pattern in enumerate(profile.patterns, 1):
+        print(f"{number}. [{pattern.area}] {pattern.text}")
+        places = ", ".join(f"{e.file}:{e.line}" for e in pattern.evidence)
+        print(f"   {places}")
     return int(ExitCode.OK)
 
 

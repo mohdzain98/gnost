@@ -446,6 +446,12 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
    * - ``gnost.forget``
      - ``--forget``
      - Forget the profile with this name.
+   * - ``gnost.patterns``
+     - ``--patterns``
+     - Show the agent patterns kept for the profile with this name, numbered.
+   * - ``gnost.remove``
+     - ``--remove``
+     - With ``patterns``: remove the pattern with this number.
    * - ``gnost.agent``
      - ``--agent``
      - Also ask this agent for patterns (``claude``, ``codex`` or ``gemini``).

@@ -232,6 +232,11 @@ public class MojoCommandTest {
         LearnMojo forgetting = new LearnMojo();
         forgetting.forget = "flask";
         assertEquals(Arrays.asList("g", "learn", ".", "--forget", "flask"), forgetting.command("g"));
+        LearnMojo patterns = new LearnMojo();
+        patterns.patterns = "flask";
+        patterns.remove = 2;
+        assertEquals(
+                Arrays.asList("g", "learn", ".", "--patterns", "flask", "--remove", "2"), patterns.command("g"));
     }
 
     @Test

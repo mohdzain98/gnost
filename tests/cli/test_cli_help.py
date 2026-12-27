@@ -28,3 +28,16 @@ def test_the_analyze_and_changes_options_are_listed(
     help_text: str, option: str
 ) -> None:
     assert option in help_text
+
+
+@pytest.mark.parametrize("option", ["--patterns", "--remove"])
+def test_the_learn_pattern_options_are_listed(help_text: str, option: str) -> None:
+    assert option in help_text
+
+
+def test_remove_needs_patterns(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+) -> None:
+    monkeypatch.setattr("sys.argv", ["gnost", "learn", "--remove", "1"])
+    assert app.main() == 2
+    assert "--remove needs --patterns" in capsys.readouterr().err

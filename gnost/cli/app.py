@@ -463,6 +463,8 @@ def main():
             "    --ref REF            For an address: the branch or tag to clone\n"
             "    --list               List what has been learned\n"
             "    --forget NAME        Delete the profiles of this name\n"
+            "    --patterns NAME      Show the agent patterns kept for a profile, numbered\n"
+            "    --remove N           With --patterns: remove pattern number N\n"
             "    --agent [NAME]       Also ask your agent for patterns the numbers miss\n"
             "    --max-files N        With --agent: files to send (default 10)\n\n"
             "  agent:\n"
@@ -940,6 +942,17 @@ def main():
         "--forget", metavar="NAME", help="Delete the profiles of this name"
     )
     learn_cmd.add_argument(
+        "--patterns",
+        metavar="NAME",
+        help="Show the agent patterns kept for this profile, numbered",
+    )
+    learn_cmd.add_argument(
+        "--remove",
+        type=int,
+        metavar="N",
+        help="With --patterns: remove the pattern with this number",
+    )
+    learn_cmd.add_argument(
         "--agent",
         nargs="?",
         const="",
@@ -1043,12 +1056,18 @@ def _dispatch(args: argparse.Namespace) -> int:
         from gnost.cli.commands.learn import LearnOptions
         from gnost.cli.commands.learn import run as learn_run
 
+        if args.remove is not None and args.patterns is None:
+            print("gnost: --remove needs --patterns NAME", file=sys.stderr)
+            return ExitCode.USAGE
+
         return learn_run(
             args.path,
             LearnOptions(
                 name=args.name,
                 list_only=args.list,
                 forget=args.forget,
+                patterns=args.patterns,
+                remove=args.remove,
                 remote=remote,
                 source=getattr(args, "source", None),
                 slug=repo_slug,
