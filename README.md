@@ -7,8 +7,8 @@
 [![GitHub Action](https://img.shields.io/badge/GitHub_Action-GNOST-2088FF?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/gnost-codebase-onboarding-and-quality-gate)
 [![License](https://img.shields.io/github/license/mohdzain98/gnost)](./LICENSE)
 
-GNOST is a lightweight static analysis CLI tool that helps developers understand unfamiliar codebases in minutes.<br>
-It automatically detects entry points, maps execution flow, identifies critical files, and generates onboarding documentation and Mermaid diagrams.  
+GNOST explains a codebase, scores its quality, shows what a change touches, and gives your coding agent the facts and rules, for Python, JavaScript, TypeScript and Java.<br>
+It detects entry points, maps execution flow, identifies critical files, and generates onboarding documentation and Mermaid diagrams.  
 
 It also performs quality analysis (`gnost analyze`) for maintainability, robustness, observability, and readability to provide a fast quality score and prioritized findings.
 

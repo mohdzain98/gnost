@@ -1,8 +1,9 @@
 GNOST — Codebase Knowledge
 =======================================
 
-GNOST helps developers understand unfamiliar codebases by identifying
-entry points, execution flow, and core logic automatically.
+GNOST explains a codebase, scores its quality, shows what a change touches, and gives your
+coding agent the facts and rules, for Python, JavaScript, TypeScript and Java. It identifies entry
+points, execution flow and core logic automatically.
 
 It works on a folder **or straight from a repository address**
 (``gnost onboard https://github.com/owner/repo``): the repository is cloned read only into a temporary
