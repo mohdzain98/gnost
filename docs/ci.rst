@@ -81,6 +81,34 @@ around does not make old findings look new. Findings are counted, not just liste
 findings of one kind and now has three, one is new, and fixing one of three never hides a newly added
 one.
 
+Check at commit time: a pre-commit hook
+---------------------------------------
+
+To catch new findings before they are committed, use the baseline in a `pre-commit <https://pre-commit.com>`_
+hook. Write the baseline once and commit it, then add a ``local`` hook to ``.pre-commit-config.yaml``:
+
+.. code-block:: yaml
+
+   repos:
+     - repo: local
+       hooks:
+         - id: gnost
+           name: GNOST: no new findings
+           entry: gnost analyze . --baseline --fail-on-new --quiet --no-progress
+           language: system
+           pass_filenames: false
+           types_or: [python, javascript, ts, java]
+
+The hook runs when a commit includes a source file, and blocks it (exit code 3) only when the commit adds a
+finding that is not in the baseline. Run the same command by hand to see what it found (add ``-o`` for the
+report). It analyzes the whole project, so it takes as long as ``gnost analyze .`` (about 4 s for 80 Python
+files, 10 s for 300), and each finding is matched against the baseline by what it is and where, not by line.
+The check is the same one CI makes, so a commit that passes the hook also passes the gate.
+
+Without a baseline, ``gnost analyze FILE`` checks one source file (``--fail-under SCORE`` fails it below a
+score). Per file, the project-wide findings of the folder (such as logging coverage) are counted over that
+one file, so the baseline hook above is the better check.
+
 SARIF and GitHub code scanning
 ------------------------------
 

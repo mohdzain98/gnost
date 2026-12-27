@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **A pre-commit hook for GNOST.** The CI page shows a `local` hook that runs `gnost analyze . --baseline --fail-on-new` and blocks a commit that adds a finding that is not in the baseline.
 - **`gnost learn --agent` lists the files it sends, and `--dry-run` shows them without sending.** The path and line count of every file go to the screen before the agent is called, so you can check that nothing private leaves. `--dry-run` stops there and saves nothing. Maven: `gnost.dryRun`.
 - **`gnost learn --patterns NAME` shows the agent patterns kept for a profile, and `--remove N` removes one.** Each is numbered, with its area and the places that show it; removing one leaves the counts alone. Maven: `gnost.patterns` and `gnost.remove`.
 - **The project skill points at the project's own rules and shows its check commands.** `gnost skill` lists `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.claude/rules/`, `.cursor/rules/` and the project's own skills first (names only; GNOST's own `gnost-*` files are left out), then the commands. A new "Check the code" group in `ONBOARD.md`, `insights.json` (`schema_version` 1.6) and the skill holds lint, format and type-check commands from `package.json` scripts and Makefile targets (`lint`, `format`, `typecheck`); a Makefile `api` or `server` target counts as a run command, so `make api` comes before `docker run`. The skill body shows two commands per group, and says "1 file" instead of "1 files".
