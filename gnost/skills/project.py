@@ -104,9 +104,20 @@ class ProjectSkill:
         return lines
 
     def _entry_points(self, limit: int) -> list[str]:
-        """Where the program starts, and how many routes it has."""
+        """Where the program starts, with the scripts run directly as one line, and the route count."""
         entries = self.insights.get("entry_points", [])
-        lines = [f"- {e['file']}: {e['reason']}" for e in entries[:limit]]
+        scripts = [e["file"] for e in entries if e.get("priority") == "secondary"]
+        lines = [
+            f"- {e['file']}: {e['reason']}"
+            for e in entries
+            if e.get("priority") != "secondary"
+        ][:limit]
+        if scripts:
+            more = f", and {len(scripts) - limit} more" if len(scripts) > limit else ""
+            lines.append(
+                f"- {len(scripts)} {'script' if len(scripts) == 1 else 'scripts'} run directly "
+                f"(`__main__` guard): {', '.join(scripts[:limit])}{more}"
+            )
         routes = self.insights.get("routes", [])
         if routes:
             lines.append(f"- {len(routes)} HTTP routes: ask `gnost_entry_points`.")

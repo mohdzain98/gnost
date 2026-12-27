@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **Maven:** `gnost.sarifMinLevel` and `gnost.limit`.
 - **The CI page has a new section, "Too many alerts in code scanning?"**, with every way to reduce them.
 
+### Changed
+
+- **The project skill puts the app's entry point first and the scripts on one line.** Files with only a `__main__` guard (like `scripts/manage_admins.py`) were crowding out the real entry; now they are one line: "2 scripts run directly (`__main__` guard): ...".
+
 ## [0.9.0] — 2026-12-27
 
 ### Added
