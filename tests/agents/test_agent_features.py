@@ -22,6 +22,7 @@ from gnost.cli.commands.learn import LearnOptions
 from gnost.facts import StyleCounts
 from gnost.learn import (
     AgentPattern,
+    Dropped,
     Evidence,
     PatternResult,
     ProfileError,
@@ -209,6 +210,32 @@ class TestValidatePatterns:
             validate_patterns(json.dumps({"patterns": "none"}), SENT)
 
 
+class TestVerdictOutput:
+    def test_each_pattern_is_numbered_wrapped_and_has_its_evidence_apart(
+        self, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setenv("COLUMNS", "50")
+        long_text = "Pages are flat scripts that load cached data and draw tables. " * 2
+        kept = (AgentPattern(long_text.strip(), "design", (Evidence("a.py", 2),)),)
+        learn_command._show_verdicts(
+            PatternResult(kept, (Dropped("A weak one that is dropped.", "no good"),))
+        )
+        lines = [line.rstrip() for line in capsys.readouterr().out.splitlines()]
+        assert "1. kept [design]" in lines and "2. dropped" in lines
+        assert "   seen at: a.py:2" in lines and "   because no good" in lines
+        assert max(len(line) for line in lines[1:]) <= 50
+
+    def test_the_areas_are_coloured_on_a_terminal_and_plain_otherwise(
+        self, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        kept = (AgentPattern("Handlers stay thin in this project.", "design", ()),)
+        learn_command._show_verdicts(PatternResult(kept))
+        assert "\x1b[" not in capsys.readouterr().out
+        monkeypatch.setenv("FORCE_COLOR", "1")
+        learn_command._show_verdicts(PatternResult(kept))
+        assert "\x1b[1;35m[design]" in capsys.readouterr().out
+
+
 class TestChoosingFiles:
     def counts(self, snake: int, camel: int) -> StyleCounts:
         return StyleCounts({"naming.function": {"snake": snake, "camel": camel}})
@@ -303,7 +330,7 @@ class TestProfilePatterns:
         rules = derive_rules(merged)
         assert rules.patterns == (pattern,)
         body = "\n".join(StyleSkill(rules).build().body)
-        assert "## Patterns your agent found" in body
+        assert "## Patterns found across the code" in body
         assert "- Handlers stay thin. (api/x.py:7)" in body
 
 

@@ -44,15 +44,22 @@ proposed and why a pattern was dropped. A pattern is **kept** when all of this h
 
 A pattern that fails one of these is **dropped** with the reason; the others are kept (at most 8 in all).
 The whole answer is refused only when it is not one JSON object or when a pattern's text is unsafe (a link,
-code or markup), because that points to an answer someone tampered with. ``gnost learn`` prints::
+code or markup), because that points to an answer someone tampered with. ``gnost learn`` prints it in colour on a terminal (one colour per area, green for kept, red for dropped; ``NO_COLOR``
+turns it off)::
 
-   The agent proposed 8 patterns; 7 passed GNOST's checks.
-     kept     [architecture] Navigation is driven by a central page registry ... (src/app.py:49, ...)
-     dropped  Optional data is modelled as None results ...
-              because it is about something GNOST measures itself
+   The agent proposed 8 patterns: 7 kept, 1 dropped.
+
+   1. kept [architecture]
+      Navigation is driven by a central page registry from which the entry
+      point builds pages, tabs and page-specific behaviour.
+      seen at: src/app.py:49, src/app.py:52
+
+   2. dropped
+      Uses snake_case names everywhere.
+      because it is about something GNOST measures itself
 
 The measured counts are saved in any case. Patterns are stored marked ``source: agent`` and appear in the
-style skill under "Patterns your agent found", each with its first place of evidence.
+style skill under "Patterns found across the code", each with its first place of evidence.
 
 With and without an agent
 -------------------------

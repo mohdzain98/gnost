@@ -45,7 +45,7 @@ class StyleSkill:
             *self._intro(),
             *_section("Conventions", [_line(r) for r in shown]),
             *_section(
-                "Patterns your agent found", [_pattern(p) for p in found.patterns]
+                "Patterns found across the code", [_pattern(p) for p in found.patterns]
             ),
             *_section("Sizes", list(found.sizes)),
             *_section("Tooling", list(found.tooling)),

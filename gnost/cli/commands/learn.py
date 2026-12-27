@@ -12,6 +12,10 @@ from pathlib import Path
 
 from dataclasses import dataclass, replace
 
+from rich.console import Console
+from rich.markup import escape
+from rich.padding import Padding
+
 from gnost.agents import AgentAdapter, AgentError, AgentRunner, AgentSettings
 from gnost.analysis.languages import AnalysisLanguages
 from gnost.ci.exit_codes import ExitCode
@@ -206,19 +210,45 @@ def _announce(adapter: AgentAdapter, request: PatternRequest, dry_run: bool) -> 
         print("Waiting for its answer...")
 
 
+AREA_COLORS = {
+    "architecture": "cyan",
+    "design": "magenta",
+    "error-handling": "red",
+    "testing": "yellow",
+    "api": "blue",
+    "domain-naming": "green",
+}  # any other area is shown in white
+INDENT = (0, 0, 0, 3)
+
+
 def _show_verdicts(result: PatternResult) -> None:
-    """Print what the agent proposed: each pattern kept, and each dropped with its reason."""
-    total = len(result.kept) + len(result.dropped)
-    print(
-        f"The agent proposed {total} patterns; {len(result.kept)} passed GNOST's checks."
+    """Print what the agent proposed: each pattern kept, and each dropped with its reason.
+
+    Rich drops the colours when the output is not a terminal or NO_COLOR is set.
+    """
+    console = Console(highlight=False)
+    kept, dropped = len(result.kept), len(result.dropped)
+    lost = f", [red]{dropped} dropped[/]" if dropped else ""
+    console.print(
+        f"[bold]The agent proposed {kept + dropped} patterns:[/] [green]{kept} kept[/]{lost}."
     )
+    number = 0
     for pattern in result.kept:
-        places = ", ".join(f"{e.file}:{e.line}" for e in pattern.evidence)
-        print(f"  kept     [{pattern.area}] {pattern.text} ({places})")
-    for item in result.dropped:
-        print(
-            f"  dropped  {item.text or '(no text)'}\n           because {item.reason}"
+        number += 1
+        color = AREA_COLORS.get(pattern.area, "white")
+        tag = escape(f"[{pattern.area}]")
+        console.print(
+            f"\n[bold]{number}.[/] [bold green]kept[/] [bold {color}]{tag}[/]"
         )
+        console.print(Padding(escape(pattern.text), INDENT))
+        places = ", ".join(f"{e.file}:{e.line}" for e in pattern.evidence)
+        console.print(Padding(f"[dim]seen at:[/] [cyan]{escape(places)}[/]", INDENT))
+    for item in result.dropped:
+        number += 1
+        console.print(f"\n[bold]{number}.[/] [bold red]dropped[/]")
+        console.print(Padding(f"[dim]{escape(item.text or '(no text)')}[/]", INDENT))
+        console.print(Padding(f"[yellow]because {escape(item.reason)}[/]", INDENT))
+    console.print()
 
 
 def _report(profile: StyleProfile) -> None:
