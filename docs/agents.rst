@@ -108,6 +108,11 @@ The **quality skill** says how the score works (a high finding costs six times a
 length, complexity, nesting) and the rules that cost the most in each language, taken from the same rule list
 ``analyze`` uses. The full list goes in a reference file. Each body stays under 60 lines.
 
+The **project skill** (after ``gnost onboard``) is the map of the codebase: the project's own agent files first
+(``CLAUDE.md``, ``AGENTS.md``, ``.claude/rules/``, and the skills in ``.claude/skills/`` and ``.agents/skills/``, listed by
+name only, never copied), then the commands read from its own files (install, run, test, and lint, format or type check),
+where it starts, the files that matter and the files that need care. GNOST's own ``gnost-*`` files are not listed.
+
 .. list-table::
    :header-rows: 1
 

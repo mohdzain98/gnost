@@ -10,11 +10,13 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from gnost.core.architecture import ArchitectureSettings
+from gnost.skills.conventions import MAX_RULES, OwnRule
 from gnost.skills.model import SkillDocument
 
 TOP = 5  # items per list in the body; the reference has more
+TOP_COMMANDS = 2  # commands per group in the body
 TOP_REFERENCE = 25
-QUICKSTART_GROUPS = ("install", "build", "run", "test")
+QUICKSTART_GROUPS = ("install", "build", "run", "test", "check")
 TOOLS = (
     "- Before changing a file: `gnost_file` (what it imports, who imports it).",
     "- Before a larger change: `gnost_changes <base>` (files and routes it reaches, risk, new cycles).",
@@ -32,9 +34,11 @@ class ProjectSkill:
         self,
         insights: Mapping[str, Any],
         architecture: ArchitectureSettings | None = None,
+        own_rules: Sequence[OwnRule] = (),
     ) -> None:
         self.insights = insights
         self.architecture = architecture or ArchitectureSettings()
+        self.own_rules = tuple(own_rules)
 
     def build(self) -> SkillDocument:
         """The skill, with longer lists in its reference."""
@@ -42,7 +46,8 @@ class ProjectSkill:
         name = info.get("name") or "this project"
         body = [
             *self._summary(info),
-            *_section("Run and test", self._quickstart(TOP)),
+            *_section("This project's own rules: read these first", self._own_rules()),
+            *_section("Run and test", self._quickstart(TOP_COMMANDS)),
             *_section("Where it starts", self._entry_points(TOP)),
             *_section("Architecture rules", self._architecture()),
             *_section("Read these first", self._hotspots(TOP)),
@@ -74,14 +79,21 @@ class ProjectSkill:
     def _summary(self, info: Mapping[str, Any]) -> list[str]:
         """The languages and framework line."""
         languages = ", ".join(
-            f"{lang} ({count} files)"
+            f"{lang} ({_files(count)})"
             for lang, count in info.get("languages", {}).items()
         )
         framework = info.get("framework") or "none detected"
         return [f"Languages: {languages or 'none'}. Framework: {framework}.", ""]
 
+    def _own_rules(self) -> list[str]:
+        """The project's own agent instructions, so the agent reads them before this map."""
+        shown = [rule.line for rule in self.own_rules[:MAX_RULES]]
+        if len(self.own_rules) > MAX_RULES:
+            shown.append(f"- and {len(self.own_rules) - MAX_RULES} more")
+        return shown
+
     def _quickstart(self, limit: int) -> list[str]:
-        """Run commands (not prerequisites), up to `limit` per group."""
+        """Run, test and check commands (not prerequisites), up to `limit` per group."""
         quickstart = self.insights.get("quickstart", {})
         lines: list[str] = []
         for group in QUICKSTART_GROUPS:
@@ -118,7 +130,7 @@ class ProjectSkill:
         """The most imported files."""
         spots = self.insights.get("hotspots", [])
         return [
-            f"- {h['file']}: imported by {h['fan_in']} files, imports {h['fan_out']}"
+            f"- {h['file']}: imported by {_files(h['fan_in'])}, imports {h['fan_out']}"
             for h in spots[:limit]
         ]
 
@@ -126,6 +138,11 @@ class ProjectSkill:
         """The files that need care, with why."""
         areas = self.insights.get("caution_areas", [])
         return [f"- {a['path']}: {a['description']}" for a in areas[:limit]]
+
+
+def _files(count: int) -> str:
+    """ "1 file" or "3 files"."""
+    return f"{count} file" + ("" if count == 1 else "s")
 
 
 def _section(title: str, lines: Sequence[str]) -> list[str]:

@@ -4,6 +4,7 @@
 looks; `publish` runs the chosen writers.
 """
 
+from gnost.skills.conventions import OwnRule, find_own_rules
 from gnost.skills.generators import (
     ALL,
     GENERATORS,
@@ -31,6 +32,7 @@ __all__ = [
     "GENERATORS",
     "KINDS",
     "MAX_BODY_LINES",
+    "OwnRule",
     "WRITERS",
     "ProjectSkill",
     "QualitySkill",
@@ -42,6 +44,7 @@ __all__ = [
     "StyleSkill",
     "WriteResult",
     "build_skills",
+    "find_own_rules",
     "hints",
     "publish",
     "validate_rewrite",

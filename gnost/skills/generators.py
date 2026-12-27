@@ -29,7 +29,9 @@ def _project(context: SkillContext) -> SkillDocument:
     """The project skill; needs the facts `gnost onboard` wrote."""
     if context.insights is None:
         raise SkillError("no analysis found; run `gnost onboard .` first")
-    return ProjectSkill(context.insights, context.architecture).build()
+    return ProjectSkill(
+        context.insights, context.architecture, context.own_rules
+    ).build()
 
 
 def _style(context: SkillContext) -> SkillDocument:

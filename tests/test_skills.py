@@ -24,6 +24,7 @@ from gnost.cli.commands import skill as skill_command
 from gnost.cli.commands.onboard import run as onboard
 from gnost.core.architecture import ArchitectureSettings, ForbiddenImportRule
 from gnost.skills import (
+    OwnRule,
     MAX_BODY_LINES,
     WRITERS,
     ProjectSkill,
@@ -266,6 +267,44 @@ class TestProjectSkill:
     def test_the_same_facts_give_the_same_skill(self) -> None:
         assert ProjectSkill(INSIGHTS).build() == ProjectSkill(INSIGHTS).build()
 
+    def test_points_at_the_projects_own_rules_before_anything_else(self) -> None:
+        rules = (
+            OwnRule("CLAUDE.md", "instructions"),
+            OwnRule(".claude/rules/a.md", "rule"),
+        )
+        body = ProjectSkill(INSIGHTS, own_rules=rules).build().body
+        start = body.index("## This project's own rules: read these first")
+        assert body[start + 1 : start + 3] == (
+            "- CLAUDE.md",
+            "- .claude/rules/a.md (rule)",
+        )
+        assert start < body.index("## Run and test")
+
+    def test_many_own_rules_are_cut_with_a_count(self) -> None:
+        rules = tuple(OwnRule(f".claude/skills/s{i}", "skill") for i in range(11))
+        text = "\n".join(ProjectSkill(INSIGHTS, own_rules=rules).build().body)
+        assert text.count("(skill)") == 8 and "- and 3 more" in text
+
+    def test_shows_two_commands_per_group_and_the_check_commands(self) -> None:
+        step = lambda text: {"text": text, "source": "Makefile", "command": True}  # noqa: E731
+        facts = {
+            **INSIGHTS,
+            "quickstart": {
+                "test": [step("make test"), step("pytest"), step("make check")],
+                "check": [step("make lint"), step("make typecheck")],
+            },
+        }
+        skill = ProjectSkill(facts).build()
+        assert sum(line.startswith("- test:") for line in skill.body) == 2
+        assert "- check: `make lint` (Makefile)" in skill.body
+        assert sum(line.startswith("- test:") for line in skill.reference) == 3
+
+    def test_says_one_file_not_1_files(self) -> None:
+        facts = {**INSIGHTS, "hotspots": [{"file": "a.py", "fan_in": 1, "fan_out": 0}]}
+        assert (
+            "- a.py: imported by 1 file, imports 0" in ProjectSkill(facts).build().body
+        )
+
 
 class TestBuildSkills:
     def test_all_skips_the_project_skill_when_onboard_has_not_run(self) -> None:
@@ -464,7 +503,7 @@ class TestSkillCommand:
         capsys.readouterr()
         assert skill_command.run(str(tmp_path)) == 0
         skill = tmp_path / ".claude" / "skills" / "gnost-project" / "SKILL.md"
-        assert "Languages: javascript (1 files), python (1 files)" in skill.read_text(
+        assert "Languages: javascript (1 file), python (1 file)" in skill.read_text(
             encoding="utf-8"
         )
         assert "skipped" not in capsys.readouterr().out

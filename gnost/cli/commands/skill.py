@@ -22,9 +22,10 @@ from gnost.skills import (
     WRITERS,
     SkillContext,
     SkillDocument,
-    SkillRewriter,
     SkillError,
+    SkillRewriter,
     build_skills,
+    find_own_rules,
     hints,
     publish,
     read_findings,
@@ -101,6 +102,7 @@ def _context(
         config.architecture_settings(),
         read_findings(root, config.output_dir),
         learned_rules(project=project_id(root)) if kind == "style" else None,
+        find_own_rules(root),
     )
 
 
