@@ -89,6 +89,9 @@ A complete example
    max_function_lines = 100
    max_complexity = 15
 
+   [skill]
+   writers = ["claude", "codex"]   # where `gnost skill` writes (see the agents page)
+
 Change hotspots
 ---------------
 

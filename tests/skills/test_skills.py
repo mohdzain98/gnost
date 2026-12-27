@@ -671,3 +671,30 @@ class TestWriterRename:
     def test_the_help_lists_the_new_name_not_the_old_one(self) -> None:
         assert "claude-skills" in skill_command.WRITERS
         assert "agent-skills" not in skill_command.WRITERS
+
+
+class TestSkillWritersFromConfig:
+    def project(self, root: Path, toml: str = "") -> Path:
+        (root / "app.py").write_text("def f():\n    return 1\n", encoding="utf-8")
+        if toml:
+            (root / ".gnost.toml").write_text(toml, encoding="utf-8")
+        return root
+
+    def test_the_file_picks_the_writers(self, tmp_path: Path) -> None:
+        self.project(tmp_path, '[skill]\nwriters = ["claude"]\n')
+        assert skill_command.run(str(tmp_path)) == 0
+        assert (tmp_path / ".claude/skills/gnost-quality/SKILL.md").is_file()
+        assert not (tmp_path / ".agents").exists()
+
+    def test_the_flag_wins_over_the_file(self, tmp_path: Path) -> None:
+        self.project(tmp_path, '[skill]\nwriters = ["claude"]\n')
+        skill_command.run(str(tmp_path), writers=["agents-skills"])
+        assert (tmp_path / ".agents/skills/gnost-quality/SKILL.md").is_file()
+        assert not (tmp_path / ".claude").exists()
+
+    def test_a_bad_name_in_the_file_stops_the_run(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        self.project(tmp_path, '[skill]\nwriters = ["vim"]\n')
+        assert skill_command.run(str(tmp_path)) == 2
+        assert "unknown vim" in capsys.readouterr().err

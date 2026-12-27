@@ -145,6 +145,15 @@ where it starts, the files that matter and the files that need care. GNOST's own
      - One section per skill in ``AGENTS.md``, between ``<!-- GNOST:SKILL:<name>:START -->`` and ``...:END -->``
        markers; the rest of the file is yours
 
+To write to the same places every time, list them in ``.gnost.toml``. A name is an agent (``claude``,
+``codex``, ``gemini``, ``cursor``) or a writer from the table (``all`` too)::
+
+   [skill]
+   writers = ["claude"]      # only .claude/skills/
+
+``--writer`` wins over the file, and the file wins over the default. It also applies to ``gnost init --agents``
+and the Maven goals. ``--user`` ignores it, and an unknown name is an error that lists the valid ones.
+
 Gemini CLI loads project skills only in a trusted folder (run ``/trust`` in it), and ``gnost skill`` says so
 when it writes ``.agents/skills/``. Codex may list only the skill names to the model, so GNOST's names
 (``gnost-quality``, ``gnost-project``, ``gnost-style``) say what each is for.

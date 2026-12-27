@@ -92,7 +92,7 @@ def run(
         print(f"gnost: {exc}", file=sys.stderr)
         return int(ExitCode.USAGE)
     skills, refused = _reword(skills, adapter)
-    names = _writer_names(writers)
+    names = _writer_names(writers, config.skill_writers)
     for result in publish(skills, names, root, dry_run):
         print(f"{result.status:13} {_shown(result.path, root)}")
     for note in [*skipped, *refused, *hints(names)]:
@@ -200,8 +200,11 @@ def _write_user_style(
     return int(ExitCode.OK)
 
 
-def _writer_names(requested: Sequence[str]) -> list[str]:
-    """The writers to run: the default, or the ones named (`all` means every one)."""
+def _writer_names(
+    requested: Sequence[str], configured: Sequence[str] = ()
+) -> list[str]:
+    """The writers to run: `--writer`, else `[skill] writers`, else the default (`all` is every one)."""
+    requested = requested or configured
     if not requested:
         return list(DEFAULT_WRITERS)
     if "all" in requested:

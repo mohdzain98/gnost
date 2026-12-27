@@ -34,6 +34,9 @@ Example::
     days = 365               # how far back to look
     exclude_authors = ["*[bot]"]
 
+    [skill]
+    writers = ["claude"]     # where `gnost skill` writes: claude, codex, gemini, cursor or a writer name
+
     [analyze]
     analyzers = ["maintainability", "readability"]
     fail_under = 7.5         # CI: exit 3 when the final score (0-10) is lower
@@ -118,6 +121,7 @@ SCHEMA: Dict[Optional[str], Dict[str, Any]] = {
         "sarif_min_level": str,
     },
     "architecture": {"layers": list, "rules": list, "fail": bool},
+    "skill": {"writers": list},
 }
 _TABLES = {"caution.weights", "caution.ranges", "analyze.limits"}
 SARIF_LEVELS = ("note", "warning", "error")  # lowest first
@@ -161,6 +165,14 @@ class GnostConfig:
     def rule_limits(self) -> Dict[str, int]:
         """The `[analyze.limits]` table: limits for the JavaScript, TypeScript and Java rules."""
         return dict(self.values.get("analyze", {}).get("limits", {}))
+
+    @property
+    def skill_writers(self) -> List[str]:
+        """The `[skill] writers` list as writer names (agents mapped), in order; empty when unset."""
+        from gnost.skills import writer_for
+
+        names = self.values.get("skill", {}).get("writers", [])
+        return list(dict.fromkeys(w for w in map(writer_for, names) if w))
 
     def risk_settings(self) -> RiskSettings:
         """Risk settings: the [risk] table over the defaults."""
@@ -340,6 +352,8 @@ def _validate_section(
 
     if section == "architecture":
         _validate_architecture(where, out, config)
+    if section == "skill" and "writers" in out:
+        _validate_skill_writers(where, out["writers"])
 
     if section == "risk":
         if "limit" in out and out["limit"] < 1:
@@ -390,6 +404,20 @@ def _validate_section(
         if not all(isinstance(a, str) for a in out["analyzers"]):
             raise ConfigError(f"{where}: 'analyze.analyzers' must be a list of strings")
     return out
+
+
+def _validate_skill_writers(where: str, names: List[Any]) -> None:
+    """`[skill] writers`: strings that are an agent or a writer name."""
+    from gnost.skills import valid_writer_names, writer_for
+
+    if not all(isinstance(n, str) for n in names):
+        raise ConfigError(f"{where}: 'skill.writers' must be a list of strings")
+    unknown = [n for n in names if writer_for(n) is None]
+    if unknown:
+        raise ConfigError(
+            f"{where}: 'skill.writers' has unknown {', '.join(unknown)}; "
+            f"choose from {', '.join(valid_writer_names())}"
+        )
 
 
 def _validate_limits(

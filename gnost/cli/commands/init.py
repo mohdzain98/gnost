@@ -116,6 +116,9 @@ parallel = false     # run the analyzers at the same time
 # max_parameters = 5
 # max_class_methods = 30     # Java
 # max_line_length = 120
+
+[skill]
+# writers = ["claude", "codex"]   # where `gnost skill` writes: claude, codex, gemini, cursor, or a writer name
 """
 
     @staticmethod

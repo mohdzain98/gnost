@@ -233,6 +233,26 @@ def canonical_writer(name: str) -> str:
     return WRITER_ALIASES.get(name, name)
 
 
+AGENT_WRITERS = {  # the writer each agent reads; Codex and Gemini CLI share `.agents/skills/`
+    "claude": "claude-skills",
+    "codex": "agents-skills",
+    "gemini": "agents-skills",
+    "cursor": "cursor",
+}
+
+
+def writer_for(name: str) -> str | None:
+    """The writer a config name stands for (an agent or a writer), or None when it is unknown."""
+    name = canonical_writer(name.strip().lower())
+    name = AGENT_WRITERS.get(name, name)
+    return name if name in WRITERS else None
+
+
+def valid_writer_names() -> list[str]:
+    """Every name `[skill] writers` accepts: agents and writers, sorted."""
+    return sorted({*AGENT_WRITERS, *WRITERS, *WRITER_ALIASES})
+
+
 def publish(
     skills: Sequence[SkillDocument],
     writer_names: Sequence[str],

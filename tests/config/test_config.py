@@ -211,3 +211,30 @@ def test_analyze_reads_its_settings_from_the_config(fixture_repo, monkeypatch):
     cfg = seen["cfg"]
     assert cfg.enabled_analyzers == {"robustness"} and cfg.timeout_seconds == 10
     assert cfg.max_findings_per_analyzer == 5  # still from the config
+
+
+# ---- [skill] writers ----
+
+
+def test_skill_writers_map_agents_to_the_writer_they_read(tmp_path):
+    write(
+        tmp_path, '[skill]\nwriters = ["claude", "Codex", "gemini", "agent-skills"]\n'
+    )
+    config = load_config(str(tmp_path))
+    assert config.skill_writers == ["claude-skills", "agents-skills"]  # no repeats
+
+
+def test_skill_writers_default_to_nothing(tmp_path):
+    assert load_config(str(tmp_path)).skill_writers == []
+
+
+def test_an_unknown_skill_writer_lists_the_valid_names(tmp_path):
+    write(tmp_path, '[skill]\nwriters = ["claude", "vim"]\n')
+    with pytest.raises(ConfigError, match=r"unknown vim; choose from .*claude.*cursor"):
+        load_config(str(tmp_path))
+
+
+def test_skill_writers_must_be_a_list_of_strings(tmp_path):
+    write(tmp_path, "[skill]\nwriters = [1]\n")
+    with pytest.raises(ConfigError, match="skill.writers"):
+        load_config(str(tmp_path))
