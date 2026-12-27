@@ -47,7 +47,7 @@ Pick the channel you already use. The same version is published to all of them.
 | uv / pipx | `uvx gnost onboard .` or `pipx run gnost onboard .` | Python 3.9+ |
 | npm | `npx gnost-cli onboard .` | Node 18+ (no Python) |
 | Docker | `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo ghcr.io/mohdzain98/gnost onboard /repo` | Docker (no Python) |
-| Maven | `mvn io.github.mohdzain98:gnost-maven-plugin:0.8.2:onboard` | Java 8+, Maven 3.6.3+ (no Python) |
+| Maven | `mvn io.github.mohdzain98:gnost-maven-plugin:0.9.0:onboard` | Java 8+, Maven 3.6.3+ (no Python) |
 
 The npm package carries a standalone binary for macOS (Apple silicon), Linux (x86_64) and Windows (x86_64).
 The Maven plugin is small: it uses a matching `gnost` found on your `PATH`, or downloads the same binary once from the
@@ -61,6 +61,9 @@ The Maven goals run the same commands as the CLI:
 | `mvn gnost:analyze` | `gnost analyze` |
 | `mvn gnost:summary`, `gnost:stats`, `gnost:folders`, `gnost:files` | the same commands |
 | `mvn gnost:changes -Dgnost.refs=origin/main` | `gnost changes` |
+| `mvn gnost:skill` | `gnost skill` |
+| `mvn gnost:learn` | `gnost learn` |
+| `mvn gnost:agent` | `gnost agent` |
 | `mvn gnost:open`, `gnost:init`, `gnost:version` | the same commands |
 | `mvn gnost:help` | lists the goals and their options |
 
@@ -153,7 +156,7 @@ Run it on every pull request with the GitHub Action (a comment with the blast ra
 ```yaml
 - uses: actions/checkout@v4
   with: { fetch-depth: 0 }        # full history, for hotspots and `gnost changes`
-- uses: mohdzain98/gnost@v0.8.2
+- uses: mohdzain98/gnost@v0.9.0
   with: { comment: "true", fail-under: "7.5" }   # needs `pull-requests: write`
 ```
 
@@ -170,6 +173,21 @@ See [Use GNOST in CI](https://gnost.readthedocs.io/en/latest/ci.html), or run `g
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 
 GNOST reads Python with `ast` and JavaScript, TypeScript and Java with tree-sitter, so imports in comments and strings are never counted and Java's same-package references show up in the graph.
+
+## Does it help coding agents? (benchmark)
+
+We gave Claude Code the same 6 small feature tasks twice, once without GNOST and once with the GNOST skill and
+`gnost_check`, then ran `gnost analyze` on what it wrote. 36 runs, 3 per task and arm:
+
+| | Without GNOST | With GNOST |
+|---|---|---|
+| New findings per run (missing docstrings, missing logging) | 3.17 | 0.22 |
+| Runs with no new finding | 0 of 18 | 15 of 18 |
+| Tests passed | 18 of 18 | 18 of 18 |
+| Cost per run | $0.19 | $0.22 |
+
+It is one small subject app and GNOST grades with its own rules, so read it as a first signal, not proof. Method,
+raw numbers and limits: [benchmarks/](benchmarks/README.md).
 
 ## 🎯 Who Is This For?
 - Developers joining a new team

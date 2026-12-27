@@ -182,6 +182,7 @@ def _group(styled: Dict[Edge, str], root: str, base: List[str], level: int) -> D
         if _RANK[style] > _RANK[edge.style]:
             edge.style = style
 
+    # sorted: the edges arrive in set order, which differs between runs
     nodes = {
         key: DiagramNode(
             key=key,
@@ -189,7 +190,7 @@ def _group(styled: Dict[Edge, str], root: str, base: List[str], level: int) -> D
             files=len(files),
             folder=True,
         )
-        for key, files in members.items()
+        for key, files in sorted(members.items())
     }
     return Diagram(
         nodes=nodes,

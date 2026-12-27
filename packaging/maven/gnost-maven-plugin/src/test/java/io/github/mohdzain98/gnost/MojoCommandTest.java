@@ -188,6 +188,70 @@ public class MojoCommandTest {
     }
 
     @Test
+    public void skillRepeatsWriterAndLanguageOptions() {
+        SkillMojo m = new SkillMojo();
+        m.kind = "quality";
+        m.writer = "cursor, agents-md";
+        m.language = "python,java";
+        m.dryRun = true;
+        assertEquals(
+                Arrays.asList("g", "skill", ".", "--kind", "quality", "--dry-run", "--writer", "cursor",
+                        "--writer", "agents-md", "--language", "python", "--language", "java"),
+                m.command("g"));
+    }
+
+    @Test
+    public void skillCanWriteTheStyleSkillToTheHomeFolder() {
+        SkillMojo m = new SkillMojo();
+        m.kind = "style";
+        m.user = true;
+        assertEquals(Arrays.asList("g", "skill", ".", "--kind", "style", "--user"), m.command("g"));
+    }
+
+    @Test
+    public void learnPassesTheNameTheRepositoryAndTheMode() {
+        LearnMojo m = new LearnMojo();
+        m.as = "flask";
+        m.ref = "3.0.x";
+        assertEquals(Arrays.asList("g", "learn", ".", "--ref", "3.0.x", "--as", "flask"), m.command("g"));
+        LearnMojo listing = new LearnMojo();
+        listing.list = true;
+        assertEquals(Arrays.asList("g", "learn", ".", "--list"), listing.command("g"));
+        LearnMojo forgetting = new LearnMojo();
+        forgetting.forget = "flask";
+        assertEquals(Arrays.asList("g", "learn", ".", "--forget", "flask"), forgetting.command("g"));
+    }
+
+    @Test
+    public void learnAndSkillPassTheAgent() {
+        LearnMojo learn = new LearnMojo();
+        learn.agent = "claude";
+        learn.maxFiles = 4;
+        assertEquals(
+                Arrays.asList("g", "learn", ".", "--agent", "claude", "--max-files", "4"), learn.command("g"));
+        SkillMojo skill = new SkillMojo();
+        skill.agent = "gemini";
+        assertEquals(Arrays.asList("g", "skill", ".", "--agent", "gemini"), skill.command("g"));
+    }
+
+    @Test
+    public void agentTakesAnActionAndAName() {
+        AgentMojo m = new AgentMojo();
+        m.action = "use";
+        m.name = "claude";
+        m.yes = true;
+        assertEquals(Arrays.asList("g", "agent", "use", "claude", "--yes"), m.command("g"));
+        AgentMojo listing = new AgentMojo();
+        listing.action = "list";
+        assertEquals(Arrays.asList("g", "agent", "list"), listing.command("g"));
+    }
+
+    @Test
+    public void skillWithoutOptionsRunsWithTheDefaults() {
+        assertEquals(Arrays.asList("g", "skill", "."), new SkillMojo().command("g"));
+    }
+
+    @Test
     public void analyzeRepeatsTheLanguageOption() {
         AnalyzeMojo m = new AnalyzeMojo();
         m.language = "typescript, javascript";

@@ -85,7 +85,8 @@ class McpServer:
             "serverInfo": {"name": "gnost", "version": __version__},
             "instructions": (
                 "Read-only facts about this codebase from GNOST: start with gnost_overview, "
-                "then gnost_entry_points and gnost_hotspots."
+                "then gnost_entry_points and gnost_hotspots. After editing a file, run gnost_check on it; "
+                "gnost_rules says what is checked."
             ),
         }
 

@@ -33,6 +33,7 @@ It also has LOC reporting commands (`summary`, `stats`, `folders`, `files`), `op
 gnost/
   cli/            app.py (argparse, dispatch, score table); commands/onboard.py, commands/analysis.py
   scanner/        ScannerEngine (file walk, adapter matching), LOC counting, ignore filters
+  facts/          FileFacts (the per-file contract), FactsStore (reads and parses each file once per scan), the Python extractor and its readers (imports, entry reasons, routes, call-graph symbols, caution measures)
   languages/      LanguageAdapter ABC + manifests.py (package.json / pyproject / pom readers) + python / javascript / typescript / java adapters
   core/           ImportResolver, DependencyGraph, cycles, caution (scoring), callgraph (function-level), FlowBuilder, ranker, InsightBuilder
   models/         insight dataclasses

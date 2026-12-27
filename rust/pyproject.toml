@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "gnost-core"
+version = "0.0.0"
+requires-python = ">=3.9"
+description = "GNOST's Rust core (not published)"
+
+[tool.maturin]
+features = ["extension-module"]
+module-name = "gnost_core"

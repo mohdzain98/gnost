@@ -121,6 +121,16 @@ def _inline(*files: str) -> str:
     return "\n".join(parts)
 
 
+def template_script(name: str) -> str:
+    """A script from reporters/templates/ as an inline <script> block.
+
+    The pages keep their JavaScript in .js files (linted and tested on their own) and are
+    still written as one self-contained HTML file.
+    """
+    code = (Path(TEMPLATES_DIR) / name).read_text(encoding="utf-8")
+    return "<script>\n" + code.replace("</script", "<\\/script") + "</script>"
+
+
 def _js_json(value: Any) -> str:
     return json.dumps(value).replace("</", "<\\/")
 
@@ -148,6 +158,7 @@ def render_viewer_html(
                 "__LIBS__": libs,
                 "__SOURCE__": _js_string(source),
                 "__META__": _js_json(meta or {}),
+                "__APP__": template_script("graph_viewer.js"),
             },
         )
     files = ["mermaid.min.js", "svg-pan-zoom.min.js"]

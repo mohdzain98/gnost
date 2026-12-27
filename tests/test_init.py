@@ -402,6 +402,32 @@ def test_agents_file_points_to_the_gnost_folder_and_is_kept_when_present(
     assert (tmp_path / "AGENTS.md").read_text() == "# mine\n"
 
 
+def test_agents_also_writes_the_skills_for_the_languages_found(
+    tmp_path, monkeypatch, capsys
+):
+    (tmp_path / ".git").mkdir()
+    (tmp_path / "app.py").write_text("def f():\n    return 1\n")
+    assert _run(monkeypatch, tmp_path, "--agents") == 0
+    skill = tmp_path / ".claude" / "skills" / "gnost-quality" / "SKILL.md"
+    assert "Python code" in skill.read_text()
+    assert "claude mcp add gnost" in capsys.readouterr().out
+
+
+def test_agents_dry_run_writes_no_skills_and_an_empty_project_still_succeeds(
+    tmp_path, monkeypatch, capsys
+):
+    (tmp_path / ".git").mkdir()
+    (tmp_path / "app.py").write_text("x = 1\n")
+    assert _run(monkeypatch, tmp_path, "--agents", "--dry-run") == 0
+    assert not (tmp_path / ".claude").exists()
+    assert "would create" in capsys.readouterr().out
+    (tmp_path / "app.py").unlink()
+    assert (
+        _run(monkeypatch, tmp_path, "--agents") == 0
+    )  # no source files: AGENTS.md only
+    assert (tmp_path / "AGENTS.md").exists() and not (tmp_path / ".claude").exists()
+
+
 # ------------------------------------------------------- open for extension
 
 

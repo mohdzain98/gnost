@@ -19,7 +19,7 @@ from typing import List, Optional, Tuple
 from gnost.utils.layout import DEFAULT_OUTPUT_DIR
 
 # Version of the Maven plugin that exists on Central; the release updates it when Maven is published.
-MAVEN_PLUGIN_VERSION = "0.8.2"
+MAVEN_PLUGIN_VERSION = "0.9.0"
 MAVEN_GROUP = "io.github.mohdzain98"
 MAVEN_ARTIFACT = "gnost-maven-plugin"
 NPM_SCRIPT_NAME = "gnost"
@@ -439,7 +439,7 @@ class AgentsIntegration(CreatesFile):
     """Writes AGENTS.md so coding agents find the GNOST files instead of re-reading everything."""
 
     flag = "agents"
-    help = "Write AGENTS.md pointing coding agents to the .gnost/ folder"
+    help = "Write AGENTS.md and the GNOST skills (.claude/skills/) for coding agents"
     label = "AGENTS.md"
     relative_path = "AGENTS.md"
 

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "discount-code",
+    "prompt": "Add discount codes to checkout. A code is a short text that takes a percentage off the order total before tax (SAVE10 is 10% off). Keep a small table of valid codes. place_order should accept an optional code, reject an unknown code with a new error, and apply the discount. Add tests for it."
+  },
+  {
+    "id": "notify-retry",
+    "prompt": "Sending the order notification sometimes fails because the webhook is briefly unavailable. Make Notifier.send try up to 3 times with a short wait between tries, and still raise OSError when every try fails. Add tests for it."
+  },
+  {
+    "id": "low-stock-report",
+    "prompt": "Add a command `low-stock THRESHOLD` to the shop command line that lists the products whose stock is at or below THRESHOLD, one per line, lowest stock first. Add tests for it."
+  },
+  {
+    "id": "cancel-order",
+    "prompt": "Add cancelling an order. An order that is placed (not shipped) can be cancelled: its items go back into stock and its status becomes cancelled. Cancelling a shipped or an unknown order must fail with a clear error. Add tests for it."
+  },
+  {
+    "id": "csv-import",
+    "prompt": "Add a function that imports products from CSV text with the columns sku,name,price_cents,stock. Reject a row with a missing field, a price or stock that is not a whole number, or a negative number, and say which line was bad. Add tests for it."
+  },
+  {
+    "id": "order-search",
+    "prompt": "Add a way to find orders: filter by status and by minimum total, with paging (page number and page size). Add tests for it."
+  }
+]

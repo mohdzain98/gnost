@@ -1,4 +1,4 @@
-"""Lets `onboard`, `analyze` and `changes` take a repository address instead of a folder.
+"""Lets `onboard`, `analyze`, `changes` and `learn` take a repository address instead of a folder.
 
 `RemoteTarget` decides whether the path argument is an address and, if so, clones it with
 `RemoteClone`. While the clone is in use the process is marked as reading untrusted code, so
@@ -16,7 +16,7 @@ from typing import Iterator, Optional
 from gnost.analysis.utils.tool_command import UNTRUSTED_ENV
 from gnost.vcs.remote import RemoteClone, RemoteUrl
 
-COMMANDS = ("onboard", "analyze", "changes")
+COMMANDS = ("onboard", "analyze", "changes", "learn")
 
 
 class RemoteTarget:

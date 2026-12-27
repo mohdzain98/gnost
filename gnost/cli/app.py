@@ -30,6 +30,7 @@ from gnost.analysis.core.models import (
 from gnost.analysis.languages import AnalysisLanguages
 from gnost.utils.progress import ProgressPolicy
 from gnost.cli.commands.init import InitCommand
+from gnost.cli.commands import skill as skill_commands
 from gnost.cli.commands.remote import RemoteTarget
 from gnost.vcs.remote import RemoteError
 from gnost.cli.commands.onboard import run as onboard_run
@@ -407,6 +408,7 @@ def main():
             "  analyze:\n"
             "    path                 File or directory to analyze (default: .)\n"
             "    -a, --analyzer       Enable only specific analyzers\n"
+            "    --language NAME      Only python, javascript, typescript or java (default: all)\n"
             "    --parallel           Run analyzers in parallel\n"
             "    -o, --out            Write the report to .gnost/analysis/analysis.json and analysis.html\n"
             "    -v, --verbose        Show traceback on failures\n"
@@ -416,6 +418,11 @@ def main():
             "    --compact            Write compact JSON when --out is used\n"
             "    --no-progress        Hide progress updates\n"
             "    --max-findings N     Per-analyzer findings limit (default: 1000)\n"
+            "    --fail-under SCORE   Exit with code 3 when the final score (0 to 10) is below SCORE\n"
+            "    --baseline [FILE]    Report only findings that are not in the baseline\n"
+            "    --write-baseline [FILE]  Save today's findings as the baseline\n"
+            "    --fail-on-new        With a baseline, exit with code 3 on new findings\n"
+            "    --sarif [FILE]       Write the findings as SARIF (for GitHub code scanning)\n"
             "    --badge [FILE]       Write a README badge with the final score (.gnost/badge.svg)\n\n"
             "  files:\n"
             "    --top                Number of files to show (default: 5)\n\n"
@@ -437,7 +444,29 @@ def main():
             "    --format FORMAT      text, markdown or json: what to print (files go to .gnost/changes/)\n"
             "    --findings           Also run the analyzers on the changed Python files\n"
             "    --no-cycles          Skip scanning the base commit\n"
+            "    --no-write           Do not write .gnost/changes/\n"
             "    --fail-on-violations Exit with code 3 when the change breaks an [architecture] rule\n\n"
+            "  mcp:\n"
+            "    path                 Project folder (default: .); run `gnost onboard` first\n\n"
+            "  skill:\n"
+            "    path                 Project folder (default: .)\n"
+            "    --kind KIND          all (default), quality, project or style\n"
+            "    --writer NAME        Where to write it, repeatable (default: agent-skills and agents-skills)\n"
+            "    --language NAME      Languages to cover, repeatable (default: those found)\n"
+            "    --dry-run            Show what would be written\n"
+            "    --agent [NAME]       Reword the skills with your agent\n"
+            "    --user               With --kind style: write it to your home folder\n\n"
+            "  learn:\n"
+            "    path                 Project folder or repository address (default: .)\n"
+            "    --as NAME            Keep it as a reference profile with this name\n"
+            "    --ref REF            For an address: the branch or tag to clone\n"
+            "    --list               List what has been learned\n"
+            "    --forget NAME        Delete the profiles of this name\n"
+            "    --agent [NAME]       Also ask your agent for patterns the numbers miss\n"
+            "    --max-files N        With --agent: files to send (default 10)\n\n"
+            "  agent:\n"
+            "    list|use NAME|off    Show, choose or turn off the agent GNOST may call\n"
+            "    --yes                Agree without asking (scripts)\n\n"
             "  open|show:\n"
             "    target               report|rpt (default): the analysis report;\n"
             "                         flow: the flow explorer; or a .mmd, .md or .html file\n"
@@ -837,6 +866,88 @@ def main():
     )
     mcp_cmd.add_argument("path", nargs="?", default=".", help="Project folder")
 
+    skill_cmd = sub.add_parser(
+        "skill",
+        help="Write skills that tell coding agents how to work in this project",
+    )
+    skill_cmd.add_argument("path", nargs="?", default=".", help="Project folder")
+    skill_cmd.add_argument(
+        "--kind",
+        choices=skill_commands.KINDS,
+        default="all",
+        help="Which skill to write (default: all)",
+    )
+    skill_cmd.add_argument(
+        "--writer",
+        action="append",
+        choices=["all", *skill_commands.WRITERS],
+        help="Where to write it, repeatable (default: agent-skills and agents-skills; all = every target)",
+    )
+    skill_cmd.add_argument(
+        "--language",
+        action="append",
+        choices=AnalysisLanguages.names(),
+        help="Languages to cover, repeatable (default: those found in the project)",
+    )
+    skill_cmd.add_argument(
+        "--dry-run", action="store_true", help="Show what would be written"
+    )
+    skill_cmd.add_argument(
+        "--agent",
+        nargs="?",
+        const="",
+        metavar="NAME",
+        help="Reword the skills with your agent (NAME, or the one chosen with `gnost agent use`)",
+    )
+    skill_cmd.add_argument(
+        "--user",
+        action="store_true",
+        help="Write the style skill to your home folder, for every project (with --kind style)",
+    )
+
+    learn_cmd = sub.add_parser(
+        "learn",
+        help="Learn a repository's coding style (counts only) for the style skill",
+    )
+    learn_cmd.add_argument(
+        "path", nargs="?", default=".", help="Project folder or repository address"
+    )
+    learn_cmd.add_argument(
+        "--as",
+        dest="name",
+        help="Keep it as a reference profile with this name (default: your own, named by its folder)",
+    )
+    learn_cmd.add_argument("--ref", help="For an address: the branch or tag to clone")
+    learn_cmd.add_argument(
+        "--list", action="store_true", help="List what has been learned"
+    )
+    learn_cmd.add_argument(
+        "--forget", metavar="NAME", help="Delete the profiles of this name"
+    )
+    learn_cmd.add_argument(
+        "--agent",
+        nargs="?",
+        const="",
+        metavar="NAME",
+        help="Also ask your agent for patterns the numbers miss (NAME, or the one chosen with `gnost agent use`)",
+    )
+    learn_cmd.add_argument(
+        "--max-files",
+        type=int,
+        default=10,
+        help="With --agent: how many representative files to send (default 10)",
+    )
+
+    agent_cmd = sub.add_parser(
+        "agent",
+        help="Choose the agent CLI GNOST may call (list, use NAME, off)",
+    )
+    agent_cmd.add_argument("action", choices=["list", "use", "off"])
+    agent_cmd.add_argument("name", nargs="?", help="Agent name, for `use`")
+    agent_cmd.add_argument(
+        "--yes", action="store_true", help="Agree without asking (scripts)"
+    )
+
     args = parser.parse_args()
     return _run_remote_or_local(args)
 
@@ -892,6 +1003,43 @@ def _dispatch(args: argparse.Namespace) -> int:
             remote=remote,
             output_subdir=repo_slug,
             fail_on_violations=args.fail_on_violations,
+        )
+
+    if args.cmd == "skill":
+        if remote:
+            print("gnost: skill writes into a local project folder", file=sys.stderr)
+            return ExitCode.USAGE
+        return skill_commands.run(
+            args.path,
+            args.kind,
+            args.writer or (),
+            args.language or (),
+            args.dry_run,
+            args.user,
+            args.agent,
+        )
+
+    if args.cmd == "agent":
+        from gnost.cli.commands.agent import run as agent_run
+
+        return agent_run(args.action, args.name, args.yes)
+
+    if args.cmd == "learn":
+        from gnost.cli.commands.learn import LearnOptions
+        from gnost.cli.commands.learn import run as learn_run
+
+        return learn_run(
+            args.path,
+            LearnOptions(
+                name=args.name,
+                list_only=args.list,
+                forget=args.forget,
+                remote=remote,
+                source=getattr(args, "source", None),
+                slug=repo_slug,
+                agent=args.agent,
+                max_files=args.max_files,
+            ),
         )
 
     if args.cmd == "mcp":

@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import re
 import sys
+from pathlib import Path
 from typing import Any, Dict, Optional
 
 from rich.console import Console
@@ -164,6 +165,18 @@ def _print_pages(published: PagesResult, output_name: str) -> None:
         f"  [bold green]GitHub Pages:[/] [bold]{escape(published.path)}[/], outside "
         f"{escape(output_name)}/, so commit it{where}"
     )
+
+
+def _refresh_project_skill(
+    payload: Dict[str, Any], architecture: ArchitectureSettings, root: str
+) -> None:
+    """Keep the project skill current wherever `gnost skill` already wrote it."""
+    from gnost.skills import ProjectSkill, refresh_installed
+
+    skill = ProjectSkill(payload, architecture).build()
+    for result in refresh_installed(skill, Path(root)):
+        if result.status != "unchanged":
+            print(f"Refreshed the project skill: {result.path}")
 
 
 def _pages_root(scan_root: str, output_root: str) -> str:
@@ -430,6 +443,8 @@ def run(
             )
             write_payload(payload, json_path)
             print(f"Insights JSON written to {json_path}")
+            if not source:
+                _refresh_project_skill(payload, arch_settings, output_root)
             if insights_only:
                 bar.advance()
                 return
