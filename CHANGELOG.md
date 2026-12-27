@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **The README files (GitHub, PyPI and npm) describe 0.9.** They now cover the MCP server, skills, `gnost learn` and the agent, the benchmark, the 512 × 512 project map and the counting of notebooks, HTML and CSS; the PyPI and npm pages no longer say `analyze` is for Python only.
 - **`gnost learn --agent` prints each pattern on its own, numbered and wrapped.** The header says "The agent proposed 8 patterns: 7 kept, 1 dropped."; each pattern shows its text, then "seen at:" with the evidence, and a dropped one says why. On a terminal each area has its own colour (green for kept, red for dropped); `NO_COLOR` or a pipe turns the colour off. The style skill heading "Patterns your agent found" is now "Patterns found across the code", because the patterns are about the code, not the agent.
 - **Notebooks, HTML and CSS are counted in `stats`, `summary`, `folders`, `files` and `ONBOARD.md`.** A notebook counts its code cells as code and its markdown cells as comments (outputs are ignored; one that is not valid JSON counts as a file with no lines). Minified files and the Pages page GNOST wrote are left out. They get no graph, no flow and no `analyze` findings, and the score does not change.
 - **The project map is 512 × 512.** The SVG and GIF were 900 and 600 wide, which filled a README. Both are now square and 512 pixels, the text stays readable (about 8 px), and a project of more than 45 files names only its folders, entry files and main files.

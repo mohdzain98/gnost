@@ -34,8 +34,10 @@ Perfect for first-day onboarding, audits, and codebase exploration.
 - Draws the whole project as a **mind map**, a **3D view** (`--3d`) and a **map for your README** (SVG, rotating GIF or Mermaid, `--inject-mindmap`)
 - Finds **HTTP routes** (Flask, FastAPI, Django, Express, NestJS, Spring), **circular imports** and **caution areas** (risky files to read carefully)
 - Traces **function-level flows** for Python, and exports everything as **JSON** for tools and AI
-- Reads an optional **`.gnost.toml`** for excludes, weights and thresholds
-- Runs code **quality analysis** for maintainability, robustness, observability, and readability
+- Reads an optional **`.gnost.toml`** for excludes, weights, thresholds and rule limits
+- Runs code **quality analysis** for maintainability, robustness, observability, and readability, with a score you can gate CI on (SARIF for GitHub code scanning, a baseline, a pre-commit hook)
+- Helps **coding agents** (MCP server, skills, your own style): see [For coding agents](#for-coding-agents-since-090)
+- Counts **Jupyter notebooks, HTML and CSS** in `summary`, `stats` and the guide (counted only, not analyzed)
 
 ## Install
 
@@ -166,15 +168,29 @@ See [Use GNOST in CI](https://gnost.readthedocs.io/en/latest/ci.html), or run `g
 
 - `gnost analyze` checks **Python, JavaScript, TypeScript and Java** (since 0.7.0). Python uses mypy, bandit, radon and ruff; the other languages use GNOST's own rules, so nothing else needs to be installed (no Node, no JDK).
 
+## For coding agents (since 0.9.0)
+
+GNOST also works as a helper for AI coding agents (Claude Code, Codex, Gemini CLI, Cursor and others):
+
+- **`gnost mcp`** is a read-only [MCP](https://modelcontextprotocol.io) server. An agent asks it where execution starts, what a change touches, and `gnost_check` checks one file right after an edit.
+- **`gnost skill`** writes short instruction files (`.claude/skills/`, `.agents/skills/`, Cursor rules, `AGENTS.md`) that tell the agent the rules before it writes code. Choose where in `.gnost.toml` with `[skill] writers`.
+- **`gnost learn`** keeps counts of how you write Python (never source text) so the style skill makes an agent write the way you do. `gnost agent use claude` lets it also ask your own Claude Code, Codex or Gemini CLI for patterns; GNOST ships no model and no key.
+
+In a small benchmark (36 runs of Claude Code, with and without the skills and `gnost_check`) the agent added 0.22 new findings per run instead of 3.17, and the tests passed every time. It is one small app and GNOST grades with its own rules, so read it as a first signal ([method](https://github.com/mohdzain98/gnost/blob/main/benchmarks/README.md)).
+
+Setup and details: [Use GNOST with coding agents](https://gnost.readthedocs.io/en/latest/agents.html).
+
 ## 🌍 Supported Languages
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 
-GNOST reads Python with `ast` and JavaScript, TypeScript and Java with tree-sitter, so imports in comments and strings are never counted and Java's same-package references show up in the graph.
+GNOST reads Python with `ast` and JavaScript, TypeScript and Java with tree-sitter, so imports in comments and strings are never counted and Java's same-package references show up in the graph. Jupyter notebooks, HTML and CSS are counted in the line tables only.
 
 ## Does it help coding agents? (benchmark)
+
+Details of the benchmark mentioned above.
 
 We gave Claude Code the same 6 small feature tasks twice, once without GNOST and once with the GNOST skill and
 `gnost_check`, then ran `gnost analyze` on what it wrote. 36 runs, 3 per task and arm:

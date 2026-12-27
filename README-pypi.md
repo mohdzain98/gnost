@@ -16,9 +16,11 @@ Good for first-day onboarding, audits and exploring code you did not write.
 - **Hotspot files and caution areas:** the files most worth reading first, and the risky ones to read carefully.
 - **Circular imports**, listed and drawn.
 - **`ONBOARD.md`:** a written guide to the repository, plus the same facts as JSON for tools and AI, all saved in a `.gnost/` folder.
-- **Quality analysis:** maintainability, robustness, observability and readability, with a score and prioritized findings (Python projects).
+- **Quality analysis:** maintainability, robustness, observability and readability, with a score and prioritized findings for Python, JavaScript, TypeScript and Java. Gate CI on the score, send SARIF to GitHub code scanning, and tune the rule limits in `.gnost.toml`.
+- **A map of the project:** a mind map and a 3D view in the explorer, and a 512 × 512 picture of it (SVG or turning GIF) for your README (`--inject-mindmap`).
+- **For coding agents:** an MCP server, skills and your own style (see below).
 - **Any repository by address:** `gnost onboard https://github.com/owner/repo` clones it read only, writes the results to `.gnost/<repo-name>/` in your current folder and deletes the clone. Nothing in the repository is run.
-- **Languages:** Python, JavaScript, TypeScript and Java.
+- **Languages:** Python, JavaScript, TypeScript and Java. Notebooks, HTML and CSS are counted in the line tables.
 
 ## Install
 
@@ -54,6 +56,9 @@ gnost analyze .                  # quality report
 gnost analyze . --parallel -o    # run analyzers in parallel and open the report
 gnost open flow                  # interactive flow explorer in your browser
 gnost changes origin/main        # what your change touches: blast radius, risk, new cycles
+gnost mcp .                      # MCP server for coding agents
+gnost skill .                    # skills that tell an agent the rules before it writes code
+gnost learn .                    # learn how you write Python, for the style skill
 gnost onboard https://github.com/owner/repo   # any public repository (read only)
 gnost init                       # write a complete .gnost.toml
 gnost init --github-action       # GitHub workflow: quality gate and a comment on each pull request
@@ -67,6 +72,18 @@ Add an optional `.gnost.toml` at the repository root for excludes, weights and t
 `gnost open flow` opens the diagrams as an interactive explorer: a folder overview first, click a folder to see its files, click a file to see what it imports and what imports it. It works offline.
 
 ![GNOST flow explorer](https://raw.githubusercontent.com/mohdzain98/gnost/main/assets/viewer_demo.gif)
+
+## For coding agents
+
+GNOST also works as a helper for AI coding agents (Claude Code, Codex, Gemini CLI, Cursor and others):
+
+- **`gnost mcp`** is a read-only [MCP](https://modelcontextprotocol.io) server. An agent asks it where execution starts, what a change touches, and `gnost_check` checks one file right after an edit.
+- **`gnost skill`** writes short instruction files (`.claude/skills/`, `.agents/skills/`, Cursor rules, `AGENTS.md`) that tell the agent the rules before it writes code. Choose where in `.gnost.toml` with `[skill] writers`.
+- **`gnost learn`** keeps counts of how you write Python (never source text) so the style skill makes an agent write the way you do. `gnost agent use claude` lets it also ask your own Claude Code, Codex or Gemini CLI for patterns; GNOST ships no model and no key.
+
+In a small benchmark (36 runs of Claude Code, with and without the skills and `gnost_check`) the agent added 0.22 new findings per run instead of 3.17, and the tests passed every time. It is one small app and GNOST grades with its own rules, so read it as a first signal ([method](https://github.com/mohdzain98/gnost/blob/main/benchmarks/README.md)).
+
+Setup and details: [Use GNOST with coding agents](https://gnost.readthedocs.io/en/latest/agents.html).
 
 ## The analysis report
 
