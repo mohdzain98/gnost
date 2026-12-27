@@ -33,6 +33,9 @@ from gnost.mcp.project import ProjectError
 CACHE_LIMIT = 256
 CHECK_TIMEOUT_SECONDS = 60
 FAST_CONFIG = {"robustness": {"enable_mypy": False}}
+PROJECT_WIDE_RULES = frozenset(
+    {"LOW_OBSERVABILITY_COVERAGE", "POOR_OBSERVABILITY", "FAIR_OBSERVABILITY"}
+)  # measured over a whole folder; for one file they mislead
 SEVERITY_ORDER = {level: rank for rank, level in enumerate(SeverityLevel)}
 
 
@@ -93,7 +96,11 @@ class FileChecker:
             UnifiedAnalysisEngine(self._registry).analyze(config)  # fresh: no history
         )
         findings = sorted(
-            (_summarize(f) for f in report.findings),
+            (
+                _summarize(f)
+                for f in report.findings
+                if f.rule_id not in PROJECT_WIDE_RULES
+            ),
             key=lambda f: (SEVERITY_ORDER[f.severity], f.line or 0),
         )
         return CheckResult(tuple(findings), full, time.perf_counter() - start)

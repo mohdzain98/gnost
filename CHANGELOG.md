@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - **`gnost analyze FILE` works.** It crashed with `NotADirectoryError` when given one file instead of a folder, although `--help` and the quality skill say to run `gnost analyze <file>`. It now analyzes that one file.
+- **`gnost_check` no longer reports folder-wide findings for one file.** `LOW_OBSERVABILITY_COVERAGE`, `POOR_OBSERVABILITY` and `FAIR_OBSERVABILITY` are measured over a whole folder, so for one file they said "Overall Folder Logging coverage is 0.0%" as a high finding and sorted first. They still count in `gnost analyze`.
 
 ## [0.9.0] — 2026-12-27
 

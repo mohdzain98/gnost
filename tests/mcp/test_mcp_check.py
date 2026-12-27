@@ -41,6 +41,15 @@ class TestFileChecker:
         assert "D103" in rules  # missing docstring, from ruff
         assert not result.full
 
+    def test_folder_wide_findings_are_not_reported_for_one_file(
+        self, tmp_path: Path, checker: FileChecker
+    ) -> None:
+        # one file without logging: the folder-wide coverage rules would fire on it
+        findings = checker.check(write(tmp_path, "a.py", UNTYPED)).findings
+        rules = {f.rule for f in findings}
+        assert not rules & {"LOW_OBSERVABILITY_COVERAGE", "POOR_OBSERVABILITY"}
+        assert "D103" in rules  # the real findings stay
+
     def test_the_rule_engine_checks_javascript(
         self, tmp_path: Path, checker: FileChecker
     ) -> None:

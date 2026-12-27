@@ -92,7 +92,8 @@ Tools
    * - ``gnost_check``
      - Findings for one Python, JavaScript, TypeScript or Java file, worst first, with the fix for each. Quick
        by default (about 0.2 s for a Python file: ruff, bandit, radon and GNOST's rules); ``full=true`` adds the
-       slower mypy type check. Needs no ``onboard``, and an unchanged file is answered from a cache
+       slower mypy type check. Folder-wide findings such as logging coverage are left out, because for one file they
+       would be measured over that file alone. Needs no ``onboard``, and an unchanged file is answered from a cache
    * - ``gnost_rules``
      - What GNOST checks, per language (``language`` and ``analyzer`` narrow it): rule ids, severity and how to fix
        each, so an agent can write code that passes ``gnost_check``
