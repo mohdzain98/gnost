@@ -1,7 +1,8 @@
 import os
 
-from gnost.config.languages import LANGUAGES
+from gnost.config.languages import COUNTED
 from gnost.scanner.classify import classify_lines
+from gnost.scanner.documents import is_gnost_page, is_minified, read_notebook
 from gnost.scanner.filters import (
     DEFAULT_EXCLUDES,
     is_gitignored,
@@ -11,6 +12,25 @@ from gnost.scanner.filters import (
     should_skip,
 )
 from gnost.utils.progress import progress_bar
+
+
+def _count(ext, text):
+    """(code, comments, blanks) of one file, or None for a file that is not counted."""
+    if ext == "ipynb":
+        notebook = read_notebook(text)
+        # A notebook that is not valid JSON still counts as one file, with no lines.
+        return (
+            (0, 0, 0)
+            if notebook is None
+            else (
+                notebook.code,
+                notebook.comments,
+                notebook.blanks,
+            )
+        )
+    if ext in ("html", "htm", "css") and (is_minified(text) or is_gnost_page(text)):
+        return None
+    return classify_lines(text.splitlines(), COUNTED[ext]["comment"])
 
 
 def scan(path=".", include=None, exclude=None, progress=False):
@@ -39,7 +59,7 @@ def scan(path=".", include=None, exclude=None, progress=False):
 
             for name in filenames:
                 ext = name.split(".")[-1].lower()
-                if ext not in LANGUAGES:
+                if ext not in COUNTED:
                     continue
 
                 full_path = os.path.join(root, name)
@@ -53,13 +73,14 @@ def scan(path=".", include=None, exclude=None, progress=False):
 
                 try:
                     with open(full_path, "r", encoding="utf-8", errors="ignore") as f:
-                        lines = f.readlines()
+                        text = f.read()
                 except Exception:
                     continue
 
-                code, comments, blanks = classify_lines(
-                    lines, LANGUAGES[ext]["comment"]
-                )
+                counts = _count(ext, text)
+                if counts is None:
+                    continue
+                code, comments, blanks = counts
 
                 loc = code + comments + blanks
 

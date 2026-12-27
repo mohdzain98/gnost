@@ -341,7 +341,8 @@ Options for every goal:
 GitHub's language bar: ``gnost summary --git``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Plain ``gnost summary`` counts lines in every file GNOST scans. ``--git`` counts the way GitHub's language
+Plain ``gnost summary`` counts lines in every file GNOST scans (code, plus notebooks, HTML and CSS, which are
+counted but never analyzed). ``--git`` counts the way GitHub's language
 bar does (GitHub's Linguist), so you can see your repository's bar before you push:
 
 - **bytes**, not lines, of the files in the **last commit** (``HEAD``); uncommitted files do not count;

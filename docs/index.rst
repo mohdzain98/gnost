@@ -459,6 +459,11 @@ Supported Languages
 - TypeScript
 - Java
 
+Jupyter notebooks (``.ipynb``), HTML and CSS are only counted, in ``gnost stats``, ``summary``, ``folders``,
+``files`` and ``ONBOARD.md``: they get no graph, no flow and no ``analyze`` findings. Notebooks count code cells as
+code and markdown cells as comments (outputs are ignored); minified files and the page GNOST writes for GitHub
+Pages are left out.
+
 
 Analyzer Guide
 --------------
