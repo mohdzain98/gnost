@@ -103,10 +103,10 @@ def _reference_page(skill: SkillDocument) -> str:
     return "\n".join([f"<!-- {skill.generated_note} -->", "", *skill.reference]) + "\n"
 
 
-class AgentSkillsWriter(SkillWriter):
+class ClaudeSkillsWriter(SkillWriter):
     """`.claude/skills/<name>/SKILL.md` and `reference.md` (the Agent Skills layout)."""
 
-    name = "agent-skills"
+    name = "claude-skills"
     help = "Agent Skills: .claude/skills/<name>/SKILL.md (Claude Code and compatible agents)"
     base = (".claude", "skills")
 
@@ -166,7 +166,7 @@ class CursorWriter(SkillWriter):
         return out
 
 
-class AgentsSkillsWriter(AgentSkillsWriter):
+class AgentsSkillsWriter(ClaudeSkillsWriter):
     """`.agents/skills/<name>/SKILL.md`: the folder Codex reads, which Gemini CLI accepts as an alias."""
 
     name = "agents-skills"
@@ -216,13 +216,21 @@ class AgentsMdWriter(SkillWriter):
 WRITERS: dict[str, type[SkillWriter]] = {
     cls.name: cls
     for cls in (
-        AgentSkillsWriter,
+        ClaudeSkillsWriter,
         ClaudeRulesWriter,
         CursorWriter,
         AgentsSkillsWriter,
         AgentsMdWriter,
     )
 }
+
+
+WRITER_ALIASES = {"agent-skills": "claude-skills"}  # names that shipped before a rename
+
+
+def canonical_writer(name: str) -> str:
+    """The current name of a writer; `agent-skills` (0.9.0) is the old name of `claude-skills`."""
+    return WRITER_ALIASES.get(name, name)
 
 
 def publish(
@@ -234,13 +242,13 @@ def publish(
     """Run the named writers over the skills and collect what they did."""
     results: list[WriteResult] = []
     for name in writer_names:
-        results.extend(WRITERS[name]().write(skills, root, dry_run))
+        results.extend(WRITERS[canonical_writer(name)]().write(skills, root, dry_run))
     return results
 
 
 def hints(writer_names: Sequence[str]) -> list[str]:
     """The notes of the named writers, without repeats."""
-    found = (WRITERS[name].hint for name in writer_names)
+    found = (WRITERS[canonical_writer(name)].hint for name in writer_names)
     return list(dict.fromkeys(hint for hint in found if hint))
 
 

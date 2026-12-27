@@ -19,9 +19,11 @@ from gnost.skills.quality import QualitySkill
 from gnost.skills.reword import SkillRewriter, validate_rewrite
 from gnost.skills.style import StyleSkill
 from gnost.skills.writers import (
+    WRITER_ALIASES,
     WRITERS,
     SkillWriter,
     WriteResult,
+    canonical_writer,
     hints,
     publish,
     refresh_installed,
@@ -34,6 +36,7 @@ __all__ = [
     "MAX_BODY_LINES",
     "OwnRule",
     "WRITERS",
+    "WRITER_ALIASES",
     "ProjectSkill",
     "QualitySkill",
     "SkillContext",
@@ -44,6 +47,7 @@ __all__ = [
     "StyleSkill",
     "WriteResult",
     "build_skills",
+    "canonical_writer",
     "find_own_rules",
     "hints",
     "publish",

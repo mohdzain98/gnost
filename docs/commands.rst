@@ -409,7 +409,7 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
      - ``quality``, ``project``, ``style`` or ``all`` (default; ``all`` leaves ``style`` out).
    * - ``gnost.writer``
      - ``--writer``
-     - Comma-separated targets: ``agent-skills`` and ``agents-skills`` (default), ``claude-rules``, ``cursor``,
+     - Comma-separated targets: ``claude-skills`` and ``agents-skills`` (default; ``agent-skills`` is the old name of ``claude-skills``), ``claude-rules``, ``cursor``,
        ``agents-md`` or ``all``.
    * - ``gnost.language``
      - ``--language``

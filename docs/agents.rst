@@ -118,13 +118,13 @@ where it starts, the files that matter and the files that need care. GNOST's own
 
    * - ``--writer``
      - Writes
-   * - ``agent-skills`` (default)
+   * - ``claude-skills`` (default; ``agent-skills`` is its old name and still works)
      - ``.claude/skills/gnost-quality/SKILL.md`` and ``reference.md``
    * - ``claude-rules``
      - ``.claude/rules/gnost-quality.md``, limited to the project's source files
    * - ``cursor``
      - ``.cursor/rules/gnost-quality.mdc``
-   * - ``agents-skills`` (default, with ``agent-skills``)
+   * - ``agents-skills`` (default, with ``claude-skills``)
      - ``.agents/skills/gnost-quality/SKILL.md`` and ``reference.md``: the folder Codex reads and Gemini CLI
        accepts
    * - ``agents-md``

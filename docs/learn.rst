@@ -44,7 +44,7 @@ when that project uses that kind of library.
 The Tooling section (line length, formatter, mypy strict) is read from the project's own ``pyproject.toml`` or
 ``ruff.toml``, not from what your learned repositories have in common.
 
-``--user`` accepts ``--writer agent-skills`` (default) or ``claude-rules``. ``--kind all`` never
+``--user`` accepts ``--writer claude-skills`` (default) or ``claude-rules``. ``--kind all`` never
 includes the style skill, so your habits are not committed into a team's repository unless you ask for it.
 
 A convention is written only when at least 80% of its cases agree over at least 20 cases (5 for a

@@ -25,6 +25,7 @@ from gnost.skills import (
     SkillError,
     SkillRewriter,
     build_skills,
+    canonical_writer,
     find_own_rules,
     hints,
     publish,
@@ -32,14 +33,17 @@ from gnost.skills import (
     read_insights,
 )
 
-DEFAULT_WRITERS = ("agent-skills", "agents-skills")  # Claude Code; Codex and Gemini CLI
+DEFAULT_WRITERS = (
+    "claude-skills",
+    "agents-skills",
+)  # Claude Code; Codex and Gemini CLI
 USER_WRITERS = (
-    "agent-skills",
+    "claude-skills",
     "agents-skills",
     "claude-rules",
 )  # the targets that have a user-level place
 MCP_HINT = "Let the agent call GNOST: claude mcp add gnost -- gnost mcp .  (see gnost.readthedocs.io/en/latest/agents.html)"
-__all__ = ["KINDS", "WRITERS", "run"]
+__all__ = ["KINDS", "WRITERS", "canonical_writer", "run"]
 
 
 def run(
@@ -55,6 +59,7 @@ def run(
 
     `agent` rewords the skills with your agent ("" is the saved choice); None leaves them as generated.
     """
+    writers = [canonical_writer(name) for name in writers]
     adapter = None
     if agent is not None:
         try:

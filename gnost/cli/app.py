@@ -452,7 +452,7 @@ def main():
             "  skill:\n"
             "    path                 Project folder (default: .)\n"
             "    --kind KIND          all (default), quality, project or style\n"
-            "    --writer NAME        Where to write it, repeatable (default: agent-skills and agents-skills)\n"
+            "    --writer NAME        Where to write it, repeatable (default: claude-skills and agents-skills)\n"
             "    --language NAME      Languages to cover, repeatable (default: those found)\n"
             "    --dry-run            Show what would be written\n"
             "    --agent [NAME]       Reword the skills with your agent\n"
@@ -898,8 +898,10 @@ def main():
     skill_cmd.add_argument(
         "--writer",
         action="append",
+        type=skill_commands.canonical_writer,
         choices=["all", *skill_commands.WRITERS],
-        help="Where to write it, repeatable (default: agent-skills and agents-skills; all = every target)",
+        help="Where to write it, repeatable (default: claude-skills = .claude/skills and "
+        "agents-skills = .agents/skills; all = every target)",
     )
     skill_cmd.add_argument(
         "--language",

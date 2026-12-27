@@ -24,6 +24,7 @@ from gnost.cli.commands import skill as skill_command
 from gnost.cli.commands.onboard import run as onboard
 from gnost.core.architecture import ArchitectureSettings, ForbiddenImportRule
 from gnost.skills import (
+    canonical_writer,
     OwnRule,
     MAX_BODY_LINES,
     WRITERS,
@@ -380,7 +381,7 @@ class TestFrontmatter:
         paths=("**/*.py",),
     )
 
-    @pytest.mark.parametrize("writer", ["agent-skills", "claude-rules", "cursor"])
+    @pytest.mark.parametrize("writer", ["claude-skills", "claude-rules", "cursor"])
     def test_it_reads_back_as_yaml_with_the_same_description(
         self, writer: str, tmp_path: Path
     ) -> None:
@@ -398,7 +399,7 @@ class TestFrontmatter:
             assert fields["description"] == self.TRICKY.description
 
     def test_a_plain_description_stays_plain(self, tmp_path: Path) -> None:
-        publish([SAMPLE], ["agent-skills"], tmp_path)
+        publish([SAMPLE], ["claude-skills"], tmp_path)
         text = (tmp_path / ".claude/skills/gnost-sample/SKILL.md").read_text(
             encoding="utf-8"
         )
@@ -464,7 +465,7 @@ class TestAgentsSkillsWriter:
     def test_it_writes_the_same_skill_into_the_agents_folder(
         self, tmp_path: Path
     ) -> None:
-        publish([SAMPLE], ["agent-skills", "agents-skills"], tmp_path)
+        publish([SAMPLE], ["claude-skills", "agents-skills"], tmp_path)
         claude = tmp_path / ".claude/skills/gnost-sample"
         agents = tmp_path / ".agents/skills/gnost-sample"
         for name in ("SKILL.md", "reference.md"):
@@ -487,9 +488,9 @@ class TestAgentsSkillsWriter:
         assert not (tmp_path / ".claude").exists()
 
     def test_the_trust_and_name_hint_is_given_once(self) -> None:
-        found = hints(["agent-skills", "agents-skills", "agents-skills"])
+        found = hints(["claude-skills", "agents-skills", "agents-skills"])
         assert len(found) == 1 and "/trust" in found[0]
-        assert hints(["agent-skills", "cursor"]) == []
+        assert hints(["claude-skills", "cursor"]) == []
 
 
 class TestSkillCommand:
@@ -606,3 +607,28 @@ class TestSkillCommand:
         )
         assert proc.returncode == 0, proc.stderr
         assert "would create" in proc.stdout and "gnost-quality.mdc" in proc.stdout
+
+
+class TestWriterRename:
+    def test_the_old_name_is_an_alias_of_the_new_one(self) -> None:
+        assert canonical_writer("agent-skills") == "claude-skills"
+        assert canonical_writer("cursor") == "cursor"
+
+    def test_the_old_name_still_writes_where_the_new_one_does(
+        self, tmp_path: Path
+    ) -> None:
+        old = publish([SAMPLE], ["agent-skills"], tmp_path / "old")
+        new = publish([SAMPLE], ["claude-skills"], tmp_path / "new")
+        assert [r.path.relative_to(tmp_path / "old") for r in old] == [
+            r.path.relative_to(tmp_path / "new") for r in new
+        ]
+
+    def test_the_command_accepts_the_old_name(self, tmp_path: Path) -> None:
+        (tmp_path / "app.py").write_text("x = 1\n", encoding="utf-8")
+        assert skill_command.run(str(tmp_path), "quality", ["agent-skills"]) == 0
+        assert (tmp_path / ".claude/skills/gnost-quality/SKILL.md").is_file()
+        assert not (tmp_path / ".agents").exists()
+
+    def test_the_help_lists_the_new_name_not_the_old_one(self) -> None:
+        assert "claude-skills" in skill_command.WRITERS
+        assert "agent-skills" not in skill_command.WRITERS
