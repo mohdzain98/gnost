@@ -104,7 +104,9 @@ Skills: tell the agent the rules before it writes code
    gnost skill . --dry-run              # show what would be written
 
 The **quality skill** says how the score works (a high finding costs six times a low one), the loop to follow
-(after each edit call ``gnost_check``, or run ``gnost analyze <file>``, and fix new findings), the limits (function
+(when the task is done, call ``gnost_check`` once on each file you changed, with ``full`` when type errors cost the most
+in your project, or run ``gnost analyze <file>``, and fix new findings; without GNOST tools the skill says to fix mypy errors and
+split complex functions), the limits (function
 length, complexity, nesting) and the rules that cost the most in each language, taken from the same rule list
 ``analyze`` uses. The full list goes in a reference file. Each body stays under 60 lines.
 

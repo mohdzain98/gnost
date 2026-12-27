@@ -19,12 +19,16 @@ from gnost.skills.model import SkillDocument
 LABELS = {"javascript": "JavaScript", "typescript": "TypeScript"}
 RULES_PER_PROJECT = 5
 RULES_PER_LANGUAGE = 6  # keeps the body under its line cap with all four languages
+STYLE_LINE = (
+    "- Docstrings and style (ruff): missing docstrings, long lines, unused imports. "
+    "Low, but they add up."
+)  # left out of the body when the project has its own style rules
 PYTHON_LINES = (
     "- mypy (`gnost_check` with `full`): wrong return or argument types, undefined names and missing "
-    "attributes are high. Fix the type; do not add `# type: ignore`.",
+    "attributes are high. Fix the type; use `# type: ignore` only with a reason in a comment.",
     "- Complexity (radon): a function above 10 is flagged, above 20 is high. Split it.",
     "- Maintainability index: 10 or below is high, 10 to 20 is medium.",
-    "- Docstrings and style (ruff): missing docstrings, long lines, unused imports. Low, but they add up.",
+    STYLE_LINE,
     "- Logging: functions that handle errors, check access or validate input should log. "
     "Logging coverage below 60% is high.",
 )
@@ -51,12 +55,14 @@ class QualitySkill:
         registry: RuleRegistry | None = None,
         settings: RuleSettings | None = None,
         findings: Sequence[Mapping[str, Any]] | None = None,
+        has_own_rules: bool = False,
     ) -> None:
         known = AnalysisLanguages.names()
         self.languages = [n for n in known if languages is None or n in languages]
         self.registry = registry or default_registry()
         self.settings = settings or RuleSettings()
         self.findings = findings or []
+        self.has_own_rules = has_own_rules
 
     def build(self) -> SkillDocument:
         """The skill, with the full rule lists in its reference."""
@@ -72,7 +78,7 @@ class QualitySkill:
             title="GNOST quality rules",
             description=(
                 f"What GNOST flags in {_join(self.languages)} code. Use when writing or "
-                "editing code here, and check each edit, so the project's GNOST score does not drop."
+                "editing code here, and check what you change, so the project's GNOST score does not drop."
             ),
             refresh="gnost skill --kind quality",
             body=tuple(body),
@@ -98,14 +104,29 @@ class QualitySkill:
         ]
 
     def _loop(self) -> list[str]:
-        """The check-after-every-edit loop."""
+        """Check once per task, not after every edit; `full` when type errors cost the most."""
+        full = (
+            " Use `full`: type errors cost the most here." if self._types_cost() else ""
+        )
         return [
             "## The loop",
-            "1. After editing a file, call `gnost_check` (MCP) on it, or run `gnost analyze <file>`.",
-            "2. Fix every new finding before you finish. Do not silence a rule to make it pass.",
+            "1. When the task is done, call `gnost_check` (MCP) once on each file you changed, "
+            f"or run `gnost analyze <file>`.{full}",
+            "2. Fix every new finding. Do not silence a rule just to pass it.",
             "3. `gnost_rules` lists every rule with its fix.",
+            "No GNOST tools here? Skip the loop; fix mypy errors and split functions above complexity 10.",
             "",
         ]
+
+    def _types_cost(self) -> bool:
+        """True when a mypy rule is among the ones this project loses most to."""
+        mypy = {
+            f.get("rule_id")
+            for f in self.findings
+            if "mypy_level" in (f.get("extra_data") or {})
+        }
+        costly = _costly_findings(self.findings)[:RULES_PER_PROJECT]
+        return any(rule in mypy for rule, *_ in costly)
 
     def _limits(self) -> list[str]:
         """The thresholds of the rule-engine languages."""
@@ -140,7 +161,11 @@ class QualitySkill:
         for language in self.languages:
             lines.append(f"## {_label(language)}: what costs the most")
             if language == "python":
-                lines.extend(PYTHON_LINES)
+                lines.extend(
+                    line
+                    for line in PYTHON_LINES
+                    if not (self.has_own_rules and line == STYLE_LINE)
+                )
             else:
                 top = _by_cost(self.registry.rules_for(language))[:RULES_PER_LANGUAGE]
                 lines.extend(_rule_line(rule) for rule in top)

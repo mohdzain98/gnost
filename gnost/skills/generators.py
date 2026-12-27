@@ -22,7 +22,11 @@ ALL = "all"
 
 def _quality(context: SkillContext) -> SkillDocument:
     """The quality skill for the project's languages and last findings."""
-    return QualitySkill(context.languages, findings=context.findings).build()
+    return QualitySkill(
+        context.languages,
+        findings=context.findings,
+        has_own_rules=bool(context.own_rules),
+    ).build()
 
 
 def _project(context: SkillContext) -> SkillDocument:

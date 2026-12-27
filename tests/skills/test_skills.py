@@ -131,6 +131,38 @@ class TestQualitySkill:
         skill = build(["java"], settings=RuleSettings(max_function_lines=100))
         assert any("Functions up to 100 lines" in line for line in skill.body)
 
+    def test_the_loop_checks_once_per_task_and_says_what_to_do_without_gnost(
+        self,
+    ) -> None:
+        loop = "\n".join(build(["python"]).body)
+        assert (
+            "When the task is done, call `gnost_check` (MCP) once on each file" in loop
+        )
+        assert "after editing a file" not in loop.lower()
+        assert "No GNOST tools here? Skip the loop; fix mypy errors" in loop
+
+    def test_full_is_advised_only_when_type_errors_cost_the_most(self) -> None:
+        mypy = {
+            "rule_id": "arg-type",
+            "severity": "high",
+            "extra_data": {"mypy_level": "error"},
+        }
+        style = {"rule_id": "D103", "severity": "low"}
+        typed = "\n".join(build(["python"], findings=[mypy]).body)
+        plain = "\n".join(build(["python"], findings=[style]).body)
+        assert "Use `full`: type errors cost the most here." in typed
+        assert "Use `full`" not in plain
+
+    def test_type_ignore_needs_a_reason_instead_of_being_banned(self) -> None:
+        text = "\n".join(build(["python"]).body)
+        assert "only with a reason in a comment" in text and "do not add" not in text
+
+    def test_the_style_line_goes_when_the_project_has_its_own_rules(self) -> None:
+        own = build(["python"], has_own_rules=True)
+        assert not any("Docstrings and style (ruff)" in x for x in own.body)
+        assert any("Docstrings and style (ruff)" in x for x in own.reference)
+        assert any("Docstrings and style (ruff)" in x for x in build(["python"]).body)
+
     def test_python_only_has_no_limits_section(self) -> None:
         assert not any(line.startswith("## Limits") for line in build(["python"]).body)
 
@@ -337,6 +369,13 @@ class TestProjectSkill:
 
 
 class TestBuildSkills:
+    def test_the_quality_skill_knows_about_the_projects_own_rules(self) -> None:
+        context = SkillContext(
+            ("python",), own_rules=(OwnRule("CLAUDE.md", "instructions"),)
+        )
+        (quality,), _ = build_skills("quality", context)
+        assert not any("Docstrings and style (ruff)" in x for x in quality.body)
+
     def test_all_skips_the_project_skill_when_onboard_has_not_run(self) -> None:
         skills, skipped = build_skills("all", SkillContext(("python",)))
         assert [s.name for s in skills] == ["gnost-quality"]

@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **The quality skill's loop is lighter.** It says to call `gnost_check` once on each changed file when the task is done, not after every edit (the rule loaded on every Python edit and each check cost a tool call). It adds `full` when your last `analyze` shows type errors costing the most, says what to do when the agent has no GNOST tools (fix mypy errors, split complex functions), allows `# type: ignore` with a reason, and leaves out the docstring-and-style line when the project has its own style rules.
 - **A project learned as a reference now gets a style skill.** `gnost learn . --as NAME` marks a repository as a reference, and the style skill used to ignore it and write nothing. Now the project's own profile (its habits, libraries and agent patterns) makes its style skill, without mixing in your habits from other repositories.
 - **The writer `agent-skills` is now `claude-skills`**, next to `agents-skills` (`.agents/skills/`) and `claude-rules`. The old name still works everywhere (`--writer`, `-Dgnost.writer`), and `--help` shows the folders: `claude-skills = .claude/skills`, `agents-skills = .agents/skills`.
 - **`gnost learn --agent` rejects evidence on a blank or comment-only line.** Such a line cannot show a pattern, so the pattern is dropped with that reason.
