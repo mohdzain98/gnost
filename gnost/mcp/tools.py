@@ -17,6 +17,7 @@ from gnost.mcp.project import ProjectData, ProjectError
 from gnost.mcp.rules import describe_rules
 
 LIMIT_DEFAULT = 10
+TESTS_NOTE = "Not counted: test files, and files that read this one by path (search the code for those)."
 LIMIT_MAX = 50
 
 
@@ -180,7 +181,7 @@ class FileTool(Tool):
     name = "gnost_file"
     description = (
         "For one file: the files it imports, the files that import it (what a change here "
-        "can break), its layer, and any caution area."
+        "can break), its layer, and any caution area. Test files are not in the graph."
     )
     properties = {
         "file": {"type": "string", "description": "Path relative to the project root"}
@@ -204,6 +205,7 @@ class FileTool(Tool):
         lines.append(
             f"Imported by ({len(importers)}): " + ", ".join(importers[:LIMIT_MAX])
         )
+        lines.append(TESTS_NOTE)
         lines.extend(
             f"Caution [{c['category']}, {c['severity']}]: {c['description']}"
             for c in data.get("caution_areas", [])

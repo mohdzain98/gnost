@@ -86,7 +86,8 @@ Tools
    * - ``gnost_risk``
      - Files that are fragile and change often, and caution areas
    * - ``gnost_file``
-     - One file: what it imports, who imports it, its layer, caution areas
+     - One file: what it imports, who imports it, its layer, caution areas. Test files are not in the graph, and
+       neither are files that read it by path, so search the code for those too
    * - ``gnost_changes``
      - Impact of a change (``main`` or ``main..HEAD``): changed files with risk, dependents, routes, cycles
    * - ``gnost_check``

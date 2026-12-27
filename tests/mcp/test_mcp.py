@@ -96,6 +96,7 @@ def test_file_tool_shows_imports_and_importers(project: Path) -> None:
     reply = talk(project, call(1, "gnost_file", file="lib.py"))[0]
     text = reply["result"]["content"][0]["text"]
     assert "Imported by (1): app.py" in text
+    assert "Not counted: test files" in text
 
 
 def test_a_path_outside_the_project_is_refused(project: Path) -> None:
