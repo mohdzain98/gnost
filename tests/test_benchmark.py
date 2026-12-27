@@ -178,7 +178,7 @@ class TestScorer:
         after = Counter({("D103", "a.py"): 1, ("D103", "b.py"): 2, ("E501", "a.py"): 1})
         monkeypatch.setattr(scorer, "baseline", lambda scratch: before)
         monkeypatch.setattr(scorer, "analyze", lambda root: (7.5, after))
-        monkeypatch.setattr(scorer, "tests_pass", staticmethod(lambda root: True))
+        monkeypatch.setattr(scorer, "tests_pass", lambda root: True)
         result = bench.RunResult("t", "control", 1)
         scorer.score(tmp_path, tmp_path, result)
         assert result.new_findings == {"D103 b.py": 2, "E501 a.py": 1}
