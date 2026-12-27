@@ -99,3 +99,51 @@ def test_a_personal_skill_has_no_project_tooling(tmp_path: Path) -> None:
     store, _, _ = two_repositories(tmp_path)
     rules = learned_rules(store)
     assert rules is not None and rules.tooling == ()
+
+
+def reference(store: ProfileStore, name: str, groups: dict[str, dict[str, int]]) -> str:
+    """Save a profile of `name` learned as a reference (`--as NAME`); returns its id."""
+    found = repo_id(f"https://github.com/me/{name}")
+    pattern = AgentPattern(
+        f"{name} keeps routes thin.", "design", (Evidence("a.py", 1),)
+    )
+    profile = StyleProfile(
+        name,
+        "reference",
+        found,
+        20,
+        6.0,
+        StyleCounts({**NAMING, **groups}),
+        {},
+        "2026-12-27",
+        (pattern,),
+    )
+    store.save(profile)
+    return found
+
+
+def test_a_project_learned_as_a_reference_gets_its_own_style(tmp_path: Path) -> None:
+    store = ProfileStore(tmp_path)
+    api = reference(store, "api", HTTP)
+    rules = learned_rules(store, api)
+    assert rules is not None
+    assert [p.text for p in rules.patterns] == ["api keeps routes thin."]
+    assert "For http, use httpx." in [r.text for r in rules.rules]
+
+
+def test_a_reference_project_does_not_borrow_your_other_habits(
+    tmp_path: Path,
+) -> None:
+    store = ProfileStore(tmp_path)
+    learned(store, "tool", CLI, "Commands are small classes.")
+    api = reference(store, "api", HTTP)
+    rules = learned_rules(store, api)
+    assert rules is not None
+    texts = [r.text for r in rules.rules]
+    assert "For cli, use argparse." not in texts and "For http, use httpx." in texts
+
+
+def test_a_reference_is_not_part_of_the_personal_skill(tmp_path: Path) -> None:
+    store = ProfileStore(tmp_path)
+    reference(store, "api", HTTP)
+    assert learned_rules(store) is None

@@ -21,13 +21,17 @@ def learned_rules(
     """The rules of the profiles marked "me", or None when nothing of theirs was learned.
 
     `project` is the id of the repository the skill is written for: only its own agent patterns
-    are used, and a library choice only if that repository uses that kind of library. `tooling` is
-    what that repository's own config declares; it replaces the tooling the profiles agree on.
+    are used, and a library choice only if that repository uses that kind of library. When that
+    repository was learned as a reference, its own style is used alone. `tooling` is what its own
+    config declares; it replaces the tooling the profiles agree on.
     """
-    mine = [p for p in (store or ProfileStore()).load().profiles if p.role == "me"]
+    profiles = (store or ProfileStore()).load().profiles
+    own = next((p for p in profiles if project and p.repo_id == project), None)
+    if own is not None and own.role != "me":
+        return derive_rules(_for_project(merge_profiles([own]), own, tooling))
+    mine = [p for p in profiles if p.role == "me"]
     if not mine:
         return None
-    own = next((p for p in mine if project and p.repo_id == project), None)
     return derive_rules(_for_project(merge_profiles(mine), own, tooling))
 
 

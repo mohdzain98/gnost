@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **A project learned as a reference now gets a style skill.** `gnost learn . --as NAME` marks a repository as a reference, and the style skill used to ignore it and write nothing. Now the project's own profile (its habits, libraries and agent patterns) makes its style skill, without mixing in your habits from other repositories.
 - **The writer `agent-skills` is now `claude-skills`**, next to `agents-skills` (`.agents/skills/`) and `claude-rules`. The old name still works everywhere (`--writer`, `-Dgnost.writer`), and `--help` shows the folders: `claude-skills = .claude/skills`, `agents-skills = .agents/skills`.
 - **`gnost learn --agent` rejects evidence on a blank or comment-only line.** Such a line cannot show a pattern, so the pattern is dropped with that reason.
 - **The style skill's Tooling section comes from the project's own config.** It used to vanish when the repositories you had learned used different line lengths or formatters. `gnost skill --kind style` now reads the project's `pyproject.toml` or `ruff.toml` (line length, formatter, mypy strict) and uses that.
