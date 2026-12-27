@@ -188,7 +188,7 @@ def validate_patterns(answer: str, files: Sequence[SentFile]) -> PatternResult:
     raw = data.get("patterns")
     if not isinstance(raw, list):
         raise AgentError("patterns must be a list")
-    sizes = {item.path: len(item.lines) for item in files}
+    lines = {item.path: item.lines for item in files}
     found: dict[str, AgentPattern] = {}
     dropped: list[Dropped] = []
     for index, item in enumerate(raw, 1):
@@ -199,7 +199,7 @@ def validate_patterns(answer: str, files: Sequence[SentFile]) -> PatternResult:
             )
             continue
         try:
-            pattern = _pattern(item, label, sizes)
+            pattern = _pattern(item, label, lines)
         except _Weak as weak:
             dropped.append(Dropped(_text_of(item), str(weak)))
             continue
@@ -212,7 +212,9 @@ def _text_of(item: object) -> str:
     return text[:MAX_TEXT] if isinstance(text, str) else ""
 
 
-def _pattern(item: object, label: str, sizes: Mapping[str, int]) -> AgentPattern:
+def _pattern(
+    item: object, label: str, lines: Mapping[str, tuple[str, ...]]
+) -> AgentPattern:
     if not isinstance(item, dict):
         raise _Weak("it is not an object")
     text = check_text(item.get("text"), f"{label} text", MAX_TEXT)  # unsafe: refuse all
@@ -223,26 +225,36 @@ def _pattern(item: object, label: str, sizes: Mapping[str, int]) -> AgentPattern
     area = item.get("area")
     if area not in AREAS:
         raise _Weak(f"the area must be one of {', '.join(AREAS)}")
-    return AgentPattern(text, str(area), _evidence(item.get("evidence"), sizes))
+    return AgentPattern(text, str(area), _evidence(item.get("evidence"), lines))
 
 
-def _evidence(raw: object, sizes: Mapping[str, int]) -> tuple[Evidence, ...]:
+def _evidence(
+    raw: object, lines: Mapping[str, tuple[str, ...]]
+) -> tuple[Evidence, ...]:
     if not isinstance(raw, list) or not 1 <= len(raw) <= MAX_EVIDENCE:
         raise _Weak(f"it needs 1 to {MAX_EVIDENCE} evidence places")
     places = []
     for place in raw:
         file = place.get("file") if isinstance(place, dict) else None
         line = place.get("line") if isinstance(place, dict) else None
-        if file not in sizes:
+        if file not in lines:
             raise _Weak(f"it cites a file that was not sent: {file!r}")
         if (
             isinstance(line, bool)
             or not isinstance(line, int)
-            or not 1 <= line <= sizes[file]
+            or not 1 <= line <= len(lines[file])
         ):
             raise _Weak(f"it cites a line that does not exist: {file}:{line!r}")
+        if _is_blank_or_comment(lines[file][line - 1]):
+            raise _Weak(f"it cites a blank or comment-only line: {file}:{line}")
         places.append(Evidence(file, line))
     return tuple(places)
+
+
+def _is_blank_or_comment(line: str) -> bool:
+    """True for a line with no code on it, so it cannot show a pattern."""
+    stripped = line.strip()
+    return not stripped or stripped.startswith("#")
 
 
 class PatternFinder:

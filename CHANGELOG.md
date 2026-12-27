@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **`gnost learn --agent` rejects evidence on a blank or comment-only line.** Such a line cannot show a pattern, so the pattern is dropped with that reason.
 - **The style skill's Tooling section comes from the project's own config.** It used to vanish when the repositories you had learned used different line lengths or formatters. `gnost skill --kind style` now reads the project's `pyproject.toml` or `ruff.toml` (line length, formatter, mypy strict) and uses that.
 - **The project skill puts the app's entry point first and the scripts on one line.** Files with only a `__main__` guard (like `scripts/manage_admins.py`) were crowding out the real entry; now they are one line: "2 scripts run directly (`__main__` guard): ...".
 

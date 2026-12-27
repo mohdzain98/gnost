@@ -124,6 +124,20 @@ class TestValidatePatterns:
         (found,) = validate_patterns(answer([good()]), SENT).kept
         assert found.area == "design" and found.evidence == (Evidence("a.py", 2),)
 
+    @pytest.mark.parametrize(
+        ("line", "why"), [(1, "comment"), (2, "blank"), (3, "comment")]
+    )
+    def test_evidence_on_a_blank_or_comment_line_is_dropped(
+        self, line: int, why: str
+    ) -> None:
+        sent = (SentFile("a.py", ("# the cache", "", "    # why", "value = 1")),)
+        wrong = good(evidence=[{"file": "a.py", "line": line}])
+        result = validate_patterns(answer([wrong]), sent)
+        assert result.kept == ()
+        assert "blank or comment-only line" in result.dropped[0].reason, why
+        right = good(evidence=[{"file": "a.py", "line": 4}])
+        assert len(validate_patterns(answer([right]), sent).kept) == 1
+
     def test_no_patterns_is_a_valid_answer(self) -> None:
         assert validate_patterns(answer([]), SENT) == PatternResult()
 
