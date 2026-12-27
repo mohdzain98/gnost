@@ -166,3 +166,23 @@ def test_collect_code_files_steps_into_a_single_wrapper_folder(tmp_path: Path):
     files, _ = app.analysis.collect_code_files(str(tmp_path))
 
     assert [Path(f).name for f in files] == ["app.py"]
+
+
+def test_one_file_can_be_collected(tmp_path: Path) -> None:
+    code, text = tmp_path / "app.py", tmp_path / "notes.txt"
+    code.write_text("x = 1\n", encoding="utf-8")
+    text.write_text("hello\n", encoding="utf-8")
+    assert app.analysis.collect_code_files(str(code)) == ([str(code)], 1)
+    assert app.analysis.collect_code_files(str(text)) == ([], 0)
+
+
+def test_analyze_accepts_a_single_file(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture
+) -> None:
+    monkeypatch.setenv("GNOST_NO_UPDATE_CHECK", "1")
+    target = tmp_path / "app.py"
+    target.write_text("def f(x):\n    return x + 1\n", encoding="utf-8")
+    argv = ["gnost", "analyze", str(target), "-a", "readability", "--no-progress"]
+    monkeypatch.setattr("sys.argv", argv)
+    assert app.main() == 0
+    assert "final score" in capsys.readouterr().out
