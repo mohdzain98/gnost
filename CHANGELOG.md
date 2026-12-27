@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **The project map is 512 × 512.** The SVG and GIF were 900 and 600 wide, which filled a README. Both are now square and 512 pixels, the text stays readable (about 8 px), and a project of more than 45 files names only its folders, entry files and main files.
 - **`gnost_changes` and the pull request comment say what they cut.** Each list (risky files, routes, blast radius, findings, changed files) was cut at 15 or 60 without saying so; now each ends with "… and N more". The agent tool was already bounded (about 7 KB for a 254-file change); only the count was not clear.
 - **`gnost_file` says what it does not count.** Test files are not in the dependency graph, and neither are files that read this one by path, so the answer ends with a line saying to search the code for those.
 - **`gnost skill` prints an MCP command that works when `gnost` is old or off the PATH.** It used to print `claude mcp add gnost -- gnost mcp .`, which failed with "Executable not found" when the `gnost` on the PATH was an old install or the editor did not see the shell's PATH. When GNOST runs through `uvx`, it now prints the full path to `uvx`, a pinned `gnost@VERSION` and the full project path, says to run it inside the project (the entry is saved per folder), and to check `/mcp` in a new session.

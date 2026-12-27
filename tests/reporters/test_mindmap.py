@@ -150,6 +150,43 @@ def test_the_svg_marks_entry_points_and_escapes_names() -> None:
     assert "<title" in svg and "demo: 3 files" in svg
 
 
+def _viewbox(svg: str) -> tuple[float, float, float, float]:
+    head = svg.split('viewBox="', 1)[1].split('"', 1)[0]
+    x, y, w, h = (float(v) for v in head.split())
+    return x, y, w, h
+
+
+def test_the_svg_is_a_512_square_whatever_the_shape_of_the_project() -> None:
+    from gnost.reporters.mindmap.svg import MindMapSvg
+
+    for files in (["a.py"], [f"pkg/m{i}/f.py" for i in range(30)] + ["main.py"]):
+        svg = MindMapSvg(MindMap(files, [], ["main.py"])).render()
+        assert 'width="512" height="512"' in svg
+        _, _, width, height = _viewbox(svg)
+        assert width == height  # the drawing is centred, not stretched
+
+
+def test_a_small_map_names_every_file_and_a_big_one_only_the_key_ones() -> None:
+    from gnost.reporters.mindmap.svg import MindMapSvg
+
+    small = MindMapSvg(MindMap(["a/one.py", "a/two.py"], [], [])).render()
+    assert ">one.py<" in small and ">two.py<" in small
+    files = [f"pkg/f{i}.py" for i in range(60)] + ["app/main.py"]
+    big = MindMapSvg(MindMap(files, [], ["app/main.py"])).render()
+    assert ">main.py<" in big and ">f7.py<" not in big  # the entry point is named
+    assert ">pkg (60)<" in big  # folders always are
+
+
+def test_the_labels_stay_about_8_pixels_on_the_512_image() -> None:
+    from gnost.reporters.mindmap.svg import MindMapSvg
+
+    files = [f"pkg/m{a}/s{b}.py" for a in range(12) for b in range(12)]
+    svg = MindMapSvg(MindMap(files, [])).render()
+    _, _, size, _ = _viewbox(svg)
+    folder = float(svg.split("text.dl { font-size:", 1)[1].split("px", 1)[0])
+    assert 7.5 <= folder * 512 / size <= 9.5
+
+
 def test_the_svg_keeps_big_projects_under_the_leaf_cap() -> None:
     from gnost.reporters.mindmap.svg import MindMapSvg
 
@@ -367,3 +404,16 @@ def test_any_map_flag_asks_for_a_map(flags: List[str], expected: str) -> None:
         else None,
     )
     assert _mindmap_format(args) == expected
+
+
+def test_the_gif_is_512_square_by_default() -> None:
+    pytest.importorskip("PIL")
+    import io
+
+    from PIL import Image
+
+    from gnost.reporters.mindmap.gif import MindMapGif
+
+    files, edges, entry = _project()
+    data = MindMapGif(MindMap(files, edges, entry), frames=2).render()
+    assert Image.open(io.BytesIO(data)).size == (512, 512)

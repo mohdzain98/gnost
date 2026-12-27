@@ -223,7 +223,7 @@ class MindMapGif:
     def __init__(
         self,
         mind: MindMap,
-        size: int = 600,
+        size: int = 512,
         frames: int = 60,  # 6 degrees a frame: smooth
         frame_ms: int = 110,  # one turn in 6.6 s, slow enough to read
         max_leaves: int = 300,
