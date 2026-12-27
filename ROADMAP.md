@@ -22,13 +22,15 @@ Details for every release are in the [CHANGELOG](CHANGELOG.md).
 | Version | Theme |
 |---|---|
 | **0.9.0** | **GNOST for AI agents.** Skills that coding agents (Claude Code, Codex, Cursor, Copilot) read: your coding style (`gnost learn`, Python first), GNOST's quality rules with a check loop, and how this project works. Bring your own agent: GNOST can ask a coding agent you already use, with read-only access, and checks what it returns. No model or API key inside GNOST. |
-| **0.10.0** | **More file types and a faster core.** Jupyter notebooks, HTML and CSS in `gnost stats` and the summary. An optional Rust core (`gnost-core`) that reads and parses files in parallel, with the Python code as a fallback. |
-| **0.11.0** | **One new language** for the flow, the dependency graph and `analyze`. Go first (written in the Rust core), then Kotlin, C# and Rust. |
+| **0.9.1** | **Configurable limits, skill folders and more file types.** Set the limits of `gnost analyze` yourself (`[analyze.limits]`, `--limit NAME=VALUE`, `--sarif-min-level`). Choose which coding agents' skill folders `gnost skill` writes in `.gnost.toml` (`[skill] writers`). `[learn] agent = true` to use your chosen agent every time. Jupyter notebooks, HTML and CSS counted in `gnost stats` and the summary, a smaller 512 × 512 project map for READMEs, and a lighter quality loop for coding agents. |
+| **0.10.0** | **Learn your style in more languages.** `gnost learn` and the style skill for JavaScript and TypeScript, then a skill for Tailwind and CSS. |
+| **0.11.0** | **A faster core.** The Rust core (`gnost-core`) reads and parses files in parallel, with the Python code as a fallback. Its style counts are already built and tested against the Python ones in every release, so it ships only when they match on real repositories. |
+| **0.12.0** | **One new language** for the flow, the dependency graph and `analyze`. Go first (written in the Rust core), then Kotlin, C# and Rust. |
 
 ## Later
 
 - Duplicate-code detection for JavaScript, TypeScript and Java.
-- The languages not picked for 0.11.0, and PHP.
+- The languages not picked for 0.12.0, and PHP.
 - More CI examples (CircleCI and others) and more coding-agent integrations, as people ask.
 
 ## Want to help?
