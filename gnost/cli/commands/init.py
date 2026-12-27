@@ -11,6 +11,7 @@ import sys
 from typing import Iterable, List, Optional, Sequence
 
 from gnost import __version__
+from gnost.cli.commands import skill as skill_command
 from gnost.cli.commands.onboard import resolve_repo_root
 from gnost.config.settings import ANALYZE_MAX_FINDINGS, ANALYZE_TIMEOUT, CONFIG_NAME
 from gnost.core.caution import DEFAULT_RANGES, DEFAULT_WEIGHTS, CautionSettings
@@ -137,11 +138,13 @@ class InitCommand:
         integrations: Sequence[Integration],
         force: bool = False,
         dry_run: bool = False,
+        skills: bool = False,
     ) -> None:
         self.root = root
         self.integrations = integrations
         self.force = force
         self.dry_run = dry_run
+        self.skills = skills  # also write the GNOST skills for coding agents
 
     @classmethod
     def available(cls) -> Sequence[Integration]:
@@ -158,6 +161,10 @@ class InitCommand:
         except IntegrationError as exc:
             print(f"gnost: {exc}", file=sys.stderr)
             return 2
+        if self.skills:
+            skill_command.run(
+                self.root, dry_run=self.dry_run
+            )  # reports its own problems
         if not self.dry_run and status == 0:
             print("\nNext: gnost onboard .")
         return status
@@ -225,4 +232,6 @@ def run(
         if i.flag in wanted
     ]
     root = resolve_repo_root(os.path.abspath(path or "."))
-    return InitCommand(root, chosen, force=force, dry_run=dry_run).run()
+    return InitCommand(
+        root, chosen, force=force, dry_run=dry_run, skills="agents" in wanted
+    ).run()

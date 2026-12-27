@@ -86,6 +86,8 @@ def test_initialize_then_list_then_call(project: Path) -> None:
         "gnost_risk",
         "gnost_file",
         "gnost_changes",
+        "gnost_check",
+        "gnost_rules",
     }
     assert "app.py" in replies[2]["result"]["content"][0]["text"]
 

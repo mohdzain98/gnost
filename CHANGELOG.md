@@ -16,6 +16,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **Maven:** `gnost.sarifMinLevel` and `gnost.limit`.
 - **The CI page has a new section, "Too many alerts in code scanning?"**, with every way to reduce them.
 
+## [0.9.0] — 2026-12-27
+
+### Added
+
+- **`gnost skill` writes skills that tell coding agents how to work in your project.** Each is a short file (at most 60 lines, plus a reference with the full lists):
+  - **Quality skill:** how the score works, the loop to follow after each edit (`gnost_check`), the limits, the rules that cost the most in each language, and, once you have run `gnost analyze -o`, the rules *this* project breaks most.
+  - **Project skill** (needs `gnost onboard`): run and test commands, entry points, `[architecture]` rules, the files everything imports, and the files that need care. `gnost onboard` refreshes it wherever it was written.
+  - **Targets** (`--writer`): Agent Skills in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex; Gemini CLI accepts it as an alias), both by default; Claude Code rules `.claude/rules/`, Cursor, or one marked section per skill in `AGENTS.md`. Also `--kind`, `--language` and `--dry-run`. Files are rewritten only when they change, and every file says it is generated.
+  - **Elsewhere:** `gnost init --agents` writes them too, and the Maven goal is `gnost:skill`.
+- **`gnost learn` and the style skill: coding agents write the way you do.** `gnost learn .` reads your Python repositories and keeps counts only (naming, type hints, docstrings, errors, output, strings, imports, test and library choices, sizes), never code, in `~/.gnost/.learn/`. `gnost skill --kind style` writes the conventions that at least 80% of 20 or more cases agree on, each with its evidence, and lists your habits that GNOST's quality rules flag apart ("quality wins"). `gnost learn URL` learns someone else's repository as a reference; `--list` and `--forget NAME` manage profiles; a profile is weighted by the repository's last `analyze` score. `--user` writes the skill to your home folder; `--kind all` never includes it. Maven goal `gnost:learn` and `gnost.user`. See [Learn Your Coding Style](https://gnost.readthedocs.io/en/latest/learn.html).
+- **Bring your own agent: `gnost agent`, `gnost learn --agent`, `gnost skill --agent`.** GNOST ships no model and no key; with your consent it calls your own Claude Code, Codex or Gemini CLI, headless, with its tools off and in an empty folder. `gnost agent use NAME` shows what the agent may do and saves your choice only after "y". `learn --agent` sends a few representative files (secrets never; secret values masked; the size is shown first) and keeps the patterns it finds only when the answer is JSON, in an allowed area, outside what GNOST measures, with `file:line` evidence that exists; they appear in the style skill. `skill --agent` lets the agent reword a skill without adding, dropping or reordering a line or losing a number, code span or the precedence line. A remote repository needs `--agent NAME` on every command. Maven goal `gnost:agent`, and `gnost.agent` on `gnost:learn` and `gnost:skill`. See [Use Your Own Agent](https://gnost.readthedocs.io/en/latest/agent.html).
+- **`gnost skill` also writes Gemini CLI and Codex skills.** `.agents/skills/` is written beside `.claude/skills/` by default (writer `agents-skills`, which replaces the unreleased `agents-folder`), with a note about Gemini's trusted folders.
+- **`gnost_check` and `gnost_rules` for coding agents** (`gnost mcp`). `gnost_check` checks one Python, JavaScript, TypeScript or Java file and returns its findings, worst first, with the fix for each, so an agent can check its own edit. It is quick by default (about 0.2 s for a Python file; `full=true` adds the mypy type check, about 0.7 s), needs no `gnost onboard`, and answers an unchanged file from a cache. `gnost_rules` lists what GNOST checks per language, with severity and fix, so the agent can write code that passes. Both are read-only and refuse paths outside the project. See [Use GNOST with Coding Agents](https://gnost.readthedocs.io/en/latest/agents.html).
+
+- **A benchmark of the skills** (`benchmarks/`, a test tool that is not shipped). Claude Code does 6 small tasks on a sample app, with and without the GNOST skills and `gnost_check`, and `gnost analyze` measures what it added. Over 36 runs it added 3.17 new findings per run without GNOST and 0.22 with it (15 of 18 runs added none), with every test passing, for about 15% more cost. One small app, and GNOST grades with its own rules. See [Use GNOST with Coding Agents](https://gnost.readthedocs.io/en/latest/agents.html).
+
+### Changed
+
+- **`gnost learn --agent` keeps the good patterns and shows each verdict.** A pattern with a weak area, a topic GNOST measures itself or evidence that does not exist is now dropped with its reason; the others are kept, where one weak pattern used to discard the whole answer. The word "optional" alone no longer counts as a type-hint topic. Text with a link, code or markup, or an answer that is not one JSON object, still refuses the whole answer. The docs now say that `skill` and `learn` work with and without an agent.
+- **The help text lists every command.** `gnost --help` and the usage page now show the options of `mcp`, `skill`, `learn` and `agent`, and the `analyze` options for `--language`, `--fail-under`, the baseline and SARIF.
+- **The score formulas are typeset** on the [How the Score Works](https://gnost.readthedocs.io/en/latest/scoring.html) page (density, score and the worked example), instead of plain text.
+- **`gnost onboard` reads and parses each Python file once instead of six times**, and is about 15 to 40% faster (GNOST's own code 1.79 s to 1.11 s, Flask 0.48 s to 0.33 s, FastAPI 3.72 s to 3.18 s). The entry points, imports, routes, call graph and caution scores now come from one shared set of file facts (new package `gnost.facts`); the output is byte-for-byte the same on GNOST, Flask and FastAPI.
+- **The pages' JavaScript lives in its own files** (`graph_viewer.js`, `flow_3d.js`, `analysis_report.js` in `gnost/reporters/templates/`), still inlined into each page so they stay single self-contained files. Every script is checked with Node in the tests. Nothing changes in the pages themselves.
+
+### Fixed
+
+- **The style skill no longer mixes repositories.** When you had learned two repositories, each project's skill listed the other's agent patterns (with evidence in files that do not exist there) and its library choices ("For http, use httpx" in a project that does not use httpx). A project's skill now has only its own patterns and the libraries it uses; the personal skill (`--user`) has no patterns.
+- **`gnost learn --agent` no longer drops a pattern for the word "docstring".** Only patterns about docstring style, format, sections or length are dropped, since GNOST measures those; "each exception has a docstring saying when it is raised" is kept.
+- **The quality skill's "costing the most" list skips `import-not-found` and `import-untyped`.** They mean a missing virtual environment, not code to change.
+- **`gnost onboard` writes the same files every time.** The folder boxes in the Mermaid diagrams (`flow/*.mmd`, `flow/FLOW-full.md` and the diagram inside `ONBOARD.md`) came out in a different order from run to run, because they followed set order. A guide committed to a repository, or the gallery, changed on every rebuild for no reason. They are now sorted.
+
 ## [0.8.2] — 2026-11-30
 
 ### Changed

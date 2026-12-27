@@ -46,6 +46,9 @@ Complete CLI usage::
         show      Same as `open FILE` (shorter name)
         init      Write a complete .gnost.toml and optionally add GNOST to your build
         mcp       Serve this project's GNOST facts to coding agents (MCP over stdio, read-only)
+        skill     Write skills that tell coding agents how to work in this project
+        learn     Learn a repository's coding style (counts only) for the style skill
+        agent     Choose the agent CLI GNOST may call (list, use NAME, off)
 
     Command Options:
     summary|stats|folders|files:
@@ -81,10 +84,34 @@ Complete CLI usage::
         --npm                   Add a "gnost" script to package.json
         --github-action         Write .github/workflows/gnost.yml
         --fork-comments         With --github-action: also write gnost-comment.yml (comments on PRs from forks)
-        --agents                Write AGENTS.md pointing coding agents to the .gnost/ folder
+        --agents                Write AGENTS.md and the GNOST skills (.claude/skills/) for coding agents
 
     mcp:
         path                    Project folder (default: .); needs `gnost onboard` run first
+
+    skill:
+        path                    Project folder (default: .)
+        --kind KIND             all (default), quality, project or style
+        --writer NAME           Where to write it, repeatable (default: agent-skills and agents-skills;
+                                all = agent-skills, claude-rules, cursor, agents-skills, agents-md)
+        --language NAME         Languages to cover, repeatable (default: those found in the project)
+        --dry-run               Show what would be written
+        --agent [NAME]          Reword the skills with your agent (NAME, or the one set by `gnost agent use`)
+        --user                  With --kind style: write it to your home folder, for every project
+
+    learn:
+        path                    Project folder or repository address (default: .)
+        --as NAME               Keep it as a reference profile with this name
+        --ref REF               For an address: the branch or tag to clone
+        --list                  List what has been learned
+        --forget NAME           Delete the profiles of this name
+        --agent [NAME]          Also ask your agent for patterns the numbers miss
+        --max-files N           With --agent: how many representative files to send (default 10)
+
+    agent:
+        action                  list, use or off
+        name                    Agent name, for `use` (claude, codex or gemini)
+        --yes                   Agree without asking (scripts)
 
     open|show:
         target                  report (default), flow, or a .mmd / .md / .html file
@@ -145,6 +172,9 @@ Subcommand usage::
     gnost changes BASE[..HEAD] [path] [--depth N] [--format text|markdown|json] [--findings] [--no-cycles] [--no-write] [--fail-on-violations]
     gnost init [path] [--print] [--force] [--dry-run] [--pom] [--npm] [--github-action [--fork-comments]] [--agents]
     gnost mcp [path]
+    gnost skill [path] [--kind all|quality|project|style] [--writer NAME] [--language NAME] [--dry-run] [--agent [NAME]] [--user]
+    gnost learn [path|address] [--as NAME] [--ref REF] [--list] [--forget NAME] [--agent [NAME]] [--max-files N]
+    gnost agent list|use NAME|off [--yes]
     gnost open report|rpt
     gnost version
 
@@ -175,6 +205,15 @@ Key Commands
 
 ``mcp``
     Serve project facts to coding agents over MCP (read-only); see :doc:`agents`.
+
+``skill``
+    Write the quality skill for coding agents (what GNOST flags and how to avoid it); see :doc:`agents`.
+
+``learn``
+    Learn your coding style from your repositories (counts only); see :doc:`learn`.
+
+``agent``
+    Choose which of your own agent CLIs GNOST may call; see :doc:`agent`.
 
 ``open``
     Open the analysis report, the flow explorer or a diagram in the browser.
@@ -256,7 +295,7 @@ or add the action to a workflow yourself (it runs on pull requests into ``main``
 
    - uses: actions/checkout@v4
      with: { fetch-depth: 0 }      # full history, for hotspots and `gnost changes`
-   - uses: mohdzain98/gnost@v0.8.2
+   - uses: mohdzain98/gnost@v0.9.0
      with: { comment: "true", fail-under: "7.5" }   # needs `pull-requests: write`
 
 Pull requests from forks get a read-only token, so by default they get the report in the job summary instead
@@ -302,6 +341,8 @@ Use dedicated pages for details:
 
    ci
    agents
+   learn
+   agent
 
 Options
 -------

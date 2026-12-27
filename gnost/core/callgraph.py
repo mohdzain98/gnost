@@ -23,36 +23,18 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
 from gnost.core.resolver import ImportResolver
+from gnost.facts import (
+    MAIN,
+    MODULE,  # noqa: F401  (re-exported: callers and tests import it from here)
+    CallRef,
+    FileSymbols,
+    FuncInfo,
+    read_symbols,
+)
 from gnost.scanner.models import ScanResult
 
 Node = Tuple[str, str]  # (file, qualified name)
 TASK_DISPATCH = {"delay", "apply_async", "s", "si", "signature", "apply"}
-MODULE = "<module>"  # code that runs when the file is imported
-MAIN = "<main>"  # the body of `if __name__ == "__main__":`
-
-
-@dataclass
-class CallRef:
-    kind: str  # "name", "attr" or "self"
-    base: Optional[str]
-    name: str
-    line: int
-
-
-@dataclass
-class FuncInfo:
-    file: str
-    qualname: str
-    line: int
-    calls: List[CallRef] = field(default_factory=list)
-
-
-@dataclass
-class FileSymbols:
-    path: str
-    functions: Dict[str, FuncInfo] = field(default_factory=dict)
-    classes: Dict[str, List[str]] = field(default_factory=dict)  # class -> base names
-    imports: Dict[str, Tuple[str, Optional[str], int]] = field(default_factory=dict)
 
 
 @dataclass
@@ -74,96 +56,13 @@ class CallGraph:
 # -------------------------
 
 
-def _call_ref(call: ast.Call) -> Optional[CallRef]:
-    func = call.func
-    if isinstance(func, ast.Name):
-        return CallRef("name", None, func.id, call.lineno)
-    if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
-        base = func.value.id
-        kind = "self" if base in ("self", "cls") else "attr"
-        return CallRef(kind, base, func.attr, call.lineno)
-    return None
-
-
-def _calls_in(nodes) -> List[CallRef]:
-    refs: List[CallRef] = []
-    for top in nodes:
-        for node in ast.walk(top):
-            if isinstance(node, ast.Call):
-                ref = _call_ref(node)
-                if ref:
-                    refs.append(ref)
-    refs.sort(key=lambda r: r.line)
-    return refs
-
-
-def _is_main_guard(node: ast.AST) -> bool:
-    if not isinstance(node, ast.If):
-        return False
-    test = node.test
-    if not (
-        isinstance(test, ast.Compare)
-        and len(test.ops) == 1
-        and isinstance(test.ops[0], ast.Eq)
-    ):
-        return False
-    sides = [test.left, test.comparators[0]]
-    return any(isinstance(s, ast.Name) and s.id == "__name__" for s in sides) and any(
-        isinstance(s, ast.Constant) and s.value == "__main__" for s in sides
-    )
-
-
 def read_file(path: str, content: str) -> Optional[FileSymbols]:
+    """Symbols of one file's text, or None when it cannot be parsed."""
     try:
         tree = ast.parse(content)
     except (SyntaxError, ValueError):
         return None
-
-    symbols = FileSymbols(path=path)
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for alias in node.names:
-                local = alias.asname or alias.name.split(".")[0]
-                module = alias.name if alias.asname else alias.name.split(".")[0]
-                symbols.imports[local] = (module, None, 0)
-        elif isinstance(node, ast.ImportFrom):
-            for alias in node.names:
-                symbols.imports[alias.asname or alias.name] = (
-                    node.module or "",
-                    alias.name,
-                    node.level,
-                )
-
-    module_level: List[ast.AST] = []
-    main_level: List[ast.AST] = []
-    for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            symbols.functions[node.name] = FuncInfo(
-                path, node.name, node.lineno, _calls_in(node.body)
-            )
-        elif isinstance(node, ast.ClassDef):
-            symbols.classes[node.name] = [
-                b.id for b in node.bases if isinstance(b, ast.Name)
-            ]
-            for item in node.body:
-                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    qual = f"{node.name}.{item.name}"
-                    symbols.functions[qual] = FuncInfo(
-                        path, qual, item.lineno, _calls_in(item.body)
-                    )
-        elif _is_main_guard(node):
-            main_level += node.body  # type: ignore[attr-defined]
-        elif not isinstance(node, (ast.Import, ast.ImportFrom)):
-            module_level.append(node)
-
-    if main_level:
-        symbols.functions[MAIN] = FuncInfo(
-            path, MAIN, main_level[0].lineno, _calls_in(main_level)
-        )
-    module_calls = _calls_in(module_level)
-    if module_calls:
-        symbols.functions[MODULE] = FuncInfo(path, MODULE, 1, module_calls)
-    return symbols
+    return read_symbols(path, tree)
 
 
 # -------------------------
@@ -258,19 +157,17 @@ def build_call_graph(scan: ScanResult, resolver: ImportResolver) -> CallGraph:
     graph = CallGraph()
     files: Dict[str, FileSymbols] = {}
 
+    store = scan.facts_store()
     for info in scan.files:
         if info.language != "python":
             continue
-        try:
-            with open(info.path, "r", encoding="utf-8", errors="ignore") as f:
-                content = f.read()
-        except OSError:
+        facts = store.get(info.path)
+        if facts is None:
             continue
-        symbols = read_file(info.path, content)
-        if symbols is None:
+        if facts.symbols is None:
             graph.unparsed.append(info.path)
         else:
-            files[info.path] = symbols
+            files[info.path] = facts.symbols
 
     linker = _Resolver(files, resolver)
     for path, symbols in sorted(files.items()):

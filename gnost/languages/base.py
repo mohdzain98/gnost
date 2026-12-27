@@ -1,7 +1,10 @@
 # gnost/languages/base.py
 
 from abc import ABC, abstractmethod
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
+
+if TYPE_CHECKING:
+    from gnost.facts import FactsStore
 
 
 class EntryPoint:
@@ -57,6 +60,8 @@ class LanguageAdapter(ABC):
 
     name: str = "unknown"
     extensions: List[str] = []
+    # Set by the scanner: the store that reads and parses each file once (see gnost.facts).
+    facts: Optional["FactsStore"] = None
 
     # -------------------------
     # Detection

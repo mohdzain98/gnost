@@ -89,6 +89,14 @@ def test_big_graph_is_grouped_by_folder_and_weighted():
     assert all(n.files == 12 or n.files == 12 for n in d.nodes.values() if n.folder)
 
 
+def test_folder_boxes_keep_one_order_whatever_order_the_edges_arrive_in() -> None:
+    # edges come from sets, whose order changes from run to run; the diagram must not
+    edges = star(8, 12)
+    forward = build_diagram(edges, ROOT, 50)
+    backward = build_diagram(dict(reversed(list(edges.items()))), ROOT, 50)
+    assert list(forward.nodes) == list(backward.nodes) == sorted(forward.nodes)
+
+
 def test_grouping_starts_below_the_common_prefix():
     files = [f("src/a/x.py"), f("src/b/y.py")]
     assert common_prefix(files, ROOT) == ["src"]

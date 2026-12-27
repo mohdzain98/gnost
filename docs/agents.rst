@@ -5,9 +5,40 @@ Use GNOST with Coding Agents
 coding agent (Claude Code, Codex, Cursor, VS Code, Windsurf and others) can ask GNOST about your project instead of
 reading hundreds of files to find the entry point.
 
-It is **read-only**: it reads ``.gnost/insights.json`` and, for ``gnost_changes``, your git history. It never
-writes files, never runs project code and never uses the network. Paths an agent asks about must stay inside
-the project.
+It is **read-only**: it reads ``.gnost/insights.json``, your git history (``gnost_changes``) and the one file
+an agent asks ``gnost_check`` to check. It never writes files, never runs project code and never uses the
+network. Paths an agent asks about must stay inside the project.
+
+What GNOST gives an agent
+-------------------------
+
+* **Facts and checks** over MCP (this page): the project's entry points, imports, risky files and what a change
+  touches, and ``gnost_check`` to check one file right after an edit.
+* **Skills** (below): short instruction files that tell the agent the rules before it writes code, so it avoids
+  the findings ``gnost analyze`` would report.
+* **Your own style** (:doc:`learn`): ``gnost learn`` keeps counts of how you write Python, and
+  ``gnost skill --kind style`` turns them into a skill, so an agent writes the way you do.
+* **Your own agent** (:doc:`agent`): GNOST can call your Claude Code, Codex or Gemini CLI, with your consent, to
+  find patterns the numbers cannot show and to reword a skill, checking every answer.
+
+Does it help?
+-------------
+
+We gave Claude Code 6 small feature tasks, each twice: once with nothing from GNOST, and once with the quality
+and project skills and ``gnost_check``. Then ``gnost analyze`` measured what it wrote. Over 36 runs (3 per task
+and arm) the tests passed every time, and the findings the agent added were:
+
+========================== =============== ==============
+\                          Without GNOST   With GNOST
+========================== =============== ==============
+New findings per run       3.17            0.22
+Runs with no new finding   0 of 18         15 of 18
+Cost per run               $0.19           $0.22
+========================== =============== ==============
+
+The agent added findings such as missing docstrings and missing logging. It is one small app and GNOST grades
+with its own rules, so read this as a first signal. The method, the raw numbers and the limits are in
+``benchmarks/`` in the repository.
 
 Set it up
 ---------
@@ -49,9 +80,58 @@ Tools
      - One file: what it imports, who imports it, its layer, caution areas
    * - ``gnost_changes``
      - Impact of a change (``main`` or ``main..HEAD``): changed files with risk, dependents, routes, cycles
+   * - ``gnost_check``
+     - Findings for one Python, JavaScript, TypeScript or Java file, worst first, with the fix for each. Quick
+       by default (about 0.2 s for a Python file: ruff, bandit, radon and GNOST's rules); ``full=true`` adds the
+       slower mypy type check. Needs no ``onboard``, and an unchanged file is answered from a cache
+   * - ``gnost_rules``
+     - What GNOST checks, per language (``language`` and ``analyzer`` narrow it): rule ids, severity and how to fix
+       each, so an agent can write code that passes ``gnost_check``
 
-If ``insights.json`` is missing the tool says to run ``gnost onboard`` (the server does not create it). It is
+If ``insights.json`` is missing the tools that read it say to run ``gnost onboard`` (the server does not create
+it); ``gnost_check`` and ``gnost_rules`` work without it. It is
 read again when the file changes, so an agent sees fresh facts after you re-run ``onboard``.
+
+Skills: tell the agent the rules before it writes code
+-------------------------------------------------------
+
+``gnost skill`` writes short instruction files that agents read on their own, so they avoid the findings
+``gnost analyze`` would report instead of learning them from a failed check::
+
+   gnost skill .                        # .claude/skills/ (Claude Code) and .agents/skills/ (Codex, Gemini CLI)
+   gnost skill . --writer all           # every target below
+   gnost skill . --language python      # only these languages (default: those found in the project)
+   gnost skill . --dry-run              # show what would be written
+
+The **quality skill** says how the score works (a high finding costs six times a low one), the loop to follow
+(after each edit call ``gnost_check``, or run ``gnost analyze <file>``, and fix new findings), the limits (function
+length, complexity, nesting) and the rules that cost the most in each language, taken from the same rule list
+``analyze`` uses. The full list goes in a reference file. Each body stays under 60 lines.
+
+.. list-table::
+   :header-rows: 1
+
+   * - ``--writer``
+     - Writes
+   * - ``agent-skills`` (default)
+     - ``.claude/skills/gnost-quality/SKILL.md`` and ``reference.md``
+   * - ``claude-rules``
+     - ``.claude/rules/gnost-quality.md``, limited to the project's source files
+   * - ``cursor``
+     - ``.cursor/rules/gnost-quality.mdc``
+   * - ``agents-skills`` (default, with ``agent-skills``)
+     - ``.agents/skills/gnost-quality/SKILL.md`` and ``reference.md``: the folder Codex reads and Gemini CLI
+       accepts
+   * - ``agents-md``
+     - One section per skill in ``AGENTS.md``, between ``<!-- GNOST:SKILL:<name>:START -->`` and ``...:END -->``
+       markers; the rest of the file is yours
+
+Gemini CLI loads project skills only in a trusted folder (run ``/trust`` in it), and ``gnost skill`` says so
+when it writes ``.agents/skills/``. Codex may list only the skill names to the model, so GNOST's names
+(``gnost-quality``, ``gnost-project``, ``gnost-style``) say what each is for.
+
+Every file says it is generated and which command refreshes it. A file is rewritten only when its text
+changes, so running the command again is safe.
 
 Notes
 -----

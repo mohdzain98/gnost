@@ -48,15 +48,15 @@ a 20-line script does not sink its score.
 
 **3. The density** is the total weight per 1,000 analyzed lines:
 
-.. code-block:: text
+.. math::
 
-   density = (sum of the weights of the findings) / (analyzed lines / 1,000)
+   \text{density} = \frac{\text{sum of the weights of the findings}}{\text{analyzed lines} / 1000}
 
 **4. The score** comes from the density on a log curve, rounded to two decimals and never below 0:
 
-.. code-block:: text
+.. math::
 
-   score = 10 - 2 × ln(1 + density)
+   \text{score} = \max\left(0,\; 10 - 2 \ln(1 + \text{density})\right)
 
 Each analyzer is scored the same way, with **its own** findings over **all** analyzed lines. The final score
 uses all findings together. The analyzer scores therefore do not average or add up to the final score: an
@@ -119,11 +119,13 @@ A worked example
 
 express, analyzed with GNOST 0.7.1: 18,004 analyzed lines, 46 findings (1 high, 2 medium, 8 low, 35 info).
 
-.. code-block:: text
+.. math::
 
-   weight  = 1×0.6 + 2×0.3 + 8×0.1 + 35×0.05 = 3.75
-   density = 3.75 / 18.004                     = 0.208
-   score   = 10 - 2 × ln(1.208)                = 9.62
+   \begin{aligned}
+   \text{weight}  &= 1 \times 0.6 + 2 \times 0.3 + 8 \times 0.1 + 35 \times 0.05 = 3.75 \\
+   \text{density} &= 3.75 / 18.004 = 0.208 \\
+   \text{score}   &= 10 - 2 \ln(1.208) = 9.62
+   \end{aligned}
 
 What counts and what does not
 -----------------------------
