@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-TEMPLATES = Path(__file__).resolve().parents[1] / "gnost" / "reporters" / "templates"
+TEMPLATES = Path(__file__).resolve().parents[2] / "gnost" / "reporters" / "templates"
 SCRIPTS = ["graph_viewer.js", "flow_3d.js", "analysis_report.js"]
 
 
@@ -27,7 +27,7 @@ def test_every_page_script_is_valid_javascript(name: str) -> None:
 
 
 def test_the_report_script_uses_no_placeholder_word() -> None:
-    source = Path(__file__).resolve().parents[1] / "gnost" / "reporters"
+    source = Path(__file__).resolve().parents[2] / "gnost" / "reporters"
     report = (source / "analysis_html.py").read_text(encoding="utf-8")
     words = set(re.findall(r'\.replace\("([A-Z_]{4,})"', report))
     script = (TEMPLATES / "analysis_report.js").read_text(encoding="utf-8")

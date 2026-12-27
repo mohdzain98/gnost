@@ -80,6 +80,6 @@ def test_results_keep_the_order_of_the_paths(tmp_path: Path) -> None:
 
 
 def test_gnost_itself_gives_the_same_counts() -> None:
-    root = Path(__file__).resolve().parent.parent / "gnost"
+    root = Path(__file__).resolve().parents[2] / "gnost"
     for path in sorted(root.rglob("*.py")):
         assert rust_counts(path) == python_counts(path), path

@@ -1,6 +1,6 @@
 """Golden-file snapshots of `gnost onboard` output on the fixture projects.
 
-Regenerate with: UPDATE_SNAPSHOTS=1 pytest tests/test_onboard_snapshots.py
+Regenerate with: UPDATE_SNAPSHOTS=1 pytest tests/onboard/test_onboard_snapshots.py
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ import pytest
 from gnost import __version__
 from gnost.cli.commands.onboard import run
 
-SNAPSHOTS = Path(__file__).parent / "snapshots"
+SNAPSHOTS = Path(__file__).resolve().parents[1] / "snapshots"
 PROJECTS = [
     "python_app",
     "js_app",

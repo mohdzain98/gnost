@@ -19,7 +19,7 @@ import pytest
 from gnost.analysis.rules.base import LimitError, RuleSettings
 from gnost.config.settings import ConfigError, GnostConfig, _validate
 
-ACTION = Path(__file__).resolve().parent.parent / "action.yml"
+ACTION = Path(__file__).resolve().parents[2] / "action.yml"
 
 
 # ---- RuleSettings ----

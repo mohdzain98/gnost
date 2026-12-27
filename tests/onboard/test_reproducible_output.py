@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-FIXTURE = Path(__file__).parent / "fixtures" / "package_app"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "package_app"
 SEEDS = ("1", "2", "3")
 
 

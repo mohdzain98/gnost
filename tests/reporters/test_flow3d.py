@@ -14,7 +14,7 @@ import pytest
 
 from gnost.reporters.flow3d import LIBRARY, Flow3dData, Flow3dPage
 
-VENDOR = Path(__file__).resolve().parents[1] / "gnost" / "reporters" / "vendor"
+VENDOR = Path(__file__).resolve().parents[2] / "gnost" / "reporters" / "vendor"
 
 
 def _payload() -> Dict[str, Any]:

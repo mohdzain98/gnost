@@ -70,7 +70,7 @@ jobs:
           . .venv/bin/activate
           pip install -e ".[test]" maturin
           maturin develop --release -m rust/Cargo.toml
-          pytest tests/test_rust_parity.py -q
+          pytest tests/learn/test_rust_parity.py -q
 
   installed-package:
     # Builds the wheel, installs it non-editable outside the repo, and runs the CLI.

@@ -8,7 +8,7 @@ package, a Maven plugin, a Docker image and a GitHub Action.
 ## Commands
 - Once: `make setup`, then `make install` (editable install, test and docs tools, pre-commit hook)
 - Everything CI runs: `make check` (= `make lint format-check test`)
-- One test file: `.venv/bin/python -m pytest tests/test_facts.py -q` (add `-k name` for one test)
+- One test file: `.venv/bin/python -m pytest tests/scan/test_facts.py -q` (add `-k name` for one test, or give a folder such as `tests/skills`)
 - Lint and format by hand: `ruff check .` and `ruff format gnost tests scripts`. CI pins ruff 0.15.4; if yours
   differs, use `uvx ruff@0.15.4 ...`. mypy is not run in CI.
 - Golden snapshots of `onboard`: `make snapshots`, then review the git diff
@@ -27,7 +27,7 @@ package, a Maven plugin, a Docker image and a GitHub Action.
 - `gnost/reporters/`: Markdown, Mermaid, HTML pages (their scripts are `templates/*.js`), mind map, 3D view
 - `gnost/vcs/` git and the GitHub language bar. `gnost/config/` reads `.gnost.toml`
 - `packaging/` npm, Maven plugin, binary build. `scripts/` release and gallery tools. `docs/` Sphinx
-- `tests/` with `fixtures/` and `snapshots/`. `project-docs/`: `DOCUMENTATION.md` (architecture),
+- `tests/`: one folder per domain (`cli`, `scan`, `core`, `analysis`, `ci`, `changes`, `vcs`, `mcp`, `agents`, `learn`, `skills`, `reporters`, `onboard`, `packaging`, `config`, `benchmarks`), plus `fixtures/` and `snapshots/`; see `.claude/rules/tests.md`. `project-docs/`: `DOCUMENTATION.md` (architecture),
   `STATUS.md`, `RELEASE_CHECKLIST.md`. `project-docs/tasks/` is local planning and gitignored
 - Layer: `gnost.facts` sits below the scanner and `core`: it imports only `gnost.languages.base`, and they import it,
   never the reverse. Keep it that way, or the imports become circular.

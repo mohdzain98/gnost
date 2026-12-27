@@ -9,7 +9,7 @@ from typing import Any, Dict
 import pytest
 import yaml
 
-ACTION = Path(__file__).resolve().parent.parent / "action.yml"
+ACTION = Path(__file__).resolve().parents[2] / "action.yml"
 
 
 @pytest.fixture(scope="module")

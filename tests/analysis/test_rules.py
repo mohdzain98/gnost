@@ -18,7 +18,7 @@ import pytest
 from gnost.analysis.rules import RuleRegistry, RuleRunner, default_registry
 from gnost.parsing import default_factory
 
-FIXTURES = Path(__file__).parent / "fixtures" / "rules"
+FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "rules"
 REGISTRY = default_registry()
 EXPECT = re.compile(r"(?://|/\*)\s*expect:\s*([A-Z-]+)")
 EXPECT_FILE = re.compile(r"//\s*expect-file:\s*([A-Z-]+)")

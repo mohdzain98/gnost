@@ -298,7 +298,7 @@ def test_insights_json_says_how_each_language_is_read(tmp_path: Path) -> None:
     from gnost.reporters.insights_json import SCHEMA_PATH
 
     root = tmp_path / "app"
-    shutil.copytree(Path(__file__).parent / "fixtures" / "java_app", root)
+    shutil.copytree(Path(__file__).resolve().parents[1] / "fixtures" / "java_app", root)
     run(path=str(root))
     payload = json.loads(
         (root / ".gnost" / "insights.json").read_text(encoding="utf-8")

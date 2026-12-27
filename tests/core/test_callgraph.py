@@ -17,7 +17,7 @@ from gnost.core.resolver import ImportResolver
 from gnost.languages.python import PythonAdapter
 from gnost.routes import find_routes
 from gnost.scanner.engine import ScannerEngine
-from tests.test_mermaid import check_mermaid
+from tests.reporters.test_mermaid import check_mermaid
 
 
 def graph_of(root: Path):

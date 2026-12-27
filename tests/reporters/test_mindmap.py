@@ -18,7 +18,7 @@ from gnost.reporters.mindmap.layout import RadialLayout
 from gnost.reporters.mindmap.model import MindMap, MindMapSettings
 
 TEMPLATE = (
-    Path(__file__).resolve().parents[1]
+    Path(__file__).resolve().parents[2]
     / "gnost"
     / "reporters"
     / "templates"

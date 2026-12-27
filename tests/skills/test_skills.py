@@ -1,7 +1,7 @@
 """Skills: the quality skill's content, each writer's files, and the `gnost skill` command.
 
 Golden files for the writers use a fixed sample skill, so a rule change never moves them.
-Regenerate with: UPDATE_SNAPSHOTS=1 pytest tests/test_skills.py
+Regenerate with: UPDATE_SNAPSHOTS=1 pytest tests/skills/test_skills.py
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ from gnost.skills.quality import HIGH_MYPY_CODES
 from gnost.skills.writers import AgentsMdWriter, section_markers
 from gnost.utils.markers import replace_block
 
-GOLDEN = Path(__file__).parent / "snapshots" / "skills"
+GOLDEN = Path(__file__).resolve().parents[1] / "snapshots" / "skills"
 SAMPLE = SkillDocument(
     name="gnost-sample",
     title="Sample skill",
@@ -298,6 +298,35 @@ class TestProjectSkill:
         assert sum(line.startswith("- test:") for line in skill.body) == 2
         assert "- check: `make lint` (Makefile)" in skill.body
         assert sum(line.startswith("- test:") for line in skill.reference) == 3
+
+    def test_scripts_run_directly_are_one_line_after_the_app_entry(self) -> None:
+        entry = lambda f, r, p: {"file": f, "reason": r, "priority": p}  # noqa: E731
+        facts = {
+            **INSIGHTS,
+            "entry_points": [
+                entry("scripts/a.py", "__main__ guard", "secondary"),
+                entry("scripts/b.py", "__main__ guard", "secondary"),
+                entry("app/main.py", "FastAPI app initialization", "primary"),
+            ],
+        }
+        lines = ProjectSkill(facts).build().body
+        start = lines.index("## Where it starts")
+        assert lines[start + 1 : start + 3] == (
+            "- app/main.py: FastAPI app initialization",
+            "- 2 scripts run directly (`__main__` guard): scripts/a.py, scripts/b.py",
+        )
+        assert sum("__main__" in line for line in lines) == 1
+
+    def test_many_scripts_are_cut_with_a_count(self) -> None:
+        scripts = [
+            {"file": f"s{i}.py", "reason": "__main__ guard", "priority": "secondary"}
+            for i in range(8)
+        ]
+        text = "\n".join(
+            ProjectSkill({**INSIGHTS, "entry_points": scripts}).build().body
+        )
+        assert "- 8 scripts run directly (`__main__` guard): s0.py" in text
+        assert "s4.py, and 3 more" in text
 
     def test_says_one_file_not_1_files(self) -> None:
         facts = {**INSIGHTS, "hotspots": [{"file": "a.py", "fan_in": 1, "fan_out": 0}]}

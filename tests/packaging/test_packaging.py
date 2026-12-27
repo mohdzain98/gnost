@@ -30,7 +30,7 @@ def test_mypy_findings_work_outside_repo_cwd(tmp_path, monkeypatch):
     assert findings, "expected strict-mode mypy findings for an untyped function"
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_version_has_single_source():

@@ -370,7 +370,7 @@ def test_fork_comments_dry_run_lists_both(tmp_path, monkeypatch, capsys) -> None
 
 def test_the_action_skips_the_comment_on_forks_and_only_edits_its_own() -> None:
     action = yaml.safe_load(
-        (Path(__file__).parent.parent / "action.yml").read_text(encoding="utf-8")
+        (Path(__file__).resolve().parents[2] / "action.yml").read_text(encoding="utf-8")
     )
     steps = {s.get("name", s.get("id")): s for s in action["runs"]["steps"]}
     comment = steps["Comment on the pull request"]
