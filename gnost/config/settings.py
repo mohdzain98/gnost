@@ -37,6 +37,9 @@ Example::
     [skill]
     writers = ["claude"]     # where `gnost skill` writes: claude, codex, gemini, cursor or a writer name
 
+    [learn]
+    agent = true             # `gnost learn` also asks the agent chosen with `gnost agent use`
+
     [analyze]
     analyzers = ["maintainability", "readability"]
     fail_under = 7.5         # CI: exit 3 when the final score (0-10) is lower
@@ -122,6 +125,7 @@ SCHEMA: Dict[Optional[str], Dict[str, Any]] = {
     },
     "architecture": {"layers": list, "rules": list, "fail": bool},
     "skill": {"writers": list},
+    "learn": {"agent": bool},
 }
 _TABLES = {"caution.weights", "caution.ranges", "analyze.limits"}
 SARIF_LEVELS = ("note", "warning", "error")  # lowest first
@@ -165,6 +169,11 @@ class GnostConfig:
     def rule_limits(self) -> Dict[str, int]:
         """The `[analyze.limits]` table: limits for the JavaScript, TypeScript and Java rules."""
         return dict(self.values.get("analyze", {}).get("limits", {}))
+
+    @property
+    def learn_agent(self) -> bool:
+        """True when `[learn] agent = true`: `gnost learn` uses the agent you already chose."""
+        return bool(self.values.get("learn", {}).get("agent", False))
 
     @property
     def skill_writers(self) -> List[str]:

@@ -89,6 +89,9 @@ A complete example
    max_function_lines = 100
    max_complexity = 15
 
+   [learn]
+   agent = true         # `gnost learn` also asks the agent you chose with `gnost agent use`
+
    [skill]
    writers = ["claude", "codex"]   # where `gnost skill` writes (see the agents page)
 

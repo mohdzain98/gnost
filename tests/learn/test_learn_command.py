@@ -352,3 +352,62 @@ class TestStyleThroughTheSkillCommand:
         learn_command.run(str(repo(tmp_path / "a")))
         assert skill_command.run(".", kind, writers, user=True) == 2
         assert list(home.rglob("*")) == []
+
+
+class TestConfiguredAgent:
+    """`[learn] agent = true` switches on the agent you already chose; it never names one."""
+
+    @pytest.fixture
+    def project(self, tmp_path: Path) -> Path:
+        root = repo(tmp_path / "proj")
+        (root / ".git").mkdir()
+        (root / ".gnost.toml").write_text("[learn]\nagent = true\n", encoding="utf-8")
+        return root
+
+    def test_it_uses_the_saved_agent_and_says_so(
+        self, project: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        from gnost.agents import AgentSettings
+
+        AgentSettings().save("claude")
+        agent = learn_command._configured_agent(project)
+        assert agent == ""  # the saved choice, resolved later
+        assert "using claude (from .gnost.toml)" in capsys.readouterr().out
+
+    def test_without_a_saved_choice_it_learns_without_an_agent(
+        self, project: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        assert learn_command._configured_agent(project) is None
+        assert "gnost agent use" in capsys.readouterr().err
+
+    def test_the_default_is_no_agent(self, tmp_path: Path) -> None:
+        from gnost.agents import AgentSettings
+
+        AgentSettings().save("claude")
+        root = repo(tmp_path / "plain")
+        assert learn_command._configured_agent(root) is None
+
+    def test_no_agent_skips_the_file(
+        self, project: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        from gnost.agents import AgentSettings
+
+        AgentSettings().save("claude")
+        assert learn_command.run(str(project), LearnOptions(no_agent=True)) == 0
+        assert "using claude" not in capsys.readouterr().out
+
+    def test_a_name_instead_of_true_is_an_error(self, project: Path) -> None:
+        from gnost.config.settings import ConfigError, load_config
+
+        (project / ".gnost.toml").write_text(
+            '[learn]\nagent = "claude"\n', encoding="utf-8"
+        )
+        with pytest.raises(ConfigError, match="learn.agent"):
+            load_config(str(project))
+
+    def test_a_remote_repository_ignores_the_file(self, project: Path) -> None:
+        from gnost.agents import AgentSettings
+
+        AgentSettings().save("claude")
+        options = LearnOptions(remote=True, dry_run=True)
+        assert learn_command.run(str(project), options) == 2  # --dry-run needs --agent

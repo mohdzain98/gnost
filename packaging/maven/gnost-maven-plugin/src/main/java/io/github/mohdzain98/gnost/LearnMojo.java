@@ -36,6 +36,10 @@ public class LearnMojo extends RepositoryMojo {
     @Parameter(property = "gnost.agent")
     String agent;
 
+    /** Do not use the agent, even when .gnost.toml has [learn] agent = true. */
+    @Parameter(property = "gnost.noAgent", defaultValue = "false")
+    boolean noAgent;
+
     /** With an agent: how many representative files to send. */
     @Parameter(property = "gnost.maxFiles")
     Integer maxFiles;
@@ -55,6 +59,7 @@ public class LearnMojo extends RepositoryMojo {
         option(cmd, remove, "--remove");
         option(cmd, agent, "--agent");
         flag(cmd, dryRun, "--dry-run");
+        flag(cmd, noAgent, "--no-agent");
         option(cmd, maxFiles == null ? null : String.valueOf(maxFiles), "--max-files");
     }
 }

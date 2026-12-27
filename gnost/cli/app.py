@@ -466,6 +466,7 @@ def main():
             "    --patterns NAME      Show the agent patterns kept for a profile, numbered\n"
             "    --remove N           With --patterns: remove pattern number N\n"
             "    --agent [NAME]       Also ask your agent for patterns the numbers miss\n"
+            "    --no-agent           Do not use the agent, even with [learn] agent = true in .gnost.toml\n"
             "    --max-files N        With --agent: files to send (default 10)\n"
             "    --dry-run            With --agent: list the files that would be sent; send and save nothing\n\n"
             "  agent:\n"
@@ -963,6 +964,11 @@ def main():
         help="Also ask your agent for patterns the numbers miss (NAME, or the one chosen with `gnost agent use`)",
     )
     learn_cmd.add_argument(
+        "--no-agent",
+        action="store_true",
+        help="Do not use the agent, even when .gnost.toml has [learn] agent = true",
+    )
+    learn_cmd.add_argument(
         "--max-files",
         type=int,
         default=10,
@@ -1068,6 +1074,12 @@ def _dispatch(args: argparse.Namespace) -> int:
             print("gnost: --remove needs --patterns NAME", file=sys.stderr)
             return ExitCode.USAGE
 
+        if args.no_agent and args.agent is not None:
+            print(
+                "gnost: --no-agent and --agent cannot be used together", file=sys.stderr
+            )
+            return ExitCode.USAGE
+
         return learn_run(
             args.path,
             LearnOptions(
@@ -1082,6 +1094,7 @@ def _dispatch(args: argparse.Namespace) -> int:
                 agent=args.agent,
                 max_files=args.max_files,
                 dry_run=args.dry_run,
+                no_agent=args.no_agent,
             ),
         )
 

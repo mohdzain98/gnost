@@ -117,6 +117,9 @@ parallel = false     # run the analyzers at the same time
 # max_class_methods = 30     # Java
 # max_line_length = 120
 
+[learn]
+# agent = true   # `gnost learn` also asks the agent you chose with `gnost agent use` (never names one)
+
 [skill]
 # writers = ["claude", "codex"]   # where `gnost skill` writes: claude, codex, gemini, cursor, or a writer name
 """

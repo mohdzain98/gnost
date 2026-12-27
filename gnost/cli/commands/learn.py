@@ -60,6 +60,7 @@ class LearnOptions:
     dry_run: bool = (
         False  # with an agent: show the files that would be sent, send nothing
     )
+    no_agent: bool = False  # ignore `[learn] agent = true` for this run
 
 
 def run(path: str = ".", options: LearnOptions | None = None) -> int:
@@ -72,6 +73,8 @@ def run(path: str = ".", options: LearnOptions | None = None) -> int:
         return _list(store)
     if options.patterns is not None:
         return _patterns(store, options.patterns, options.remove)
+    if options.agent is None and not options.no_agent and not options.remote:
+        options = replace(options, agent=_configured_agent(Path(path)))
     if options.dry_run and options.agent is None:
         print("gnost: --dry-run needs --agent", file=sys.stderr)
         return int(ExitCode.USAGE)
@@ -83,6 +86,30 @@ def run(path: str = ".", options: LearnOptions | None = None) -> int:
             print(f"gnost: {exc}", file=sys.stderr)
             return int(ExitCode.USAGE)
     return _learn(store, Path(path), options, adapter)
+
+
+def _configured_agent(path: Path) -> str | None:
+    """ "" (the saved agent) when `[learn] agent = true` and you chose one; else None.
+
+    The file only switches the saved choice on, it never names an agent.
+    """
+    if not path.is_dir():
+        return None
+    try:
+        config = load_config(resolve_repo_root(str(path)))
+    except ConfigError:
+        return None  # _learn reports it
+    if not config.learn_agent:
+        return None
+    choice = AgentSettings().load()
+    if choice is None:
+        print(
+            "note: [learn] agent is on, but no agent is chosen: run `gnost agent use NAME`",
+            file=sys.stderr,
+        )
+        return None
+    print(f"using {choice.name} (from .gnost.toml)")
+    return ""
 
 
 def _learn(

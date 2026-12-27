@@ -455,6 +455,9 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
    * - ``gnost.agent``
      - ``--agent``
      - Also ask this agent for patterns (``claude``, ``codex`` or ``gemini``).
+   * - ``gnost.noAgent``
+     - ``--no-agent``
+     - Do not use the agent, even when ``.gnost.toml`` has ``[learn] agent = true``.
    * - ``gnost.maxFiles``
      - ``--max-files``
      - With an agent: how many representative files to send (default 10).

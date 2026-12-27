@@ -240,6 +240,13 @@ public class MojoCommandTest {
     }
 
     @Test
+    public void learnCanTurnTheConfiguredAgentOff() {
+        LearnMojo learn = new LearnMojo();
+        learn.noAgent = true;
+        assertEquals(Arrays.asList("g", "learn", ".", "--no-agent"), learn.command("g"));
+    }
+
+    @Test
     public void learnAndSkillPassTheAgent() {
         LearnMojo learn = new LearnMojo();
         learn.agent = "claude";

@@ -21,6 +21,11 @@ Learn
    gnost learn --patterns work   # the agent patterns kept for it, numbered, with their evidence
    gnost learn --patterns work --remove 3   # remove pattern 3 (the counts stay)
 
+To use the agent every time, set ``agent = true`` under ``[learn]`` in ``.gnost.toml``. It is a switch, never a
+name: the agent is the one you chose with ``gnost agent use`` (so you have already agreed to it), and GNOST says
+"using claude (from .gnost.toml)" before it runs. With no agent chosen it says so and learns without one.
+``--no-agent`` turns it off for one run. A remote address ignores the file and still needs ``--agent NAME``.
+
 Learning the same repository again replaces its profile. Files that ``.gitignore`` covers and
 generated files are left out. If you ran ``gnost analyze -o`` in the repository first, the profile is
 weighted by its score (a clean repository counts more than a messy one); otherwise it counts half.
