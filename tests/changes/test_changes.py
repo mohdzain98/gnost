@@ -12,7 +12,9 @@ import pytest
 
 from gitrepo import make_repo
 from gnost.changes.analyzer import ChangeAnalyzer
-from gnost.changes.refs import DiffReader, RefError, RefRange
+from gnost.changes.impact import AffectedFile
+from gnost.changes.refs import ChangedFile, DiffReader, RefError, RefRange
+from gnost.changes.report import ChangeReport, FileRisk, RouteChange
 from gnost.changes.render import COMMENT_MARKER, MarkdownRenderer, TextRenderer
 from gnost.cli.commands.changes import ChangesCommand
 from gnost.vcs.git import GitRepository
@@ -385,3 +387,28 @@ def test_unknown_line_counts_render_without_binary_label() -> None:
     text = TextRenderer().render(unknown)
     assert "`missing.py`" in md and "(binary)" not in md
     assert "M missing.py" in text and "(binary)" not in text
+
+
+def _long_report() -> ChangeReport:
+    files = [ChangedFile(f"f{i}.py", "added") for i in range(70)]
+    risks = [FileRisk(f"f{i}.py", 50.0, why="large file") for i in range(20)]
+    routes = [RouteChange("GET", f"/r{i}", "h", "f0.py", "added") for i in range(18)]
+    affected = [AffectedFile(f"d{i}.py", 1, "f0.py") for i in range(17)]
+    return ChangeReport(
+        "main", "HEAD", "a", "b", files, affected, 3, risks=risks, routes=routes
+    )
+
+
+def test_every_cut_list_says_how_many_were_left_out() -> None:
+    md = MarkdownRenderer().render(_long_report())
+    assert "**70 files changed**" in md
+    # risks 20 (15 shown), routes 18 (15), blast radius 17 (15), changed files 70 (60)
+    for left in (5, 3, 2, 10):
+        assert md.count(f"- … and {left} more") == 1
+
+
+def test_a_short_report_has_no_more_line() -> None:
+    short = ChangeReport(
+        "main", "HEAD", "a", "b", [ChangedFile("a.py", "added")], [], 3
+    )
+    assert "… and" not in MarkdownRenderer().render(short)

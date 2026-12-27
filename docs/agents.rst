@@ -89,7 +89,8 @@ Tools
      - One file: what it imports, who imports it, its layer, caution areas. Test files are not in the graph, and
        neither are files that read it by path, so search the code for those too
    * - ``gnost_changes``
-     - Impact of a change (``main`` or ``main..HEAD``): changed files with risk, dependents, routes, cycles
+     - Impact of a change (``main`` or ``main..HEAD``): changed files with risk, dependents, routes, cycles. Each list is cut
+       at 15 (60 for changed files) and says how many it left out
    * - ``gnost_check``
      - Findings for one Python, JavaScript, TypeScript or Java file, worst first, with the fix for each. Quick
        by default (about 0.2 s for a Python file: ruff, bandit, radon and GNOST's rules); ``full=true`` adds the
