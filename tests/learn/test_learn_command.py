@@ -258,6 +258,20 @@ class TestStyleThroughTheSkillCommand:
         assert skill_command.run(str(target), kind="style") == 0
         assert (target / ".claude/skills/gnost-style/SKILL.md").is_file()
 
+    def test_the_tooling_comes_from_the_projects_own_config(
+        self, tmp_path: Path
+    ) -> None:
+        learn_command.run(str(repo(tmp_path / "a")))
+        target = self.project(tmp_path / "t")
+        (target / "pyproject.toml").write_text(
+            "[tool.black]\nline-length = 100\n", encoding="utf-8"
+        )
+        assert skill_command.run(str(target), kind="style") == 0
+        text = (target / ".claude/skills/gnost-style/SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        assert "## Tooling" in text and "Keep lines to 100 characters (black)." in text
+
     def test_without_anything_learned_it_is_a_usage_error(
         self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
     ) -> None:

@@ -39,6 +39,8 @@ Write the skill
 Patterns found by your agent belong to the repository they came from: a project's style skill lists only its own,
 and the personal skill written with ``--user`` lists none. A library choice ("For http, use httpx") is written only
 when that project uses that kind of library.
+The Tooling section (line length, formatter, mypy strict) is read from the project's own ``pyproject.toml`` or
+``ruff.toml``, not from what your learned repositories have in common.
 
 ``--user`` accepts ``--writer agent-skills`` (default) or ``claude-rules``. ``--kind all`` never
 includes the style skill, so your habits are not committed into a team's repository unless you ask for it.

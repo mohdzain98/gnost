@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import replace
 
 from gnost.learn.merge import MergedStyle, merge_profiles
@@ -13,22 +14,29 @@ LIBRARY_PREFIX = "libs."
 
 
 def learned_rules(
-    store: ProfileStore | None = None, project: str | None = None
+    store: ProfileStore | None = None,
+    project: str | None = None,
+    tooling: Mapping[str, str] | None = None,
 ) -> StyleRules | None:
     """The rules of the profiles marked "me", or None when nothing of theirs was learned.
 
     `project` is the id of the repository the skill is written for: only its own agent patterns
-    are used, and a library choice only if that repository uses that kind of library.
+    are used, and a library choice only if that repository uses that kind of library. `tooling` is
+    what that repository's own config declares; it replaces the tooling the profiles agree on.
     """
     mine = [p for p in (store or ProfileStore()).load().profiles if p.role == "me"]
     if not mine:
         return None
     own = next((p for p in mine if project and p.repo_id == project), None)
-    return derive_rules(_for_project(merge_profiles(mine), own))
+    return derive_rules(_for_project(merge_profiles(mine), own, tooling))
 
 
-def _for_project(merged: MergedStyle, own: StyleProfile | None) -> MergedStyle:
-    """The merged style without what belongs to other repositories."""
+def _for_project(
+    merged: MergedStyle, own: StyleProfile | None, tooling: Mapping[str, str] | None
+) -> MergedStyle:
+    """The merged style without what belongs to other repositories, with the project's tooling."""
+    if tooling:
+        merged = replace(merged, tooling=dict(tooling))
     if own is None:
         return replace(
             merged, patterns=()

@@ -82,3 +82,20 @@ def test_a_project_that_was_not_learned_gets_no_patterns(tmp_path: Path) -> None
 
 def test_nothing_learned_gives_none(tmp_path: Path) -> None:
     assert learned_rules(ProfileStore(tmp_path)) is None
+
+
+def test_the_projects_own_tooling_is_used_when_the_profiles_disagree(
+    tmp_path: Path,
+) -> None:
+    store, web, _ = two_repositories(tmp_path)
+    assert learned_rules(store, web).tooling == ()  # no tooling in either profile
+    own = {"line_length": "100", "formatter": "black"}
+    rules = learned_rules(store, web, own)
+    assert rules is not None
+    assert rules.tooling == ("Keep lines to 100 characters (black).",)
+
+
+def test_a_personal_skill_has_no_project_tooling(tmp_path: Path) -> None:
+    store, _, _ = two_repositories(tmp_path)
+    rules = learned_rules(store)
+    assert rules is not None and rules.tooling == ()
