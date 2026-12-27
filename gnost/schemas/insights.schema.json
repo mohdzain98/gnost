@@ -647,6 +647,7 @@
         "build",
         "run",
         "test",
+        "check",
         "environment"
       ],
       "additionalProperties": false,
@@ -744,6 +745,29 @@
           }
         },
         "test": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "source",
+              "command"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "command": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "check": {
           "type": "array",
           "items": {
             "type": "object",

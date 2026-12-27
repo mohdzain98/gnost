@@ -1,7 +1,7 @@
 """The data a quickstart is made of: steps grouped by purpose, each naming its source file.
 
 `Step` is one command or note and the file it was read from. `Quickstart` holds the steps in
-fixed groups (prerequisites, install, build, run, test, environment) and merges partial results
+fixed groups (prerequisites, install, build, run, test, check, environment) and merges partial results
 from several readers, dropping duplicates. Used by the Markdown guide, the JSON export and the summary.
 """
 
@@ -10,13 +10,14 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List
 
-GROUPS = ("prerequisites", "install", "build", "run", "test", "environment")
+GROUPS = ("prerequisites", "install", "build", "run", "test", "check", "environment")
 GROUP_TITLES = {
     "prerequisites": "Prerequisites",
     "install": "Install",
     "build": "Build",
     "run": "Run",
     "test": "Test",
+    "check": "Check the code",
     "environment": "Environment variables",
 }
 GROUP_LIMIT = 8  # a long list stops being a quickstart
@@ -44,6 +45,7 @@ class Quickstart:
     build: List[Step] = field(default_factory=list)
     run: List[Step] = field(default_factory=list)
     test: List[Step] = field(default_factory=list)
+    check: List[Step] = field(default_factory=list)
     environment: List[Step] = field(default_factory=list)
 
     def add(self, group: str, step: Step) -> None:

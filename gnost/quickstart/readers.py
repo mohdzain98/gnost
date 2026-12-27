@@ -52,6 +52,7 @@ class PackageJsonReader(SourceReader):
         "build": ("build",),
         "run": ("dev", "start", "serve"),
         "test": ("test",),
+        "check": ("lint", "format", "typecheck", "type-check"),
     }
 
     def read(self, root: str) -> Quickstart:
@@ -176,14 +177,15 @@ class RequirementsReader(SourceReader):
 
 
 class MakefileReader(SourceReader):
-    """Makefile: targets with the usual names for install, build, run and test."""
+    """Makefile: targets with the usual names for install, build, run, test and code checks."""
 
     TARGET = re.compile(r"^([A-Za-z0-9_-]+)\s*:(?!=)")
     TARGET_GROUPS: Dict[str, Tuple[str, ...]] = {
         "install": ("setup", "install", "deps", "bootstrap"),
         "build": ("build", "compile"),
-        "run": ("run", "dev", "serve", "start"),
+        "run": ("run", "dev", "serve", "start", "api", "server"),
         "test": ("test", "tests", "check"),
+        "check": ("lint", "format", "fmt", "typecheck", "type-check"),
     }
 
     def read(self, root: str) -> Quickstart:

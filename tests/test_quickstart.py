@@ -139,7 +139,25 @@ def test_makefile_targets_with_the_usual_names(tmp_path: Path) -> None:
     found = QuickstartDetector().detect(str(root))
     assert texts(found, "install") == ["make install"]
     assert texts(found, "run") == ["make run"]
-    assert texts(found, "test") == ["make test"]  # `lint` is not a known name
+    assert texts(found, "test") == ["make test"]
+    assert texts(found, "check") == ["make lint"]
+
+
+def test_makefile_check_and_api_targets(tmp_path: Path) -> None:
+    makefile = (
+        "api:\n\tuvicorn app:app\nlint:\n\ttrue\nformat:\n\ttrue\ntypecheck:\n\ttrue\n"
+    )
+    root = project(tmp_path / "m", {"Makefile": makefile})
+    found = QuickstartDetector().detect(str(root))
+    assert texts(found, "run") == ["make api"]
+    assert texts(found, "check") == ["make lint", "make format", "make typecheck"]
+
+
+def test_package_json_lint_and_format_scripts_are_checks(tmp_path: Path) -> None:
+    scripts = {"lint": "eslint .", "format": "prettier -w .", "test": "jest"}
+    root = project(tmp_path / "w", {"package.json": json.dumps({"scripts": scripts})})
+    found = QuickstartDetector().detect(str(root))
+    assert texts(found, "check") == ["npm run lint", "npm run format"]
 
 
 def test_dockerfile_and_compose(tmp_path: Path) -> None:
