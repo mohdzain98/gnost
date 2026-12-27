@@ -21,6 +21,7 @@ from gnost.config.settings import ConfigError, load_config
 from gnost.facts import StyleCounts, merge_counts
 from gnost.learn import (
     PatternFinder,
+    PatternRequest,
     PatternResult,
     ProfileStore,
     StyleProfile,
@@ -56,6 +57,9 @@ class LearnOptions:
     slug: str | None = None
     agent: str | None = None
     max_files: int = DEFAULT_MAX_FILES
+    dry_run: bool = (
+        False  # with an agent: show the files that would be sent, send nothing
+    )
 
 
 def run(path: str = ".", options: LearnOptions | None = None) -> int:
@@ -68,6 +72,9 @@ def run(path: str = ".", options: LearnOptions | None = None) -> int:
         return _list(store)
     if options.patterns is not None:
         return _patterns(store, options.patterns, options.remove)
+    if options.dry_run and options.agent is None:
+        print("gnost: --dry-run needs --agent", file=sys.stderr)
+        return int(ExitCode.USAGE)
     adapter = None
     if options.agent is not None:
         try:
@@ -119,8 +126,12 @@ def _learn(
     )
     problem = ""
     if adapter is not None:
+        request = _request(profile, parts, root, options.max_files)
+        _announce(adapter, request, options.dry_run)
+        if options.dry_run:
+            return int(ExitCode.OK)
         try:
-            result = _find_patterns(adapter, profile, parts, root, options.max_files)
+            result = PatternFinder(AgentRunner(adapter)).find(request)
             profile = replace(profile, patterns=result.kept)
             _show_verdicts(result)
         except AgentError as exc:
@@ -135,14 +146,13 @@ def _learn(
     return int(ExitCode.OK)
 
 
-def _find_patterns(
-    adapter: AgentAdapter,
+def _request(
     profile: StyleProfile,
     parts: list[tuple[str, StyleCounts]],
     root: Path,
     max_files: int,
-) -> PatternResult:
-    """Ask the agent about representative files; the result holds kept and dropped patterns."""
+) -> PatternRequest:
+    """The prompt about the files closest to the repository's typical style."""
     measured = [r.text for r in derive_rules(merge_profiles([profile])).rules]
     sent = []
     for path in closest_to_typical(parts, profile.counts, max_files * 2):
@@ -151,12 +161,22 @@ def _find_patterns(
             sent.append(item)
         if len(sent) == max_files:
             break
-    request = build_request(measured, sent)
-    print(
-        f"Sending {len(request.files)} files (about {request.tokens:,} tokens) to "
-        f"{adapter.name}, which keeps them under your own account. Waiting for its answer..."
-    )
-    return PatternFinder(AgentRunner(adapter)).find(request)
+    return build_request(measured, sent)
+
+
+def _announce(adapter: AgentAdapter, request: PatternRequest, dry_run: bool) -> None:
+    """Say what goes to the agent, file by file, before anything is sent."""
+    count = f"{len(request.files)} files (about {request.tokens:,} tokens)"
+    if dry_run:
+        print(f"Would send {count} to {adapter.name}. Nothing is sent or saved:")
+    else:
+        print(
+            f"Sending {count} to {adapter.name}, which keeps them under your own account:"
+        )
+    for item in request.files:
+        print(f"  {item.path} ({len(item.lines)} lines)")
+    if not dry_run:
+        print("Waiting for its answer...")
 
 
 def _show_verdicts(result: PatternResult) -> None:

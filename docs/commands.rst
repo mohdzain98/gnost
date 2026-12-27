@@ -458,6 +458,9 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
    * - ``gnost.maxFiles``
      - ``--max-files``
      - With an agent: how many representative files to send (default 10).
+   * - ``gnost.dryRun``
+     - ``--dry-run``
+     - With an agent: list the files that would be sent, and send and save nothing.
 
 ``gnost:agent`` (same as ``gnost agent``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

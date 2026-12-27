@@ -244,8 +244,10 @@ public class MojoCommandTest {
         LearnMojo learn = new LearnMojo();
         learn.agent = "claude";
         learn.maxFiles = 4;
+        learn.dryRun = true;
         assertEquals(
-                Arrays.asList("g", "learn", ".", "--agent", "claude", "--max-files", "4"), learn.command("g"));
+                Arrays.asList("g", "learn", ".", "--agent", "claude", "--dry-run", "--max-files", "4"),
+                learn.command("g"));
         SkillMojo skill = new SkillMojo();
         skill.agent = "gemini";
         assertEquals(Arrays.asList("g", "skill", ".", "--agent", "gemini"), skill.command("g"));

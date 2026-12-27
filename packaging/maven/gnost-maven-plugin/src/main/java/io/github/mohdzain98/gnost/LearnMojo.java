@@ -28,6 +28,10 @@ public class LearnMojo extends RepositoryMojo {
     @Parameter(property = "gnost.remove")
     Integer remove;
 
+    /** With an agent: list the files that would be sent, and send and save nothing. */
+    @Parameter(property = "gnost.dryRun", defaultValue = "false")
+    boolean dryRun;
+
     /** Also ask this agent (claude, codex or gemini) for patterns the numbers miss. */
     @Parameter(property = "gnost.agent")
     String agent;
@@ -50,6 +54,7 @@ public class LearnMojo extends RepositoryMojo {
         option(cmd, patterns, "--patterns");
         option(cmd, remove, "--remove");
         option(cmd, agent, "--agent");
+        flag(cmd, dryRun, "--dry-run");
         option(cmd, maxFiles == null ? null : String.valueOf(maxFiles), "--max-files");
     }
 }

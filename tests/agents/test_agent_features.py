@@ -343,6 +343,38 @@ class TestLearnWithAnAgent:
             "Sending 10 files" in out and "tokens" in out and "checked and kept" in out
         )
 
+    def test_every_file_sent_is_listed_by_path(
+        self,
+        project: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        monkeypatch.setenv("FAKE_ANSWER", valid_answer())
+        learn_command.run(str(project), LearnOptions(agent="claude"))
+        out = capsys.readouterr().out
+        assert "  mod0.py (" in out and "lines)" in out
+        assert sum(line.startswith("  mod") for line in out.splitlines()) == 10
+
+    def test_dry_run_lists_the_files_and_sends_and_saves_nothing(
+        self,
+        project: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        monkeypatch.setenv("FAKE_ANSWER", "this would fail if the agent were called")
+        options = LearnOptions(agent="claude", dry_run=True)
+        assert learn_command.run(str(project), options) == 0
+        out = capsys.readouterr().out
+        assert "Would send 10 files" in out and "Nothing is sent or saved" in out
+        assert "  mod0.py (" in out
+        assert self.stored() == []
+
+    def test_dry_run_without_an_agent_is_a_usage_error(
+        self, project: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        assert learn_command.run(str(project), LearnOptions(dry_run=True)) == 2
+        assert "--dry-run needs --agent" in capsys.readouterr().err
+
     def test_the_saved_choice_is_used_when_no_name_is_given(
         self, project: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:

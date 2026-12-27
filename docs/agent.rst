@@ -30,8 +30,9 @@ Find patterns: ``gnost learn --agent``
 
    gnost learn . --agent               # the agent chosen with `gnost agent use`
    gnost learn . --agent claude --max-files 5
+   gnost learn . --agent --dry-run     # list the files that would be sent; send and save nothing
 
-The agent reads the files closest to your typical style (10 by default, 150 lines each) and returns patterns
+GNOST prints the path of every file it sends before it calls the agent. The agent reads the files closest to your typical style (10 by default, 150 lines each) and returns patterns
 the numbers cannot show: how code is structured, how errors and tests are handled, how an API is shaped.
 GNOST checks the answer one pattern at a time and shows you each verdict, so you can see what the agent
 proposed and why a pattern was dropped. A pattern is **kept** when all of this holds:

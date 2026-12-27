@@ -466,7 +466,8 @@ def main():
             "    --patterns NAME      Show the agent patterns kept for a profile, numbered\n"
             "    --remove N           With --patterns: remove pattern number N\n"
             "    --agent [NAME]       Also ask your agent for patterns the numbers miss\n"
-            "    --max-files N        With --agent: files to send (default 10)\n\n"
+            "    --max-files N        With --agent: files to send (default 10)\n"
+            "    --dry-run            With --agent: list the files that would be sent; send and save nothing\n\n"
             "  agent:\n"
             "    list|use NAME|off    Show, choose or turn off the agent GNOST may call\n"
             "    --yes                Agree without asking (scripts)\n\n"
@@ -965,6 +966,11 @@ def main():
         default=10,
         help="With --agent: how many representative files to send (default 10)",
     )
+    learn_cmd.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="With --agent: list the files that would be sent, and send and save nothing",
+    )
 
     agent_cmd = sub.add_parser(
         "agent",
@@ -1073,6 +1079,7 @@ def _dispatch(args: argparse.Namespace) -> int:
                 slug=repo_slug,
                 agent=args.agent,
                 max_files=args.max_files,
+                dry_run=args.dry_run,
             ),
         )
 
