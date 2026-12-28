@@ -15,9 +15,17 @@ on:
       - "requirements.txt"
       - "packaging/entry.py"
       - ".github/workflows/build-binaries.yml"
+      - ".github/workflows/release.yml"
+
+# A newer push to the same pull request replaces the running check. Releases are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # The Linux binary is built on ubuntu-22.04 (glibc 2.35) on purpose: a binary
 # built on a newer system will not start on older ones such as Debian 12.
+# macOS runners can queue for a long time, so the macOS build also runs its smoke test (`inline`) and
+# queues once; Linux and Windows are smoke-tested on a fresh runner by the `smoke` job.
 jobs:
   build:
     strategy:
@@ -26,10 +34,13 @@ jobs:
         include:
           - os: macos-15
             tag: darwin-arm64
+            inline: true
           - os: ubuntu-22.04
             tag: linux-x64
+            inline: false
           - os: windows-2022
             tag: win32-x64
+            inline: false
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -57,6 +68,10 @@ jobs:
             dist-binary/gnost-*.tar.gz
             dist-binary/gnost-*.zip
             dist-binary/*.sha256
+      - name: Smoke test the archive with a scrubbed environment (macOS only; see above)
+        if: matrix.inline
+        shell: bash
+        run: bash scripts/smoke_archive.sh dist-binary ${{ matrix.tag }}
 
   smoke:
     # Fresh runner, no gnost environment: unpack the archive and run it.
@@ -65,8 +80,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
-            tag: darwin-arm64
           - os: ubuntu-22.04
             tag: linux-x64
           - os: windows-2022
@@ -82,22 +95,7 @@ jobs:
           name: gnost-${{ matrix.tag }}
           path: artifact
       - name: Unpack, verify checksum, smoke test
-        run: |
-          VERSION="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' gnost/__init__.py)"
-          mkdir unpacked
-          cd artifact
-          if [ -f "gnost-$VERSION-${{ matrix.tag }}.zip" ]; then
-            7z x -y "gnost-$VERSION-${{ matrix.tag }}.zip" -o../unpacked
-          else
-            shasum -a 256 -c "gnost-$VERSION-${{ matrix.tag }}.tar.gz.sha256"
-            tar xzf "gnost-$VERSION-${{ matrix.tag }}.tar.gz" -C ../unpacked
-          fi
-          cd ..
-          if [ "$RUNNER_OS" = "Windows" ]; then
-            bash scripts/smoke_binary.sh unpacked/gnost "$VERSION"
-          else
-            env -i HOME="$HOME" PATH="/usr/bin:/bin" bash scripts/smoke_binary.sh unpacked/gnost "$VERSION"
-          fi
+        run: bash scripts/smoke_archive.sh artifact ${{ matrix.tag }}
       - name: Linux binary on Debian 12 (older glibc than the runner)
         if: matrix.tag == 'linux-x64'
         run: |

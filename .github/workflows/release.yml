@@ -82,13 +82,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, target: x86_64, linux: auto }
-          - { os: ubuntu-24.04-arm, target: aarch64, linux: auto }
-          - { os: ubuntu-24.04, target: x86_64, linux: musllinux_1_2 }
-          - { os: ubuntu-24.04-arm, target: aarch64, linux: musllinux_1_2 }
-          - { os: macos-15, target: aarch64-apple-darwin, linux: "off" }
-          - { os: macos-15, target: x86_64-apple-darwin, linux: "off" }
-          - { os: windows-2022, target: x64, linux: "off" }
+          - { os: ubuntu-24.04, target: x86_64, linux: auto, extra: "" }
+          - { os: ubuntu-24.04-arm, target: aarch64, linux: auto, extra: "" }
+          - { os: ubuntu-24.04, target: x86_64, linux: musllinux_1_2, extra: "" }
+          - { os: ubuntu-24.04-arm, target: aarch64, linux: musllinux_1_2, extra: "" }
+          # one macOS job builds both wheels (macOS runners queue for long; the second is cross-compiled)
+          - { os: macos-15, target: aarch64-apple-darwin, linux: "off", extra: x86_64-apple-darwin }
+          - { os: windows-2022, target: x64, linux: "off", extra: "" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -106,6 +106,13 @@ jobs:
           command: build
           target: ${{ matrix.target }}
           manylinux: ${{ matrix.linux }}
+          args: --release --out dist
+      - name: The second macOS wheel
+        if: matrix.extra != ''
+        uses: PyO3/maturin-action@v1
+        with:
+          command: build
+          target: ${{ matrix.extra }}
           args: --release --out dist
       - uses: actions/upload-artifact@v4
         with:
