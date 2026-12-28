@@ -17,6 +17,12 @@ from gnost.facts.native import NativeFacts, read_native
 
 core = pytest.importorskip("gnost._core")
 
+MATCH_SNIPPETS = (
+    "match",
+    "measures_match",
+    "symbols_match_imports",
+    "calls_in_fstring_spec",  # 3.9 places calls in an f-string format spec wrongly
+)  # Python 3.9 cannot read these like the core does
 SNIPPETS = {
     "plain": "import os\nimport a.b as c\nimport x, y\n",
     "from": "from a import b, c as d\nfrom . import e\nfrom ..pkg.mod import f\nfrom m import *\n",
@@ -31,7 +37,8 @@ SNIPPETS = {
     "guard_in_function": "def f():\n    if __name__ == '__main__':\n        pass\n",
     "not_a_guard": "if __name__ != '__main__':\n    pass\nif __name__ == 'other':\n    pass\nif a == b == c:\n    pass\n",
     "calls": "import fastapi\nfrom flask import Flask\napp = Flask(__name__)\napi = fastapi.FastAPI()\n@app.route('/')\ndef index(): ...\nf()()\nx[0]()\nuvicorn.run(app)\nother.run(app)\nfoo.uvicorn.run()\n",
-    "calls_in_expressions": "def f(a=g(), *, b: h() = 1) -> i():\n    return [j() for _ in k()] + {l(): m() for _ in n()}.get(o())\nx = lambda: p()\ny = f'{q()}{r(1)!s:{s()}}'\n",
+    "calls_in_expressions": "def f(a=g(), *, b: h() = 1) -> i():\n    return [j() for _ in k()] + {l(): m() for _ in n()}.get(o())\nx = lambda: p()\ny = f'{q()}{r(1)}'\n",
+    "calls_in_fstring_spec": "def f():\n    return f'{q()}{r(1)!s:{s()}}'\n",
     "modules": "import os.path, xml.etree\nfrom concurrent.futures import x\nfrom . import y\nfrom .a import z\n",
     "generated_marker": "# This file is auto-generated. Do not touch.\nx = 1\n",
     "late_marker": "a\nb\nc\nd\ne\n# do not edit\n",
@@ -48,7 +55,8 @@ SNIPPETS = {
     "symbols": "import a.b as ab, c.d\nfrom m import n as k, *\nclass A(B, mod.C, D):\n    x = helper()\n    def m(self):\n        self.go(); cls.make(); obj.run(); plain()\n    async def n(self): other.thing()\n    class Inner:\n        def hidden(self): nope()\n@deco(1)\ndef f(a=g(), *, b=h()):\n    return [i() for i in j()]\n@deco2\nasync def f2(): k.call(x)(y)\nf()\nvalue = compute(1)\nif __name__ == '__main__':\n    main()\n    other.run()\n",
     "symbols_redefined": "def f(): a()\ndef g(): b()\ndef f(): c()\nclass K: pass\nclass K(Base): pass\nf()\nclass K:\n    def f(self): d()\n",
     "symbols_same_line": "def f():\n    x = a(b()) + c(d(e()), g())\n    h(i)(j(k()))\n",
-    "symbols_deep_imports": "import top\ndef f():\n    import top as inner\n    from m import top\ntry:\n    import t\nexcept E:\n    import t as t2\nelse:\n    from q import t\nif A:\n    import w\nelif B:\n    from w2 import w\nelse:\n    import w as w3\nmatch x:\n    case 1:\n        import t\n",
+    "symbols_deep_imports": "import top\ndef f():\n    import top as inner\n    from m import top\ntry:\n    import t\nexcept E:\n    import t as t2\nelse:\n    from q import t\nif A:\n    import w\nelif B:\n    from w2 import w\nelse:\n    import w as w3\n",
+    "symbols_match_imports": "import t\nmatch x:\n    case 1:\n        import t\n        from q import u\n",
     "symbols_guard_variants": "if x:\n    pass\nelif __name__ == '__main__':\n    a()\nif __name__ == '__main__':\n    pass\nelse:\n    b()\n",
     "symbols_no_calls": "import os\nx = 1\ndef f(): pass\n",
     "symbols_lines": "\n\n@d\n@e()\nclass K:\n    @property\n    def p(self):\n        z()\n\n\nasync def a():\n    pass\n",
@@ -126,8 +134,8 @@ def rust_facts(path: Path) -> dict[str, Any]:
 
 @pytest.mark.parametrize("name", sorted(SNIPPETS))
 def test_a_snippet_gives_the_same_facts(tmp_path: Path, name: str) -> None:
-    if name in ("match", "measures_match") and sys.version_info < (3, 10):
-        pytest.skip("Python 3.9 cannot parse a match statement")
+    if name in MATCH_SNIPPETS and sys.version_info < (3, 10):
+        pytest.skip("Python 3.9 reads this differently (match, f-string format spec)")
     path = write(tmp_path, name, SNIPPETS[name].encode())
     assert rust_facts(path) == python_facts(path)
 
