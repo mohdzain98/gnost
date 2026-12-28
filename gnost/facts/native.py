@@ -11,9 +11,11 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from gnost.facts.imports import FrameworkSignals
 from gnost.facts.style import StyleCounts
+from gnost.languages.base import ImportEdge
 
-CONTRACT = 1  # must equal CONTRACT in rust/src/lib.rs
+CONTRACT = 2  # must equal CONTRACT in rust/src/lib.rs
 
 
 @dataclass(frozen=True)
@@ -22,6 +24,11 @@ class NativeFacts:
 
     has_error: bool
     loc: int
+    generated: bool
+    estimated_complexity: float
+    imports: tuple[ImportEdge, ...]
+    entry_reasons: tuple[str, ...]
+    signals: FrameworkSignals | None = None
     style: StyleCounts | None = None
 
 
@@ -36,14 +43,28 @@ def load_core() -> Any | None:
     return _core if getattr(_core, "CONTRACT", None) == CONTRACT else None
 
 
+def _native(raw: Any) -> NativeFacts:
+    """The facts of one file from the core's plain values."""
+    signals = None
+    if raw.imported is not None:
+        signals = FrameworkSignals(frozenset(raw.imported), frozenset(raw.called))
+    return NativeFacts(
+        has_error=raw.has_error,
+        loc=raw.loc,
+        generated=raw.generated,
+        estimated_complexity=raw.complexity,
+        imports=tuple(
+            ImportEdge(raw.path, target, list(names), level, deferred)
+            for target, names, level, deferred in raw.imports
+        ),
+        entry_reasons=tuple(raw.entry_reasons),
+        signals=signals,
+        style=StyleCounts(raw.style) if raw.style is not None else None,
+    )
+
+
 def read_native(
     core: Any, paths: Sequence[str], want_style: bool
 ) -> dict[str, NativeFacts]:
     """The core's facts for each path, by path."""
-    rows = core.extract(list(paths), want_style)
-    return {
-        path: NativeFacts(
-            has_error, loc, StyleCounts(groups) if groups is not None else None
-        )
-        for path, has_error, loc, groups in rows
-    }
+    return {raw.path: _native(raw) for raw in core.extract(list(paths), want_style)}

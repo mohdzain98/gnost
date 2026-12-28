@@ -5,6 +5,7 @@ Skipped when the extension is not installed; CI builds it with maturin and runs 
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pytest
@@ -39,14 +40,18 @@ def python_counts(path: Path) -> tuple[bool, dict[str, dict[str, int]]]:
 
 
 def rust_counts(path: Path) -> tuple[bool, dict[str, dict[str, int]]]:
-    ((_, has_error, _, groups),) = gnost_core.extract([str(path)], True)
-    return has_error, {
-        g: dict(sorted(o.items())) for g, o in sorted((groups or {}).items())
+    (raw,) = gnost_core.extract([str(path)], True)
+    return raw.has_error, {
+        g: dict(sorted(o.items())) for g, o in sorted((raw.style or {}).items())
     }
 
 
 @pytest.mark.parametrize("name", sorted(SNIPPETS))
 def test_a_snippet_gives_the_same_counts(tmp_path: Path, name: str) -> None:
+    if name == "match" and sys.version_info < (3, 10):
+        pytest.skip("Python 3.9 cannot parse a match statement")
+    if name == "match" and sys.version_info < (3, 10):
+        pytest.skip("Python 3.9 cannot parse a match statement")
     path = tmp_path / "snippet.py"
     path.write_bytes(SNIPPETS[name].encode())
     assert rust_counts(path) == python_counts(path)
@@ -66,15 +71,15 @@ def test_unreadable_or_broken_files_agree(tmp_path: Path, raw: bytes) -> None:
 
 
 def test_a_missing_file_asks_for_the_python_fallback(tmp_path: Path) -> None:
-    ((_, has_error, _, _),) = gnost_core.extract([str(tmp_path / "nope.py")], True)
-    assert has_error
+    (raw,) = gnost_core.extract([str(tmp_path / "nope.py")], True)
+    assert raw.has_error
 
 
 def test_the_line_count_agrees(tmp_path: Path) -> None:
     path = tmp_path / "lines.py"
     path.write_bytes(SNIPPETS["crlf"].encode())
-    ((_, _, loc, _),) = gnost_core.extract([str(path)], False)
-    assert loc == PythonFactsExtractor().extract(str(path), SNIPPETS["crlf"]).loc
+    (raw,) = gnost_core.extract([str(path)], False)
+    assert raw.loc == PythonFactsExtractor().extract(str(path), SNIPPETS["crlf"]).loc
 
 
 def test_results_keep_the_order_of_the_paths(tmp_path: Path) -> None:
@@ -83,7 +88,7 @@ def test_results_keep_the_order_of_the_paths(tmp_path: Path) -> None:
         path = tmp_path / f"m{index}.py"
         path.write_text("x = 1\n" * index, encoding="utf-8")
         paths.append(str(path))
-    assert [row[0] for row in gnost_core.extract(paths, True)] == paths
+    assert [raw.path for raw in gnost_core.extract(paths, True)] == paths
 
 
 def test_gnost_itself_gives_the_same_counts() -> None:

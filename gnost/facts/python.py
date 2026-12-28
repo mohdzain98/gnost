@@ -15,7 +15,7 @@ from gnost.facts.measures import read_measures
 from gnost.facts.models import FileFacts
 from gnost.facts.native import NativeFacts
 from gnost.facts.routes import read_routes
-from gnost.facts.style import StyleCounts, read_style
+from gnost.facts.style import read_style
 from gnost.facts.symbols import read_symbols
 from gnost.facts.text import count_lines, estimated_complexity, is_generated
 
@@ -35,44 +35,67 @@ class PythonFactsExtractor:
     def extract(
         self, path: str, content: str, native: NativeFacts | None = None
     ) -> FileFacts:
-        """The facts of one file; `native` carries the Rust core's style counts when it read it."""
-        common = {
-            "path": path,
-            "language": self.language,
-            "loc": count_lines(content),
-            "generated": is_generated(path, content),
-            "estimated_complexity": estimated_complexity(content),
-        }
+        """The facts of one file; `native` is what the Rust core read of it, if it did."""
         tree = _parse(content)
         if tree is None:
-            return FileFacts(
-                has_error=True,
-                imports=tuple(imports_regex(path, content)),
-                entry_reasons=entry_reasons_regex(content),
-                **common,  # type: ignore[arg-type]
-            )
+            return self._unparsed(path, content)
+        if native is not None and not native.has_error:
+            return self._with_native(path, tree, native)
+        return self._with_tree(path, content, tree)
+
+    def _unparsed(self, path: str, content: str) -> FileFacts:
+        """Facts of a file that does not parse, from text patterns."""
+        return FileFacts(
+            path=path,
+            language=self.language,
+            has_error=True,
+            loc=count_lines(content),
+            generated=is_generated(path, content),
+            estimated_complexity=estimated_complexity(content),
+            imports=tuple(imports_regex(path, content)),
+            entry_reasons=entry_reasons_regex(content),
+        )
+
+    def _with_tree(self, path: str, content: str, tree: ast.AST) -> FileFacts:
+        """Every fact from the one tree."""
+        loc = count_lines(content)
         guard, signals = read_signals(tree)
         return FileFacts(
+            path=path,
+            language=self.language,
             has_error=False,
+            loc=loc,
+            generated=is_generated(path, content),
+            estimated_complexity=estimated_complexity(content),
             imports=tuple(read_imports(path, tree)),
             entry_reasons=entry_reasons(guard, signals),
             signals=signals,
             routes=read_routes(path, tree),
             symbols=read_symbols(path, tree),
             measures=read_measures(tree),
-            style=self._style(tree, common["loc"], native),  # type: ignore[arg-type]
-            **common,  # type: ignore[arg-type]
+            style=read_style(tree, loc) if self.style else None,
         )
 
-    def _style(
-        self, tree: ast.AST, loc: int, native: NativeFacts | None
-    ) -> StyleCounts | None:
-        """The style counts, from the core when it read them, else from the tree."""
-        if not self.style:
-            return None
-        if native is not None and native.style is not None:
-            return native.style
-        return read_style(tree, loc)
+    def _with_native(self, path: str, tree: ast.AST, native: NativeFacts) -> FileFacts:
+        """The facts the core read, plus the ones still read from the tree."""
+        style = native.style if self.style else None
+        if self.style and style is None:
+            style = read_style(tree, native.loc)
+        return FileFacts(
+            path=path,
+            language=self.language,
+            has_error=False,
+            loc=native.loc,
+            generated=native.generated,
+            estimated_complexity=native.estimated_complexity,
+            imports=native.imports,
+            entry_reasons=native.entry_reasons,
+            signals=native.signals,
+            routes=read_routes(path, tree),
+            symbols=read_symbols(path, tree),
+            measures=read_measures(tree),
+            style=style,
+        )
 
 
 def _parse(content: str) -> ast.AST | None:

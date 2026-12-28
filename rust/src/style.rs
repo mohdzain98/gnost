@@ -1,4 +1,4 @@
-//! Style counts of one Python file: the same groups and options as `gnost/facts/style.py`.
+//! Style counts of one parsed Python file: the same groups and options as `gnost/facts/style.py`.
 //!
 //! Every measurement is a count per choice, so counts from many files merge by adding.
 //! Only counts are produced, never source text.
@@ -50,25 +50,20 @@ static NUMPY: LazyLock<Regex> =
 static REST: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?m)^\s*:(param|returns?|raises?|type)\b").unwrap());
 
-/// The style counts of a file's text, or None when it does not parse cleanly.
-pub fn read_style(content: &str) -> Option<Groups> {
-    if content.contains('\0') {
-        return None; // Python refuses null bytes
-    }
-    let parsed = ruff_python_parser::parse_module(content).ok()?;
+/// The style counts of a file already parsed; `content` is its text.
+pub fn style_of(body: &[Stmt], content: &str) -> Groups {
     let mut reader = Reader {
         groups: HashMap::new(),
         handlers: 0,
         starts: text::line_starts(content),
     };
-    let body = &parsed.suite()[..];
     for stmt in body {
         reader.visit_stmt(stmt);
     }
     let loc = text::count_lines(content);
     reader.count("file.lines", &(loc / FILE_BUCKET * FILE_BUCKET).to_string());
     reader.read_module(body);
-    Some(reader.groups)
+    reader.groups
 }
 
 struct Reader {
