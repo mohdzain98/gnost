@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+---
+
+## [0.10.0] — 2026-12-28
+
 ### Added
 
 - **A Rust core inside the package.** `onboard` and `gnost learn` read Python files in Rust, in parallel (imports, call graph, routes, complexity and style counts), with the same results as before; `onboard` on GNOST itself runs about 2x faster; `GNOST_CORE=python` turns it off. The wheels are now built per platform (Linux glibc and musl on x86_64 and aarch64, macOS arm64 and x86_64, Windows x64), still one `gnost` package on PyPI. Other platforms build it from the sdist, which needs Rust; npm and Docker need neither.
