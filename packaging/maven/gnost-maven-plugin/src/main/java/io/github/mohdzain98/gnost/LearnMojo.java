@@ -12,6 +12,10 @@ public class LearnMojo extends RepositoryMojo {
     @Parameter(property = "gnost.as")
     String as;
 
+    /** Keep it as a repository you follow: its style is merged into your own. */
+    @Parameter(property = "gnost.blend", defaultValue = "false")
+    boolean blend;
+
     /** List what was learned and learn nothing. */
     @Parameter(property = "gnost.list", defaultValue = "false")
     boolean list;
@@ -53,6 +57,7 @@ public class LearnMojo extends RepositoryMojo {
     void addOptions(List<String> cmd) {
         super.addOptions(cmd);
         option(cmd, as, "--as");
+        flag(cmd, blend, "--blend");
         flag(cmd, list, "--list");
         option(cmd, forget, "--forget");
         option(cmd, patterns, "--patterns");

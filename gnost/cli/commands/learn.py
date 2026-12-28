@@ -67,6 +67,7 @@ class LearnOptions:
         False  # with an agent: show the files that would be sent, send nothing
     )
     no_agent: bool = False  # ignore `[learn] agent = true` for this run
+    blend: bool = False  # keep it as a repository you follow: merged into your style
 
 
 def run(path: str = ".", options: LearnOptions | None = None) -> int:
@@ -160,7 +161,7 @@ def _learn(
     reference = remote or options.name is not None
     profile = StyleProfile(
         name=options.name or (options.slug if remote and options.slug else root.name),
-        role="reference" if reference else "me",
+        role="blend" if options.blend else "reference" if reference else "me",
         repo_id=repo_id(options.source or repository_address(root)),
         files=len(parts),
         score=None if remote else read_score(root, output_dir),
@@ -271,7 +272,7 @@ def _report(profile: StyleProfile) -> None:
         else "not analyzed"
     )
     print(
-        f"Learned {profile.files} Python files as '{profile.name}' ({profile.role}; {score})."
+        f"Learned {profile.files} files as '{profile.name}' ({profile.role}; {score})."
     )
     if profile.score is None:
         print("  Run `gnost analyze . -o` first to weight this profile by its score.")

@@ -25,6 +25,7 @@ Learn
 
    gnost learn .                 # a repository of yours (your own style, named by its folder)
    gnost learn . --as work       # keep it as a reference under this name
+   gnost learn https://github.com/pallets/flask --blend   # a repository you follow: merged into your style
    gnost learn https://github.com/pallets/flask     # someone else's: a reference, named flask
    gnost learn --list            # what has been learned
    gnost learn --forget work     # remove a profile
@@ -35,6 +36,13 @@ To use the agent every time, set ``agent = true`` under ``[learn]`` in ``.gnost.
 name: the agent is the one you chose with ``gnost agent use`` (so you have already agreed to it), and GNOST says
 "using claude (from .gnost.toml)" before it runs. With no agent chosen it says so and learns without one.
 ``--no-agent`` turns it off for one run. A remote address ignores the file and still needs ``--agent NAME``.
+
+A profile has one of three roles. ``me`` is your own code (a folder learned without ``--as``). ``blend`` is a
+repository you chose to follow with ``--blend``: its counts are merged with yours, weighted by its score like any other,
+and the skill says how many of each it learned from ("from 2 of your repositories and 1 you chose to follow").
+``reference`` (an address, or ``--as NAME``) is kept for comparison and never merged. A project that you learned as
+``blend`` or ``reference`` gets a style skill from its own profile alone. To change a role, learn the repository again
+with or without ``--blend``.
 
 Learning the same repository again replaces its profile. Files that ``.gitignore`` covers and
 generated files are left out. If you ran ``gnost analyze -o`` in the repository first, the profile is

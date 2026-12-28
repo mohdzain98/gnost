@@ -214,6 +214,7 @@ class StyleRules:
     profiles: int = 0  # how many repositories it was learned from
     patterns: tuple[AgentPattern, ...] = ()  # found by the user's agent, with evidence
     languages: tuple[str, ...] = ()  # what the counts cover: python, javascript
+    followed: int = 0  # how many of `profiles` are repositories you chose to follow
 
 
 def derive_rules(merged: MergedStyle) -> StyleRules:
@@ -244,6 +245,7 @@ def derive_rules(merged: MergedStyle) -> StyleRules:
         merged.profiles,
         merged.patterns,
         _languages(merged.options),
+        merged.followed,
     )
 
 

@@ -8,7 +8,7 @@
   "properties": {
     "schema_version": {"const": 1},
     "name": {"type": "string", "minLength": 1},
-    "role": {"enum": ["me", "reference"]},
+    "role": {"enum": ["me", "blend", "reference"]},
     "repo_id": {"type": "string", "minLength": 1},
     "files": {"type": "integer", "minimum": 0},
     "score": {"type": ["number", "null"], "minimum": 0, "maximum": 10},

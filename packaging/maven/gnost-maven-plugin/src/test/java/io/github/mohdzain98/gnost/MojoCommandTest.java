@@ -240,6 +240,13 @@ public class MojoCommandTest {
     }
 
     @Test
+    public void learnCanFollowARepository() {
+        LearnMojo learn = new LearnMojo();
+        learn.blend = true;
+        assertEquals(Arrays.asList("g", "learn", ".", "--blend"), learn.command("g"));
+    }
+
+    @Test
     public void learnCanTurnTheConfiguredAgentOff() {
         LearnMojo learn = new LearnMojo();
         learn.noAgent = true;

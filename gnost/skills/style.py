@@ -70,7 +70,7 @@ class StyleSkill:
     def _intro(self) -> list[str]:
         found = self.rules
         return [
-            f"Your habits, learned by `gnost learn` from {found.profiles} {'repository' if found.profiles == 1 else 'repositories'}. A "
+            f"Your habits, learned by `gnost learn` from {_sources(found)}. A "
             "convention appears only when at least 80% of its cases agree over at least 20 cases"
             + (
                 f"; {found.left_out} less clear ones are left out."
@@ -118,3 +118,16 @@ def _names(languages: tuple[str, ...]) -> str:
 def _paths(languages: tuple[str, ...]) -> tuple[str, ...]:
     """The files the skill applies to."""
     return tuple(p for x in (languages or ("python",)) for p in LANGUAGE_PATHS[x])
+
+
+def _sources(found: StyleRules) -> str:
+    """How many repositories the style comes from, and how many of them you follow."""
+    noun = "repository" if found.profiles == 1 else "repositories"
+    if not found.followed:
+        return f"{found.profiles} {noun}"
+    own = found.profiles - found.followed
+    return (
+        f"{own} of your repositories and {found.followed} you chose to follow"
+        if own
+        else f"{found.followed} {'repository' if found.followed == 1 else 'repositories'} you chose to follow"
+    )
