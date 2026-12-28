@@ -13,6 +13,10 @@ on:
       is_rc:
         type: boolean
         default: false
+      macos:
+        # 'false' leaves the macOS checks out (a release candidate built without macOS)
+        type: string
+        default: "true"
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -47,7 +51,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2022]
+        os: ${{ fromJSON(inputs.macos == 'false' && '["ubuntu-24.04","windows-2022"]' || '["ubuntu-24.04","macos-15","windows-2022"]') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -88,7 +92,8 @@ jobs:
           NPM_VERSION: ${{ needs.resolve.outputs.npm_version }}
           VERSION: ${{ needs.resolve.outputs.version }}
         run: |
-          for pkg in gnost-cli @gnost-cli/darwin-arm64 @gnost-cli/windows-x64; do
+          if [ "$RUNNER_OS" = "macOS" ]; then PLATFORM_PKG=@gnost-cli/darwin-arm64; else PLATFORM_PKG=@gnost-cli/windows-x64; fi
+          for pkg in gnost-cli "$PLATFORM_PKG"; do
             for i in $(seq 1 30); do
               npm view "$pkg@$NPM_VERSION" version >/dev/null 2>&1 && break
               sleep 10
@@ -109,10 +114,13 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       NPM_VERSION: ${{ needs.resolve.outputs.npm_version }}
+      MACOS: ${{ inputs.macos }}
     steps:
       - name: Wait until every npm package is visible
         run: |
-          for pkg in gnost-cli @gnost-cli/linux-x64 @gnost-cli/darwin-arm64 @gnost-cli/windows-x64; do
+          PKGS="gnost-cli @gnost-cli/linux-x64 @gnost-cli/windows-x64"
+          [ "$MACOS" = "false" ] || PKGS="$PKGS @gnost-cli/darwin-arm64"
+          for pkg in $PKGS; do
             for i in $(seq 1 30); do
               npm view "$pkg@$NPM_VERSION" version >/dev/null 2>&1 && break
               sleep 10

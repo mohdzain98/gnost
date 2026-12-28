@@ -30,3 +30,6 @@ dist-binary/
 gnost/_core*.so
 gnost/_core*.pyd
 rust/target/
+
+# unpacked binary bundle of scripts/smoke_archive.sh
+unpacked/

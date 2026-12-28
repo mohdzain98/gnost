@@ -3,6 +3,11 @@ name: Build binaries
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      platforms:
+        # main: Linux and Windows; macos: macOS only; empty: all (pull requests, manual runs)
+        type: string
+        default: all
   pull_request:
     paths:
       - "scripts/build_binary.py"
@@ -31,16 +36,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: macos-15
-            tag: darwin-arm64
-            inline: true
-          - os: ubuntu-22.04
-            tag: linux-x64
-            inline: false
-          - os: windows-2022
-            tag: win32-x64
-            inline: false
+        # Pruned here, not by `if`, so a skipped macOS entry never waits for a macOS runner.
+        include: ${{ fromJSON(inputs.platforms == 'macos' && '[{"os":"macos-15","tag":"darwin-arm64","inline":true}]' || (inputs.platforms == 'main' && '[{"os":"ubuntu-22.04","tag":"linux-x64","inline":false},{"os":"windows-2022","tag":"win32-x64","inline":false}]' || '[{"os":"macos-15","tag":"darwin-arm64","inline":true},{"os":"ubuntu-22.04","tag":"linux-x64","inline":false},{"os":"windows-2022","tag":"win32-x64","inline":false}]')) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -74,7 +71,8 @@ jobs:
         run: bash scripts/smoke_archive.sh dist-binary ${{ matrix.tag }}
 
   smoke:
-    # Fresh runner, no gnost environment: unpack the archive and run it.
+    # Fresh runner, no gnost environment: unpack the archive and run it (Linux and Windows).
+    if: inputs.platforms != 'macos'
     needs: build
     strategy:
       fail-fast: false
