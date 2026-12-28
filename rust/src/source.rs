@@ -6,8 +6,9 @@ use std::path::Path;
 use pyo3::prelude::*;
 use tree_sitter::{Language, Parser};
 
+use crate::style::Groups;
 use crate::syntax::Syntax;
-use crate::{ecmascript, java, text};
+use crate::{ecmascript, es_style, java, text};
 
 /// The imports of a file as (target, deferred) and the reasons it may be an entry point.
 #[pyclass(get_all)]
@@ -17,6 +18,8 @@ pub struct RawSource {
     has_error: bool, // unreadable or not parsed: Python reads the file itself
     imports: Vec<(String, bool)>,
     entry_reasons: Vec<String>,
+    generated: bool,
+    style: Option<Groups>, // JS and TS only, when asked
 }
 
 #[derive(Clone, Copy)]
@@ -56,11 +59,13 @@ fn failed(path: &str) -> RawSource {
         has_error: true,
         imports: Vec::new(),
         entry_reasons: Vec::new(),
+        generated: false,
+        style: None,
     }
 }
 
 /// Read one file with the parser of the thread.
-pub fn read_source(path: &str, parser: &mut Parser) -> RawSource {
+pub fn read_source(path: &str, parser: &mut Parser, want_style: bool) -> RawSource {
     let (Some(grammar), Ok(bytes)) = (Grammar::of(path), fs::read(path)) else {
         return failed(path);
     };
@@ -81,10 +86,16 @@ pub fn read_source(path: &str, parser: &mut Parser) -> RawSource {
             ecmascript::entry_reasons(&content),
         ),
     };
+    let style = (want_style && !matches!(grammar, Grammar::Java)).then(|| {
+        let typescript = matches!(grammar, Grammar::TypeScript | Grammar::Tsx);
+        es_style::style_of(&syntax, path, &content, typescript)
+    });
     RawSource {
         path: path.to_string(),
         has_error: false,
         imports,
         entry_reasons,
+        generated: text::is_generated(path, &content),
+        style,
     }
 }

@@ -33,6 +33,8 @@ from gnost.learn import (
     closest_to_typical,
     derive_rules,
     merge_profiles,
+    core_reads_es,
+    es_files,
     read_parts,
     read_score,
     read_sent_file,
@@ -137,11 +139,22 @@ def _learn(
             return int(ExitCode.USAGE)
         exclude, output_dir = config.exclude, config.output_dir
     files, _ = Analysis().collect_code_files(
-        str(root), exclude=exclude, languages=AnalysisLanguages(["python"])
+        str(root),
+        exclude=exclude,
+        languages=AnalysisLanguages(["python", "javascript", "typescript"]),
     )
+    if es_files(files) and not core_reads_es():
+        print(
+            "gnost: JavaScript and TypeScript need the Rust core, which is not in use here; "
+            "learning from Python files only",
+            file=sys.stderr,
+        )
     parts = read_parts(files, root)
     if not parts:
-        print("gnost: no Python files to learn from", file=sys.stderr)
+        print(
+            "gnost: no Python, JavaScript or TypeScript files to learn from",
+            file=sys.stderr,
+        )
         return int(ExitCode.USAGE)
     counts = merge_counts(part for _, part in parts)
     reference = remote or options.name is not None

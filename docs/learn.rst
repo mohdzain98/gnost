@@ -1,12 +1,22 @@
 Learn Your Coding Style
 =======================
 
-``gnost learn`` reads your Python repositories and keeps what it finds as **counts**: how often you
+``gnost learn`` reads your Python, JavaScript and TypeScript repositories and keeps what it finds as **counts**: how often you
 name things in snake_case, write ``X | None`` or ``Optional[X]``, use f-strings, and so on. No code
 and no names are stored. ``gnost skill --kind style`` then turns the counts into a short skill, so a
 coding agent writes the way you do in every project.
 
-It works for Python only. Files are parsed, never run.
+Files are parsed, never run. JavaScript and TypeScript (``.js``, ``.jsx``, ``.mjs``, ``.cjs``, ``.ts``, ``.tsx``;
+declaration files are skipped) are read by GNOST's Rust core only: on a platform where the core is not in use,
+``gnost learn`` says so and learns from the Python files alone.
+
+For JavaScript and TypeScript it counts names (functions, classes, constants, file names), ES modules against
+``require``, ``import type``, named against default exports, ``interface`` against ``type``, ``any`` against
+``unknown``, typed parameters and return types, how ``catch`` blocks and ``throw`` are written, ``console`` against
+a logger, template literals, the test framework, the libraries you choose for HTTP, validation, web, ORM and
+state, and the sizes of functions and files. Their counts are kept under ``es.`` groups next to the Python ones,
+and the rules say "In JavaScript and TypeScript" or "In TypeScript". The Tooling section also reads Prettier
+(``printWidth``, ``semi``, ``singleQuote``), ``tsconfig.json`` ``strict`` and ``"type": "module"`` from the project.
 
 Learn
 -----

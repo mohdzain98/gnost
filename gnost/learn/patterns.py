@@ -89,7 +89,7 @@ def closest_to_typical(
             for group, options in counts.groups.items()
             if group in shares
             and sum(options.values()) >= 2
-            and not group.startswith("file.")
+            and not group.startswith(("file.", "es.file."))
         ]
         if distances:
             scored.append((sum(distances) / len(distances), path))

@@ -164,7 +164,7 @@ class TestLearnCommand:
         empty = tmp_path / "empty"
         empty.mkdir()
         assert learn_command.run(str(empty)) == 2
-        assert "no Python files" in capsys.readouterr().err
+        assert "no Python, JavaScript or TypeScript files" in capsys.readouterr().err
 
     def test_a_missing_folder_is_a_usage_error(self, tmp_path: Path) -> None:
         assert learn_command.run(str(tmp_path / "nope")) == 2

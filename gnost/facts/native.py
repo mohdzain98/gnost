@@ -18,7 +18,7 @@ from gnost.facts.style import StyleCounts
 from gnost.facts.symbols import CallRef, FileSymbols, FuncInfo
 from gnost.languages.base import ImportEdge
 
-CONTRACT = 6  # must equal CONTRACT in rust/src/lib.rs
+CONTRACT = 7  # must equal CONTRACT in rust/src/lib.rs
 
 
 @dataclass(frozen=True)
@@ -118,6 +118,8 @@ class SourceFacts:
 
     imports: tuple[tuple[str, bool], ...]  # (target, deferred), in source order
     entry_reasons: tuple[str, ...]
+    generated: bool = False
+    style: StyleCounts | None = None  # JS and TS, when asked
 
 
 class NativeSources:
@@ -129,15 +131,18 @@ class NativeSources:
     def __init__(self) -> None:
         self._found: dict[str, SourceFacts] = {}
 
-    def prefetch(self, paths: Sequence[str]) -> None:
+    def prefetch(self, paths: Sequence[str], want_style: bool = False) -> None:
         """Read the files in one call; files the core could not read are left out."""
         core = load_core()
         if core is None:
             return
-        for raw in core.extract_source(list(paths)):
+        for raw in core.extract_source(list(paths), want_style):
             if not raw.has_error:
                 self._found[raw.path] = SourceFacts(
-                    tuple(raw.imports), tuple(raw.entry_reasons)
+                    tuple(raw.imports),
+                    tuple(raw.entry_reasons),
+                    raw.generated,
+                    StyleCounts(raw.style) if raw.style is not None else None,
                 )
 
     def get(self, path: str) -> SourceFacts | None:

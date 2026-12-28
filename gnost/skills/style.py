@@ -58,13 +58,13 @@ class StyleSkill:
             name=self.name,
             title="Your coding style",
             description=(
-                "The developer's own Python conventions, learned from their repositories. "
-                "Use when writing or editing Python code."
+                f"The developer's own {_names(found.languages)} conventions, learned from "
+                f"their repositories. Use when writing or editing {_names(found.languages)} code."
             ),
             refresh="gnost skill --kind style",
             body=tuple(body[:-1] if body and body[-1] == "" else body),
             reference=tuple(_reference(more)),
-            paths=("**/*.py",),
+            paths=_paths(found.languages),
         )
 
     def _intro(self) -> list[str]:
@@ -101,3 +101,20 @@ def _pattern(pattern: AgentPattern) -> str:
 
 def _section(title: str, lines: list[str]) -> list[str]:
     return [f"## {title}", *lines, ""] if lines else []
+
+
+LANGUAGE_NAMES = {"python": "Python", "javascript": "JavaScript and TypeScript"}
+LANGUAGE_PATHS = {
+    "python": ("**/*.py",),
+    "javascript": ("**/*.js", "**/*.jsx", "**/*.mjs", "**/*.ts", "**/*.tsx"),
+}
+
+
+def _names(languages: tuple[str, ...]) -> str:
+    """The languages in words; Python when the rules do not say."""
+    return " and ".join(LANGUAGE_NAMES[x] for x in (languages or ("python",)))
+
+
+def _paths(languages: tuple[str, ...]) -> tuple[str, ...]:
+    """The files the skill applies to."""
+    return tuple(p for x in (languages or ("python",)) for p in LANGUAGE_PATHS[x])

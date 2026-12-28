@@ -7,10 +7,8 @@ from dataclasses import replace
 
 from gnost.learn.merge import MergedStyle, merge_profiles
 from gnost.learn.model import StyleProfile
-from gnost.learn.rules import StyleRules, derive_rules
+from gnost.learn.rules import StyleRules, derive_rules, is_library
 from gnost.learn.store import ProfileStore
-
-LIBRARY_PREFIX = "libs."
 
 
 def learned_rules(
@@ -48,7 +46,7 @@ def _for_project(
     unused = [
         group
         for group in merged.options
-        if group.startswith(LIBRARY_PREFIX) and not own.counts.groups.get(group)
+        if is_library(group) and not own.counts.groups.get(group)
     ]
     return replace(
         merged,

@@ -20,9 +20,9 @@ and imports, or `None`), `routes` (`RawRoutes`: decorators, mounts, `urlpatterns
 - `CONTRACT` is bumped whenever this shape changes. `gnost/facts/native.py` holds the same number and
   ignores a core with another one.
 
-`extract_source(paths) -> list[RawSource]` reads JavaScript, TypeScript, TSX and Java files with tree-sitter, at the
+`extract_source(paths, want_style) -> list[RawSource]` reads JavaScript, TypeScript, TSX and Java files with tree-sitter, at the
 grammar versions the Python side pins (`tree-sitter-javascript 0.23.1`, `-typescript 0.23.2`, `-java 0.23.5`):
-`path`, `has_error`, `imports` (`(target, deferred)` in source order) and `entry_reasons`. Package manifests and
+`path`, `has_error`, `imports` (`(target, deferred)` in source order), `entry_reasons`, `generated` and, with `want_style`, `style` (the `es.` counts of `src/es_style.rs`, JS and TS only). Package manifests and
 framework detection stay in Python.
 
 ## Code map

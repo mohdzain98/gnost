@@ -2,6 +2,7 @@
 //! plain tuples that `gnost/facts/native.py` turns into facts. The Python readers stay as the oracle.
 
 mod ecmascript;
+mod es_style;
 mod imports;
 mod java;
 mod measures;
@@ -21,7 +22,7 @@ use python::RawFacts;
 use source::RawSource;
 
 /// Bumped when the shape of `RawFacts` changes; Python refuses a core with another number.
-const CONTRACT: u32 = 6;
+const CONTRACT: u32 = 7;
 
 /// The facts of each path, in order, read in parallel with the GIL released.
 #[pyfunction]
@@ -36,12 +37,12 @@ fn extract(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<RawFacts
 
 /// The imports and entry reasons of JavaScript, TypeScript and Java files, in order of the paths.
 #[pyfunction]
-fn extract_source(py: Python<'_>, paths: Vec<String>) -> Vec<RawSource> {
+fn extract_source(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<RawSource> {
     py.detach(|| {
         paths
             .par_iter()
             .map_init(tree_sitter::Parser::new, |parser, path| {
-                source::read_source(path, parser)
+                source::read_source(path, parser, want_style)
             })
             .collect()
     })
