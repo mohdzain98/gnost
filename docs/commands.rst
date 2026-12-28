@@ -411,7 +411,7 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
    * - ``gnost.writer``
      - ``--writer``
      - Comma-separated targets: ``claude-skills`` and ``agents-skills`` (default; ``agent-skills`` is the old name of ``claude-skills``), ``claude-rules``, ``cursor``,
-       ``agents-md`` or ``all``.
+       ``agents-md``, ``copilot`` or ``all``.
    * - ``gnost.language``
      - ``--language``
      - Comma-separated languages to cover (default: those found in the project).

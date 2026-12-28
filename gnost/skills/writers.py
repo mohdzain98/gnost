@@ -191,9 +191,13 @@ class AgentsMdWriter(SkillWriter):
 
     name = "agents-md"
     help = "AGENTS.md: one section per skill between GNOST markers"
+    target: tuple[str, ...] = ("AGENTS.md",)
+
+    def _path(self, root: Path) -> Path:
+        return root.joinpath(*self.target)
 
     def files(self, skills: Sequence[SkillDocument], root: Path) -> dict[Path, str]:
-        path = root / "AGENTS.md"
+        path = self._path(root)
         text = path.read_text(encoding="utf-8") if path.exists() else ""
         for skill in skills:
             start, end = section_markers(skill)
@@ -207,10 +211,18 @@ class AgentsMdWriter(SkillWriter):
         return {path: text}
 
     def installed(self, skill: SkillDocument, root: Path) -> bool:
-        path = root / "AGENTS.md"
+        path = self._path(root)
         return path.exists() and section_markers(skill)[0] in path.read_text(
             encoding="utf-8"
         )
+
+
+class CopilotWriter(AgentsMdWriter):
+    """`.github/copilot-instructions.md`: one section per skill between GNOST markers."""
+
+    name = "copilot"
+    help = "GitHub Copilot: .github/copilot-instructions.md"
+    target = (".github", "copilot-instructions.md")
 
 
 WRITERS: dict[str, type[SkillWriter]] = {
@@ -221,6 +233,7 @@ WRITERS: dict[str, type[SkillWriter]] = {
         CursorWriter,
         AgentsSkillsWriter,
         AgentsMdWriter,
+        CopilotWriter,
     )
 }
 

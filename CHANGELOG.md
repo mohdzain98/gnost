@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **GitHub Copilot writer:** `gnost skill --writer copilot` writes skills to `.github/copilot-instructions.md`, with one marked section per skill; running it again reuses the markers and keeps user text. `copilot` also works in `.gnost.toml` via `writers = ["claude", "copilot"]`.
+
 ---
 
 ## [0.11.0] — 2026-12-29
