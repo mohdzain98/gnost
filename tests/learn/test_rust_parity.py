@@ -39,9 +39,9 @@ def python_counts(path: Path) -> tuple[bool, dict[str, dict[str, int]]]:
 
 
 def rust_counts(path: Path) -> tuple[bool, dict[str, dict[str, int]]]:
-    (result,) = gnost_core.style_stats([str(path)])
-    return result.has_error, {
-        g: dict(sorted(o.items())) for g, o in sorted(result.groups.items())
+    ((_, has_error, _, groups),) = gnost_core.extract([str(path)], True)
+    return has_error, {
+        g: dict(sorted(o.items())) for g, o in sorted((groups or {}).items())
     }
 
 
@@ -66,8 +66,15 @@ def test_unreadable_or_broken_files_agree(tmp_path: Path, raw: bytes) -> None:
 
 
 def test_a_missing_file_asks_for_the_python_fallback(tmp_path: Path) -> None:
-    (result,) = gnost_core.style_stats([str(tmp_path / "nope.py")])
-    assert result.has_error
+    ((_, has_error, _, _),) = gnost_core.extract([str(tmp_path / "nope.py")], True)
+    assert has_error
+
+
+def test_the_line_count_agrees(tmp_path: Path) -> None:
+    path = tmp_path / "lines.py"
+    path.write_bytes(SNIPPETS["crlf"].encode())
+    ((_, _, loc, _),) = gnost_core.extract([str(path)], False)
+    assert loc == PythonFactsExtractor().extract(str(path), SNIPPETS["crlf"]).loc
 
 
 def test_results_keep_the_order_of_the_paths(tmp_path: Path) -> None:
@@ -76,7 +83,7 @@ def test_results_keep_the_order_of_the_paths(tmp_path: Path) -> None:
         path = tmp_path / f"m{index}.py"
         path.write_text("x = 1\n" * index, encoding="utf-8")
         paths.append(str(path))
-    assert [r.path for r in gnost_core.style_stats(paths)] == paths
+    assert [row[0] for row in gnost_core.extract(paths, True)] == paths
 
 
 def test_gnost_itself_gives_the_same_counts() -> None:

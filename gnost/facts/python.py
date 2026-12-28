@@ -13,8 +13,9 @@ from gnost.facts.imports import (
 )
 from gnost.facts.measures import read_measures
 from gnost.facts.models import FileFacts
+from gnost.facts.native import NativeFacts
 from gnost.facts.routes import read_routes
-from gnost.facts.style import read_style
+from gnost.facts.style import StyleCounts, read_style
 from gnost.facts.symbols import read_symbols
 from gnost.facts.text import count_lines, estimated_complexity, is_generated
 
@@ -31,8 +32,10 @@ class PythonFactsExtractor:
     def __init__(self, style: bool = False) -> None:
         self.style = style  # also count the style choices (`gnost learn`)
 
-    def extract(self, path: str, content: str) -> FileFacts:
-        """The facts of one file."""
+    def extract(
+        self, path: str, content: str, native: NativeFacts | None = None
+    ) -> FileFacts:
+        """The facts of one file; `native` carries the Rust core's style counts when it read it."""
         common = {
             "path": path,
             "language": self.language,
@@ -57,9 +60,19 @@ class PythonFactsExtractor:
             routes=read_routes(path, tree),
             symbols=read_symbols(path, tree),
             measures=read_measures(tree),
-            style=read_style(tree, common["loc"]) if self.style else None,  # type: ignore[arg-type]
+            style=self._style(tree, common["loc"], native),  # type: ignore[arg-type]
             **common,  # type: ignore[arg-type]
         )
+
+    def _style(
+        self, tree: ast.AST, loc: int, native: NativeFacts | None
+    ) -> StyleCounts | None:
+        """The style counts, from the core when it read them, else from the tree."""
+        if not self.style:
+            return None
+        if native is not None and native.style is not None:
+            return native.style
+        return read_style(tree, loc)
 
 
 def _parse(content: str) -> ast.AST | None:

@@ -29,9 +29,9 @@ def read_parts(files: Sequence[str], root: Path) -> list[tuple[str, StyleCounts]
     store = FactsStore([PythonFactsExtractor(style=True)])
     ignored = load_gitignore(str(root))
     parts: list[tuple[str, StyleCounts]] = []
-    for path in files:
-        if is_gitignored(path, str(root), ignored):
-            continue
+    counted = [p for p in files if not is_gitignored(p, str(root), ignored)]
+    store.prefetch(counted, want_style=True)
+    for path in counted:
         facts = store.get(path)
         if facts is not None and facts.style is not None and not facts.generated:
             parts.append((path, facts.style))

@@ -1,58 +1,50 @@
-//! GNOST's Rust core. In 0.9.0 it holds only the style statistics of `gnost learn`, checked against
-//! the Python version by a parity test; nothing in the product calls it yet.
+//! GNOST's Rust core. `extract` reads many files in parallel and returns plain tuples that
+//! `gnost/facts/native.py` turns into facts; the Python readers stay as the test oracle and fallback.
 
 mod style;
 mod text;
 
-use std::collections::HashMap;
 use std::fs;
 
 use pyo3::prelude::*;
 use rayon::prelude::*;
 
-/// The style counts of one file; `has_error` means Python's own numbers must be used for it.
-#[pyclass(get_all)]
-#[derive(Clone)]
-pub struct StyleResult {
-    path: String,
-    has_error: bool,
-    loc: usize,
-    groups: HashMap<String, HashMap<String, u64>>,
-}
+use style::Groups;
 
-fn read_file(path: &str) -> StyleResult {
-    let failed = |loc| StyleResult {
-        path: path.to_string(),
-        has_error: true,
-        loc,
-        groups: HashMap::new(),
-    };
+/// One file's facts as plain values: (path, has_error, loc, style groups or None).
+/// `has_error` means Python's own reader must be used for that file.
+type Row = (String, bool, usize, Option<Groups>);
+
+fn read_file(path: &str, want_style: bool) -> Row {
+    let failed = |loc| (path.to_string(), true, loc, None);
     let Ok(bytes) = fs::read(path) else {
         return failed(0);
     };
     let content = text::decode(&bytes);
     let loc = text::count_lines(&content);
+    if !want_style {
+        return (path.to_string(), false, loc, None);
+    }
     match style::read_style(&content) {
-        Some(groups) => StyleResult {
-            path: path.to_string(),
-            has_error: false,
-            loc,
-            groups,
-        },
+        Some(groups) => (path.to_string(), false, loc, Some(groups)),
         None => failed(loc),
     }
 }
 
-/// The style counts of each path, in order, read in parallel with the GIL released.
+/// The facts of each path, in order, read in parallel with the GIL released.
 #[pyfunction]
-fn style_stats(py: Python<'_>, paths: Vec<String>) -> Vec<StyleResult> {
-    py.detach(|| paths.par_iter().map(|path| read_file(path)).collect())
+fn extract(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<Row> {
+    py.detach(|| {
+        paths
+            .par_iter()
+            .map(|path| read_file(path, want_style))
+            .collect()
+    })
 }
 
 #[pymodule]
 fn gnost_core(module: &Bound<'_, PyModule>) -> PyResult<()> {
-    module.add_class::<StyleResult>()?;
-    module.add_function(wrap_pyfunction!(style_stats, module)?)?;
+    module.add_function(wrap_pyfunction!(extract, module)?)?;
     Ok(())
 }
 
@@ -64,13 +56,21 @@ mod tests {
     fn a_file_that_does_not_parse_asks_for_the_python_fallback() {
         let dir = std::env::temp_dir().join("gnost_core_test_bad.py");
         fs::write(&dir, "def (:\n").unwrap();
-        let result = read_file(dir.to_str().unwrap());
-        assert!(result.has_error);
-        assert!(result.groups.is_empty());
+        let (_, has_error, _, groups) = read_file(dir.to_str().unwrap(), true);
+        assert!(has_error);
+        assert!(groups.is_none());
+    }
+
+    #[test]
+    fn style_is_left_out_unless_asked_for() {
+        let path = std::env::temp_dir().join("gnost_core_test_ok.py");
+        fs::write(&path, "x = 1\n").unwrap();
+        let (_, has_error, loc, groups) = read_file(path.to_str().unwrap(), false);
+        assert!(!has_error && loc == 1 && groups.is_none());
     }
 
     #[test]
     fn a_missing_file_asks_for_the_python_fallback() {
-        assert!(read_file("/no/such/file.py").has_error);
+        assert!(read_file("/no/such/file.py", true).1);
     }
 }

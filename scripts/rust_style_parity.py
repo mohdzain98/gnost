@@ -74,21 +74,21 @@ def main() -> int:
     style_seconds = time.perf_counter() - started
 
     started = time.perf_counter()
-    results = gnost_core.style_stats(paths)
+    results = gnost_core.extract(paths, True)
     rust_seconds = time.perf_counter() - started
 
     different = 0
-    for result in results:
-        python_error, python_groups = expected[result.path]
-        groups = {g: dict(sorted(o.items())) for g, o in sorted(result.groups.items())}
-        if python_error != result.has_error or (
-            not python_error and python_groups != groups
-        ):
+    for path, rust_error, _, rust_groups in results:
+        python_error, python_groups = expected[path]
+        groups = {
+            g: dict(sorted(o.items())) for g, o in sorted((rust_groups or {}).items())
+        }
+        if python_error != rust_error or (not python_error and python_groups != groups):
             different += 1
             print(
-                f"DIFFERENT {result.path} (python error={python_error}, rust error={result.has_error})"
+                f"DIFFERENT {path} (python error={python_error}, rust error={rust_error})"
             )
-            if not python_error and not result.has_error:
+            if not python_error and not rust_error:
                 for group in sorted(set(python_groups) | set(groups)):
                     if python_groups.get(group) != groups.get(group):
                         print(
