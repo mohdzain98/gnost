@@ -19,10 +19,11 @@ We welcome contributions in the following areas:
 If you’re unsure where to start, open a discussion or issue first.
 
 ## Setup
-You need Python 3.9 or newer, git and `make` (on Windows use Git Bash or WSL), and [Rust](https://rustup.rs)
-(`make install` builds the Rust core in `rust/`; `rust-toolchain.toml` pins the version).
-If you only change Python, `pytest` also runs from the source tree without Rust: GNOST then uses its Python
-readers, as `GNOST_CORE=python` does.
+You need Python 3.9 or newer, git and `make` (on Windows use Git Bash or WSL). [Rust](https://rustup.rs) is
+optional: `make install` looks for it, and if it is missing it asks `Install Rust now? [y/N]`. Yes runs the official
+rustup installer for your system and builds the Rust core in `gnost_core/` (`rust-toolchain.toml` pins the version);
+no installs GNOST from the source tree, and the Python readers do the work, as `GNOST_CORE=python` does. Run
+`make install` again after installing Rust to build the core. Set `GNOST_SETUP_RUST=y` or `n` to answer in scripts.
 
 ```bash
 git clone https://github.com/<your-username>/gnost.git   # your fork
@@ -85,22 +86,22 @@ A newer ruff on your machine can report different lint results, so if CI disagre
 `make install` again.
 
 ## The Rust core
-`rust/` holds `gnost._core`, which reads files in parallel (Python, JavaScript, TypeScript and Java facts, and the
-style counts of `gnost learn`). Its map and its contract with Python are in `rust/README.md`. The rule: per-file work
+`gnost_core/` holds `gnost._core`, which reads files in parallel (Python, JavaScript, TypeScript and Java facts, and the
+style counts of `gnost learn`). Its map and its contract with Python are in `gnost_core/README.md`. The rule: per-file work
 is in Rust, work across files stays in Python, and `FileFacts` is all that crosses.
 
 ```bash
-cd rust && cargo fmt && cargo clippy --all-targets -- -D warnings && cargo test   # what CI runs on the crate
+cd gnost_core && cargo fmt && cargo clippy --all-targets -- -D warnings && cargo test   # what CI runs on the crate
 make core                                          # maturin develop --release: rebuilds gnost/_core into .venv
 pytest tests/facts                                 # the parity tests: Rust must equal the Python readers
 python scripts/rust_facts_parity.py path/to/code   # Python files, both readers, with timings
 python scripts/rust_source_parity.py path/to/code  # JS, TS and Java files, both readers
 ```
 
-- Rebuild with `make core` after every change in `rust/`, or Python keeps using the old build.
+- Rebuild with `make core` after every change in `gnost_core/`, or Python keeps using the old build.
 - The Python readers (`gnost/facts/`, the adapters) are the oracle until 0.11.0: a Rust change is correct when the
   parity tests and the parity scripts show 0 differences on real code, not only on snippets.
-- Changing what crosses the boundary means bumping `CONTRACT` in `rust/src/lib.rs` and in `gnost/facts/native.py`.
+- Changing what crosses the boundary means bumping `CONTRACT` in `gnost_core/src/lib.rs` and in `gnost/facts/native.py`.
 - The grammar versions (`tree-sitter-*`) must equal the ones pinned in `pyproject.toml`; other versions give other
   trees. The Ruff parser is pinned to one git revision on purpose.
 - `GNOST_CORE=python` turns the core off, which is also how to check the Python side alone.

@@ -32,6 +32,12 @@ else
   echo "Not inside a git repository, so the pre-commit hook was skipped (run 'make hooks' later)." >&2
 fi
 
+if command -v cargo >/dev/null 2>&1 || [ -x "${CARGO_HOME:-$HOME/.cargo}/bin/cargo" ]; then
+  echo "Rust found: GNOST's fast core will be built by 'make install'."
+else
+  echo "Rust not found: 'make install' will offer to install it (or use the Python readers)."
+fi
+
 cat <<MSG
 
 Setup done. Next:
