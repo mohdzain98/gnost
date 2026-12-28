@@ -72,6 +72,14 @@ public class AnalyzeMojo extends RepositoryMojo {
     @Parameter(property = "gnost.sarif")
     String sarif;
 
+    /** Only findings at this level or above go in the SARIF file: note (all), warning or error. */
+    @Parameter(property = "gnost.sarifMinLevel")
+    String sarifMinLevel;
+
+    /** Limits of the JavaScript, TypeScript and Java rules, e.g. "max_function_lines=100,max_complexity=15". */
+    @Parameter(property = "gnost.limit")
+    String limit;
+
     /** Write a README badge with the final score ("true" uses .gnost/badge.svg). */
     @Parameter(property = "gnost.badge")
     String badge;
@@ -98,6 +106,8 @@ public class AnalyzeMojo extends RepositoryMojo {
         optionalValue(cmd, writeBaseline, "--write-baseline");
         flag(cmd, failOnNew, "--fail-on-new");
         optionalValue(cmd, sarif, "--sarif");
+        option(cmd, sarifMinLevel, "--sarif-min-level");
+        option(cmd, limit, "--limit");
         optionalValue(cmd, badge, "--badge");
         if (language != null) {
             for (String name : language.split(",")) {

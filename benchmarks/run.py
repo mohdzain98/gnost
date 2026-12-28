@@ -118,7 +118,7 @@ class Workspace:
         settings.write_text(json.dumps(SETTINGS), encoding="utf-8")
         if self.arm is Arm.GNOST:
             _run([self.gnost, "onboard", "."], self.root)
-            _run([self.gnost, "skill", ".", "--writer", "agent-skills"], self.root)
+            _run([self.gnost, "skill", ".", "--writer", "claude-skills"], self.root)
         return self.root
 
     def mcp_config(self) -> Path:

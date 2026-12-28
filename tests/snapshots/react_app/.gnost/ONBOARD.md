@@ -12,12 +12,14 @@ _Generated automatically by <a href='https://gnost.readthedocs.io'>GNOST</a>._
 
 | Language | Files | LOC |
 |---|---:|---:|
+| CSS | 1 | 1 |
 | TypeScript | 10 | 40 |
 
 ## Stats Table
 
 | Language | Files | Code | Comments | Blanks | LOC |
 |---|---:|---:|---:|---:|---:|
+| CSS | 1 | 1 | 0 | 0 | 1 |
 | TypeScript | 10 | 34 | 0 | 6 | 40 |
 
 ## Get it running

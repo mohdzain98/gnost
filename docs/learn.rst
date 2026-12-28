@@ -18,6 +18,13 @@ Learn
    gnost learn https://github.com/pallets/flask     # someone else's: a reference, named flask
    gnost learn --list            # what has been learned
    gnost learn --forget work     # remove a profile
+   gnost learn --patterns work   # the agent patterns kept for it, numbered, with their evidence
+   gnost learn --patterns work --remove 3   # remove pattern 3 (the counts stay)
+
+To use the agent every time, set ``agent = true`` under ``[learn]`` in ``.gnost.toml``. It is a switch, never a
+name: the agent is the one you chose with ``gnost agent use`` (so you have already agreed to it), and GNOST says
+"using claude (from .gnost.toml)" before it runs. With no agent chosen it says so and learns without one.
+``--no-agent`` turns it off for one run. A remote address ignores the file and still needs ``--agent NAME``.
 
 Learning the same repository again replaces its profile. Files that ``.gitignore`` covers and
 generated files are left out. If you ran ``gnost analyze -o`` in the repository first, the profile is
@@ -39,8 +46,12 @@ Write the skill
 Patterns found by your agent belong to the repository they came from: a project's style skill lists only its own,
 and the personal skill written with ``--user`` lists none. A library choice ("For http, use httpx") is written only
 when that project uses that kind of library.
+A project you learned as a reference (``--as NAME``) gets a style skill from its own profile alone, so the skill
+follows that project's conventions and not your habits from other repositories.
+The Tooling section (line length, formatter, mypy strict) is read from the project's own ``pyproject.toml`` or
+``ruff.toml``, not from what your learned repositories have in common.
 
-``--user`` accepts ``--writer agent-skills`` (default) or ``claude-rules``. ``--kind all`` never
+``--user`` accepts ``--writer claude-skills`` (default) or ``claude-rules``. ``--kind all`` never
 includes the style skill, so your habits are not committed into a team's repository unless you ask for it.
 
 A convention is written only when at least 80% of its cases agree over at least 20 cases (5 for a
@@ -50,5 +61,5 @@ output, are listed apart with the note that quality wins. Function and file size
 typical value and a 90% limit. The formatter, line length and strict mypy are read from
 ``pyproject.toml`` or ``ruff.toml`` and kept only where your repositories agree.
 
-Maven: ``mvn gnost:learn -Dgnost.as=flask`` (also ``-Dgnost.list=true`` and ``-Dgnost.forget=NAME``) and
+Maven: ``mvn gnost:learn -Dgnost.as=flask`` (also ``-Dgnost.list=true``, ``-Dgnost.forget=NAME``, ``-Dgnost.patterns=NAME`` and ``-Dgnost.remove=N``) and
 ``mvn gnost:skill -Dgnost.kind=style -Dgnost.user=true``.

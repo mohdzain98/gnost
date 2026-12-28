@@ -155,6 +155,8 @@ class Analysis:
         languages = languages or AnalysisLanguages()
         exts = exts or set(languages.extensions())
         root = Path(target_path).resolve()
+        if root.is_file():  # one file: `gnost analyze app.py`
+            return ([str(root)], 1) if Extract.is_code_file(root, exts) else ([], 0)
 
         # Let Extract decide the best project root (handles wrapper dirs)
         project_root = Extract.find_best_project_root(root, exts)

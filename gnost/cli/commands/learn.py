@@ -12,6 +12,10 @@ from pathlib import Path
 
 from dataclasses import dataclass, replace
 
+from rich.console import Console
+from rich.markup import escape
+from rich.padding import Padding
+
 from gnost.agents import AgentAdapter, AgentError, AgentRunner, AgentSettings
 from gnost.analysis.languages import AnalysisLanguages
 from gnost.ci.exit_codes import ExitCode
@@ -21,6 +25,7 @@ from gnost.config.settings import ConfigError, load_config
 from gnost.facts import StyleCounts, merge_counts
 from gnost.learn import (
     PatternFinder,
+    PatternRequest,
     PatternResult,
     ProfileStore,
     StyleProfile,
@@ -49,11 +54,17 @@ class LearnOptions:
     name: str | None = None
     list_only: bool = False
     forget: str | None = None
+    patterns: str | None = None  # a profile name: show its agent patterns
+    remove: int | None = None  # with `patterns`: the number of the one to remove
     remote: bool = False
     source: str | None = None
     slug: str | None = None
     agent: str | None = None
     max_files: int = DEFAULT_MAX_FILES
+    dry_run: bool = (
+        False  # with an agent: show the files that would be sent, send nothing
+    )
+    no_agent: bool = False  # ignore `[learn] agent = true` for this run
 
 
 def run(path: str = ".", options: LearnOptions | None = None) -> int:
@@ -64,6 +75,13 @@ def run(path: str = ".", options: LearnOptions | None = None) -> int:
         return _forget(store, options.forget)
     if options.list_only:
         return _list(store)
+    if options.patterns is not None:
+        return _patterns(store, options.patterns, options.remove)
+    if options.agent is None and not options.no_agent and not options.remote:
+        options = replace(options, agent=_configured_agent(Path(path)))
+    if options.dry_run and options.agent is None:
+        print("gnost: --dry-run needs --agent", file=sys.stderr)
+        return int(ExitCode.USAGE)
     adapter = None
     if options.agent is not None:
         try:
@@ -72,6 +90,30 @@ def run(path: str = ".", options: LearnOptions | None = None) -> int:
             print(f"gnost: {exc}", file=sys.stderr)
             return int(ExitCode.USAGE)
     return _learn(store, Path(path), options, adapter)
+
+
+def _configured_agent(path: Path) -> str | None:
+    """ "" (the saved agent) when `[learn] agent = true` and you chose one; else None.
+
+    The file only switches the saved choice on, it never names an agent.
+    """
+    if not path.is_dir():
+        return None
+    try:
+        config = load_config(resolve_repo_root(str(path)))
+    except ConfigError:
+        return None  # _learn reports it
+    if not config.learn_agent:
+        return None
+    choice = AgentSettings().load()
+    if choice is None:
+        print(
+            "note: [learn] agent is on, but no agent is chosen: run `gnost agent use NAME`",
+            file=sys.stderr,
+        )
+        return None
+    print(f"using {choice.name} (from .gnost.toml)")
+    return ""
 
 
 def _learn(
@@ -115,8 +157,12 @@ def _learn(
     )
     problem = ""
     if adapter is not None:
+        request = _request(profile, parts, root, options.max_files)
+        _announce(adapter, request, options.dry_run)
+        if options.dry_run:
+            return int(ExitCode.OK)
         try:
-            result = _find_patterns(adapter, profile, parts, root, options.max_files)
+            result = PatternFinder(AgentRunner(adapter)).find(request)
             profile = replace(profile, patterns=result.kept)
             _show_verdicts(result)
         except AgentError as exc:
@@ -131,14 +177,13 @@ def _learn(
     return int(ExitCode.OK)
 
 
-def _find_patterns(
-    adapter: AgentAdapter,
+def _request(
     profile: StyleProfile,
     parts: list[tuple[str, StyleCounts]],
     root: Path,
     max_files: int,
-) -> PatternResult:
-    """Ask the agent about representative files; the result holds kept and dropped patterns."""
+) -> PatternRequest:
+    """The prompt about the files closest to the repository's typical style."""
     measured = [r.text for r in derive_rules(merge_profiles([profile])).rules]
     sent = []
     for path in closest_to_typical(parts, profile.counts, max_files * 2):
@@ -147,27 +192,63 @@ def _find_patterns(
             sent.append(item)
         if len(sent) == max_files:
             break
-    request = build_request(measured, sent)
-    print(
-        f"Sending {len(request.files)} files (about {request.tokens:,} tokens) to "
-        f"{adapter.name}, which keeps them under your own account. Waiting for its answer..."
-    )
-    return PatternFinder(AgentRunner(adapter)).find(request)
+    return build_request(measured, sent)
+
+
+def _announce(adapter: AgentAdapter, request: PatternRequest, dry_run: bool) -> None:
+    """Say what goes to the agent, file by file, before anything is sent."""
+    count = f"{len(request.files)} files (about {request.tokens:,} tokens)"
+    if dry_run:
+        print(f"Would send {count} to {adapter.name}. Nothing is sent or saved:")
+    else:
+        print(
+            f"Sending {count} to {adapter.name}, which keeps them under your own account:"
+        )
+    for item in request.files:
+        print(f"  {item.path} ({len(item.lines)} lines)")
+    if not dry_run:
+        print("Waiting for its answer...")
+
+
+AREA_COLORS = {
+    "architecture": "cyan",
+    "design": "magenta",
+    "error-handling": "red",
+    "testing": "yellow",
+    "api": "blue",
+    "domain-naming": "green",
+}  # any other area is shown in white
+INDENT = (0, 0, 0, 3)
 
 
 def _show_verdicts(result: PatternResult) -> None:
-    """Print what the agent proposed: each pattern kept, and each dropped with its reason."""
-    total = len(result.kept) + len(result.dropped)
-    print(
-        f"The agent proposed {total} patterns; {len(result.kept)} passed GNOST's checks."
+    """Print what the agent proposed: each pattern kept, and each dropped with its reason.
+
+    Rich drops the colours when the output is not a terminal or NO_COLOR is set.
+    """
+    console = Console(highlight=False)
+    kept, dropped = len(result.kept), len(result.dropped)
+    lost = f", [red]{dropped} dropped[/]" if dropped else ""
+    console.print(
+        f"[bold]The agent proposed {kept + dropped} patterns:[/] [green]{kept} kept[/]{lost}."
     )
+    number = 0
     for pattern in result.kept:
-        places = ", ".join(f"{e.file}:{e.line}" for e in pattern.evidence)
-        print(f"  kept     [{pattern.area}] {pattern.text} ({places})")
-    for item in result.dropped:
-        print(
-            f"  dropped  {item.text or '(no text)'}\n           because {item.reason}"
+        number += 1
+        color = AREA_COLORS.get(pattern.area, "white")
+        tag = escape(f"[{pattern.area}]")
+        console.print(
+            f"\n[bold]{number}.[/] [bold green]kept[/] [bold {color}]{tag}[/]"
         )
+        console.print(Padding(escape(pattern.text), INDENT))
+        places = ", ".join(f"{e.file}:{e.line}" for e in pattern.evidence)
+        console.print(Padding(f"[dim]seen at:[/] [cyan]{escape(places)}[/]", INDENT))
+    for item in result.dropped:
+        number += 1
+        console.print(f"\n[bold]{number}.[/] [bold red]dropped[/]")
+        console.print(Padding(f"[dim]{escape(item.text or '(no text)')}[/]", INDENT))
+        console.print(Padding(f"[yellow]because {escape(item.reason)}[/]", INDENT))
+    console.print()
 
 
 def _report(profile: StyleProfile) -> None:
@@ -202,6 +283,39 @@ def _list(store: ProfileStore) -> int:
         print("Nothing learned yet. Run: gnost learn .")
     for problem in loaded.problems:
         print(f"warning: {problem}", file=sys.stderr)
+    return int(ExitCode.OK)
+
+
+def _patterns(store: ProfileStore, name: str, remove: int | None) -> int:
+    """Show the agent patterns stored for a profile, or remove the numbered one."""
+    matches = [p for p in store.load().profiles if p.name == name]
+    if len(matches) != 1:
+        found = "no profile" if not matches else "several profiles"
+        print(f"gnost: {found} named '{name}'", file=sys.stderr)
+        return int(ExitCode.USAGE)
+    profile = matches[0]
+    if remove is None:
+        return _show_patterns(profile)
+    if not 1 <= remove <= len(profile.patterns):
+        print(
+            f"gnost: '{name}' has {len(profile.patterns)} patterns; there is no number {remove}",
+            file=sys.stderr,
+        )
+        return int(ExitCode.USAGE)
+    kept = tuple(p for n, p in enumerate(profile.patterns, 1) if n != remove)
+    store.save(replace(profile, patterns=kept))
+    print(f"Removed pattern {remove}: {profile.patterns[remove - 1].text}")
+    return int(ExitCode.OK)
+
+
+def _show_patterns(profile: StyleProfile) -> int:
+    """Print each pattern with its number, area and evidence."""
+    if not profile.patterns:
+        print(f"'{profile.name}' has no agent patterns. Run: gnost learn . --agent")
+    for number, pattern in enumerate(profile.patterns, 1):
+        print(f"{number}. [{pattern.area}] {pattern.text}")
+        places = ", ".join(f"{e.file}:{e.line}" for e in pattern.evidence)
+        print(f"   {places}")
     return int(ExitCode.OK)
 
 

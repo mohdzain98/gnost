@@ -71,8 +71,8 @@ and ``insights.json`` has them under ``architecture``. Without rules there is no
 Get it running
 --------------
 
-``ONBOARD.md`` starts with a **Get it running** section: how to install, build, run and test the project, plus
-the environment variables it needs. It is read from the project's own files, and **every line names the file
+``ONBOARD.md`` starts with a **Get it running** section: how to install, build, run and test the project, how to
+check the code (lint, format, type check), plus the environment variables it needs. It is read from the project's own files, and **every line names the file
 it came from; nothing is guessed**. A group with nothing to say is left out, and a project with none of
 these files has no section.
 
@@ -83,20 +83,23 @@ these files has no section.
    * - File
      - What GNOST reads
    * - ``package.json``
-     - The package manager (from ``packageManager`` or the lock file), the ``dev``, ``start``, ``build`` and
-       ``test`` scripts, and the Node version in ``engines``
+     - The package manager (from ``packageManager`` or the lock file), the ``dev``, ``start``, ``build``,
+       ``test``, ``lint``, ``format`` and ``typecheck`` scripts, and the Node version in ``engines``
    * - ``pyproject.toml``, ``requirements.txt``, ``setup.py``
      - The Python version, how to install (pip, poetry or uv), the test extras, console scripts and pytest
    * - ``pom.xml``, ``build.gradle(.kts)``
      - The Java version, the Maven or Gradle build and test commands, and the Spring Boot run goal
    * - ``Makefile``
-     - Targets with the usual names (``install``, ``setup``, ``build``, ``run``, ``dev``, ``test``, ``check``)
+     - Targets with the usual names (``install``, ``setup``, ``build``, ``run``, ``dev``, ``api``, ``test``, ``check``, ``lint``,
+       ``format``, ``typecheck``)
    * - ``Dockerfile``, ``docker-compose.yml``
      - The build and run commands, with the port the Dockerfile exposes
    * - ``.env.example`` (and ``.env.sample``, ``.env.template``)
      - The variable **names only**. Values are never copied, even from an example file
    * - ``.github/workflows/*.yml``
-     - Install and test commands, used only for a group that no other file filled
+     - Install and test commands, used only for a group that no other file filled. The lint, format and type-check
+       commands CI runs (``ruff check``, ``black``, ``mypy``, ``eslint``, ``tsc`` and similar) are always listed, first,
+       because what CI runs is what must pass
 
 The same data is in ``insights.json`` under ``quickstart`` and in the terminal summary (the first install, run
 and test command).

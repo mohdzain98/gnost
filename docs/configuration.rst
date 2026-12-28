@@ -80,9 +80,20 @@ A complete example
    fail_under = 7.5     # CI: exit code 3 when the final score (0-10) is lower
    baseline = ".gnost/baseline.json"   # report only findings not in this file
    badge = true         # write .gnost/badge.svg with the final score for the README (or a path)
+   sarif_min_level = "warning"   # code scanning gets only this level and above (default "note": all)
    timeout = 600
    max_findings = 500
    parallel = true
+
+   [analyze.limits]     # the JavaScript, TypeScript and Java rules (see the analyze page)
+   max_function_lines = 100
+   max_complexity = 15
+
+   [learn]
+   agent = true         # `gnost learn` also asks the agent you chose with `gnost agent use`
+
+   [skill]
+   writers = ["claude", "codex"]   # where `gnost skill` writes (see the agents page)
 
 Change hotspots
 ---------------

@@ -12,7 +12,7 @@ public class SkillMojo extends AbstractGnostMojo {
     @Parameter(property = "gnost.kind")
     String kind;
 
-    /** Comma-separated targets: agent-skills and agents-skills (default), claude-rules, cursor, agents-md or all. */
+    /** Comma-separated targets: claude-skills and agents-skills (default; agent-skills is the old name of claude-skills), claude-rules, cursor, agents-md or all. */
     @Parameter(property = "gnost.writer")
     String writer;
 

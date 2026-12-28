@@ -12,6 +12,7 @@ from typing import Any
 
 from gnost.core.architecture import ArchitectureSettings
 from gnost.learn import StyleRules
+from gnost.skills.conventions import OwnRule
 
 MAX_BODY_LINES = 60
 
@@ -29,6 +30,7 @@ class SkillContext:
     architecture: ArchitectureSettings | None = None
     findings: Sequence[Mapping[str, Any]] | None = None  # from the last `analyze`
     style: StyleRules | None = None  # what `gnost learn` learned about the developer
+    own_rules: tuple[OwnRule, ...] = ()  # the project's own CLAUDE.md, rules and skills
 
 
 @dataclass(frozen=True)

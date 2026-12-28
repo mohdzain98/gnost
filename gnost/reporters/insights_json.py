@@ -25,7 +25,7 @@ from gnost.parsing import default_factory
 from gnost.quickstart import Quickstart
 from gnost.scanner.models import ScanResult
 
-SCHEMA_VERSION = "1.5"
+SCHEMA_VERSION = "1.6"
 SCHEMA_PATH = os.path.join(
     os.path.dirname(os.path.dirname(__file__)), "schemas", "insights.schema.json"
 )

@@ -83,5 +83,7 @@ See `project-docs/tasks/ROADMAP.md` for the full ladder and `project-docs/tasks/
 - **0.8.1**: released 2026-11-29. `onboard` on a remote repository no longer edits the README of the current folder; new `--mindmap` (only the map file); `--mindmap-format` alone writes the map (#44).
 - **0.8.2**: released 2026-11-30. `gnost analyze` 2.6 to 4.5 times faster on Python projects (Bandit in batches, Radon in-process), same findings and scores.
 - **0.9.0**: GNOST for AI agents (`gnost learn`, quality/style/project skills, bring-your-own-agent); first step: parse each file once into `FileFacts`.
-- **0.10.0**: Jupyter notebooks, HTML and CSS in `stats` and the summary; optional Rust core `gnost-core`.
-- **0.11.0**: one new full language; Go first (written in the Rust core), then Kotlin, C#, Rust.
+- **0.9.1**: configurable `analyze` limits; `[skill] writers` in `.gnost.toml`; Jupyter notebooks, HTML and CSS in `stats` and the summary.
+- **0.10.0**: `gnost learn` and the style skill for JavaScript and TypeScript, then the Tailwind and CSS skill; a "blend" profile role for learning from repositories that are not yours.
+- **0.11.0**: the Rust core `gnost-core`, fully functional (the crate is built and parity-tested in CI every release before that).
+- **0.12.0**: one new full language; Go first (written in the Rust core), then Kotlin, C#, Rust.

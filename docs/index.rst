@@ -1,8 +1,9 @@
 GNOST — Codebase Knowledge
 =======================================
 
-GNOST helps developers understand unfamiliar codebases by identifying
-entry points, execution flow, and core logic automatically.
+GNOST explains a codebase, scores its quality, shows what a change touches, and gives your
+coding agent the facts and rules, for Python, JavaScript, TypeScript and Java. It identifies entry
+points, execution flow and core logic automatically.
 
 It works on a folder **or straight from a repository address**
 (``gnost onboard https://github.com/owner/repo``): the repository is cloned read only into a temporary
@@ -92,8 +93,8 @@ Complete CLI usage::
     skill:
         path                    Project folder (default: .)
         --kind KIND             all (default), quality, project or style
-        --writer NAME           Where to write it, repeatable (default: agent-skills and agents-skills;
-                                all = agent-skills, claude-rules, cursor, agents-skills, agents-md)
+        --writer NAME           Where to write it, repeatable (default: claude-skills and agents-skills;
+                                all = claude-skills, claude-rules, cursor, agents-skills, agents-md)
         --language NAME         Languages to cover, repeatable (default: those found in the project)
         --dry-run               Show what would be written
         --agent [NAME]          Reword the skills with your agent (NAME, or the one set by `gnost agent use`)
@@ -139,6 +140,8 @@ Complete CLI usage::
         --write-baseline [FILE] Save today's findings as the baseline
         --fail-on-new           With a baseline, exit with code 3 on new findings
         --sarif [FILE]          Write the findings as SARIF (for GitHub code scanning)
+        --sarif-min-level L     Only findings at this level or above go in the SARIF file (note, warning, error)
+        --limit NAME=VALUE      Change a limit of the JavaScript, TypeScript and Java rules (repeatable)
         --badge [FILE]          Write a README badge with the final score (.gnost/badge.svg)
 
     files:
@@ -293,7 +296,7 @@ or add the action to a workflow yourself (it runs on pull requests into ``main``
 
    - uses: actions/checkout@v4
      with: { fetch-depth: 0 }      # full history, for hotspots and `gnost changes`
-   - uses: mohdzain98/gnost@v0.9.0
+   - uses: mohdzain98/gnost@v0.9.1
      with: { comment: "true", fail-under: "7.5" }   # needs `pull-requests: write`
 
 Pull requests from forks get a read-only token, so by default they get the report in the job summary instead
@@ -456,6 +459,11 @@ Supported Languages
 - JavaScript
 - TypeScript
 - Java
+
+Jupyter notebooks (``.ipynb``), HTML and CSS are only counted, in ``gnost stats``, ``summary``, ``folders``,
+``files`` and ``ONBOARD.md``: they get no graph, no flow and no ``analyze`` findings. Notebooks count code cells as
+code and markdown cells as comments (outputs are ignored); minified files and the page GNOST writes for GitHub
+Pages are left out.
 
 
 Analyzer Guide

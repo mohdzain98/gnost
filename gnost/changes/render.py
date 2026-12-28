@@ -17,6 +17,11 @@ LIST_LIMIT = 15
 ICONS = {"added": "A", "modified": "M", "deleted": "D", "renamed": "R"}
 
 
+def _more(total: int, shown: int) -> List[str]:
+    """A `… and N more` line when a list was cut, so the reader knows it is not the whole list."""
+    return [f"- … and {total - shown} more"] if total > shown else []
+
+
 def _line_delta(f: ChangedFile) -> str:
     """Format a file's line delta, `binary` when marked binary, or empty if unknown."""
     if f.binary:
@@ -69,6 +74,9 @@ class MarkdownRenderer:
         ]
         for x in r.risks[:LIST_LIMIT]:
             rows.append(f"| `{x.path}` | {x.level:.0f} | {x.why or '-'} |")
+        rows.extend(
+            ["", *_more(len(r.risks), LIST_LIMIT)] if len(r.risks) > LIST_LIMIT else []
+        )
         return "\n".join(rows)
 
     def _cycles(self, r: ChangeReport) -> str:
@@ -109,7 +117,7 @@ class MarkdownRenderer:
         lines = [
             f"- `{x.method} {x.path}` ({x.state}) in `{x.file}`"
             for x in r.routes[:LIST_LIMIT]
-        ]
+        ] + _more(len(r.routes), LIST_LIMIT)
         return "**Routes touched**\n\n" + "\n".join(lines)
 
     def _blast(self, r: ChangeReport) -> str:
@@ -119,9 +127,7 @@ class MarkdownRenderer:
             f"- `{a.path}` (distance {a.depth}, via `{a.via}`)"
             for a in r.affected[:LIST_LIMIT]
         ]
-        more = len(r.affected) - LIST_LIMIT
-        if more > 0:
-            lines.append(f"- … and {more} more")
+        lines += _more(len(r.affected), LIST_LIMIT)
         return (
             f"<details><summary>Blast radius: {len(r.affected)} files</summary>\n\n"
             + "\n".join(lines)
@@ -136,7 +142,7 @@ class MarkdownRenderer:
         lines = [
             f"- {f.severity}: {f.title} (`{f.file}:{f.line}`)"
             for f in r.findings[:LIST_LIMIT]
-        ]
+        ] + _more(len(r.findings), LIST_LIMIT)
         return f"**Findings in changed files ({len(r.findings)})**\n\n" + "\n".join(
             lines
         )
@@ -147,7 +153,7 @@ class MarkdownRenderer:
             if f.old_path
             else f"- {ICONS[f.status]} `{f.path}`{_line_delta(f)}"
             for f in r.files[: LIST_LIMIT * 4]
-        ]
+        ] + _more(len(r.files), LIST_LIMIT * 4)
         return (
             f"<details><summary>Changed files ({len(r.files)})</summary>\n\n"
             + "\n".join(lines)

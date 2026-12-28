@@ -34,6 +34,12 @@ Example::
     days = 365               # how far back to look
     exclude_authors = ["*[bot]"]
 
+    [skill]
+    writers = ["claude"]     # where `gnost skill` writes: claude, codex, gemini, cursor or a writer name
+
+    [learn]
+    agent = true             # `gnost learn` also asks the agent chosen with `gnost agent use`
+
     [analyze]
     analyzers = ["maintainability", "readability"]
     fail_under = 7.5         # CI: exit 3 when the final score (0-10) is lower
@@ -115,10 +121,14 @@ SCHEMA: Dict[Optional[str], Dict[str, Any]] = {
         "baseline": str,
         "score": str,
         "badge": _SWITCH_OR_TEXT,
+        "sarif_min_level": str,
     },
     "architecture": {"layers": list, "rules": list, "fail": bool},
+    "skill": {"writers": list},
+    "learn": {"agent": bool},
 }
-_TABLES = {"caution.weights", "caution.ranges"}
+_TABLES = {"caution.weights", "caution.ranges", "analyze.limits"}
+SARIF_LEVELS = ("note", "warning", "error")  # lowest first
 
 
 @dataclass
@@ -155,6 +165,23 @@ class GnostConfig:
         if cli_value is not None:
             return cli_value
         return self.get(section, key, default)
+
+    def rule_limits(self) -> Dict[str, int]:
+        """The `[analyze.limits]` table: limits for the JavaScript, TypeScript and Java rules."""
+        return dict(self.values.get("analyze", {}).get("limits", {}))
+
+    @property
+    def learn_agent(self) -> bool:
+        """True when `[learn] agent = true`: `gnost learn` uses the agent you already chose."""
+        return bool(self.values.get("learn", {}).get("agent", False))
+
+    @property
+    def skill_writers(self) -> List[str]:
+        """The `[skill] writers` list as writer names (agents mapped), in order; empty when unset."""
+        from gnost.skills import writer_for
+
+        names = self.values.get("skill", {}).get("writers", [])
+        return list(dict.fromkeys(w for w in map(writer_for, names) if w))
 
     def risk_settings(self) -> RiskSettings:
         """Risk settings: the [risk] table over the defaults."""
@@ -334,6 +361,8 @@ def _validate_section(
 
     if section == "architecture":
         _validate_architecture(where, out, config)
+    if section == "skill" and "writers" in out:
+        _validate_skill_writers(where, out["writers"])
 
     if section == "risk":
         if "limit" in out and out["limit"] < 1:
@@ -367,6 +396,11 @@ def _validate_section(
         and not 0 <= out["fail_under"] <= 10
     ):
         raise ConfigError(f"{where}: 'analyze.fail_under' must be between 0 and 10")
+    if section == "analyze" and out.get("sarif_min_level", "note") not in SARIF_LEVELS:
+        raise ConfigError(
+            f"{where}: 'analyze.sarif_min_level' must be one of "
+            f"{', '.join(SARIF_LEVELS)}"
+        )
     if section == "analyze" and out.get("score") == "average":
         config.warnings.append(
             f'{where}: analyze.score = "average" was removed in 0.8.0; '
@@ -381,9 +415,50 @@ def _validate_section(
     return out
 
 
+def _validate_skill_writers(where: str, names: List[Any]) -> None:
+    """`[skill] writers`: strings that are an agent or a writer name."""
+    from gnost.skills import valid_writer_names, writer_for
+
+    if not all(isinstance(n, str) for n in names):
+        raise ConfigError(f"{where}: 'skill.writers' must be a list of strings")
+    unknown = [n for n in names if writer_for(n) is None]
+    if unknown:
+        raise ConfigError(
+            f"{where}: 'skill.writers' has unknown {', '.join(unknown)}; "
+            f"choose from {', '.join(valid_writer_names())}"
+        )
+
+
+def _validate_limits(
+    where: str, raw: Dict[str, Any], config: GnostConfig
+) -> Dict[str, int]:
+    """`[analyze.limits]`: known limit names with whole numbers of 1 or more."""
+    from gnost.analysis.rules.base import LimitError, RuleSettings
+
+    out: Dict[str, int] = {}
+    for name, value in raw.items():
+        full = f"analyze.limits.{name}"
+        if name not in RuleSettings.names():
+            config.warnings.append(
+                f"{where}: unknown setting '{full}' (ignored; known: "
+                f"{', '.join(RuleSettings.names())})"
+            )
+            continue
+        try:
+            RuleSettings.from_mapping({name: value})
+        except LimitError:
+            raise ConfigError(
+                f"{where}: '{full}' must be a whole number of 1 or more"
+            ) from None
+        out[name] = value
+    return out
+
+
 def _validate_table(
     where: str, dotted: str, raw: Dict[str, Any], config: GnostConfig
 ) -> Dict[str, Any]:
+    if dotted == "analyze.limits":
+        return _validate_limits(where, raw, config)
     signals = (
         set(DEFAULT_WEIGHTS) if dotted.endswith("weights") else set(DEFAULT_RANGES)
     )

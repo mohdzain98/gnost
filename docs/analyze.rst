@@ -100,6 +100,63 @@ lines are one remark and not hundreds.
      - info
      - ``TODO``, ``FIXME``, ``XXX`` and ``HACK`` comments. Per file
 
+Change the limits
+-----------------
+
+The numbers in the rules above ("longer than 60 lines", "over 120 characters"...) are defaults, and you can
+change them for your project. They apply to **JavaScript, TypeScript and Java**; Python is checked by mypy,
+bandit, radon and ruff, which have their own scales.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 12 60
+
+   * - Limit
+     - Default
+     - Used by
+   * - ``max_function_lines``
+     - 60
+     - ``MNT-LONG-FUNCTION`` ("Function is too long")
+   * - ``max_complexity``
+     - 10
+     - ``MNT-COMPLEXITY`` (cyclomatic complexity of one function)
+   * - ``max_file_lines``
+     - 500
+     - ``MNT-LONG-FILE``
+   * - ``max_nesting``
+     - 4
+     - ``MNT-DEEP-NESTING`` (nested blocks in one function)
+   * - ``max_parameters``
+     - 5
+     - ``MNT-MANY-PARAMS``
+   * - ``max_class_methods``
+     - 30
+     - Java: a class with too many methods
+   * - ``max_line_length``
+     - 120
+     - ``RDB-LONG-LINE``
+
+Put them in ``.gnost.toml``, which ``gnost analyze`` reads from the project folder (and which the GitHub Action
+reads too, since it analyzes your checked-out repository):
+
+.. code-block:: toml
+
+   [analyze.limits]
+   max_function_lines = 100
+   max_complexity = 15
+
+or give them on the command line, which wins over the file:
+
+.. code-block:: bash
+
+   gnost analyze . --limit max_function_lines=100 --limit max_complexity=15
+
+A limit is a whole number of 1 or more. A misspelled name in ``.gnost.toml`` is a warning that lists the names
+that exist; a bad value, or a bad ``--limit``, stops the run with a message. Findings are also graded by how far
+over the limit they are (twice the limit is a higher severity than just over it), so changing a limit moves the
+severities too. A higher limit also raises the score: fewer findings per 1,000 lines. See :doc:`ci` for the
+GitHub Action.
+
 Java rules
 ----------
 
@@ -165,6 +222,8 @@ Key options
   - ``.gnost/analysis/analysis.json``
   - ``.gnost/analysis/analysis.html``
 
+- ``--limit NAME=VALUE``
+  Change a limit of the JavaScript, TypeScript and Java rules (repeatable); see `Change the limits`_.
 - ``--max-findings N``
   Limit the findings listed per analyzer (default 1000). The score still counts the ones left out
   (see :doc:`scoring`).
@@ -196,7 +255,8 @@ CI options
 ``--badge [FILE]`` writes the final score as a README badge (``.gnost/badge.svg``); see :doc:`scoring`.
 
 ``--fail-under SCORE``, ``--baseline`` / ``--write-baseline`` / ``--fail-on-new`` and ``--sarif`` make
-``analyze`` usable as a quality gate and a code scanning source. See :doc:`ci`.
+``analyze`` usable as a quality gate and a code scanning source. ``--sarif-min-level warning`` sends only the more
+serious findings to code scanning. See :doc:`ci`.
 
 Output behavior
 ---------------

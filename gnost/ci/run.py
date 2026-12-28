@@ -32,6 +32,7 @@ class CiOptions:
     baseline: Optional[str] = None  # file to compare against
     write_baseline: Optional[str] = None  # file to create from today's findings
     sarif: Optional[str] = None  # SARIF file to write
+    sarif_min_level: str = "note"  # lowest level put in the SARIF file
 
     @classmethod
     def from_args(
@@ -56,6 +57,14 @@ class CiOptions:
                 getattr(args, "write_baseline", None), layout.baseline_json
             ),
             sarif=cls._path(getattr(args, "sarif", None), layout.analysis_sarif),
+            sarif_min_level=str(
+                config.pick(
+                    "analyze",
+                    "sarif_min_level",
+                    getattr(args, "sarif_min_level", None),
+                    "note",
+                )
+            ),
         )
 
     def problem(self) -> Optional[str]:
@@ -125,10 +134,15 @@ class CiRun:
             notes.append(f"Baseline: {known} known findings hidden, {new} new")
 
         if opts.sarif:
-            SarifWriter(self.resolver, self.fingerprint).write(
-                opts.sarif, visible.findings
+            writer = SarifWriter(self.resolver, self.fingerprint, opts.sarif_min_level)
+            written = writer.write(opts.sarif, visible.findings)
+            held = (
+                ""
+                if opts.sarif_min_level == "note"
+                else f" ({written} of {len(visible.findings)} findings: "
+                f"{opts.sarif_min_level} and above)"
             )
-            notes.append(f"SARIF written to {opts.sarif}")
+            notes.append(f"SARIF written to {opts.sarif}{held}")
 
         card = ScoreCard.from_report(report)
         gate = QualityGate(opts.fail_under, opts.fail_on_new).evaluate(

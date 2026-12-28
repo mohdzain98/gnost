@@ -28,6 +28,7 @@ from gnost.analysis.core.models import (
     SeverityLevel,
 )
 from gnost.analysis.languages import AnalysisLanguages
+from gnost.analysis.rules.base import LimitError, RuleSettings
 from gnost.utils.progress import ProgressPolicy
 from gnost.cli.commands.init import InitCommand
 from gnost.cli.commands import skill as skill_commands
@@ -451,7 +452,7 @@ def main():
             "  skill:\n"
             "    path                 Project folder (default: .)\n"
             "    --kind KIND          all (default), quality, project or style\n"
-            "    --writer NAME        Where to write it, repeatable (default: agent-skills and agents-skills)\n"
+            "    --writer NAME        Where to write it, repeatable (default: claude-skills and agents-skills)\n"
             "    --language NAME      Languages to cover, repeatable (default: those found)\n"
             "    --dry-run            Show what would be written\n"
             "    --agent [NAME]       Reword the skills with your agent\n"
@@ -462,8 +463,12 @@ def main():
             "    --ref REF            For an address: the branch or tag to clone\n"
             "    --list               List what has been learned\n"
             "    --forget NAME        Delete the profiles of this name\n"
+            "    --patterns NAME      Show the agent patterns kept for a profile, numbered\n"
+            "    --remove N           With --patterns: remove pattern number N\n"
             "    --agent [NAME]       Also ask your agent for patterns the numbers miss\n"
-            "    --max-files N        With --agent: files to send (default 10)\n\n"
+            "    --no-agent           Do not use the agent, even with [learn] agent = true in .gnost.toml\n"
+            "    --max-files N        With --agent: files to send (default 10)\n"
+            "    --dry-run            With --agent: list the files that would be sent; send and save nothing\n\n"
             "  agent:\n"
             "    list|use NAME|off    Show, choose or turn off the agent GNOST may call\n"
             "    --yes                Agree without asking (scripts)\n\n"
@@ -727,6 +732,20 @@ def main():
         help="Write the findings as SARIF 2.1.0 (default file: .gnost/analysis/analysis.sarif)",
     )
     analyze.add_argument(
+        "--sarif-min-level",
+        choices=("note", "warning", "error"),
+        default=None,
+        help="Put only findings at this level or above in the SARIF file "
+        "(note = all, the default; warning = medium and above; error = high and critical)",
+    )
+    analyze.add_argument(
+        "--limit",
+        action="append",
+        metavar="NAME=VALUE",
+        help="Change a limit of the JavaScript, TypeScript and Java rules, e.g. "
+        "--limit max_function_lines=100 (repeatable; also [analyze.limits] in .gnost.toml)",
+    )
+    analyze.add_argument(
         "--badge",
         nargs="?",
         const="",
@@ -880,8 +899,10 @@ def main():
     skill_cmd.add_argument(
         "--writer",
         action="append",
+        type=skill_commands.canonical_writer,
         choices=["all", *skill_commands.WRITERS],
-        help="Where to write it, repeatable (default: agent-skills and agents-skills; all = every target)",
+        help="Where to write it, repeatable (default: claude-skills = .claude/skills and "
+        "agents-skills = .agents/skills; all = every target)",
     )
     skill_cmd.add_argument(
         "--language",
@@ -925,6 +946,17 @@ def main():
         "--forget", metavar="NAME", help="Delete the profiles of this name"
     )
     learn_cmd.add_argument(
+        "--patterns",
+        metavar="NAME",
+        help="Show the agent patterns kept for this profile, numbered",
+    )
+    learn_cmd.add_argument(
+        "--remove",
+        type=int,
+        metavar="N",
+        help="With --patterns: remove the pattern with this number",
+    )
+    learn_cmd.add_argument(
         "--agent",
         nargs="?",
         const="",
@@ -932,10 +964,20 @@ def main():
         help="Also ask your agent for patterns the numbers miss (NAME, or the one chosen with `gnost agent use`)",
     )
     learn_cmd.add_argument(
+        "--no-agent",
+        action="store_true",
+        help="Do not use the agent, even when .gnost.toml has [learn] agent = true",
+    )
+    learn_cmd.add_argument(
         "--max-files",
         type=int,
         default=10,
         help="With --agent: how many representative files to send (default 10)",
+    )
+    learn_cmd.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="With --agent: list the files that would be sent, and send and save nothing",
     )
 
     agent_cmd = sub.add_parser(
@@ -1028,17 +1070,31 @@ def _dispatch(args: argparse.Namespace) -> int:
         from gnost.cli.commands.learn import LearnOptions
         from gnost.cli.commands.learn import run as learn_run
 
+        if args.remove is not None and args.patterns is None:
+            print("gnost: --remove needs --patterns NAME", file=sys.stderr)
+            return ExitCode.USAGE
+
+        if args.no_agent and args.agent is not None:
+            print(
+                "gnost: --no-agent and --agent cannot be used together", file=sys.stderr
+            )
+            return ExitCode.USAGE
+
         return learn_run(
             args.path,
             LearnOptions(
                 name=args.name,
                 list_only=args.list,
                 forget=args.forget,
+                patterns=args.patterns,
+                remove=args.remove,
                 remote=remote,
                 source=getattr(args, "source", None),
                 slug=repo_slug,
                 agent=args.agent,
                 max_files=args.max_files,
+                dry_run=args.dry_run,
+                no_agent=args.no_agent,
             ),
         )
 
@@ -1168,6 +1224,14 @@ def _dispatch(args: argparse.Namespace) -> int:
                 f"choose from {', '.join(AnalysisLanguages.names())}"
             )
             return ExitCode.USAGE
+        try:
+            rule_limits = {
+                **config.rule_limits(),
+                **RuleSettings.parse_overrides(args.limit or []),
+            }
+        except LimitError as exc:
+            logger.error(f"Error: {exc}")
+            return ExitCode.USAGE
         collect_options: Dict[str, Any] = {}
         if config.exclude:
             collect_options["exclude"] = config.exclude
@@ -1195,6 +1259,7 @@ def _dispatch(args: argparse.Namespace) -> int:
             target_path=target_path,
             enabled_analyzers=enabled_analyzers,
             severity_threshold=SeverityLevel.INFO,
+            rule_limits=rule_limits,
             parallel_execution=bool(
                 args.parallel or config.get("analyze", "parallel", False)
             ),

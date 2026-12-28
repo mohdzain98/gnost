@@ -58,7 +58,16 @@ Set it up
       }
 
    Without a global install use ``"command": "npx", "args": ["gnost-cli", "mcp", "."]`` or
-   ``"command": "uvx", "args": ["gnost", "mcp", "."]``. In Claude Code: ``claude mcp add gnost -- gnost mcp .``
+   ``"command": "uvx", "args": ["gnost", "mcp", "."]``.
+
+   In Claude Code, run this **inside the project** (the entry is saved per folder), then check ``/mcp`` in a new
+   session. ``gnost skill`` prints the exact line for your machine: with ``uvx`` it gives the full path to ``uvx``, a
+   pinned ``gnost@VERSION`` and the full project path, which works when the ``gnost`` on your PATH is an old install
+   or your editor does not see your shell's PATH::
+
+      claude mcp add gnost -- /full/path/to/uvx gnost@0.9.1 mcp /full/path/to/project
+
+   With an up-to-date ``gnost`` on the PATH it is ``claude mcp add gnost -- gnost mcp .``.
 
 Tools
 -----
@@ -77,13 +86,16 @@ Tools
    * - ``gnost_risk``
      - Files that are fragile and change often, and caution areas
    * - ``gnost_file``
-     - One file: what it imports, who imports it, its layer, caution areas
+     - One file: what it imports, who imports it, its layer, caution areas. Test files are not in the graph, and
+       neither are files that read it by path, so search the code for those too
    * - ``gnost_changes``
-     - Impact of a change (``main`` or ``main..HEAD``): changed files with risk, dependents, routes, cycles
+     - Impact of a change (``main`` or ``main..HEAD``): changed files with risk, dependents, routes, cycles. Each list is cut
+       at 15 (60 for changed files) and says how many it left out
    * - ``gnost_check``
      - Findings for one Python, JavaScript, TypeScript or Java file, worst first, with the fix for each. Quick
        by default (about 0.2 s for a Python file: ruff, bandit, radon and GNOST's rules); ``full=true`` adds the
-       slower mypy type check. Needs no ``onboard``, and an unchanged file is answered from a cache
+       slower mypy type check. Folder-wide findings such as logging coverage are left out, because for one file they
+       would be measured over that file alone. Needs no ``onboard``, and an unchanged file is answered from a cache
    * - ``gnost_rules``
      - What GNOST checks, per language (``language`` and ``analyzer`` narrow it): rule ids, severity and how to fix
        each, so an agent can write code that passes ``gnost_check``
@@ -104,27 +116,43 @@ Skills: tell the agent the rules before it writes code
    gnost skill . --dry-run              # show what would be written
 
 The **quality skill** says how the score works (a high finding costs six times a low one), the loop to follow
-(after each edit call ``gnost_check``, or run ``gnost analyze <file>``, and fix new findings), the limits (function
+(when the task is done, call ``gnost_check`` once on each file you changed, with ``full`` when type errors cost the most
+in your project, or run ``gnost analyze <file>``, and fix new findings; without GNOST tools the skill says to fix mypy errors and
+split complex functions), the limits (function
 length, complexity, nesting) and the rules that cost the most in each language, taken from the same rule list
 ``analyze`` uses. The full list goes in a reference file. Each body stays under 60 lines.
+
+The **project skill** (after ``gnost onboard``) is the map of the codebase: the project's own agent files first
+(``CLAUDE.md``, ``AGENTS.md``, ``.claude/rules/``, and the skills in ``.claude/skills/`` and ``.agents/skills/``, listed by
+name only, never copied), then the commands read from its own files (install, run, test, and lint, format or type check),
+where it starts, the files that matter and the files that need care. GNOST's own ``gnost-*`` files are not listed.
 
 .. list-table::
    :header-rows: 1
 
    * - ``--writer``
      - Writes
-   * - ``agent-skills`` (default)
+   * - ``claude-skills`` (default; ``agent-skills`` is its old name and still works)
      - ``.claude/skills/gnost-quality/SKILL.md`` and ``reference.md``
    * - ``claude-rules``
      - ``.claude/rules/gnost-quality.md``, limited to the project's source files
    * - ``cursor``
      - ``.cursor/rules/gnost-quality.mdc``
-   * - ``agents-skills`` (default, with ``agent-skills``)
+   * - ``agents-skills`` (default, with ``claude-skills``)
      - ``.agents/skills/gnost-quality/SKILL.md`` and ``reference.md``: the folder Codex reads and Gemini CLI
        accepts
    * - ``agents-md``
      - One section per skill in ``AGENTS.md``, between ``<!-- GNOST:SKILL:<name>:START -->`` and ``...:END -->``
        markers; the rest of the file is yours
+
+To write to the same places every time, list them in ``.gnost.toml``. A name is an agent (``claude``,
+``codex``, ``gemini``, ``cursor``) or a writer from the table (``all`` too)::
+
+   [skill]
+   writers = ["claude"]      # only .claude/skills/
+
+``--writer`` wins over the file, and the file wins over the default. It also applies to ``gnost init --agents``
+and the Maven goals. ``--user`` ignores it, and an unknown name is an error that lists the valid ones.
 
 Gemini CLI loads project skills only in a trusted folder (run ``/trust`` in it), and ``gnost skill`` says so
 when it writes ``.agents/skills/``. Codex may list only the skill names to the model, so GNOST's names

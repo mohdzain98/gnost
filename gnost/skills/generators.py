@@ -22,14 +22,20 @@ ALL = "all"
 
 def _quality(context: SkillContext) -> SkillDocument:
     """The quality skill for the project's languages and last findings."""
-    return QualitySkill(context.languages, findings=context.findings).build()
+    return QualitySkill(
+        context.languages,
+        findings=context.findings,
+        has_own_rules=bool(context.own_rules),
+    ).build()
 
 
 def _project(context: SkillContext) -> SkillDocument:
     """The project skill; needs the facts `gnost onboard` wrote."""
     if context.insights is None:
         raise SkillError("no analysis found; run `gnost onboard .` first")
-    return ProjectSkill(context.insights, context.architecture).build()
+    return ProjectSkill(
+        context.insights, context.architecture, context.own_rules
+    ).build()
 
 
 def _style(context: SkillContext) -> SkillDocument:

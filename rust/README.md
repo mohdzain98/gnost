@@ -16,7 +16,7 @@ It is **not shipped**: no wheel, binary, npm package, Docker image or Maven plug
 cd rust
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 maturin develop --release          # installs gnost_core into the active virtualenv
-cd .. && pytest tests/test_rust_parity.py
+cd .. && pytest tests/learn/test_rust_parity.py
 python scripts/rust_style_parity.py path/to/a/project   # compare both on real code, with timings
 ```
 

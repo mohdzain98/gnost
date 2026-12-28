@@ -46,6 +46,10 @@ class RuleRunner:
         self.languages = languages or AnalysisLanguages()
         self.settings = settings or RuleSettings()
 
+    def with_settings(self, settings: RuleSettings) -> "RuleRunner":
+        """A runner with the same rules and parsers but other limits."""
+        return RuleRunner(self.registry, self.factory, self.languages, settings)
+
     def handles(self, path: str) -> bool:
         """True for files this runner analyzes (a supported language other than Python)."""
         language = self.languages.language_of(path)

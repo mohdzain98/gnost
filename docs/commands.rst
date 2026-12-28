@@ -305,6 +305,12 @@ Options for every goal:
    * - ``gnost.sarif``
      - ``--sarif [FILE]``
      - Write the findings as SARIF (``true`` = ``.gnost/analysis/analysis.sarif``).
+   * - ``gnost.sarifMinLevel``
+     - ``--sarif-min-level``
+     - Only findings at this level or above go in the SARIF file: ``note`` (all), ``warning`` or ``error``.
+   * - ``gnost.limit``
+     - ``--limit``
+     - Limits of the JavaScript, TypeScript and Java rules, for example ``max_function_lines=100,max_complexity=15``.
    * - ``gnost.badge``
      - ``--badge [FILE]``
      - Write a README badge with the final score (``true`` = ``.gnost/badge.svg``).
@@ -335,7 +341,8 @@ Options for every goal:
 GitHub's language bar: ``gnost summary --git``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Plain ``gnost summary`` counts lines in every file GNOST scans. ``--git`` counts the way GitHub's language
+Plain ``gnost summary`` counts lines in every file GNOST scans (code, plus notebooks, HTML and CSS, which are
+counted but never analyzed). ``--git`` counts the way GitHub's language
 bar does (GitHub's Linguist), so you can see your repository's bar before you push:
 
 - **bytes**, not lines, of the files in the **last commit** (``HEAD``); uncommitted files do not count;
@@ -403,7 +410,7 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
      - ``quality``, ``project``, ``style`` or ``all`` (default; ``all`` leaves ``style`` out).
    * - ``gnost.writer``
      - ``--writer``
-     - Comma-separated targets: ``agent-skills`` and ``agents-skills`` (default), ``claude-rules``, ``cursor``,
+     - Comma-separated targets: ``claude-skills`` and ``agents-skills`` (default; ``agent-skills`` is the old name of ``claude-skills``), ``claude-rules``, ``cursor``,
        ``agents-md`` or ``all``.
    * - ``gnost.language``
      - ``--language``
@@ -440,12 +447,24 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
    * - ``gnost.forget``
      - ``--forget``
      - Forget the profile with this name.
+   * - ``gnost.patterns``
+     - ``--patterns``
+     - Show the agent patterns kept for the profile with this name, numbered.
+   * - ``gnost.remove``
+     - ``--remove``
+     - With ``patterns``: remove the pattern with this number.
    * - ``gnost.agent``
      - ``--agent``
      - Also ask this agent for patterns (``claude``, ``codex`` or ``gemini``).
+   * - ``gnost.noAgent``
+     - ``--no-agent``
+     - Do not use the agent, even when ``.gnost.toml`` has ``[learn] agent = true``.
    * - ``gnost.maxFiles``
      - ``--max-files``
      - With an agent: how many representative files to send (default 10).
+   * - ``gnost.dryRun``
+     - ``--dry-run``
+     - With an agent: list the files that would be sent, and send and save nothing.
 
 ``gnost:agent`` (same as ``gnost agent``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

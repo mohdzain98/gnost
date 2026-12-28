@@ -181,6 +181,18 @@ public class MojoCommandTest {
     }
 
     @Test
+    public void analyzeCanLimitWhatGoesToCodeScanningAndChangeTheLimits() {
+        AnalyzeMojo m = new AnalyzeMojo();
+        m.sarif = "true";
+        m.sarifMinLevel = "warning";
+        m.limit = "max_function_lines=100,max_complexity=15";
+        assertEquals(
+                Arrays.asList("g", "analyze", ".", "--sarif", "--sarif-min-level", "warning",
+                        "--limit", "max_function_lines=100,max_complexity=15"),
+                m.command("g"));
+    }
+
+    @Test
     public void summaryCanCountLikeGitHub() {
         SummaryMojo m = new SummaryMojo();
         m.git = true;
@@ -220,6 +232,18 @@ public class MojoCommandTest {
         LearnMojo forgetting = new LearnMojo();
         forgetting.forget = "flask";
         assertEquals(Arrays.asList("g", "learn", ".", "--forget", "flask"), forgetting.command("g"));
+        LearnMojo patterns = new LearnMojo();
+        patterns.patterns = "flask";
+        patterns.remove = 2;
+        assertEquals(
+                Arrays.asList("g", "learn", ".", "--patterns", "flask", "--remove", "2"), patterns.command("g"));
+    }
+
+    @Test
+    public void learnCanTurnTheConfiguredAgentOff() {
+        LearnMojo learn = new LearnMojo();
+        learn.noAgent = true;
+        assertEquals(Arrays.asList("g", "learn", ".", "--no-agent"), learn.command("g"));
     }
 
     @Test
@@ -227,8 +251,10 @@ public class MojoCommandTest {
         LearnMojo learn = new LearnMojo();
         learn.agent = "claude";
         learn.maxFiles = 4;
+        learn.dryRun = true;
         assertEquals(
-                Arrays.asList("g", "learn", ".", "--agent", "claude", "--max-files", "4"), learn.command("g"));
+                Arrays.asList("g", "learn", ".", "--agent", "claude", "--dry-run", "--max-files", "4"),
+                learn.command("g"));
         SkillMojo skill = new SkillMojo();
         skill.agent = "gemini";
         assertEquals(Arrays.asList("g", "skill", ".", "--agent", "gemini"), skill.command("g"));

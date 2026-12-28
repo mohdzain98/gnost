@@ -24,7 +24,7 @@ test: ## Run the test suite
 	$(PYTHON) -m pytest -q
 
 snapshots: ## Regenerate onboard golden snapshots (review the git diff afterwards)
-	UPDATE_SNAPSHOTS=1 $(PYTHON) -m pytest -q tests/test_onboard_snapshots.py
+	UPDATE_SNAPSHOTS=1 $(PYTHON) -m pytest -q tests/onboard/test_onboard_snapshots.py
 
 lint: ## Lint with ruff (same as CI)
 	$(PYTHON) -m ruff check .
