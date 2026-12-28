@@ -26,10 +26,12 @@ class SourceReader(ABC):
     """Reads one kind of project file and returns the steps it contains.
 
     A `fallback` reader only fills groups that no other reader filled (CI files are evidence of
-    last resort, not the first thing to show).
+    last resort, not the first thing to show), except its `leading` groups: those steps always
+    come first, because what CI runs is what must pass.
     """
 
     fallback: bool = False
+    leading: tuple[str, ...] = ()
 
     @abstractmethod
     def read(self, root: str) -> Quickstart:
@@ -247,9 +249,10 @@ class ComposeReader(SourceReader):
 
 
 class CiReader(SourceReader):
-    """GitHub Actions workflows: the install and test commands the project's CI runs."""
+    """GitHub Actions workflows: the install, test and code-check commands the project's CI runs."""
 
     fallback = True
+    leading = ("check",)
 
     INSTALL = re.compile(
         r"^(npm (ci|install)|yarn( install)?|pnpm install|pip install .+|poetry install|uv sync)$"
@@ -258,14 +261,20 @@ class CiReader(SourceReader):
         r"^(npm (run )?test|yarn test|pnpm test|(python -m )?pytest\b.*|"
         r"(\./)?mvnw? .*\b(test|verify)\b.*|\./gradlew test|go test .*|cargo test)$"
     )
-    PER_GROUP = 2
+    CHECK = re.compile(
+        r"^(ruff (check|format)\b.*|black\b.*|isort\b.*|flake8\b.*|pylint\b.*|mypy\b.*|pyright\b.*|"
+        r"(npm|pnpm|yarn)( run)? (lint|format|format:check|typecheck|type-check)\b.*|"
+        r"(npx )?(eslint|tsc)\b.*|(npx )?prettier\b.*--check.*|cargo (clippy|fmt)\b.*|"
+        r"go vet .*|golangci-lint run.*)$"
+    )
+    PER_GROUP = {"install": 2, "test": 2, "check": 4}  # most steps read per group
 
     def read(self, root: str) -> Quickstart:
         found = Quickstart()
         folder = os.path.join(root, ".github", "workflows")
         if not os.path.isdir(folder):
             return found
-        counts = {"install": 0, "test": 0}
+        counts = {group: 0 for group in self.PER_GROUP}
         for name in sorted(os.listdir(folder)):
             if not name.endswith((".yml", ".yaml")):
                 continue
@@ -273,8 +282,12 @@ class CiReader(SourceReader):
             for command in self._commands(read_text(os.path.join(folder, name))):
                 if any(c in command for c in "$|&;<>`"):
                     continue  # variables and pipelines are not something to copy
-                for group, pattern in (("install", self.INSTALL), ("test", self.TEST)):
-                    if counts[group] < self.PER_GROUP and pattern.match(command):
+                for group, pattern in (
+                    ("install", self.INSTALL),
+                    ("test", self.TEST),
+                    ("check", self.CHECK),
+                ):
+                    if counts[group] < self.PER_GROUP[group] and pattern.match(command):
                         before = len(getattr(found, group))
                         found.add(group, Step(command, source))
                         counts[group] += len(getattr(found, group)) - before

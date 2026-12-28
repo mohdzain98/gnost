@@ -349,3 +349,46 @@ def test_the_terminal_summary_shows_the_first_command(
     run(path=str(root))
     out = capsys.readouterr().out
     assert "Get it running" in out and "npm install  (package.json)" in out
+
+
+def test_the_checks_ci_runs_come_first_in_the_check_group(tmp_path: Path) -> None:
+    workflow = (
+        "jobs:\n  t:\n    steps:\n"
+        "      - run: pip install -e .\n"
+        "      - run: black --check .\n"
+        "      - run: ruff check .\n"
+        "      - run: mypy app\n"
+        '      - run: echo "lint $HOME"\n'
+    )
+    root = project(
+        tmp_path / "c",
+        {
+            ".github/workflows/check.yml": workflow,
+            "Makefile": "lint:\n\truff check .\nformat:\n\truff format .\n",
+        },
+    )
+    found = QuickstartDetector().detect(str(root))
+    assert texts(found, "check") == [
+        "black --check .",
+        "ruff check .",
+        "mypy app",
+        "make lint",
+        "make format",
+    ]
+    assert found.check[0].source == ".github/workflows/check.yml"
+    assert found.check[-1].source == "Makefile"
+
+
+def test_a_check_step_both_ci_and_the_makefile_have_is_listed_once(
+    tmp_path: Path,
+) -> None:
+    root = project(
+        tmp_path / "d",
+        {
+            ".github/workflows/c.yml": "steps:\n  - run: npm run lint\n",
+            "package.json": '{"scripts": {"lint": "eslint ."}}',
+        },
+    )
+    found = QuickstartDetector().detect(str(root))
+    assert texts(found, "check").count("npm run lint") == 1
+    assert found.check[0].source == ".github/workflows/c.yml"

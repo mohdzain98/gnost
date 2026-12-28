@@ -97,7 +97,9 @@ these files has no section.
    * - ``.env.example`` (and ``.env.sample``, ``.env.template``)
      - The variable **names only**. Values are never copied, even from an example file
    * - ``.github/workflows/*.yml``
-     - Install and test commands, used only for a group that no other file filled
+     - Install and test commands, used only for a group that no other file filled. The lint, format and type-check
+       commands CI runs (``ruff check``, ``black``, ``mypy``, ``eslint``, ``tsc`` and similar) are always listed, first,
+       because what CI runs is what must pass
 
 The same data is in ``insights.json`` under ``quickstart`` and in the terminal summary (the first install, run
 and test command).

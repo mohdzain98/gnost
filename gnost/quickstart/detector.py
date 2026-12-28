@@ -27,9 +27,12 @@ class QuickstartDetector:
         for reader in self.readers:
             try:
                 found = reader.read(root)
+                leading = {g: list(getattr(found, g)) for g in reader.leading}
                 if reader.fallback:
                     found = self._only_empty_groups(found, merged)
                 merged.merge(found)
+                for group, steps in leading.items():
+                    merged.lead(group, steps)
             except Exception as exc:  # one odd file must not stop onboarding
                 logger.debug(f"quickstart: {type(reader).__name__} skipped: {exc}")
         return merged

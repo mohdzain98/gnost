@@ -55,6 +55,12 @@ class Quickstart:
             return
         steps.append(step)
 
+    def lead(self, group: str, steps: List[Step]) -> None:
+        """Put `steps` first in a group; a step already there with the same text moves up."""
+        texts = {s.text for s in steps}
+        rest = [s for s in getattr(self, group) if s.text not in texts]
+        setattr(self, group, [*steps, *rest][:GROUP_LIMIT])
+
     def merge(self, other: "Quickstart") -> None:
         """Add every step of `other` after the ones already here."""
         for group in GROUPS:
