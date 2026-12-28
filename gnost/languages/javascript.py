@@ -5,6 +5,7 @@ import os
 import re
 from typing import List, Optional
 
+from gnost.facts.native import NativeSources
 from gnost.languages.base import LanguageAdapter, EntryPoint, ImportEdge
 from gnost.languages.manifests import find_manifests
 from gnost.parsing import ParserFactory, default_factory
@@ -19,6 +20,11 @@ class JavaScriptAdapter(LanguageAdapter):
     def __init__(self, parser_factory: Optional[ParserFactory] = None) -> None:
         self.parsers = parser_factory or default_factory()
         self.queries = EcmaScriptQueries()
+        self.native = NativeSources()
+
+    def prefetch(self, files: List[str]) -> None:
+        if self.parsers.enabled:
+            self.native.prefetch(files)
 
     # -------------------------
     # Entry Points
@@ -34,6 +40,13 @@ class JavaScriptAdapter(LanguageAdapter):
                 entry_points.append(
                     EntryPoint(file=file, reason="Common JS entry filename")
                 )
+
+            read = self.native.get(file)
+            if read is not None:
+                entry_points.extend(
+                    EntryPoint(file=file, reason=r) for r in read.entry_reasons
+                )
+                continue
 
             try:
                 with open(file, "r", encoding="utf-8", errors="ignore") as f:
@@ -72,7 +85,10 @@ class JavaScriptAdapter(LanguageAdapter):
 
         Read with tree-sitter (comments and strings cannot fool it); the text-based
         code below is the fallback when no grammar is available."""
-        found = self._tree_imports(file_path, content)
+        read = self.native.get(file_path)
+        found = list(read.imports) if read is not None else None
+        if found is None:
+            found = self._tree_imports(file_path, content)
         if found is None:
             found = self._regex_imports(content)
         deferred: dict = {}

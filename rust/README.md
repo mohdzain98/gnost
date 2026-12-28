@@ -4,7 +4,7 @@ GNOST's Rust core is the module `gnost._core`, built into the `gnost` wheel by m
 sets `manifest-path = "rust/Cargo.toml"` and `module-name = "gnost._core"`). `gnost` uses it when it
 imports and `CONTRACT` matches, and falls back to its Python readers otherwise; `GNOST_CORE=python` turns
 it off. Today it reads the text facts, imports, entry reasons, framework signals, the call-graph symbols, route facts, complexity measures and the `gnost learn` style
-counts of Python files. With the core, Python no longer parses a file it read.
+counts of Python files, and the imports and entry reasons of JavaScript, TypeScript and Java files. With the core, Python no longer parses a file it read.
 
 ## The contract
 
@@ -20,12 +20,17 @@ and imports, or `None`), `routes` (`RawRoutes`: decorators, mounts, `urlpatterns
 - `CONTRACT` is bumped whenever this shape changes. `gnost/facts/native.py` holds the same number and
   ignores a core with another one.
 
+`extract_source(paths) -> list[RawSource]` reads JavaScript, TypeScript, TSX and Java files with tree-sitter, at the
+grammar versions the Python side pins (`tree-sitter-javascript 0.23.1`, `-typescript 0.23.2`, `-java 0.23.5`):
+`path`, `has_error`, `imports` (`(target, deferred)` in source order) and `entry_reasons`. Package manifests and
+framework detection stay in Python.
+
 ## Code map
 
 - `src/lib.rs`: `extract` and the module. `src/python.rs`: one parse, every fact of a file. `src/text.rs`: reads
   a file like the Python side (bad UTF-8 dropped, newlines folded), counts lines, the generated check and the
   rough complexity. `src/imports.rs`: imports, entry reasons and framework signals, and their text-pattern
-  fallback. `src/symbols.rs`: functions, classes, imports and calls for the call graph. `src/routes.rs`: decorators, mounts and `urlpatterns`. `src/measures.rs`: complexity as radon counts it and silent `except` blocks. `src/tree.rs`: statements in `ast.walk` order. `src/style.rs`: the same groups and options as `gnost/facts/style.py`.
+  fallback. `src/symbols.rs`: functions, classes, imports and calls for the call graph. `src/routes.rs`: decorators, mounts and `urlpatterns`. `src/measures.rs`: complexity as radon counts it and silent `except` blocks. `src/tree.rs`: statements in `ast.walk` order. `src/source.rs`, `src/ecmascript.rs`, `src/java.rs`, `src/syntax.rs`: the tree-sitter readers. `src/style.rs`: the same groups and options as `gnost/facts/style.py`.
 - Parser: [`ruff_python_parser`](https://github.com/astral-sh/ruff), pinned to one revision in `Cargo.toml`.
   It is not on crates.io and its API changes, so update the revision on purpose, then run the parity test.
 - The Rust version is pinned in `rust-toolchain.toml` at the repository root.

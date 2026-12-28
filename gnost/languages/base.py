@@ -92,6 +92,9 @@ class LanguageAdapter(ABC):
     # Optional Enhancements
     # -------------------------
 
+    def prefetch(self, files: List[str]) -> None:
+        """Let the Rust core read these files at once; the adapter then skips its own reading."""
+
     def detect_framework_from_manifest(self, root: str) -> Optional[str]:
         """
         Detect a framework from project manifests (package.json, ...).

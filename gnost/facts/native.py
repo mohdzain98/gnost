@@ -18,7 +18,7 @@ from gnost.facts.style import StyleCounts
 from gnost.facts.symbols import CallRef, FileSymbols, FuncInfo
 from gnost.languages.base import ImportEdge
 
-CONTRACT = 5  # must equal CONTRACT in rust/src/lib.rs
+CONTRACT = 6  # must equal CONTRACT in rust/src/lib.rs
 
 
 @dataclass(frozen=True)
@@ -110,3 +110,36 @@ def read_native(
 ) -> dict[str, NativeFacts]:
     """The core's facts for each path, by path."""
     return {raw.path: _native(raw) for raw in core.extract(list(paths), want_style)}
+
+
+@dataclass(frozen=True)
+class SourceFacts:
+    """What the core read from one JavaScript, TypeScript or Java file."""
+
+    imports: tuple[tuple[str, bool], ...]  # (target, deferred), in source order
+    entry_reasons: tuple[str, ...]
+
+
+class NativeSources:
+    """The core's reading of the JS, TS and Java files of a scan, by path.
+
+    Empty when the core is off, so an adapter asks `get` and falls back to its own reader.
+    """
+
+    def __init__(self) -> None:
+        self._found: dict[str, SourceFacts] = {}
+
+    def prefetch(self, paths: Sequence[str]) -> None:
+        """Read the files in one call; files the core could not read are left out."""
+        core = load_core()
+        if core is None:
+            return
+        for raw in core.extract_source(list(paths)):
+            if not raw.has_error:
+                self._found[raw.path] = SourceFacts(
+                    tuple(raw.imports), tuple(raw.entry_reasons)
+                )
+
+    def get(self, path: str) -> SourceFacts | None:
+        """The facts of a file the core read, else None."""
+        return self._found.get(path)
