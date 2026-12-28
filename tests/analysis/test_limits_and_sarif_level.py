@@ -88,7 +88,10 @@ def test_overrides_come_as_pairs_lines_or_commas() -> None:
 
 
 def _config(text: str) -> GnostConfig:
-    import tomllib
+    try:
+        import tomllib
+    except ModuleNotFoundError:  # Python 3.9 and 3.10
+        import tomli as tomllib
 
     config = GnostConfig()
     _validate(tomllib.loads(text), config)
