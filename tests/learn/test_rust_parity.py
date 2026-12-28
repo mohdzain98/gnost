@@ -1,4 +1,4 @@
-"""The Rust style counts (`gnost._core`, built from rust/) must equal the Python ones.
+"""The Rust style counts (`gnost._core`, built from gnost_core/) must equal the Python ones.
 
 Skipped when the extension is not installed; CI builds it with maturin and runs this file.
 """

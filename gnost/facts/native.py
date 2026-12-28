@@ -18,7 +18,7 @@ from gnost.facts.style import StyleCounts
 from gnost.facts.symbols import CallRef, FileSymbols, FuncInfo
 from gnost.languages.base import ImportEdge
 
-CONTRACT = 7  # must equal CONTRACT in rust/src/lib.rs
+CONTRACT = 7  # must equal CONTRACT in gnost_core/src/lib.rs
 
 
 @dataclass(frozen=True)

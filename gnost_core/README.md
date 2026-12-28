@@ -1,7 +1,7 @@
 # The Rust core
 
 GNOST's Rust core is the module `gnost._core`, built into the `gnost` wheel by maturin (`pyproject.toml`
-sets `manifest-path = "rust/Cargo.toml"` and `module-name = "gnost._core"`). `gnost` uses it when it
+sets `manifest-path = "gnost_core/Cargo.toml"` and `module-name = "gnost._core"`). `gnost` uses it when it
 imports and `CONTRACT` matches, and falls back to its Python readers otherwise; `GNOST_CORE=python` turns
 it off. Today it reads the text facts, imports, entry reasons, framework signals, the call-graph symbols, route facts, complexity measures and the `gnost learn` style
 counts of Python files, and the imports and entry reasons of JavaScript, TypeScript and Java files. With the core, Python no longer parses a file it read.
@@ -38,11 +38,11 @@ framework detection stay in Python.
 ## Build and test
 
 ```bash
-cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test   # in rust/
+cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test   # in gnost_core/
 make core                                  # maturin develop --release: builds gnost/_core into .venv
 pytest tests/learn/test_rust_parity.py tests/facts
 python scripts/rust_facts_parity.py path/to/a/project --style   # both readers on real code, with timings
 ```
 
 The parity test requires identical counts from both readers on edge-case snippets and on GNOST itself.
-The version in `rust/Cargo.toml` must equal `gnost.__version__` (`tests/packaging/test_core_version.py`).
+The version in `gnost_core/Cargo.toml` must equal `gnost.__version__` (`tests/packaging/test_core_version.py`).

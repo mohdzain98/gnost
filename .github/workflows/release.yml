@@ -63,7 +63,7 @@ jobs:
           echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"  # git, not libgit2, honours it
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust
+          workspaces: gnost_core
       - run: pip install -e ".[test]"
       - id: t
         shell: bash

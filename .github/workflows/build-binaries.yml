@@ -11,7 +11,7 @@ on:
   pull_request:
     paths:
       - "scripts/build_binary.py"
-      - "rust/**"
+      - "gnost_core/**"
       - "rust-toolchain.toml"
       - "scripts/smoke_binary.sh"
       - "scripts/check_binary_size.py"
@@ -53,7 +53,7 @@ jobs:
           echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"  # git, not libgit2, honours it
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust
+          workspaces: gnost_core
       - run: pip install ".[media]" pyinstaller  # media: Pillow, for the mind-map GIF; builds the Rust core
       - run: python scripts/build_binary.py
       - name: Size budget (the archive may grow at most 15 MiB over the 0.6.1 size)
