@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **A Rust core inside the package.** `gnost learn` reads the style counts of Python files in Rust, in parallel, with the same results as before; `GNOST_CORE=python` turns it off. The wheels are now built per platform (Linux glibc and musl on x86_64 and aarch64, macOS arm64 and x86_64, Windows x64), still one `gnost` package on PyPI. Other platforms build it from the sdist, which needs Rust; npm and Docker need neither.
+
+---
+
 ## [0.9.1] — 2026-12-28
 
 ### Added

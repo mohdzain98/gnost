@@ -19,7 +19,10 @@ We welcome contributions in the following areas:
 If you’re unsure where to start, open a discussion or issue first.
 
 ## Setup
-You need Python 3.9 or newer, git and `make` (on Windows use Git Bash or WSL).
+You need Python 3.9 or newer, git and `make` (on Windows use Git Bash or WSL), and [Rust](https://rustup.rs)
+(`make install` builds the Rust core in `rust/`; `rust-toolchain.toml` pins the version).
+If you only change Python, `pytest` also runs from the source tree without Rust: GNOST then uses its Python
+readers, as `GNOST_CORE=python` does.
 
 ```bash
 git clone https://github.com/<your-username>/gnost.git   # your fork

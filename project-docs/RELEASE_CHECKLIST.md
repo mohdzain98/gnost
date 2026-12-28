@@ -11,11 +11,12 @@ One-time setup (done by the maintainer, not by CI)
 - After the first successful OIDC PyPI publish: delete the old `PYPI_API_TOKEN` secret.
 
 Each release
-1. Branch `release/X.Y.Z` from `dev`; set `__version__` in `gnost/__init__.py` (the only place).
+1. Branch `release/X.Y.Z` from `dev`; set `__version__` in `gnost/__init__.py` and the same number in `rust/Cargo.toml` (SemVer form, `0.10.0-rc.1` for `0.10.0rc1`; a test checks it, and maturin takes the wheel's version from the Cargo file).
 2. Update `CHANGELOG.md`; run `pytest`, `ruff check .`.
 3. Dry run: tag `vX.Y.ZrcN` (for example `v0.5.0rc1`). This publishes to TestPyPI, npm `next`, Docker `rc`, and a GitHub pre-release. `release.yml` has a Windows gate: a final tag fails if the Windows tests fail; a release candidate skips the Windows npm package instead. Fix anything that fails, then repeat with the next `rc`.
 4. Final version: set `__version__`, `MAVEN_PLUGIN_VERSION` in `gnost/utils/integrations.py` (a test fails if it differs from a final version), and the `@vX.Y.Z` / plugin pins in README.md and docs (`ci.rst`, `install.rst`, `index.rst`). Merge the PR to `main`, tag `vX.Y.Z` on `main`.
 5. Maven: release candidates never upload to Central (`smoke-maven` builds and tests the plugin and runs it against the GitHub pre-release). For the final tag, open https://central.sonatype.com/publishing/deployments after the `publish-maven` job and press Publish. Published versions cannot be deleted. The upload is about 0.1 MB (the plugin does not carry the binaries), well under Central's monthly limit.
+5b. The `wheels` job builds 7 wheels (Linux glibc and musl on x86_64 and aarch64, macOS arm64 and x86_64, Windows x64) and `sdist` the source; all go to one PyPI project. Check the file list on the PyPI page after an rc.
 5a. Watch the `Release` run, then the `verify` job. Every channel must report `gnost X.Y.Z`.
 6. To skip Maven for a release that does not touch the plugin, set the repository variable `SKIP_MAVEN=true` before tagging and delete it afterwards.
 7. If a publish step failed, re-run the failed jobs; publishing is idempotent (PyPI skips existing files, npm and the release upload skip what exists).

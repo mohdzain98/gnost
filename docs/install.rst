@@ -8,7 +8,10 @@ Pick the channel you already use.
 
    .. tab-item:: pip / uv
 
-      Needs Python 3.9 or newer.
+      Needs Python 3.9 or newer. The wheel carries a compiled Rust core for Linux (glibc and musl) and
+      macOS on 64-bit x86 or ARM, and for Windows on x64. On another platform pip builds it from source, which
+      needs `Rust <https://rustup.rs>`_; or use the npm or Docker channel instead. ``GNOST_CORE=python`` makes
+      GNOST ignore the core and use its Python readers.
 
       .. code-block:: bash
 
