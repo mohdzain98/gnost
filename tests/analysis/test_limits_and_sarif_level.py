@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -226,7 +227,10 @@ def test_the_sarif_level_can_come_from_the_config(
 # ---- the GitHub Action ----
 
 
-@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+@pytest.mark.skipif(
+    sys.platform == "win32" or shutil.which("bash") is None,
+    reason="the Action runs bash on Linux; on Windows `bash` is the WSL stub",
+)
 def test_the_action_passes_hostile_input_as_single_arguments() -> None:
     text = ACTION.read_text(encoding="utf-8")
     lines = [
