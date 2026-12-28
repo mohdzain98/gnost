@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70.0 -70.0 140.0 140.0" width="900" height="900" role="img" aria-labelledby="t">
+<title id="t">Project map of gin: 0 files</title>
+<style>
+  .b { stroke:#4f7cff; stroke-opacity:.35; fill:none }
+  .l { stroke:#2da44e; stroke-opacity:.45; fill:none; stroke-width:1.2 }
+  .d { fill:#4f7cff } .c { fill:#4f7cff; fill-opacity:.35; stroke:#4f7cff; stroke-width:1.5 }
+  .f { fill:#8b949e } .t { fill:#d29922 } .e { fill:#2da44e; stroke:#2da44e; stroke-width:2 }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+         dominant-baseline:central; paint-order:stroke; stroke:#ffffff; stroke-width:3px;
+         stroke-linejoin:round; fill:#1f2328 }
+  text.fl { font-size:10px; fill:#656d76; stroke-width:0 }
+  text.tl { font-size:12px; font-weight:600; fill:#9a6700; stroke-width:0 }
+  text.el { font-size:13px; font-weight:700; fill:#1a7f37; stroke-width:0 }
+  text.dl { font-size:12px; font-weight:700 }
+  text.rl { font-size:15px; font-weight:700; text-anchor:middle }
+  @media (prefers-color-scheme: dark) {
+    text { stroke:#0d1117; fill:#e6edf3 }
+    text.fl { fill:#8b949e } text.tl { fill:#d29922 } text.el { fill:#3fb950 }
+  }
+</style>
+<circle class="d" cx="0.0" cy="0.0" r="23.0"/>
+<text class="rl"><tspan x="0" y="0">gin</tspan></text>
+</svg>
