@@ -3,11 +3,6 @@ name: Build binaries
 on:
   workflow_dispatch:
   workflow_call:
-    inputs:
-      platforms:
-        # main: Linux and Windows; macos: macOS only; empty: all (pull requests, manual runs)
-        type: string
-        default: all
   pull_request:
     paths:
       - "scripts/build_binary.py"
@@ -29,15 +24,18 @@ concurrency:
 
 # The Linux binary is built on ubuntu-22.04 (glibc 2.35) on purpose: a binary
 # built on a newer system will not start on older ones such as Debian 12.
-# macOS runners can queue for a long time, so the macOS build also runs its smoke test (`inline`) and
-# queues once; Linux and Windows are smoke-tested on a fresh runner by the `smoke` job.
+# macOS has its own workflow (macos.yml: one job, so its queue is paid once). Linux and Windows are
+# smoke-tested on a fresh runner by the `smoke` job.
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
-        # Pruned here, not by `if`, so a skipped macOS entry never waits for a macOS runner.
-        include: ${{ fromJSON(inputs.platforms == 'macos' && '[{"os":"macos-15","tag":"darwin-arm64","inline":true}]' || (inputs.platforms == 'main' && '[{"os":"ubuntu-22.04","tag":"linux-x64","inline":false},{"os":"windows-2022","tag":"win32-x64","inline":false}]' || '[{"os":"macos-15","tag":"darwin-arm64","inline":true},{"os":"ubuntu-22.04","tag":"linux-x64","inline":false},{"os":"windows-2022","tag":"win32-x64","inline":false}]')) }}
+        include:
+          - os: ubuntu-22.04
+            tag: linux-x64
+          - os: windows-2022
+            tag: win32-x64
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -65,14 +63,9 @@ jobs:
             dist-binary/gnost-*.tar.gz
             dist-binary/gnost-*.zip
             dist-binary/*.sha256
-      - name: Smoke test the archive with a scrubbed environment (macOS only; see above)
-        if: matrix.inline
-        shell: bash
-        run: bash scripts/smoke_archive.sh dist-binary ${{ matrix.tag }}
 
   smoke:
-    # Fresh runner, no gnost environment: unpack the archive and run it (Linux and Windows).
-    if: inputs.platforms != 'macos'
+    # Fresh runner, no gnost environment: unpack the archive and run it.
     needs: build
     strategy:
       fail-fast: false

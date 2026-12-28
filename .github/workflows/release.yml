@@ -119,30 +119,11 @@ jobs:
           name: dist-${{ matrix.os }}-${{ matrix.target }}-${{ matrix.linux }}
           path: dist/*.whl
 
-  wheels-macos:
-    # Both macOS wheels in one job (macOS runners queue for long; the x86_64 one is cross-compiled).
+  macos:
+    # One job on one macOS runner: tests, both wheels, the binary and its smoke test (see macos.yml).
     needs: meta
     if: needs.meta.outputs.macos == 'true'
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: PyO3/maturin-action@v1
-        with:
-          command: build
-          target: aarch64-apple-darwin
-          args: --release --out dist
-      - uses: PyO3/maturin-action@v1
-        with:
-          command: build
-          target: x86_64-apple-darwin
-          args: --release --out dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dist-macos
-          path: dist/*.whl
+    uses: ./.github/workflows/macos.yml
 
   sdist:
     needs: meta
@@ -161,20 +142,11 @@ jobs:
   binaries:
     needs: meta
     uses: ./.github/workflows/build-binaries.yml
-    with:
-      platforms: main
-
-  binaries-macos:
-    needs: meta
-    if: needs.meta.outputs.macos == 'true'
-    uses: ./.github/workflows/build-binaries.yml
-    with:
-      platforms: macos
 
   github-release:
     # The macOS jobs may be skipped (release candidates); a failure anywhere still stops it.
     if: ${{ !cancelled() && !failure() }}
-    needs: [meta, gate, wheels, wheels-macos, sdist, binaries, binaries-macos]
+    needs: [meta, gate, wheels, macos, sdist, binaries]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -200,7 +172,7 @@ jobs:
 
   publish-pypi:
     if: ${{ !cancelled() && !failure() }}
-    needs: [meta, gate, wheels, wheels-macos, sdist, binaries, binaries-macos]
+    needs: [meta, gate, wheels, macos, sdist, binaries]
     runs-on: ubuntu-24.04
     environment: ${{ needs.meta.outputs.is_rc == 'true' && 'testpypi' || 'pypi' }}
     permissions:
@@ -271,7 +243,7 @@ jobs:
 
   publish-npm:
     if: ${{ !cancelled() && !failure() }}
-    needs: [meta, gate, windows-tests, binaries, binaries-macos, publish-pypi]
+    needs: [meta, gate, windows-tests, binaries, macos, publish-pypi]
     runs-on: ubuntu-24.04
     environment: npm
     permissions:
@@ -333,7 +305,7 @@ jobs:
     # so a release candidate never reaches Maven Central.
     # Set the repository variable SKIP_MAVEN to "true" to skip it (and publish-maven).
     if: ${{ !cancelled() && !failure() && vars.SKIP_MAVEN != 'true' }}
-    needs: [meta, gate, windows-tests, binaries, binaries-macos, github-release, publish-npm, publish-docker]
+    needs: [meta, gate, windows-tests, binaries, macos, github-release, publish-npm, publish-docker]
     runs-on: ubuntu-24.04
     permissions:
       contents: read

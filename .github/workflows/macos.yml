@@ -1,0 +1,104 @@
+name: macOS
+
+# One job on one runner: tests, both macOS wheels, the binary, its smoke test and the uploads.
+# macOS runners queue for long, so the queue is paid once. Called by release.yml and run on
+# pull requests that change packaging. Verify stays a separate job (it needs published packages).
+on:
+  workflow_dispatch:
+  workflow_call:
+  schedule:
+    - cron: "0 6 * * 1"
+  pull_request:
+    paths:
+      - "pyproject.toml"
+      - "requirements.txt"
+      - "gnost_core/**"
+      - "rust-toolchain.toml"
+      - "packaging/entry.py"
+      - "packaging/binary-size-baseline.json"
+      - "scripts/build_binary.py"
+      - "scripts/check_binary_size.py"
+      - "scripts/smoke_archive.sh"
+      - "scripts/smoke_binary.sh"
+      - ".github/workflows/macos.yml"
+      - ".github/workflows/release.yml"
+
+# A newer push to the same pull request replaces the running check. Releases are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 90  # queue time is not counted; this limits the run itself
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gnost_core
+      - run: python -m pip install --upgrade pip
+      - name: Add the Rust targets (the toolchain is pinned by rust-toolchain.toml)
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      # 1. Tests, on the source tree, native arm64
+      - run: pip install -e ".[test]"
+      - run: python -c "from gnost import _core; print('core contract', _core.CONTRACT)"
+      - run: pytest -q
+
+      # 2. Wheels: arm64 native, x86_64 cross-compiled (dist/ is what the release uploads)
+      - run: pip install "maturin>=1.7,<2"
+      - run: maturin build --release --target aarch64-apple-darwin --out dist
+      - run: maturin build --release --target x86_64-apple-darwin --out dist
+
+      # 3. Test the wheels outside the source tree, so the installed copy is the one imported
+      - name: Test the arm64 wheel
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m venv arm
+          arm/bin/pip install --no-deps "$GITHUB_WORKSPACE"/dist/gnost-*-macosx_*_arm64.whl
+          arm/bin/python -c "from gnost import _core; import gnost; print(gnost.__version__, 'core', _core.CONTRACT)"
+      - name: Test the x86_64 wheel (Rosetta; otherwise only checked, not run)
+        working-directory: ${{ runner.temp }}
+        run: |
+          WHEEL="$(ls "$GITHUB_WORKSPACE"/dist/gnost-*-macosx_*_x86_64.whl)"
+          if ! arch -x86_64 /usr/bin/true 2>/dev/null; then
+            sudo softwareupdate --install-rosetta --agree-to-license || true
+          fi
+          if arch -x86_64 /usr/bin/true 2>/dev/null; then
+            # The system Python is universal, so it can run as x86_64
+            arch -x86_64 /usr/bin/python3 -m venv x86
+            arch -x86_64 x86/bin/pip install --no-deps "$WHEEL"
+            arch -x86_64 x86/bin/python -c "import platform, gnost; from gnost import _core; assert platform.machine() == 'x86_64'; print(gnost.__version__, 'core', _core.CONTRACT, platform.machine())"
+            echo "x86_64 wheel: installed and run under Rosetta" >> "$GITHUB_STEP_SUMMARY"
+          else
+            unzip -o -q "$WHEEL" 'gnost/_core*.so' -d x86check
+            file x86check/gnost/_core*.so | tee /dev/stderr | grep -q "x86_64"
+            echo "x86_64 wheel: built, not run (Rosetta not available on this runner)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # 4. Binary: same steps as build-binaries.yml, arm64 only
+      - run: pip install ".[media]" pyinstaller  # media: Pillow, for the mind-map GIF
+      - run: python scripts/build_binary.py
+      - name: Size budget (the archive may grow at most 15 MiB over the 0.6.1 size)
+        run: python scripts/check_binary_size.py dist-binary
+      - name: Smoke test the archive with a scrubbed environment
+        run: bash scripts/smoke_archive.sh dist-binary darwin-arm64
+
+      # 5. Uploads, under the names release.yml already reads
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-macos
+          path: dist/*.whl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gnost-darwin-arm64
+          path: |
+            dist-binary/gnost-*.tar.gz
+            dist-binary/*.sha256
