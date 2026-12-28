@@ -1,5 +1,5 @@
-//! GNOST's Rust core. `extract` reads many files in parallel and returns plain tuples that
-//! `gnost/facts/native.py` turns into facts; the Python readers stay as the test oracle and fallback.
+//! GNOST's Rust core, the module `gnost._core`. `extract` reads many files in parallel and returns
+//! plain tuples that `gnost/facts/native.py` turns into facts. The Python readers stay as the oracle.
 
 mod style;
 mod text;
@@ -10,6 +10,9 @@ use pyo3::prelude::*;
 use rayon::prelude::*;
 
 use style::Groups;
+
+/// Bumped when the shape of `extract`'s result changes; Python refuses a core with another number.
+const CONTRACT: u32 = 1;
 
 /// One file's facts as plain values: (path, has_error, loc, style groups or None).
 /// `has_error` means Python's own reader must be used for that file.
@@ -43,7 +46,8 @@ fn extract(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<Row> {
 }
 
 #[pymodule]
-fn gnost_core(module: &Bound<'_, PyModule>) -> PyResult<()> {
+fn _core(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.add("CONTRACT", CONTRACT)?;
     module.add_function(wrap_pyfunction!(extract, module)?)?;
     Ok(())
 }

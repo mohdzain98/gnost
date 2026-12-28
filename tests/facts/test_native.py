@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from gnost.facts import FactsStore, PythonFactsExtractor
+from gnost.facts import native
 from gnost.facts.native import load_core, read_native
 
 SOURCE = "def my_func(a: int) -> int:\n    return a\n"
@@ -37,7 +38,7 @@ def test_prefetch_does_nothing_when_the_core_is_off(
 def test_facts_are_the_same_with_and_without_the_core(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    pytest.importorskip("gnost_core")
+    pytest.importorskip("gnost._core")
     monkeypatch.delenv("GNOST_CORE", raising=False)
     paths = [write(tmp_path, "a.py", SOURCE), write(tmp_path, "b.py", "def (:\n")]
     with_core = FactsStore([PythonFactsExtractor(style=True)])
@@ -49,6 +50,16 @@ def test_facts_are_the_same_with_and_without_the_core(
 
 
 def test_a_file_the_core_cannot_read_is_flagged(tmp_path: Path) -> None:
-    core = pytest.importorskip("gnost_core")
+    core = pytest.importorskip("gnost._core")
     found = read_native(core, [str(tmp_path / "missing.py")], True)
     assert found[str(tmp_path / "missing.py")].has_error
+
+
+def test_a_core_with_another_contract_is_not_used(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    core = pytest.importorskip("gnost._core")
+    monkeypatch.delenv("GNOST_CORE", raising=False)
+    assert core.CONTRACT == native.CONTRACT
+    monkeypatch.setattr(native, "CONTRACT", native.CONTRACT + 1)
+    assert load_core() is None

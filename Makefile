@@ -6,7 +6,7 @@ PATH_ARG ?= .
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup install test snapshots lint format hooks pre-commit format-check check \
+.PHONY: help setup install core test snapshots lint format hooks pre-commit format-check check \
         docs docs-open docs-clean build clean analyze onboard version
 
 help: ## Show this help
@@ -19,6 +19,9 @@ setup: ## One-time: create .venv and install the git pre-commit hook
 install: ## Install GNOST (editable) and all development tools (tests, ruff, pre-commit, docs)
 	$(PYTHON) -m pip install --upgrade pip
 	$(PYTHON) -m pip install -r requirements-dev.txt
+
+core: ## Rebuild the Rust core into the active environment (release build; needs maturin)
+	maturin develop --release
 
 test: ## Run the test suite
 	$(PYTHON) -m pytest -q

@@ -1,12 +1,12 @@
 [package]
 name = "gnost_core"
-version = "0.0.0"
+version = "0.9.1"
 edition = "2021"
 publish = false
-description = "GNOST's Rust core. Not shipped in 0.9.0: built and tested in CI only."
+description = "GNOST's Rust core: reads source files in parallel for gnost."
 
 [lib]
-name = "gnost_core"
+name = "_core"
 crate-type = ["cdylib", "rlib"]
 
 [features]

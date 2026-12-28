@@ -1,7 +1,7 @@
-"""Compare the Rust style counts (`gnost_core`) with the Python ones on a folder of Python files.
+"""Compare the Rust style counts (`gnost._core`) with the Python ones on a folder of Python files.
 
 Usage: python scripts/rust_style_parity.py DIR [DIR ...] [--limit N]. Prints the files whose counts
-differ and the time each side took. Needs `gnost_core` (maturin develop in rust/).
+differ and the time each side took. Needs the core (`maturin develop --release` at the repo root).
 """
 
 from __future__ import annotations
@@ -46,10 +46,10 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
     try:
-        import gnost_core
+        from gnost import _core as gnost_core
     except ImportError:
         print(
-            "gnost_core is not installed: run `maturin develop --release` in rust/",
+            "the Rust core is not built: run `maturin develop --release` at the repo root",
             file=sys.stderr,
         )
         return 2

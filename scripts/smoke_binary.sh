@@ -6,6 +6,8 @@ EXPECTED="$2"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 BIN="$BUNDLE/gnost"
 [ -x "$BIN" ] || BIN="$BUNDLE/gnost.exe"
+# The Rust core is a compiled file inside the bundle.
+find "$BUNDLE" -name '_core*' \( -name '*.so' -o -name '*.pyd' \) | grep -q . || { echo "the Rust core (gnost/_core) is not in the bundle"; exit 1; }
 WORK="$(mktemp -d)"
 cp -r "$REPO/tests/fixtures/python_app" "$WORK/app"
 cd "$WORK/app"

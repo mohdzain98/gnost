@@ -1,4 +1,4 @@
-"""The bridge to the Rust core (`gnost_core`): many files read at once, as plain facts.
+"""The bridge to the Rust core (`gnost._core`): many files read at once, as plain facts.
 
 The core is used when it imports and `GNOST_CORE` is not `python`; otherwise the Python
 readers do the work. A file the core could not parse is flagged and read by Python.
@@ -13,6 +13,8 @@ from typing import Any
 
 from gnost.facts.style import StyleCounts
 
+CONTRACT = 1  # must equal CONTRACT in rust/src/lib.rs
+
 
 @dataclass(frozen=True)
 class NativeFacts:
@@ -24,14 +26,14 @@ class NativeFacts:
 
 
 def load_core() -> Any | None:
-    """The `gnost_core` module, or None when it is missing or switched off."""
+    """The `gnost._core` module, or None when it is missing, off or of another contract."""
     if os.environ.get("GNOST_CORE", "").lower() == "python":
         return None
     try:
-        import gnost_core
+        from gnost import _core
     except ImportError:
         return None
-    return gnost_core
+    return _core if getattr(_core, "CONTRACT", None) == CONTRACT else None
 
 
 def read_native(

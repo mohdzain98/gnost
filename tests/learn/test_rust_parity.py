@@ -1,4 +1,4 @@
-"""The Rust style counts (`gnost_core`, built from rust/) must equal the Python ones.
+"""The Rust style counts (`gnost._core`, built from rust/) must equal the Python ones.
 
 Skipped when the extension is not installed; CI builds it with maturin and runs this file.
 """
@@ -11,7 +11,7 @@ import pytest
 
 from gnost.facts import PythonFactsExtractor
 
-gnost_core = pytest.importorskip("gnost_core")
+gnost_core = pytest.importorskip("gnost._core")
 
 SNIPPETS = {
     "naming": "MAX_SIZE = 3\n_hidden = (1, 2)\nclass Cart:\n    def total_price(self): pass\n    def toCamel(self): pass\nclass lower_class: pass\n",
