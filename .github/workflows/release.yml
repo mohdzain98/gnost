@@ -217,6 +217,8 @@ jobs:
           repository-url: ${{ needs.meta.outputs.is_rc == 'true' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
 
   publish-docker:
+    # `!failure()`: a skipped macOS job upstream (release candidates) must not skip the image.
+    if: ${{ !cancelled() && !failure() }}
     needs: [meta, publish-pypi]
     runs-on: ubuntu-24.04
     permissions:
