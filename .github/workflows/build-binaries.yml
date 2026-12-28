@@ -37,6 +37,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip
+      - name: Allow long paths (cargo checks out the Ruff repository, which has some)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          git config --global core.longpaths true
+          echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"  # git, not libgit2, honours it
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: rust
