@@ -9,14 +9,17 @@ use std::fs;
 use pyo3::prelude::*;
 
 use crate::imports::{self, Import};
+use crate::measures;
+use crate::routes::{self, RawRoutes};
 use crate::style::{self, Groups};
+use crate::symbols::{self, RawSymbols};
 use crate::text;
 
 /// An import as plain values: (target, names, level, deferred).
 type ImportRow = (String, Vec<String>, u32, bool);
 
 /// The facts of one file as plain values. `has_error` means it did not parse (or could not be
-/// read); then `imported`, `called` and `style` are None.
+/// read); then `imported`, `called`, `symbols`, `measures` and `style` are None.
 #[pyclass(get_all)]
 #[derive(Clone, Debug)]
 pub struct RawFacts {
@@ -29,6 +32,9 @@ pub struct RawFacts {
     entry_reasons: Vec<String>,
     imported: Option<Vec<String>>,
     called: Option<Vec<String>>,
+    symbols: Option<RawSymbols>,
+    routes: Option<RawRoutes>,
+    measures: Option<(f64, usize)>, // highest complexity, silent except blocks
     style: Option<HashMap<String, HashMap<String, u64>>>,
 }
 
@@ -50,6 +56,9 @@ fn unreadable(path: &str) -> RawFacts {
         entry_reasons: Vec::new(),
         imported: None,
         called: None,
+        symbols: None,
+        routes: None,
+        measures: None,
         style: None,
     }
 }
@@ -83,6 +92,10 @@ pub fn read_python(path: &str, want_style: bool) -> RawFacts {
     facts.entry_reasons = imports::entry_reasons(&signals);
     facts.imported = Some(signals.imported);
     facts.called = Some(signals.called);
+    facts.symbols = Some(symbols::read_symbols(body, &text::line_starts(&content)));
+    facts.routes = Some(routes::read_routes(body, &text::line_starts(&content)));
+    let measured = measures::read_measures(body);
+    facts.measures = Some((measured.complexity, measured.silent_handlers));
     facts.style = want_style.then(|| -> Groups { style::style_of(body, &content) });
     facts
 }

@@ -40,7 +40,13 @@ class PythonAdapter(LanguageAdapter):
         return entry_points
 
     def detect_imports(self, file_path: str, content: str) -> List[ImportEdge]:
-        facts = self._store().get(file_path, content)
+        store = self._store()
+        # a file the core read is not parsed again from the text
+        facts = (
+            store.get(file_path)
+            if store.has_native(file_path)
+            else store.get(file_path, content)
+        )
         return list(facts.imports) if facts else []
 
     # -------------------------

@@ -36,12 +36,16 @@ class PythonFactsExtractor:
         self, path: str, content: str, native: NativeFacts | None = None
     ) -> FileFacts:
         """The facts of one file; `native` is what the Rust core read of it, if it did."""
+        if native is not None and self._complete(native):
+            return self._with_native(native, path)  # no parse in Python
         tree = _parse(content)
         if tree is None:
             return self._unparsed(path, content)
-        if native is not None and not native.has_error:
-            return self._with_native(path, tree, native)
         return self._with_tree(path, content, tree)
+
+    def _complete(self, native: NativeFacts) -> bool:
+        """Whether the core read every fact this extractor needs."""
+        return not native.has_error and (not self.style or native.style is not None)
 
     def _unparsed(self, path: str, content: str) -> FileFacts:
         """Facts of a file that does not parse, from text patterns."""
@@ -76,11 +80,8 @@ class PythonFactsExtractor:
             style=read_style(tree, loc) if self.style else None,
         )
 
-    def _with_native(self, path: str, tree: ast.AST, native: NativeFacts) -> FileFacts:
-        """The facts the core read, plus the ones still read from the tree."""
-        style = native.style if self.style else None
-        if self.style and style is None:
-            style = read_style(tree, native.loc)
+    def _with_native(self, native: NativeFacts, path: str) -> FileFacts:
+        """The facts the core read."""
         return FileFacts(
             path=path,
             language=self.language,
@@ -91,10 +92,10 @@ class PythonFactsExtractor:
             imports=native.imports,
             entry_reasons=native.entry_reasons,
             signals=native.signals,
-            routes=read_routes(path, tree),
-            symbols=read_symbols(path, tree),
-            measures=read_measures(tree),
-            style=style,
+            routes=native.routes,
+            symbols=native.symbols,
+            measures=native.measures,
+            style=native.style if self.style else None,
         )
 
 

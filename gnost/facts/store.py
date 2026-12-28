@@ -47,6 +47,10 @@ class FactsStore:
         self._native.update(read_native(core, wanted, want_style))
         return True
 
+    def has_native(self, path: str) -> bool:
+        """True when the core already read this file."""
+        return path in self._native
+
     def get(self, path: str, content: str | None = None) -> FileFacts | None:
         """The facts of a file, or None when there is no extractor or it cannot be read."""
         extractor = self._by_extension.get(Path(path).suffix)

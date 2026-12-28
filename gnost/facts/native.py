@@ -12,10 +12,13 @@ from dataclasses import dataclass
 from typing import Any
 
 from gnost.facts.imports import FrameworkSignals
+from gnost.facts.measures import PythonMeasures
+from gnost.facts.routes import Mount, RouteDecl, RouteFacts, UrlEntry
 from gnost.facts.style import StyleCounts
+from gnost.facts.symbols import CallRef, FileSymbols, FuncInfo
 from gnost.languages.base import ImportEdge
 
-CONTRACT = 2  # must equal CONTRACT in rust/src/lib.rs
+CONTRACT = 5  # must equal CONTRACT in rust/src/lib.rs
 
 
 @dataclass(frozen=True)
@@ -29,6 +32,9 @@ class NativeFacts:
     imports: tuple[ImportEdge, ...]
     entry_reasons: tuple[str, ...]
     signals: FrameworkSignals | None = None
+    symbols: FileSymbols | None = None
+    routes: RouteFacts | None = None
+    measures: PythonMeasures | None = None
     style: StyleCounts | None = None
 
 
@@ -41,6 +47,37 @@ def load_core() -> Any | None:
     except ImportError:
         return None
     return _core if getattr(_core, "CONTRACT", None) == CONTRACT else None
+
+
+def _symbols(path: str, raw: Any) -> FileSymbols:
+    """The call-graph symbols of one file from the core's plain values."""
+    return FileSymbols(
+        path=path,
+        functions={
+            name: FuncInfo(path, name, line, [CallRef(*call) for call in calls])
+            for name, line, calls in raw.functions
+        },
+        classes={name: list(bases) for name, bases in raw.classes},
+        imports={
+            local: (module, name, level) for local, module, name, level in raw.imports
+        },
+    )
+
+
+def _routes(path: str, raw: Any, imports: Any) -> RouteFacts:
+    """The route facts of one file; its imports are the ones the symbols hold."""
+    return RouteFacts(
+        path=path,
+        framework_hint=dict(raw.framework_hint),
+        own_prefix=dict(raw.own_prefix),
+        imports={
+            local: (module, name, level) for local, module, name, level in imports
+        },
+        decls=[RouteDecl(r, list(m), p, h, n) for r, m, p, h, n in raw.decls],
+        mounts=[Mount(r, tuple(t), p) for r, t, p in raw.mounts],
+        urlpatterns=[UrlEntry(*entry) for entry in raw.urlpatterns],
+        registered=[RouteDecl(r, list(m), p, h, n) for r, m, p, h, n in raw.registered],
+    )
 
 
 def _native(raw: Any) -> NativeFacts:
@@ -59,6 +96,11 @@ def _native(raw: Any) -> NativeFacts:
         ),
         entry_reasons=tuple(raw.entry_reasons),
         signals=signals,
+        symbols=_symbols(raw.path, raw.symbols) if raw.symbols is not None else None,
+        routes=_routes(raw.path, raw.routes, raw.symbols.imports)
+        if raw.routes is not None
+        else None,
+        measures=PythonMeasures(*raw.measures) if raw.measures is not None else None,
         style=StyleCounts(raw.style) if raw.style is not None else None,
     )
 

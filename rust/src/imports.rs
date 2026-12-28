@@ -129,7 +129,7 @@ pub fn read_imports(body: &[Stmt]) -> Vec<Import> {
 }
 
 /// `__name__ == "__main__"` in either order.
-fn is_main_guard(test: &Expr) -> bool {
+pub fn is_main_guard(test: &Expr) -> bool {
     let Expr::Compare(compare) = test else {
         return false;
     };

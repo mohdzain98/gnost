@@ -40,6 +40,21 @@ SNIPPETS = {
     "unicode": "import émoji\nname = 'ünïcode'\nif x:\n    pass\n",
     "match": "import m\ndef f(x):\n    match x:\n        case 1:\n            import c\n",
     "empty": "",
+    "measures": "def f(a, b):\n    if a and b or c:\n        pass\n    elif d:\n        pass\n    else:\n        pass\n    for x in a:\n        pass\n    else:\n        pass\n    while a: pass\n    assert a\n    y = 1 if a else 2\n    z = [i for i in a if i if j for k in l]\n    lam = lambda q: q and r\n    try:\n        pass\n    except A:\n        pass\n    except B:\n        raise\n    else:\n        pass\n    finally:\n        pass\n    def closure():\n        if a: pass\n    return {k: v for k, v in a}\n",
+    "measures_classes": "class A:\n    x = 1 if a else 2\n    def m(self):\n        if a: pass\n    def n(self):\n        for i in a:\n            if i: pass\n    class Inner:\n        def deep(self):\n            if a: pass\n            if b: pass\nclass B:\n    pass\nclass C:\n    def only(self):\n        while a: pass\n    if x:\n        def cond(self): pass\n",
+    "measures_module": "if a:\n    def f():\n        if b: pass\ntry:\n    def g(): pass\nexcept E:\n    pass\nwith c():\n    def h():\n        with d(): pass\n",
+    "measures_handlers": "try:\n    a()\nexcept A:\n    pass\nexcept B:\n    log.error('x')\nexcept C:\n    warn('x')\nexcept D:\n    print('x')\nexcept E:\n    try:\n        b()\n    except F:\n        pass\nexcept make.error():\n    pass\ndef f():\n    try: pass\n    except Exception: x = 1\n",
+    "measures_match": "def f(x):\n    match x:\n        case 1:\n            pass\n        case [a, b] if a and b:\n            pass\n        case _:\n            pass\n    match x:\n        case 1: pass\n        case other: pass\n    match x:\n        case 1: pass\n        case 2 | 3: pass\n",
+    "symbols": "import a.b as ab, c.d\nfrom m import n as k, *\nclass A(B, mod.C, D):\n    x = helper()\n    def m(self):\n        self.go(); cls.make(); obj.run(); plain()\n    async def n(self): other.thing()\n    class Inner:\n        def hidden(self): nope()\n@deco(1)\ndef f(a=g(), *, b=h()):\n    return [i() for i in j()]\n@deco2\nasync def f2(): k.call(x)(y)\nf()\nvalue = compute(1)\nif __name__ == '__main__':\n    main()\n    other.run()\n",
+    "symbols_redefined": "def f(): a()\ndef g(): b()\ndef f(): c()\nclass K: pass\nclass K(Base): pass\nf()\nclass K:\n    def f(self): d()\n",
+    "symbols_same_line": "def f():\n    x = a(b()) + c(d(e()), g())\n    h(i)(j(k()))\n",
+    "symbols_deep_imports": "import top\ndef f():\n    import top as inner\n    from m import top\ntry:\n    import t\nexcept E:\n    import t as t2\nelse:\n    from q import t\nif A:\n    import w\nelif B:\n    from w2 import w\nelse:\n    import w as w3\nmatch x:\n    case 1:\n        import t\n",
+    "symbols_guard_variants": "if x:\n    pass\nelif __name__ == '__main__':\n    a()\nif __name__ == '__main__':\n    pass\nelse:\n    b()\n",
+    "symbols_no_calls": "import os\nx = 1\ndef f(): pass\n",
+    "symbols_lines": "\n\n@d\n@e()\nclass K:\n    @property\n    def p(self):\n        z()\n\n\nasync def a():\n    pass\n",
+    "routes": "import fastapi\nfrom flask import Flask, Blueprint\napp = FastAPI(title='x')\napi = APIRouter(prefix='/v1', tags=['t'])\nbp = Blueprint('bp', __name__, url_prefix='/bp')\nrest = DefaultRouter()\nr2 = Router(prefix='')\napp.include_router(api, prefix='/api')\napp.include_router(chat.router)\napp.register_blueprint(bp, url_prefix=dyn)\nrest.register('users', UserViewSet)\nrest.register('x', views.XSet)\nrest.register(dyn, Y)\n@app.get('/a')\nasync def a(): ...\n@api.post(path='/b')\ndef b(): ...\n@bp.route('/c', methods=['get', 'post'])\ndef c(): ...\n@bp.route(rule='/d')\ndef d(): ...\n@app.api_route('/e', methods=('put',))\ndef e(): ...\n@app.websocket('/ws')\nasync def ws(): ...\n@app.get(dyn)\ndef f(): ...\n@app.get(f'/{x}')\ndef g(): ...\n@app.middleware('http')\ndef h(): ...\n@plain\ndef i(): ...\n@a.b.get('/n')\ndef j(): ...\n",
+    "routes_nested": "def build():\n    app = Flask(__name__)\n    app.register_blueprint(bp)\n    @app.route('/in')\n    def inner(): ...\nclass K:\n    r = APIRouter(prefix='/k')\n    @r.get('/m')\n    def m(self): ...\napp = FastAPI()\nx = [app.include_router(a), app.include_router(b)]\nrouter = APIRouter(prefix='/late')\n",
+    "routes_urls": "urlpatterns = [\n    path('a/', views.a),\n    path('b/', V.as_view()),\n    re_path(r'^c$', c),\n    url('d', include('pkg.urls')),\n    path('e/', include(router.urls)),\n    path('f/', include(other.mod)),\n    path(dyn, include()),\n    path('g/', lambda r: 1),\n    path('h/'),\n    foo('i', j),\n    path('k/', a.b.c),\n]\nurlpatterns += [path('z/', z)]\nurlpatterns += path('q/', q),\nurlpatterns = (path('t/', t),)\nurlpatterns = {path('s/', s)}\nother = [path('o/', o)]\n",
     "blank": "\n\n  \n",
 }
 BROKEN = {
@@ -57,6 +72,26 @@ def write(directory: Path, name: str, content: bytes, folder: str = "") -> Path:
     return path
 
 
+def _symbols(symbols: Any) -> Any:
+    """The call-graph symbols as plain values, with the order of every dict."""
+    if symbols is None:
+        return None
+    return {
+        "functions": [
+            (
+                q,
+                f.file,
+                f.qualname,
+                f.line,
+                [(c.kind, c.base, c.name, c.line) for c in f.calls],
+            )
+            for q, f in symbols.functions.items()
+        ],
+        "classes": list(symbols.classes.items()),
+        "imports": list(symbols.imports.items()),
+    }
+
+
 def describe(facts: Any) -> dict[str, Any]:
     """The facts the core reads, as plain values (ImportEdge has no equality)."""
     signals = facts.signals
@@ -71,6 +106,11 @@ def describe(facts: Any) -> dict[str, Any]:
         "entry_reasons": tuple(facts.entry_reasons),
         "imported": sorted(signals.imported) if signals else None,
         "called": sorted(signals.called) if signals else None,
+        "symbols": _symbols(facts.symbols),
+        "routes": facts.routes,
+        "measures": (facts.measures.complexity, facts.measures.silent_handlers)
+        if facts.measures
+        else None,
     }
 
 
@@ -86,7 +126,7 @@ def rust_facts(path: Path) -> dict[str, Any]:
 
 @pytest.mark.parametrize("name", sorted(SNIPPETS))
 def test_a_snippet_gives_the_same_facts(tmp_path: Path, name: str) -> None:
-    if name == "match" and sys.version_info < (3, 10):
+    if name in ("match", "measures_match") and sys.version_info < (3, 10):
         pytest.skip("Python 3.9 cannot parse a match statement")
     path = write(tmp_path, name, SNIPPETS[name].encode())
     assert rust_facts(path) == python_facts(path)

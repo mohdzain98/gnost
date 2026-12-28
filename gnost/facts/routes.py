@@ -118,6 +118,7 @@ def _string_list(node: ast.AST | None) -> list[str]:
 def read_routes(path: str, tree: ast.AST) -> RouteFacts:
     """The route facts of one parsed file."""
     facts = RouteFacts(path=path)
+    where: dict[int, tuple[int, int]] = {}  # call position by fact
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
@@ -136,7 +137,7 @@ def read_routes(path: str, tree: ast.AST) -> RouteFacts:
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             _read_decorators(facts, node)
         elif isinstance(node, ast.Call):
-            _read_call(facts, node)
+            _read_call(facts, node, where)
 
     for node in ast.walk(tree):  # urlpatterns = [...] holds a list, not a call
         if (
@@ -156,6 +157,9 @@ def read_routes(path: str, tree: ast.AST) -> RouteFacts:
             facts.urlpatterns += _url_entries(node.value)
 
     facts.urlpatterns.sort(key=lambda e: e.line)
+    # calls are listed in the order they are written, not in tree-walk order
+    facts.mounts.sort(key=lambda m: where[id(m)])
+    facts.registered.sort(key=lambda r: where[id(r)])
     return facts
 
 
@@ -206,7 +210,9 @@ def _read_decorators(facts: RouteFacts, func: ast.AST) -> None:
         )
 
 
-def _read_call(facts: RouteFacts, call: ast.Call) -> None:
+def _read_call(
+    facts: RouteFacts, call: ast.Call, where: dict[int, tuple[int, int]]
+) -> None:
     """Record mount and register calls such as `include_router` in `facts`."""
     if not (
         isinstance(call.func, ast.Attribute) and isinstance(call.func.value, ast.Name)
@@ -218,16 +224,18 @@ def _read_call(facts: RouteFacts, call: ast.Call) -> None:
         target = _ref(call.args[0])
         if target:
             prefix = _const_str(_kw(call, *PREFIX_KEYWORDS)) or ""
-            facts.mounts.append(Mount(receiver, target, prefix))
+            mount = Mount(receiver, target, prefix)
+            facts.mounts.append(mount)
+            where[id(mount)] = (call.lineno, call.col_offset)
     elif (
         attr == "register" and len(call.args) >= 2
     ):  # DRF: router.register("users", UserViewSet)
         prefix = _const_str(call.args[0])
         view = _ref(call.args[1])
         if prefix is not None and view:
-            facts.registered.append(
-                RouteDecl(receiver, ["ANY"], prefix, view[1] or view[0], call.lineno)
-            )
+            decl = RouteDecl(receiver, ["ANY"], prefix, view[1] or view[0], call.lineno)
+            facts.registered.append(decl)
+            where[id(decl)] = (call.lineno, call.col_offset)
 
 
 def _url_entries(container: ast.AST) -> list[UrlEntry]:

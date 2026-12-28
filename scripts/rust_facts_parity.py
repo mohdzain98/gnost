@@ -37,6 +37,26 @@ def python_files(roots: list[str]) -> list[str]:
     return found
 
 
+def _symbols(symbols: Any) -> Any:
+    """The call-graph symbols as plain values, with the order of every dict."""
+    if symbols is None:
+        return None
+    return {
+        "functions": [
+            (
+                q,
+                f.file,
+                f.qualname,
+                f.line,
+                [(c.kind, c.base, c.name, c.line) for c in f.calls],
+            )
+            for q, f in symbols.functions.items()
+        ],
+        "classes": list(symbols.classes.items()),
+        "imports": list(symbols.imports.items()),
+    }
+
+
 def describe(facts: Any, style: bool) -> dict[str, Any]:
     """The facts the core reads, as plain values (ImportEdge has no equality)."""
     signals = facts.signals
@@ -51,6 +71,11 @@ def describe(facts: Any, style: bool) -> dict[str, Any]:
         "entry_reasons": tuple(facts.entry_reasons),
         "imported": sorted(signals.imported) if signals else None,
         "called": sorted(signals.called) if signals else None,
+        "symbols": _symbols(facts.symbols),
+        "routes": facts.routes,
+        "measures": (facts.measures.complexity, facts.measures.silent_handlers)
+        if facts.measures
+        else None,
         "style": facts.style.to_dict() if style and facts.style else None,
     }
 

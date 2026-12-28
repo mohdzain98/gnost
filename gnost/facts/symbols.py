@@ -62,16 +62,16 @@ def _call_ref(call: ast.Call) -> CallRef | None:
 
 
 def _calls_in(nodes: Iterable[ast.AST]) -> list[CallRef]:
-    """The call sites under the nodes, in line order."""
-    refs: list[CallRef] = []
+    """The call sites under the nodes, in the order they are written."""
+    found: list[tuple[tuple[int, int], CallRef]] = []
     for top in nodes:
         for node in ast.walk(top):
             if isinstance(node, ast.Call):
                 ref = _call_ref(node)
                 if ref:
-                    refs.append(ref)
-    refs.sort(key=lambda r: r.line)
-    return refs
+                    found.append(((node.lineno, node.col_offset), ref))
+    found.sort(key=lambda item: item[0])  # no two listed calls start at one place
+    return [ref for _, ref in found]
 
 
 def _is_main_guard(node: ast.AST) -> bool:
