@@ -171,7 +171,18 @@ class TestWithCargo:
         run = Recorder()
         assert install.main(env=no_cargo, home=home, run=run, system="Linux") == 0
         assert run.installed_requirements() and not run.installed_rust()
-        assert "Rust found: cargo 1.100.1" in capsys.readouterr().out
+        out = capsys.readouterr().out
+        assert "Rust found: cargo" in out
+        if os.name != "nt":  # a shell-script cargo cannot run on Windows
+            assert "Rust found: cargo 1.100.1" in out
+
+
+class TestCargoVersion:
+    def test_a_cargo_that_cannot_run_is_still_found(self, tmp_path: Path) -> None:
+        broken = tmp_path / "cargo"
+        broken.write_text("not an executable")
+        broken.chmod(0o644)
+        assert install._version(str(broken)) == "cargo"
 
 
 class TestDependencies:

@@ -58,6 +58,15 @@ def rustup_command(system: str, machine: str) -> list[str] | None:
     return None
 
 
+def _version(cargo: str) -> str:
+    """What `cargo --version` prints, or just `cargo` when it cannot be run."""
+    try:
+        done = subprocess.run([cargo, "--version"], capture_output=True, text=True)
+    except OSError:
+        return "cargo"
+    return done.stdout.strip() or "cargo"
+
+
 def ask(question: str, answer: str | None) -> bool:
     """Yes only for y or yes. `answer` (from GNOST_SETUP_RUST) skips the question; no terminal means no."""
     if answer is None:
@@ -150,8 +159,7 @@ def main(
 
     cargo = cargo_path(env, home)
     if cargo:
-        version = subprocess.run([cargo, "--version"], capture_output=True, text=True)
-        print(f"Rust found: {version.stdout.strip()}")
+        print(f"Rust found: {_version(cargo)}")
     else:
         print(
             "Rust was not found. It builds GNOST's fast core; without it GNOST uses its Python readers."
