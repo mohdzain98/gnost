@@ -27,10 +27,20 @@ framework detection stay in Python.
 
 ## Code map
 
-- `src/lib.rs`: `extract` and the module. `src/python.rs`: one parse, every fact of a file. `src/text.rs`: reads
-  a file like the Python side (bad UTF-8 dropped, newlines folded), counts lines, the generated check and the
-  rough complexity. `src/imports.rs`: imports, entry reasons and framework signals, and their text-pattern
-  fallback. `src/symbols.rs`: functions, classes, imports and calls for the call graph. `src/routes.rs`: decorators, mounts and `urlpatterns`. `src/measures.rs`: complexity as radon counts it and silent `except` blocks. `src/tree.rs`: statements in `ast.walk` order. `src/source.rs`, `src/ecmascript.rs`, `src/java.rs`, `src/syntax.rs`: the tree-sitter readers. `src/style.rs`: the same groups and options as `gnost/facts/style.py`.
+One folder per language; a new language is a new folder, and nothing else moves.
+
+- `src/lib.rs`: `extract`, `extract_source` and the module. `src/source.rs`: reads one JavaScript, TypeScript or
+  Java file and hands it to the right language.
+- `src/common/`: what every language shares. `text.rs` reads a file like the Python side (bad UTF-8 dropped,
+  newlines folded), counts lines, the generated check and the rough complexity. `syntax.rs` wraps tree-sitter.
+  `mod.rs` holds `Groups`, the style counts that merge by adding.
+- `src/python/`: one parse, every fact of a Python file (`mod.rs`). `imports.rs`: imports, entry reasons and
+  framework signals, and their text-pattern fallback. `symbols.rs`: functions, classes, imports and calls for the
+  call graph. `routes.rs`: decorators, mounts and `urlpatterns`. `measures.rs`: complexity as radon counts it and
+  silent `except` blocks. `tree.rs`: statements in `ast.walk` order. `style.rs`: the same groups and options as
+  `gnost/facts/style.py`.
+- `src/ecmascript/`: imports and entry points of JavaScript, TypeScript and TSX (`mod.rs`), and their style
+  counts (`style.rs`). `src/java.rs`: imports and entry points of Java.
 - Parser: [`ruff_python_parser`](https://github.com/astral-sh/ruff), pinned to one revision in `Cargo.toml`.
   It is not on crates.io and its API changes, so update the revision on purpose, then run the parity test.
 - The Rust version is pinned in `rust-toolchain.toml` at the repository root.

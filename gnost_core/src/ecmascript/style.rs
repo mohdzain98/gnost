@@ -8,9 +8,8 @@ use std::sync::LazyLock;
 use regex::Regex;
 use tree_sitter::Node;
 
-use crate::style::Groups;
-use crate::syntax::{children, Syntax};
-use crate::text;
+use crate::common::syntax::{children, Syntax};
+use crate::common::{text, Groups};
 
 const LENGTH_CAP: usize = 200; // longer functions share one bucket
 const FILE_BUCKET: usize = 50; // file lengths are counted in steps of this many lines

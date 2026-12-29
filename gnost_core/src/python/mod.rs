@@ -8,12 +8,18 @@ use std::fs;
 
 use pyo3::prelude::*;
 
-use crate::imports::{self, Import};
-use crate::measures;
-use crate::routes::{self, RawRoutes};
-use crate::style::{self, Groups};
-use crate::symbols::{self, RawSymbols};
-use crate::text;
+use crate::common::{text, Groups};
+
+mod imports;
+mod measures;
+mod routes;
+mod style;
+mod symbols;
+mod tree;
+
+use imports::Import;
+pub use routes::RawRoutes;
+pub use symbols::RawSymbols;
 
 /// An import as plain values: (target, names, level, deferred).
 type ImportRow = (String, Vec<String>, u32, bool);

@@ -11,9 +11,7 @@ use ruff_python_ast::visitor::{self, Visitor};
 use ruff_python_ast::{ExceptHandler, Expr, Operator, Stmt, StmtClassDef, StmtFunctionDef};
 use ruff_text_size::Ranged;
 
-use crate::text;
-
-pub type Groups = HashMap<String, HashMap<String, u64>>;
+use crate::common::{text, Groups};
 
 const LENGTH_CAP: usize = 200; // longer functions share one bucket
 const FILE_BUCKET: usize = 50; // file lengths are counted in steps of this many lines

@@ -6,9 +6,9 @@ use std::path::Path;
 use pyo3::prelude::*;
 use tree_sitter::{Language, Parser};
 
-use crate::style::Groups;
-use crate::syntax::Syntax;
-use crate::{ecmascript, es_style, java, text};
+use crate::common::syntax::Syntax;
+use crate::common::{text, Groups};
+use crate::{ecmascript, java};
 
 /// The imports of a file as (target, deferred) and the reasons it may be an entry point.
 #[pyclass(get_all)]
@@ -88,7 +88,7 @@ pub fn read_source(path: &str, parser: &mut Parser, want_style: bool) -> RawSour
     };
     let style = (want_style && !matches!(grammar, Grammar::Java)).then(|| {
         let typescript = matches!(grammar, Grammar::TypeScript | Grammar::Tsx);
-        es_style::style_of(&syntax, path, &content, typescript)
+        ecmascript::style::style_of(&syntax, path, &content, typescript)
     });
     RawSource {
         path: path.to_string(),

@@ -6,8 +6,8 @@ use ruff_python_ast::visitor::{self, Visitor};
 use ruff_python_ast::{Expr, ExprCall, Stmt, StmtFunctionDef};
 use ruff_text_size::Ranged;
 
-use crate::text;
-use crate::tree;
+use super::tree;
+use crate::common::text;
 
 const HTTP_METHODS: [&str; 8] = [
     "get", "post", "put", "delete", "patch", "options", "head", "trace",
@@ -262,8 +262,8 @@ fn is_urlpatterns(expr: &Expr) -> bool {
 /// Read the route facts of a parsed file.
 pub fn read_routes(body: &[Stmt], starts: &[usize]) -> RawRoutes {
     let mut routes = RawRoutes::default();
-    let mut hints = crate::symbols::Ordered::new();
-    let mut prefixes = crate::symbols::Ordered::new();
+    let mut hints = super::symbols::Ordered::new();
+    let mut prefixes = super::symbols::Ordered::new();
     for (_, stmt) in tree::statements(body) {
         match stmt {
             Stmt::Assign(node) => {

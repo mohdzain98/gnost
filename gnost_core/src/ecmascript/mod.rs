@@ -6,7 +6,9 @@ use std::sync::LazyLock;
 use regex::Regex;
 use tree_sitter::Node;
 
-use crate::syntax::{children, Syntax};
+use crate::common::syntax::{children, Syntax};
+
+pub mod style;
 
 const LISTEN_REASON: &str = "Server listen() call";
 // Children of a string that mean it is not a plain literal.

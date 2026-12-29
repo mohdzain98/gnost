@@ -8,9 +8,9 @@ use ruff_python_ast::visitor::{self, Visitor};
 use ruff_python_ast::{Expr, ExprCall, Stmt, StmtClassDef};
 use ruff_text_size::Ranged;
 
-use crate::imports::is_main_guard;
-use crate::text;
-use crate::tree;
+use super::imports::is_main_guard;
+use super::tree;
+use crate::common::text;
 
 const MODULE: &str = "<module>"; // code that runs when the file is imported
 const MAIN: &str = "<main>"; // the body of `if __name__ == "__main__":`

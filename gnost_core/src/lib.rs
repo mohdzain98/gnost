@@ -1,19 +1,11 @@
 //! GNOST's Rust core, the module `gnost._core`. `extract` reads many files in parallel and returns
 //! plain tuples that `gnost/facts/native.py` turns into facts. The Python readers stay as the oracle.
 
+mod common;
 mod ecmascript;
-mod es_style;
-mod imports;
 mod java;
-mod measures;
 mod python;
-mod routes;
 mod source;
-mod style;
-mod symbols;
-mod syntax;
-mod text;
-mod tree;
 
 use pyo3::prelude::*;
 use rayon::prelude::*;
@@ -52,8 +44,8 @@ fn extract_source(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<R
 fn _core(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("CONTRACT", CONTRACT)?;
     module.add_class::<RawFacts>()?;
-    module.add_class::<symbols::RawSymbols>()?;
-    module.add_class::<routes::RawRoutes>()?;
+    module.add_class::<python::RawSymbols>()?;
+    module.add_class::<python::RawRoutes>()?;
     module.add_class::<RawSource>()?;
     module.add_function(wrap_pyfunction!(extract, module)?)?;
     module.add_function(wrap_pyfunction!(extract_source, module)?)?;
