@@ -5,10 +5,23 @@ Public version: `docs/performance.rst`. Raw numbers: `docs/benchmarks/core-0.11.
 they replace the private folders of `BENCHMARK_CORE_0.10.1.md`, which stays as the 0.10.1 record).
 Linux and Windows: a one-off run of a temporary workflow (`benchmark.yml`, removed afterwards), run 52517911718 on release/0.11.0 at 5e75fa4 (see the last section).
 
-Setup: Apple M1, 8 cores, 16 GiB, macOS 26.5, Python 3.12.11. Medians of 2 to 3 runs, warm cache, under
-`caffeinate`, machine idle. A first "after" run was thrown away because tests ran at the same time (wall time
-far above CPU time); only the clean run is used. Corpora in `.cache/0.11.0/public/`: py-small (195 Python),
-py-large (django, sqlalchemy, sympy, pytest: 2,723 Python), jsts (2,479 JS, 687 TS), java (guava: 3,226).
+## Setup
+
+| Item | Value |
+|---|---|
+| Machine | Apple M1, 8 cores, 16 GiB |
+| System | macOS 26.5, Python 3.12.11 |
+| Method | Medians of 2 to 3 runs, warm cache, under `caffeinate`, machine idle |
+| Discarded | A first "after" run, because tests ran at the same time (wall time far above CPU time). Only the clean run is used. |
+
+Corpora, in `.cache/0.11.0/public/`:
+
+| Corpus | Content | Files |
+|---|---|---|
+| py-small | this repo's `gnost` folder | 195 Python |
+| py-large | django, sqlalchemy, sympy, pytest | 2,723 Python |
+| jsts | JavaScript and TypeScript | 2,479 JS, 687 TS |
+| java | guava | 3,226 Java |
 
 ## `onboard`, whole command (s)
 

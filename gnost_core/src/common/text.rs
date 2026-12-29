@@ -48,8 +48,35 @@ fn is_line_break(c: char) -> bool {
 }
 
 /// What Python's `str.strip` removes.
-fn is_blank_char(c: char) -> bool {
+pub fn is_blank_char(c: char) -> bool {
     c.is_whitespace() || ('\x1c'..='\x1f').contains(&c)
+}
+
+/// The lines of a text as Python's `str.splitlines` gives them: `\r\n` is one break, none is kept.
+pub fn split_lines(text: &str) -> Vec<&str> {
+    let mut lines = Vec::new();
+    let mut start = 0;
+    let mut chars = text.char_indices().peekable();
+    while let Some((at, c)) = chars.next() {
+        if !is_line_break(c) {
+            continue;
+        }
+        lines.push(&text[start..at]);
+        start = at + c.len_utf8();
+        if c == '\r' && matches!(chars.peek(), Some(&(_, '\n'))) {
+            chars.next();
+            start += 1;
+        }
+    }
+    if start < text.len() {
+        lines.push(&text[start..]);
+    }
+    lines
+}
+
+/// Python's `str.strip()`.
+pub fn py_strip(text: &str) -> &str {
+    text.trim_matches(is_blank_char)
 }
 
 /// Non-blank lines of code, like `gnost.facts.text.count_lines`.
@@ -113,6 +140,14 @@ mod tests {
     #[test]
     fn unusual_line_breaks_split_like_python() {
         assert_eq!(count_lines("a\u{2028}b\x0cc"), 3);
+    }
+
+    #[test]
+    fn lines_split_like_python() {
+        assert_eq!(split_lines("a\r\nb\rc\n"), vec!["a", "b", "c"]);
+        assert_eq!(split_lines("a\n\nb"), vec!["a", "", "b"]);
+        assert!(split_lines("").is_empty());
+        assert_eq!(py_strip("\x1c a \u{2003}"), "a");
     }
 
     #[test]

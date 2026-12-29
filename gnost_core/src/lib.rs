@@ -5,6 +5,7 @@ mod common;
 mod ecmascript;
 mod java;
 mod python;
+mod rules;
 mod source;
 
 use pyo3::prelude::*;
@@ -14,7 +15,7 @@ use python::RawFacts;
 use source::RawSource;
 
 /// Bumped when the shape of `RawFacts` changes; Python refuses a core with another number.
-const CONTRACT: u32 = 7;
+const CONTRACT: u32 = 8;
 
 /// The facts of each path, in order, read in parallel with the GIL released.
 #[pyfunction]
@@ -40,6 +41,16 @@ fn extract_source(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<R
     })
 }
 
+/// The hits of the JavaScript, TypeScript and Java rules; each job is a path and the rule ids to run on it.
+#[pyfunction]
+fn check_rules(
+    py: Python<'_>,
+    jobs: Vec<(String, Vec<String>)>,
+    limits: std::collections::HashMap<String, usize>,
+) -> PyResult<Vec<rules::RawRules>> {
+    rules::check(py, jobs, &limits)
+}
+
 #[pymodule]
 fn _core(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("CONTRACT", CONTRACT)?;
@@ -47,7 +58,9 @@ fn _core(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<python::RawSymbols>()?;
     module.add_class::<python::RawRoutes>()?;
     module.add_class::<RawSource>()?;
+    module.add_class::<rules::RawRules>()?;
     module.add_function(wrap_pyfunction!(extract, module)?)?;
     module.add_function(wrap_pyfunction!(extract_source, module)?)?;
+    module.add_function(wrap_pyfunction!(check_rules, module)?)?;
     Ok(())
 }

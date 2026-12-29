@@ -2,7 +2,7 @@
 
 GNOST is a Python CLI that explains a codebase (`onboard`), scores its quality (`analyze`), reports what a
 change touches (`changes`) and serves that to coding agents (`mcp`). It reads Python, JavaScript, TypeScript
-and Java. Python 3.9+, tree-sitter, and mypy, bandit, radon and ruff as external tools. Also shipped as an npm
+and Java. Python 3.9+, a Rust core (tree-sitter), and mypy, bandit, radon and ruff as external tools. Also shipped as an npm
 package, a Maven plugin, a Docker image and a GitHub Action.
 
 ## Commands
@@ -22,7 +22,7 @@ package, a Maven plugin, a Docker image and a GitHub Action.
 - `gnost/facts/`: what is learned about each Python file, read and parsed once per scan (`FactsStore`)
 - `gnost/core/`: import graph, cycles, flow, call graph, caution and risk scoring, insights
 - `gnost/analysis/`: the `analyze` engine. Python goes to the external tools; JS, TS and Java go to the rule
-  engine in `analysis/rules/` (tree-sitter)
+  engine in `analysis/rules/` (definitions in Python, checks in `gnost_core/src/rules/`)
 - `gnost/ci/` scorecard, baseline, SARIF. `gnost/changes/` change reports. `gnost/mcp/` read-only MCP server
 - `gnost/reporters/`: Markdown, Mermaid, HTML pages (their scripts are `templates/*.js`), mind map, 3D view
 - `gnost/vcs/` git and the GitHub language bar. `gnost/config/` reads `.gnost.toml`

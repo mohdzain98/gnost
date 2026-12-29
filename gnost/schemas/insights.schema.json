@@ -74,13 +74,12 @@
         },
         "parsers": {
           "type": "object",
-          "description": "How each language's files are read: `ast` (Python), `tree-sitter`, or `regex` when no grammar is available on this machine.",
+          "description": "How each language's files are read: `ast` (Python) or `tree-sitter`.",
           "additionalProperties": {
             "type": "string",
             "enum": [
               "ast",
-              "tree-sitter",
-              "regex"
+              "tree-sitter"
             ]
           }
         }

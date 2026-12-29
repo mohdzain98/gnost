@@ -98,8 +98,40 @@ Whole commands
 On py-large the Python reader stops with a ``RecursionError``: one sympy file holds a very deeply nested arithmetic
 expression. The core reads it.
 
-Starting GNOST (``gnost version``) takes 0.20 s with the core and 0.21 s without it. ``gnost analyze`` is not
-faster: Python files go to mypy, bandit, radon and ruff, which the core does not replace.
+Starting GNOST (``gnost version``) takes 0.20 s with the core and 0.21 s without it. For Python files ``gnost analyze``
+is not faster: they go to mypy, bandit, radon and ruff, which the core does not replace. The rules for JavaScript,
+TypeScript and Java run in the core since 0.11.0 (see "The rules of analyze" below).
+
+The rules of ``analyze``
+------------------------
+
+The checks of the JavaScript, TypeScript and Java rules (``ROB-EMPTY-CATCH``, ``MNT-COMPLEXITY`` and the others) moved
+from Python to the core in 0.11.0. The time below is the rule step of all four analyzers (robustness,
+maintainability, observability, readability) on the public folders, in seconds, with the default limits.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 25 25
+
+   * - Folder
+     - Files
+     - Python rules
+     - Core rules
+   * - jsts
+     - 3,166
+     - 61.4
+     - 9.8
+   * - java
+     - 3,228
+     - 30.6
+     - 4.4
+
+The findings are the same. Before the Python rules were removed, both engines ran on the two public folders and on two
+larger private ones (17,631 JavaScript and TypeScript files, 3,054 Java files), with the default limits and with tight
+ones: about 100,000 findings, equal in rule, file, line, function, severity and message, in the same order. This was
+checked on macOS only. The findings of 32 edge-case files (CRLF and lone ``\r`` line ends, bad bytes, a byte-order mark,
+non-ASCII long lines, test files, broken syntax) are saved in ``tests/fixtures/rules/golden.json``, so a change of a
+rule in the core shows up in the tests.
 
 Is the result the same?
 -----------------------

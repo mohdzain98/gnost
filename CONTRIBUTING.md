@@ -101,8 +101,8 @@ GNOST_UPDATE_GOLDEN=1 pytest tests/facts/test_golden_facts.py   # rewrite the sa
   a Rust change that alters a fact fails the golden test, and rewriting the file is a reviewed change. Check a change
   on real code with `scripts/benchmark_core.py --baseline`, which compares the output of `onboard` and `learn`.
 - Changing what crosses the boundary means bumping `CONTRACT` in `gnost_core/src/lib.rs` and in `gnost/facts/native.py`.
-- The grammar versions (`tree-sitter-*`) must equal the ones pinned in `pyproject.toml`; other versions give other
-  trees. The Ruff parser is pinned to one git revision on purpose.
+- The grammar versions (`tree-sitter-*`) in `gnost_core/Cargo.toml` are pinned; other versions give other trees. The
+  Ruff parser is pinned to one git revision on purpose.
 
 ## Binary size
 The standalone binary (npm and Maven download it) must stay small. CI fails a build whose archive is more than

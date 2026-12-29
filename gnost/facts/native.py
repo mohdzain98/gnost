@@ -18,7 +18,7 @@ from gnost.facts.style import StyleCounts
 from gnost.facts.symbols import CallRef, FileSymbols, FuncInfo
 from gnost.languages.base import ImportEdge
 
-CONTRACT = 7  # must equal CONTRACT in gnost_core/src/lib.rs
+CONTRACT = 8  # must equal CONTRACT in gnost_core/src/lib.rs
 READ_CHUNK = (
     512  # files per call to the core; its raw results are freed after each chunk
 )

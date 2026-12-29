@@ -57,9 +57,8 @@ imports are attributed to their class, wildcard imports (which name only a packa
 of a nested class points to the file of its outer class. This is why the diagram of a Spring Boot application is
 no longer nearly empty.
 
-The Rust core reads the files of every language. ``insights.json`` also says under ``project.parsers`` whether the
-tree-sitter grammars that ``analyze`` uses for JavaScript, TypeScript and Java can be loaded (``tree-sitter`` or
-``regex``); ``GNOST_PARSER=regex`` turns them off.
+The Rust core reads the files of every language. ``insights.json`` also says under ``project.parsers`` how each
+language is read: ``ast`` for Python, ``tree-sitter`` for JavaScript, TypeScript and Java.
 
 Architecture rules
 ------------------

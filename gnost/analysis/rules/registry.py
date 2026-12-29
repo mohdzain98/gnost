@@ -1,7 +1,7 @@
 """Keeps the rules of every language and answers "which rules apply to this file?".
 
-`RuleRegistry.register` is how a language or a rule is added: no other code changes. `default_registry`
-builds the registry with every rule GNOST ships.
+`RuleRegistry.register` is how a language or a rule is added. `default_registry` builds the registry
+from the catalog of every rule GNOST ships.
 """
 
 from __future__ import annotations
@@ -47,9 +47,9 @@ class RuleRegistry:
 
 def default_registry() -> RuleRegistry:
     """The registry with every shipped rule."""
-    from gnost.analysis.rules import ecmascript, java
+    from gnost.analysis.rules.catalog import RULES
 
     registry = RuleRegistry()
-    ecmascript.register_rules(registry)
-    java.register_rules(registry)
+    for rule in RULES:
+        registry.register(rule)
     return registry

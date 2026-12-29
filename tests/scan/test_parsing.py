@@ -1,4 +1,4 @@
-"""The tree-sitter layer (parser factory) and what the Rust core reads from JS, TS and Java files: imports, same-package Java edges."""
+"""What the Rust core reads from JS, TS and Java files: imports, same-package Java edges, and how the project says it read them."""
 
 from __future__ import annotations
 
@@ -6,84 +6,22 @@ import os
 from pathlib import Path
 from typing import List, Tuple
 
-import pytest
 
 from gnost.core.graph import DependencyGraph
 from gnost.languages.java import JavaAdapter
 from gnost.languages.javascript import JavaScriptAdapter
 from gnost.languages.typescript import TypeScriptAdapter
-from gnost.parsing import ParserFactory, default_factory
 from gnost.scanner.engine import ScannerEngine
 from tests.helpers import imports_of
-
-FACTORY = default_factory()
-needs_grammars = pytest.mark.skipif(
-    not (FACTORY.available("javascript") and FACTORY.available("java")),
-    reason="tree-sitter grammars are not installed",
-)
-
-
-def regex_factory() -> ParserFactory:
-    return ParserFactory(environ={"GNOST_PARSER": "regex"})
 
 
 def pairs(edges) -> List[Tuple[str, bool]]:
     return [(e.target, e.deferred) for e in edges]
 
 
-# --------------------------------------------------------------- the factory
-
-
-@needs_grammars
-def test_every_grammar_loads_and_parses() -> None:
-    for grammar, code in (
-        ("javascript", b"let a = 1;"),
-        ("typescript", b"let a: number = 1;"),
-        ("tsx", b"const a = <div/>;"),
-        ("java", b"class A {}"),
-    ):
-        tree = FACTORY.parse(grammar, code)
-        assert tree is not None and not tree.has_error, grammar
-
-
-def test_a_grammar_that_cannot_load_is_reported_not_raised() -> None:
-    def broken():
-        raise ImportError("no wheel for this platform")
-
-    factory = ParserFactory(environ={}, loaders={"java": broken})
-    assert factory.available("java") is False
-    assert factory.parse("java", b"class A {}") is None
-    assert "no wheel" in (factory.reason("java") or "")
-    assert factory.status(["java", "python"]) == {"java": "regex", "python": "ast"}
-
-
-def test_the_switch_turns_tree_sitter_off() -> None:
-    factory = regex_factory()
-    assert factory.enabled is False and factory.parse("javascript", b"1") is None
-    assert "GNOST_PARSER" in (factory.reason("javascript") or "")
-
-
-@needs_grammars
-def test_status_names_the_reader_of_each_language() -> None:
-    status = FACTORY.status(["python", "javascript", "typescript", "java", "go"])
-    assert status == {
-        "java": "tree-sitter",
-        "javascript": "tree-sitter",
-        "python": "ast",
-        "typescript": "tree-sitter",
-    }
-
-
-def test_unknown_extensions_have_no_grammar() -> None:
-    assert FACTORY.grammar_for(".rb") is None
-    assert FACTORY.grammar_for(".TSX") == "tsx"
-    assert FACTORY.grammar_for(".mjs") == "javascript"
-
-
 # --------------------------------------------------------- JavaScript / TypeScript
 
 
-@needs_grammars
 def test_comments_and_strings_cannot_fake_an_import() -> None:
     source = (
         "// import a from 'in-a-comment'\n"
@@ -94,7 +32,6 @@ def test_comments_and_strings_cannot_fake_an_import() -> None:
     assert pairs(imports_of(JavaScriptAdapter(), "f.js", source)) == [("./real", False)]
 
 
-@needs_grammars
 def test_every_import_form_in_javascript() -> None:
     source = (
         "import a from './a';\nimport {b} from './b';\nimport * as c from './c';\n"
@@ -116,7 +53,6 @@ def test_every_import_form_in_javascript() -> None:
     }  # require(name) is not a literal, so it is not an edge
 
 
-@needs_grammars
 def test_type_only_imports_are_deferred_in_typescript() -> None:
     source = (
         "import type {A} from './a';\nimport {type B, type C} from './b';\n"
@@ -130,7 +66,6 @@ def test_type_only_imports_are_deferred_in_typescript() -> None:
     assert got["./y"] is False  # one eager import makes the edge eager
 
 
-@needs_grammars
 def test_tsx_and_jsx_files_parse() -> None:
     tsx = "import React from 'react';\nexport const A = () => <div>{import('./lazy')}</div>;\n"
     assert dict(pairs(imports_of(TypeScriptAdapter(), "a.tsx", tsx)))["react"] is False
@@ -138,7 +73,6 @@ def test_tsx_and_jsx_files_parse() -> None:
     assert pairs(imports_of(JavaScriptAdapter(), "c.jsx", jsx)) == [("./b", False)]
 
 
-@needs_grammars
 def test_a_syntax_error_does_not_lose_the_rest_of_the_file() -> None:
     source = (
         "import ok from './ok';\nfunction broken( {{{ \nimport also from './also';\n"
@@ -147,7 +81,6 @@ def test_a_syntax_error_does_not_lose_the_rest_of_the_file() -> None:
     assert "./ok" in got
 
 
-@needs_grammars
 def test_empty_binary_and_non_utf8_content_do_not_crash() -> None:
     adapter = JavaScriptAdapter()
     assert imports_of(adapter, "e.js", "") == []
@@ -155,7 +88,6 @@ def test_empty_binary_and_non_utf8_content_do_not_crash() -> None:
     assert imports_of(adapter, "n.js", "const s = '\udcff'; import a from './a';")
 
 
-@needs_grammars
 def test_very_deep_nesting_does_not_hit_the_recursion_limit() -> None:
     source = "const x = " + "(" * 4000 + "1" + ")" * 4000 + ";\nimport a from './a';\n"
     assert ("./a", False) in pairs(imports_of(JavaScriptAdapter(), "d.js", source))
@@ -171,7 +103,6 @@ JAVA = (
 )
 
 
-@needs_grammars
 def test_java_adds_same_package_candidates_but_not_imported_or_own_names() -> None:
     edges = imports_of(JavaAdapter(), "X.java", JAVA)
     targets = [e.target for e in edges]
@@ -187,7 +118,6 @@ def test_java_without_a_package_has_no_same_package_candidates() -> None:
     assert [e.target for e in edges] == []
 
 
-@needs_grammars
 def test_same_package_classes_become_edges_in_the_graph(tmp_path: Path) -> None:
     """Java needs no import inside a package, so the graph used to miss these edges (issue #26)."""
     base = tmp_path / "src" / "main" / "java" / "demo"
@@ -219,7 +149,6 @@ def test_same_package_classes_become_edges_in_the_graph(tmp_path: Path) -> None:
     }
 
 
-@needs_grammars
 def test_a_nested_class_import_resolves_to_the_outer_file(tmp_path: Path) -> None:
     root = tmp_path / "src" / "main" / "java" / "a"
     root.mkdir(parents=True)
@@ -238,7 +167,6 @@ def test_a_nested_class_import_resolves_to_the_outer_file(tmp_path: Path) -> Non
 # ------------------------------------------------------------ query classes direct
 
 
-@needs_grammars
 def test_insights_json_says_how_each_language_is_read(tmp_path: Path) -> None:
     import json
     import shutil
@@ -256,10 +184,3 @@ def test_insights_json_says_how_each_language_is_read(tmp_path: Path) -> None:
     )
     assert payload["project"]["parsers"] == {"java": "tree-sitter"}
     jsonschema.validate(payload, json.load(open(SCHEMA_PATH)))
-    os.environ["GNOST_PARSER"] = "regex"
-    try:
-        run(path=str(root))
-    finally:
-        del os.environ["GNOST_PARSER"]
-    again = json.loads((root / ".gnost" / "insights.json").read_text(encoding="utf-8"))
-    assert again["project"]["parsers"] == {"java": "regex"}

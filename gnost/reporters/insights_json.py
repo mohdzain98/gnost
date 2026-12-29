@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 from gnost import __version__
 from gnost.core.cycles import IMPORT_TIME
@@ -21,7 +21,6 @@ from gnost.core.flow import FlowResult
 from gnost.core.graph import DependencyGraph
 from gnost.core.ranker import HotspotRanker
 from gnost.models.insights import OnboardingInsights
-from gnost.parsing import default_factory
 from gnost.quickstart import Quickstart
 from gnost.scanner.models import ScanResult
 
@@ -31,6 +30,20 @@ SCHEMA_PATH = os.path.join(
 )
 HOTSPOT_LIMIT = 20
 CHANGE_HISTORY_LIMIT = 50
+
+
+# how the core reads each language
+PARSERS = {
+    "python": "ast",
+    "javascript": "tree-sitter",
+    "typescript": "tree-sitter",
+    "java": "tree-sitter",
+}
+
+
+def _parsers(languages: Iterable[str]) -> Dict[str, str]:
+    """How each of the project's languages is read: `ast` for Python, `tree-sitter` for the rest."""
+    return {name: PARSERS[name] for name in sorted(set(languages)) if name in PARSERS}
 
 
 def build_payload(
@@ -69,8 +82,7 @@ def build_payload(
             "languages": dict(sorted(scan.languages.items())),
             "framework": scan.framework,
             "files": len(scan.files),
-            # how each language is read: ast, tree-sitter, or regex (no grammar available)
-            "parsers": default_factory().status(scan.languages),
+            "parsers": _parsers(scan.languages),
         },
         "entry_points": [
             {

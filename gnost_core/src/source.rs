@@ -23,7 +23,7 @@ pub struct RawSource {
 }
 
 #[derive(Clone, Copy)]
-enum Grammar {
+pub enum Grammar {
     JavaScript,
     TypeScript,
     Tsx,
@@ -32,7 +32,7 @@ enum Grammar {
 
 impl Grammar {
     /// The grammar for a file extension, as in `gnost/parsing/factory.py`.
-    fn of(path: &str) -> Option<Grammar> {
+    pub fn of(path: &str) -> Option<Grammar> {
         let ext = Path::new(path).extension()?.to_str()?.to_lowercase();
         match ext.as_str() {
             "js" | "jsx" | "mjs" | "cjs" => Some(Grammar::JavaScript),
@@ -43,7 +43,7 @@ impl Grammar {
         }
     }
 
-    fn language(self) -> Language {
+    pub fn language(self) -> Language {
         match self {
             Grammar::JavaScript => tree_sitter_javascript::LANGUAGE.into(),
             Grammar::TypeScript => tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into(),
