@@ -1,0 +1,427 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-900.7 -780.4 1572.2 1572.2" width="512" height="512" role="img" aria-labelledby="t">
+<title id="t">Project map of django: 943 files</title>
+<style>
+  .b { stroke:#4f7cff; stroke-opacity:.35; fill:none }
+  .l { stroke:#2da44e; stroke-opacity:.45; fill:none; stroke-width:1.2 }
+  .d { fill:#4f7cff } .c { fill:#4f7cff; fill-opacity:.35; stroke:#4f7cff; stroke-width:1.5 }
+  .f { fill:#8b949e } .t { fill:#d29922 } .e { fill:#2da44e; stroke:#2da44e; stroke-width:2 }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+         dominant-baseline:central; paint-order:stroke; stroke:#ffffff; stroke-width:6.1px;
+         stroke-linejoin:round; fill:#1f2328 }
+  text.fl { font-size:19.7px; fill:#656d76; stroke-width:0 }
+  text.tl { font-size:24.3px; font-weight:600; fill:#9a6700; stroke-width:0 }
+  text.el { font-size:25.8px; font-weight:700; fill:#1a7f37; stroke-width:0 }
+  text.dl { font-size:25.8px; font-weight:700 }
+  text.rl { font-size:30.4px; font-weight:700; text-anchor:middle }
+  @media (prefers-color-scheme: dark) {
+    text { stroke:#0d1117; fill:#e6edf3 }
+    text.fl { fill:#8b949e } text.tl { fill:#d29922 } text.el { fill:#3fb950 }
+  }
+</style>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="135.1" y2="-65.1"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="-299.3" y2="-20.2"/>
+<line class="b" stroke-width="1.5" x1="-299.3" y1="-20.2" x2="-449.9" y2="-10.1"/>
+<line class="b" stroke-width="1.5" x1="-299.3" y1="-20.2" x2="-449.0" y2="-30.3"/>
+<line class="b" stroke-width="1.5" x1="-299.3" y1="-20.2" x2="-447.2" y2="-50.4"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="-292.5" y2="-66.8"/>
+<line class="b" stroke-width="1.5" x1="-292.5" y1="-66.8" x2="-444.5" y2="-70.4"/>
+<line class="b" stroke-width="1.5" x1="-292.5" y1="-66.8" x2="-440.9" y2="-90.3"/>
+<line class="b" stroke-width="1.5" x1="-292.5" y1="-66.8" x2="-436.4" y2="-110.0"/>
+<line class="b" stroke-width="1.5" x1="-292.5" y1="-66.8" x2="-431.0" y2="-129.4"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="-234.5" y2="-187.0"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-424.7" y2="-148.6"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-417.7" y2="-167.5"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-409.7" y2="-186.1"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-401.0" y2="-204.3"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-391.4" y2="-222.1"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-381.0" y2="-239.4"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-369.9" y2="-256.3"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-358.0" y2="-272.6"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-345.4" y2="-288.4"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-332.2" y2="-303.6"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-318.2" y2="-318.2"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-303.6" y2="-332.2"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-288.4" y2="-345.4"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-272.6" y2="-358.0"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-256.3" y2="-369.9"/>
+<line class="b" stroke-width="1.5" x1="-234.5" y1="-187.0" x2="-239.4" y2="-381.0"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="-53.6" y2="-295.2"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-222.1" y2="-391.4"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-204.3" y2="-401.0"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-186.1" y2="-409.7"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-167.5" y2="-417.7"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-148.6" y2="-424.7"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-129.4" y2="-431.0"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-110.0" y2="-436.4"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-90.3" y2="-440.9"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-70.4" y2="-444.5"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-50.4" y2="-447.2"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-30.3" y2="-449.0"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="-10.1" y2="-449.9"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="10.1" y2="-449.9"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="30.3" y2="-449.0"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="50.4" y2="-447.2"/>
+<line class="b" stroke-width="1.5" x1="-53.6" y1="-295.2" x2="70.4" y2="-444.5"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="92.7" y2="-285.3"/>
+<line class="b" stroke-width="1.5" x1="92.7" y1="-285.3" x2="90.3" y2="-440.9"/>
+<line class="b" stroke-width="1.5" x1="92.7" y1="-285.3" x2="110.0" y2="-436.4"/>
+<line class="b" stroke-width="1.5" x1="92.7" y1="-285.3" x2="129.4" y2="-431.0"/>
+<line class="b" stroke-width="1.5" x1="92.7" y1="-285.3" x2="148.6" y2="-424.7"/>
+<line class="b" stroke-width="1.5" x1="92.7" y1="-285.3" x2="167.5" y2="-417.7"/>
+<line class="b" stroke-width="1.5" x1="92.7" y1="-285.3" x2="186.1" y2="-409.7"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="142.2" y2="-264.2"/>
+<line class="b" stroke-width="1.5" x1="142.2" y1="-264.2" x2="204.3" y2="-401.0"/>
+<line class="b" stroke-width="1.5" x1="142.2" y1="-264.2" x2="222.1" y2="-391.4"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="202.4" y2="-221.4"/>
+<line class="b" stroke-width="1.5" x1="202.4" y1="-221.4" x2="239.4" y2="-381.0"/>
+<line class="b" stroke-width="1.5" x1="202.4" y1="-221.4" x2="256.3" y2="-369.9"/>
+<line class="b" stroke-width="1.5" x1="202.4" y1="-221.4" x2="272.6" y2="-358.0"/>
+<line class="b" stroke-width="1.5" x1="202.4" y1="-221.4" x2="288.4" y2="-345.4"/>
+<line class="b" stroke-width="1.5" x1="202.4" y1="-221.4" x2="303.6" y2="-332.2"/>
+<line class="b" stroke-width="1.5" x1="202.4" y1="-221.4" x2="318.2" y2="-318.2"/>
+<line class="b" stroke-width="1.5" x1="202.4" y1="-221.4" x2="332.2" y2="-303.6"/>
+<line class="b" stroke-width="1.5" x1="202.4" y1="-221.4" x2="345.4" y2="-288.4"/>
+<line class="b" stroke-width="1.5" x1="202.4" y1="-221.4" x2="358.0" y2="-272.6"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="260.9" y2="-148.1"/>
+<line class="b" stroke-width="1.5" x1="260.9" y1="-148.1" x2="369.9" y2="-256.3"/>
+<line class="b" stroke-width="1.5" x1="260.9" y1="-148.1" x2="381.0" y2="-239.4"/>
+<line class="b" stroke-width="1.5" x1="260.9" y1="-148.1" x2="391.4" y2="-222.1"/>
+<line class="b" stroke-width="1.5" x1="260.9" y1="-148.1" x2="401.0" y2="-204.3"/>
+<line class="b" stroke-width="1.5" x1="260.9" y1="-148.1" x2="409.7" y2="-186.1"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="295.2" y2="-53.6"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="417.7" y2="-167.5"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="424.7" y2="-148.6"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="431.0" y2="-129.4"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="436.4" y2="-110.0"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="440.9" y2="-90.3"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="444.5" y2="-70.4"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="447.2" y2="-50.4"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="449.0" y2="-30.3"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="449.9" y2="-10.1"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="-53.6" x2="449.9" y2="10.1"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="295.2" y2="53.6"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="53.6" x2="449.0" y2="30.3"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="53.6" x2="447.2" y2="50.4"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="53.6" x2="444.5" y2="70.4"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="53.6" x2="440.9" y2="90.3"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="53.6" x2="436.4" y2="110.0"/>
+<line class="b" stroke-width="1.5" x1="295.2" y1="53.6" x2="431.0" y2="129.4"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="230.3" y2="192.3"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="424.7" y2="148.6"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="417.7" y2="167.5"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="409.7" y2="186.1"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="401.0" y2="204.3"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="391.4" y2="222.1"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="381.0" y2="239.4"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="369.9" y2="256.3"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="358.0" y2="272.6"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="345.4" y2="288.4"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="332.2" y2="303.6"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="318.2" y2="318.2"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="303.6" y2="332.2"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="288.4" y2="345.4"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="272.6" y2="358.0"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="256.3" y2="369.9"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="239.4" y2="381.0"/>
+<line class="b" stroke-width="1.5" x1="230.3" y1="192.3" x2="222.1" y2="391.4"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="105.4" y2="280.9"/>
+<line class="b" stroke-width="1.5" x1="105.4" y1="280.9" x2="204.3" y2="401.0"/>
+<line class="b" stroke-width="1.5" x1="105.4" y1="280.9" x2="186.1" y2="409.7"/>
+<line class="b" stroke-width="1.5" x1="105.4" y1="280.9" x2="167.5" y2="417.7"/>
+<line class="b" stroke-width="1.5" x1="105.4" y1="280.9" x2="148.6" y2="424.7"/>
+<line class="b" stroke-width="1.5" x1="105.4" y1="280.9" x2="129.4" y2="431.0"/>
+<line class="b" stroke-width="1.5" x1="105.4" y1="280.9" x2="110.0" y2="436.4"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="20.2" y2="299.3"/>
+<line class="b" stroke-width="1.5" x1="20.2" y1="299.3" x2="90.3" y2="440.9"/>
+<line class="b" stroke-width="1.5" x1="20.2" y1="299.3" x2="70.4" y2="444.5"/>
+<line class="b" stroke-width="1.5" x1="20.2" y1="299.3" x2="50.4" y2="447.2"/>
+<line class="b" stroke-width="1.5" x1="20.2" y1="299.3" x2="30.3" y2="449.0"/>
+<line class="b" stroke-width="1.5" x1="20.2" y1="299.3" x2="10.1" y2="449.9"/>
+<line class="b" stroke-width="1.5" x1="20.2" y1="299.3" x2="-10.1" y2="449.9"/>
+<line class="b" stroke-width="1.5" x1="20.2" y1="299.3" x2="-30.3" y2="449.0"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="-50.4" y2="447.2"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="-99.1" y2="283.2"/>
+<line class="b" stroke-width="1.5" x1="-99.1" y1="283.2" x2="-70.4" y2="444.5"/>
+<line class="b" stroke-width="1.5" x1="-99.1" y1="283.2" x2="-90.3" y2="440.9"/>
+<line class="b" stroke-width="1.5" x1="-99.1" y1="283.2" x2="-110.0" y2="436.4"/>
+<line class="b" stroke-width="1.5" x1="-99.1" y1="283.2" x2="-129.4" y2="431.0"/>
+<line class="b" stroke-width="1.5" x1="-99.1" y1="283.2" x2="-148.6" y2="424.7"/>
+<line class="b" stroke-width="1.5" x1="-99.1" y1="283.2" x2="-167.5" y2="417.7"/>
+<line class="b" stroke-width="1.5" x1="-99.1" y1="283.2" x2="-186.1" y2="409.7"/>
+<line class="b" stroke-width="1.5" x1="-99.1" y1="283.2" x2="-204.3" y2="401.0"/>
+<line class="b" stroke-width="1.5" x1="-99.1" y1="283.2" x2="-222.1" y2="391.4"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="-239.4" y2="381.0"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="-256.3" y2="369.9"/>
+<line class="b" stroke-width="1.5" x1="135.1" y1="-65.1" x2="-272.6" y2="358.0"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-108.4" y2="103.7"/>
+<line class="b" stroke-width="1.5" x1="-108.4" y1="103.7" x2="-197.4" y2="225.9"/>
+<line class="b" stroke-width="1.5" x1="-197.4" y1="225.9" x2="-288.4" y2="345.4"/>
+<line class="b" stroke-width="1.5" x1="-197.4" y1="225.9" x2="-303.6" y2="332.2"/>
+<line class="b" stroke-width="1.5" x1="-108.4" y1="103.7" x2="-318.2" y2="318.2"/>
+<line class="b" stroke-width="1.5" x1="-108.4" y1="103.7" x2="-332.2" y2="303.6"/>
+<line class="b" stroke-width="1.5" x1="-108.4" y1="103.7" x2="-345.4" y2="288.4"/>
+<line class="b" stroke-width="1.5" x1="-108.4" y1="103.7" x2="-358.0" y2="272.6"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-141.6" y2="49.5"/>
+<line class="b" stroke-width="1.5" x1="-141.6" y1="49.5" x2="-254.0" y2="159.6"/>
+<line class="b" stroke-width="1.5" x1="-254.0" y1="159.6" x2="-369.9" y2="256.3"/>
+<line class="b" stroke-width="1.5" x1="-254.0" y1="159.6" x2="-381.0" y2="239.4"/>
+<line class="b" stroke-width="1.5" x1="-254.0" y1="159.6" x2="-391.4" y2="222.1"/>
+<line class="b" stroke-width="1.5" x1="-141.6" y1="49.5" x2="-273.1" y2="124.1"/>
+<line class="b" stroke-width="1.5" x1="-273.1" y1="124.1" x2="-401.0" y2="204.3"/>
+<line class="b" stroke-width="1.5" x1="-273.1" y1="124.1" x2="-409.7" y2="186.1"/>
+<line class="b" stroke-width="1.5" x1="-273.1" y1="124.1" x2="-417.7" y2="167.5"/>
+<line class="b" stroke-width="1.5" x1="-141.6" y1="49.5" x2="-424.7" y2="148.6"/>
+<line class="b" stroke-width="1.5" x1="-141.6" y1="49.5" x2="-431.0" y2="129.4"/>
+<line class="b" stroke-width="1.5" x1="-141.6" y1="49.5" x2="-436.4" y2="110.0"/>
+<line class="b" stroke-width="1.5" x1="-141.6" y1="49.5" x2="-440.9" y2="90.3"/>
+<line class="b" stroke-width="1.5" x1="-141.6" y1="49.5" x2="-444.5" y2="70.4"/>
+<line class="b" stroke-width="1.5" x1="-141.6" y1="49.5" x2="-447.2" y2="50.4"/>
+<line class="b" stroke-width="1.5" x1="-141.6" y1="49.5" x2="-449.0" y2="30.3"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-449.9" y2="10.1"/>
+<path class="l" d="M-256.3,369.9 Q-124.3,-28.4 -70.4,-444.5"/>
+<path class="l" d="M-256.3,369.9 Q-153.3,-24.3 -129.4,-431.0"/>
+<path class="l" d="M-431.0,129.4 Q-367.0,279.5 -239.4,381.0"/>
+<path class="l" d="M-431.0,129.4 Q-400.8,54.3 -449.9,-10.1"/>
+<path class="l" d="M-431.0,129.4 Q-245.0,-131.8 -129.4,-431.0"/>
+<path class="l" d="M-444.5,70.4 Q-375.3,247.7 -239.4,381.0"/>
+<path class="l" d="M-444.5,70.4 Q-400.5,-18.0 -436.4,-110.0"/>
+<path class="l" d="M-444.5,70.4 Q-253.1,-159.0 -129.4,-431.0"/>
+<path class="l" d="M-409.7,186.1 Q-376.9,161.1 -417.7,167.5"/>
+<circle class="d" cx="0.0" cy="0.0" r="23.0"/>
+<circle class="d" cx="135.1" cy="-65.1" r="16.0"/>
+<circle class="d" cx="-299.3" cy="-20.2" r="7.7"/>
+<circle class="t" cx="-449.9" cy="-10.1" r="12.5"/>
+<circle class="f" cx="-449.0" cy="-30.3" r="5.4"/>
+<circle class="f" cx="-447.2" cy="-50.4" r="6.9"/>
+<circle class="d" cx="-292.5" cy="-66.8" r="16.0"/>
+<rect class="c" x="-460.5" y="-86.4" width="32.0" height="32.0" rx="4"/>
+<rect class="c" x="-447.6" y="-97.0" width="13.5" height="13.5" rx="4"/>
+<circle class="t" cx="-436.4" cy="-110.0" r="14.1"/>
+<circle class="f" cx="-431.0" cy="-129.4" r="5.4"/>
+<circle class="d" cx="-234.5" cy="-187.0" r="16.0"/>
+<rect class="c" x="-436.7" y="-160.6" width="24.0" height="24.0" rx="4"/>
+<rect class="c" x="-425.1" y="-175.0" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="-421.0" y="-197.4" width="22.6" height="22.6" rx="4"/>
+<rect class="c" x="-409.8" y="-213.2" width="17.7" height="17.7" rx="4"/>
+<rect class="c" x="-400.0" y="-230.7" width="17.2" height="17.2" rx="4"/>
+<rect class="c" x="-397.0" y="-255.4" width="32.0" height="32.0" rx="4"/>
+<rect class="c" x="-376.9" y="-263.3" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="-366.8" y="-281.3" width="17.5" height="17.5" rx="4"/>
+<rect class="c" x="-355.7" y="-298.7" width="20.6" height="20.6" rx="4"/>
+<rect class="c" x="-340.0" y="-311.4" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="-327.6" y="-327.6" width="18.7" height="18.7" rx="4"/>
+<rect class="c" x="-310.3" y="-338.9" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-297.0" y="-354.0" width="17.2" height="17.2" rx="4"/>
+<rect class="c" x="-281.5" y="-366.9" width="17.7" height="17.7" rx="4"/>
+<rect class="c" x="-263.0" y="-376.6" width="13.5" height="13.5" rx="4"/>
+<circle class="f" cx="-239.4" cy="-381.0" r="8.6"/>
+<circle class="d" cx="-53.6" cy="-295.2" r="16.0"/>
+<rect class="c" x="-230.2" y="-399.5" width="16.3" height="16.3" rx="4"/>
+<rect class="c" x="-213.7" y="-410.3" width="18.7" height="18.7" rx="4"/>
+<rect class="c" x="-195.0" y="-418.6" width="17.7" height="17.7" rx="4"/>
+<rect class="c" x="-174.8" y="-424.9" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-157.2" y="-433.4" width="17.2" height="17.2" rx="4"/>
+<rect class="c" x="-140.2" y="-441.7" width="21.5" height="21.5" rx="4"/>
+<rect class="c" x="-117.6" y="-444.0" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="-96.7" y="-447.3" width="12.8" height="12.8" rx="4"/>
+<circle class="t" cx="-70.4" cy="-444.5" r="11.7"/>
+<circle class="f" cx="-50.4" cy="-447.2" r="3.0"/>
+<circle class="t" cx="-30.3" cy="-449.0" r="14.0"/>
+<circle class="f" cx="-10.1" cy="-449.9" r="6.9"/>
+<circle class="f" cx="10.1" cy="-449.9" r="9.1"/>
+<circle class="f" cx="30.3" cy="-449.0" r="7.2"/>
+<circle class="f" cx="50.4" cy="-447.2" r="8.0"/>
+<circle class="f" cx="70.4" cy="-444.5" r="4.5"/>
+<circle class="d" cx="92.7" cy="-285.3" r="16.0"/>
+<rect class="c" x="77.8" y="-453.3" width="25.0" height="25.0" rx="4"/>
+<rect class="c" x="100.6" y="-445.7" width="18.7" height="18.7" rx="4"/>
+<rect class="c" x="117.7" y="-442.7" width="23.4" height="23.4" rx="4"/>
+<circle class="t" cx="148.6" cy="-424.7" r="13.9"/>
+<circle class="t" cx="167.5" cy="-417.7" r="10.0"/>
+<circle class="f" cx="186.1" cy="-409.7" r="6.9"/>
+<circle class="d" cx="142.2" cy="-264.2" r="7.4"/>
+<circle class="f" cx="204.3" cy="-401.0" r="8.0"/>
+<circle class="f" cx="222.1" cy="-391.4" r="4.5"/>
+<circle class="d" cx="202.4" cy="-221.4" r="9.0"/>
+<circle class="f" cx="239.4" cy="-381.0" r="9.5"/>
+<circle class="f" cx="256.3" cy="-369.9" r="5.4"/>
+<circle class="f" cx="272.6" cy="-358.0" r="6.5"/>
+<circle class="f" cx="288.4" cy="-345.4" r="6.0"/>
+<circle class="f" cx="303.6" cy="-332.2" r="6.5"/>
+<circle class="f" cx="318.2" cy="-318.2" r="7.2"/>
+<circle class="f" cx="332.2" cy="-303.6" r="6.9"/>
+<circle class="f" cx="345.4" cy="-288.4" r="8.0"/>
+<circle class="f" cx="358.0" cy="-272.6" r="8.2"/>
+<circle class="d" cx="260.9" cy="-148.1" r="8.2"/>
+<circle class="t" cx="369.9" cy="-256.3" r="11.3"/>
+<circle class="f" cx="381.0" cy="-239.4" r="5.4"/>
+<circle class="f" cx="391.4" cy="-222.1" r="5.4"/>
+<circle class="f" cx="401.0" cy="-204.3" r="5.4"/>
+<circle class="f" cx="409.7" cy="-186.1" r="5.4"/>
+<circle class="d" cx="295.2" cy="-53.6" r="9.2"/>
+<circle class="f" cx="417.7" cy="-167.5" r="9.3"/>
+<circle class="f" cx="424.7" cy="-148.6" r="4.5"/>
+<circle class="f" cx="431.0" cy="-129.4" r="3.0"/>
+<circle class="f" cx="436.4" cy="-110.0" r="3.0"/>
+<circle class="f" cx="440.9" cy="-90.3" r="4.5"/>
+<circle class="f" cx="444.5" cy="-70.4" r="7.2"/>
+<circle class="f" cx="447.2" cy="-50.4" r="4.5"/>
+<circle class="f" cx="449.0" cy="-30.3" r="4.5"/>
+<circle class="f" cx="449.9" cy="-10.1" r="3.0"/>
+<circle class="f" cx="449.9" cy="10.1" r="3.0"/>
+<circle class="d" cx="295.2" cy="53.6" r="9.0"/>
+<rect class="c" x="442.0" y="23.3" width="14.0" height="14.0" rx="4"/>
+<circle class="f" cx="447.2" cy="50.4" r="6.5"/>
+<circle class="f" cx="444.5" cy="70.4" r="6.9"/>
+<circle class="f" cx="440.9" cy="90.3" r="4.5"/>
+<circle class="f" cx="436.4" cy="110.0" r="6.5"/>
+<circle class="f" cx="431.0" cy="129.4" r="6.0"/>
+<circle class="d" cx="230.3" cy="192.3" r="11.2"/>
+<rect class="c" x="417.3" y="141.2" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="410.2" y="160.1" width="14.9" height="14.9" rx="4"/>
+<circle class="t" cx="409.7" cy="186.1" r="10.8"/>
+<circle class="f" cx="401.0" cy="204.3" r="4.5"/>
+<circle class="f" cx="391.4" cy="222.1" r="7.8"/>
+<circle class="f" cx="381.0" cy="239.4" r="7.2"/>
+<circle class="f" cx="369.9" cy="256.3" r="4.5"/>
+<circle class="f" cx="358.0" cy="272.6" r="6.9"/>
+<circle class="f" cx="345.4" cy="288.4" r="4.5"/>
+<circle class="f" cx="332.2" cy="303.6" r="6.5"/>
+<circle class="f" cx="318.2" cy="318.2" r="7.2"/>
+<circle class="f" cx="303.6" cy="332.2" r="7.5"/>
+<circle class="f" cx="288.4" cy="345.4" r="8.4"/>
+<circle class="f" cx="272.6" cy="358.0" r="3.0"/>
+<circle class="f" cx="256.3" cy="369.9" r="7.2"/>
+<circle class="f" cx="239.4" cy="381.0" r="4.5"/>
+<circle class="f" cx="222.1" cy="391.4" r="6.0"/>
+<circle class="d" cx="105.4" cy="280.9" r="8.4"/>
+<circle class="f" cx="204.3" cy="401.0" r="3.0"/>
+<circle class="f" cx="186.1" cy="409.7" r="3.0"/>
+<circle class="f" cx="167.5" cy="417.7" r="3.0"/>
+<circle class="f" cx="148.6" cy="424.7" r="3.0"/>
+<circle class="f" cx="129.4" cy="431.0" r="5.4"/>
+<circle class="f" cx="110.0" cy="436.4" r="3.0"/>
+<circle class="d" cx="20.2" cy="299.3" r="8.6"/>
+<circle class="t" cx="90.3" cy="440.9" r="10.9"/>
+<circle class="f" cx="70.4" cy="444.5" r="4.5"/>
+<circle class="f" cx="50.4" cy="447.2" r="4.5"/>
+<circle class="f" cx="30.3" cy="449.0" r="5.4"/>
+<circle class="f" cx="10.1" cy="449.9" r="6.5"/>
+<circle class="f" cx="-10.1" cy="449.9" r="6.5"/>
+<circle class="f" cx="-30.3" cy="449.0" r="7.2"/>
+<rect class="c" x="-62.3" y="435.2" width="23.9" height="23.9" rx="4"/>
+<circle class="d" cx="-99.1" cy="283.2" r="10.8"/>
+<rect class="c" x="-78.6" y="436.3" width="16.3" height="16.3" rx="4"/>
+<rect class="c" x="-97.7" y="433.4" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="-116.0" y="430.4" width="12.0" height="12.0" rx="4"/>
+<circle class="f" cx="-129.4" cy="431.0" r="6.9"/>
+<circle class="f" cx="-148.6" cy="424.7" r="3.0"/>
+<circle class="f" cx="-167.5" cy="417.7" r="4.5"/>
+<circle class="f" cx="-186.1" cy="409.7" r="4.5"/>
+<circle class="f" cx="-204.3" cy="401.0" r="5.4"/>
+<circle class="f" cx="-222.1" cy="391.4" r="5.4"/>
+<circle class="t" cx="-239.4" cy="381.0" r="11.0"/>
+<circle class="e" cx="-256.3" cy="369.9" r="8.0"/>
+<circle class="f" cx="-272.6" cy="358.0" r="6.9"/>
+<circle class="d" cx="-108.4" cy="103.7" r="8.4"/>
+<circle class="d" cx="-197.4" cy="225.9" r="7.4"/>
+<circle class="f" cx="-288.4" cy="345.4" r="3.0"/>
+<circle class="f" cx="-303.6" cy="332.2" r="3.0"/>
+<circle class="f" cx="-318.2" cy="318.2" r="3.0"/>
+<circle class="e" cx="-332.2" cy="303.6" r="8.0"/>
+<circle class="f" cx="-345.4" cy="288.4" r="3.0"/>
+<circle class="e" cx="-358.0" cy="272.6" r="8.0"/>
+<circle class="d" cx="-141.6" cy="49.5" r="9.6"/>
+<circle class="d" cx="-254.0" cy="159.6" r="7.7"/>
+<circle class="f" cx="-369.9" cy="256.3" r="4.5"/>
+<circle class="e" cx="-381.0" cy="239.4" r="8.0"/>
+<circle class="f" cx="-391.4" cy="222.1" r="3.0"/>
+<circle class="d" cx="-273.1" cy="124.1" r="7.7"/>
+<circle class="f" cx="-401.0" cy="204.3" r="3.0"/>
+<circle class="e" cx="-409.7" cy="186.1" r="8.0"/>
+<circle class="f" cx="-417.7" cy="167.5" r="4.5"/>
+<circle class="e" cx="-424.7" cy="148.6" r="8.0"/>
+<circle class="e" cx="-431.0" cy="129.4" r="8.0"/>
+<circle class="e" cx="-436.4" cy="110.0" r="8.0"/>
+<circle class="f" cx="-440.9" cy="90.3" r="3.0"/>
+<circle class="e" cx="-444.5" cy="70.4" r="8.0"/>
+<circle class="e" cx="-447.2" cy="50.4" r="8.0"/>
+<circle class="f" cx="-449.0" cy="30.3" r="3.0"/>
+<circle class="f" cx="-449.9" cy="10.1" r="3.0"/>
+<text class="rl"><tspan x="0" y="0.0">django</tspan></text>
+<text class="dl" text-anchor="start" x="157.1" y="-65.1" transform="rotate(-25.71 135.1 -65.1)">django</text>
+<text class="dl" text-anchor="end" x="-313.1" y="-20.2" transform="rotate(3.86 -299.3 -20.2)">apps</text>
+<text class="tl" text-anchor="end" x="-468.4" y="-10.1" transform="rotate(1.29 -449.9 -10.1)">__init__.py</text>
+<text class="dl" text-anchor="end" x="-314.5" y="-66.8" transform="rotate(12.86 -292.5 -66.8)">conf</text>
+<text class="dl" text-anchor="end" x="-466.5" y="-70.4" transform="rotate(9.00 -444.5 -70.4)">locale (171)</text>
+<text class="dl" text-anchor="end" x="-453.6" y="-90.3" transform="rotate(11.57 -440.9 -90.3)">urls (3)</text>
+<text class="tl" text-anchor="end" x="-456.4" y="-110.0" transform="rotate(14.14 -436.4 -110.0)">__init__.py</text>
+<text class="dl" text-anchor="end" x="-256.5" y="-187.0" transform="rotate(38.57 -234.5 -187.0)">contrib</text>
+<text class="dl" text-anchor="end" x="-442.7" y="-148.6" transform="rotate(19.29 -424.7 -148.6)">admin (49)</text>
+<text class="dl" text-anchor="end" x="-431.1" y="-167.5" transform="rotate(21.86 -417.7 -167.5)">admindocs (6)</text>
+<text class="dl" text-anchor="end" x="-427.0" y="-186.1" transform="rotate(24.43 -409.7 -186.1)">auth (40)</text>
+<text class="dl" text-anchor="end" x="-415.8" y="-204.3" transform="rotate(27.00 -401.0 -204.3)">contenttypes (15)</text>
+<text class="dl" text-anchor="end" x="-406.0" y="-222.1" transform="rotate(29.57 -391.4 -222.1)">flatpages (13)</text>
+<text class="dl" text-anchor="end" x="-403.0" y="-239.4" transform="rotate(32.14 -381.0 -239.4)">gis (129)</text>
+<text class="dl" text-anchor="end" x="-382.9" y="-256.3" transform="rotate(34.71 -369.9 -256.3)">humanize (4)</text>
+<text class="dl" text-anchor="end" x="-372.8" y="-272.6" transform="rotate(37.29 -358.0 -272.6)">messages (14)</text>
+<text class="dl" text-anchor="end" x="-361.7" y="-288.4" transform="rotate(39.86 -345.4 -288.4)">postgres (28)</text>
+<text class="dl" text-anchor="end" x="-346.0" y="-303.6" transform="rotate(42.43 -332.2 -303.6)">redirects (8)</text>
+<text class="dl" text-anchor="end" x="-333.6" y="-318.2" transform="rotate(45.00 -318.2 -318.2)">sessions (19)</text>
+<text class="dl" text-anchor="end" x="-316.3" y="-332.2" transform="rotate(47.57 -303.6 -332.2)">sitemaps (3)</text>
+<text class="dl" text-anchor="end" x="-303.0" y="-345.4" transform="rotate(50.14 -288.4 -345.4)">sites (13)</text>
+<text class="dl" text-anchor="end" x="-287.5" y="-358.0" transform="rotate(52.71 -272.6 -358.0)">staticfiles (15)</text>
+<text class="dl" text-anchor="end" x="-269.0" y="-369.9" transform="rotate(55.29 -256.3 -369.9)">syndication (3)</text>
+<text class="dl" text-anchor="end" x="-75.6" y="-295.2" transform="rotate(79.71 -53.6 -295.2)">core</text>
+<text class="dl" text-anchor="end" x="-236.2" y="-391.4" transform="rotate(60.43 -222.1 -391.4)">cache (10)</text>
+<text class="dl" text-anchor="end" x="-219.7" y="-401.0" transform="rotate(63.00 -204.3 -401.0)">checks (19)</text>
+<text class="dl" text-anchor="end" x="-201.0" y="-409.7" transform="rotate(65.57 -186.1 -409.7)">files (15)</text>
+<text class="dl" text-anchor="end" x="-180.8" y="-417.7" transform="rotate(68.14 -167.5 -417.7)">handlers (5)</text>
+<text class="dl" text-anchor="end" x="-163.2" y="-424.7" transform="rotate(70.71 -148.6 -424.7)">mail (13)</text>
+<text class="dl" text-anchor="end" x="-146.2" y="-431.0" transform="rotate(73.29 -129.4 -431.0)">management (33)</text>
+<text class="dl" text-anchor="end" x="-123.6" y="-436.4" transform="rotate(75.86 -110.0 -436.4)">serializers (7)</text>
+<text class="dl" text-anchor="end" x="-102.7" y="-440.9" transform="rotate(78.43 -90.3 -440.9)">servers (2)</text>
+<text class="tl" text-anchor="end" x="-88.1" y="-444.5" transform="rotate(81.00 -70.4 -444.5)">__init__.py</text>
+<text class="tl" text-anchor="end" x="-50.3" y="-449.0" transform="rotate(86.14 -30.3 -449.0)">exceptions.py</text>
+<text class="dl" text-anchor="start" x="114.7" y="-285.3" transform="rotate(-72.00 92.7 -285.3)">db</text>
+<text class="dl" text-anchor="start" x="108.7" y="-440.9" transform="rotate(-78.43 90.3 -440.9)">backends (56)</text>
+<text class="dl" text-anchor="start" x="125.3" y="-436.4" transform="rotate(-75.86 110.0 -436.4)">migrations (19)</text>
+<text class="dl" text-anchor="start" x="147.1" y="-431.0" transform="rotate(-73.29 129.4 -431.0)">models (45)</text>
+<text class="tl" text-anchor="start" x="168.5" y="-424.7" transform="rotate(-70.71 148.6 -424.7)">__init__.py</text>
+<text class="tl" text-anchor="start" x="183.5" y="-417.7" transform="rotate(-68.14 167.5 -417.7)">transaction.py</text>
+<text class="dl" text-anchor="start" x="155.6" y="-264.2" transform="rotate(-61.71 142.2 -264.2)">dispatch</text>
+<text class="dl" text-anchor="start" x="217.4" y="-221.4" transform="rotate(-47.57 202.4 -221.4)">forms</text>
+<text class="dl" text-anchor="start" x="275.2" y="-148.1" transform="rotate(-29.57 260.9 -148.1)">http</text>
+<text class="tl" text-anchor="start" x="387.2" y="-256.3" transform="rotate(-34.71 369.9 -256.3)">__init__.py</text>
+<text class="dl" text-anchor="start" x="310.3" y="-53.6" transform="rotate(-10.29 295.2 -53.6)">middleware</text>
+<text class="dl" text-anchor="start" x="310.2" y="53.6" transform="rotate(10.29 295.2 53.6)">tasks</text>
+<text class="dl" text-anchor="start" x="462.0" y="30.3" transform="rotate(3.86 449.0 30.3)">backends (4)</text>
+<text class="dl" text-anchor="start" x="247.5" y="192.3" transform="rotate(39.86 230.3 192.3)">template</text>
+<text class="dl" text-anchor="start" x="438.2" y="148.6" transform="rotate(19.29 424.7 148.6)">backends (6)</text>
+<text class="dl" text-anchor="start" x="431.1" y="167.5" transform="rotate(21.86 417.7 167.5)">loaders (6)</text>
+<text class="tl" text-anchor="start" x="426.5" y="186.1" transform="rotate(24.43 409.7 186.1)">__init__.py</text>
+<text class="dl" text-anchor="start" x="119.9" y="280.9" transform="rotate(69.43 105.4 280.9)">templatetags</text>
+<text class="dl" text-anchor="start" x="34.8" y="299.3" transform="rotate(86.14 20.2 299.3)">urls</text>
+<text class="tl" text-anchor="start" x="107.2" y="440.9" transform="rotate(78.43 90.3 440.9)">__init__.py</text>
+<text class="dl" text-anchor="end" x="-68.3" y="447.2" transform="rotate(276.43 -50.4 447.2)">utils (48)</text>
+<text class="dl" text-anchor="end" x="-115.9" y="283.2" transform="rotate(289.29 -99.1 283.2)">views</text>
+<text class="dl" text-anchor="end" x="-84.6" y="444.5" transform="rotate(279.00 -70.4 444.5)">decorators (10)</text>
+<text class="dl" text-anchor="end" x="-103.7" y="440.9" transform="rotate(281.57 -90.3 440.9)">generic (6)</text>
+<text class="dl" text-anchor="end" x="-122.0" y="436.4" transform="rotate(284.14 -110.0 436.4)">templates (1)</text>
+<text class="tl" text-anchor="end" x="-256.4" y="381.0" transform="rotate(302.14 -239.4 381.0)">__init__.py</text>
+<text class="el" text-anchor="end" x="-270.3" y="369.9" transform="rotate(304.71 -256.3 369.9)">__main__.py</text>
+<text class="dl" text-anchor="end" x="-122.9" y="103.7" transform="rotate(316.29 -108.4 103.7)">docs</text>
+<text class="dl" text-anchor="end" x="-210.8" y="225.9" transform="rotate(311.14 -197.4 225.9)">_ext</text>
+<text class="el" text-anchor="end" x="-346.2" y="303.6" transform="rotate(317.57 -332.2 303.6)">blacken-sources.py</text>
+<text class="el" text-anchor="end" x="-372.0" y="272.6" transform="rotate(322.71 -358.0 272.6)">lint.py</text>
+<text class="dl" text-anchor="end" x="-157.2" y="49.5" transform="rotate(340.71 -141.6 49.5)">scripts</text>
+<text class="dl" text-anchor="end" x="-267.7" y="159.6" transform="rotate(327.86 -254.0 159.6)">pr_limit</text>
+<text class="el" text-anchor="end" x="-395.0" y="239.4" transform="rotate(327.86 -381.0 239.4)">check_pr.py</text>
+<text class="dl" text-anchor="end" x="-286.9" y="124.1" transform="rotate(335.57 -273.1 124.1)">pr_quality</text>
+<text class="el" text-anchor="end" x="-423.7" y="186.1" transform="rotate(335.57 -409.7 186.1)">check_pr.py</text>
+<text class="el" text-anchor="end" x="-438.7" y="148.6" transform="rotate(340.71 -424.7 148.6)">archive_eol_stable_branches.py</text>
+<text class="el" text-anchor="end" x="-445.0" y="129.4" transform="rotate(343.29 -431.0 129.4)">check_migrations.py</text>
+<text class="el" text-anchor="end" x="-450.4" y="110.0" transform="rotate(345.86 -436.4 110.0)">do_django_release.py</text>
+<text class="el" text-anchor="end" x="-458.5" y="70.4" transform="rotate(351.00 -444.5 70.4)">manage_translations.py</text>
+<text class="el" text-anchor="end" x="-461.2" y="50.4" transform="rotate(353.57 -447.2 50.4)">prepare_commit_msg.py</text>
+</svg>

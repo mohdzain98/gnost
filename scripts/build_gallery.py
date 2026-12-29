@@ -25,6 +25,8 @@ PROJECTS: Dict[str, str] = {
     "flask": "https://github.com/pallets/flask",
     "fastapi": "https://github.com/fastapi/fastapi",
     "express": "https://github.com/expressjs/express",
+    "django": "https://github.com/django/django",
+    "nextjs": "https://github.com/vercel/next.js",
 }
 
 

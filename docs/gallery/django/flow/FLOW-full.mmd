@@ -1,0 +1,98 @@
+flowchart TD
+  dir_django["django<br/>3 files"]
+  dir_django_apps["django/apps<br/>3 files"]
+  dir_django_conf["django/conf<br/>6 files"]
+  dir_django_contrib["django/contrib<br/>305 files"]
+  dir_django_core["django/core<br/>106 files"]
+  dir_django_db["django/db<br/>117 files"]
+  dir_django_dispatch["django/dispatch<br/>2 files"]
+  dir_django_forms["django/forms<br/>9 files"]
+  dir_django_http["django/http<br/>5 files"]
+  dir_django_middleware["django/middleware<br/>10 files"]
+  dir_django_template["django/template<br/>25 files"]
+  dir_django_templatetags["django/templatetags<br/>5 files"]
+  dir_django_urls["django/urls<br/>7 files"]
+  dir_django_utils["django/utils<br/>48 files"]
+  dir_django_views["django/views<br/>20 files"]
+  dir_django -.-> dir_django_apps
+  dir_django -.-> dir_django_conf
+  dir_django -.->|2| dir_django_urls
+  dir_django -.->|5| dir_django_utils
+  dir_django_apps -.->|2| dir_django_conf
+  dir_django_apps --> dir_django_utils
+  dir_django_conf -.->|4| dir_django_urls
+  dir_django_conf -->|3| dir_django_utils
+  dir_django_conf -->|4| dir_django_views
+  dir_django_contrib -->|55| dir_django_conf
+  dir_django_contrib -->|154| dir_django_core
+  dir_django_contrib -.->|260| dir_django_db
+  dir_django_contrib -.->|26| dir_django_forms
+  dir_django_contrib -->|204| dir_django_utils
+  dir_django_core -->|7| dir_django
+  dir_django_core -.->|19| dir_django_apps
+  dir_django_core -.->|45| dir_django_conf
+  dir_django_core -.->|71| dir_django_db
+  dir_django_core --> dir_django_dispatch
+  dir_django_core -.-> dir_django_middleware
+  dir_django_core -.->|2| dir_django_template
+  dir_django_core -.->|6| dir_django_urls
+  dir_django_core -.->|101| dir_django_utils
+  dir_django_db -->|7| dir_django
+  dir_django_db -->|15| dir_django_apps
+  dir_django_db -.->|24| dir_django_conf
+  dir_django_db -.->|74| dir_django_core
+  dir_django_db -->|2| dir_django_dispatch
+  dir_django_db -->|4| dir_django_forms
+  dir_django_db -->|125| dir_django_utils
+  dir_django_dispatch -.-> dir_django_conf
+  dir_django_dispatch --> dir_django_utils
+  dir_django_forms -->|2| dir_django_conf
+  dir_django_forms -->|10| dir_django_core
+  dir_django_forms -.->|5| dir_django_db
+  dir_django_forms -.->|3| dir_django_template
+  dir_django_forms --> dir_django_templatetags
+  dir_django_forms -->|32| dir_django_utils
+  dir_django_http -->|3| dir_django_conf
+  dir_django_http -->|12| dir_django_core
+  dir_django_http -->|17| dir_django_utils
+  dir_django_middleware -->|8| dir_django_conf
+  dir_django_middleware -->|4| dir_django_http
+  dir_django_middleware -->|3| dir_django_urls
+  dir_django_middleware -->|17| dir_django_utils
+  dir_django_template -->|2| dir_django_apps
+  dir_django_template -->|5| dir_django_conf
+  dir_django_template -->|6| dir_django_core
+  dir_django_template -.-> dir_django_db
+  dir_django_template --> dir_django_dispatch
+  dir_django_template -.-> dir_django_forms
+  dir_django_template -->|2| dir_django_http
+  dir_django_template -->|3| dir_django_middleware
+  dir_django_template -->|47| dir_django_utils
+  dir_django_templatetags --> dir_django
+  dir_django_templatetags --> dir_django_apps
+  dir_django_templatetags -.->|2| dir_django_conf
+  dir_django_templatetags -.-> dir_django_contrib
+  dir_django_templatetags -->|7| dir_django_template
+  dir_django_templatetags -->|9| dir_django_utils
+  dir_django_urls -.->|2| dir_django_conf
+  dir_django_urls -->|5| dir_django_core
+  dir_django_urls -->|2| dir_django_http
+  dir_django_urls -->|10| dir_django_utils
+  dir_django_urls -.->|2| dir_django_views
+  dir_django_utils -.->|3| dir_django
+  dir_django_utils -.->|4| dir_django_apps
+  dir_django_utils -.->|14| dir_django_conf
+  dir_django_utils -.->|16| dir_django_core
+  dir_django_utils -.-> dir_django_db
+  dir_django_utils -->|2| dir_django_dispatch
+  dir_django_utils --> dir_django_http
+  dir_django_utils -.-> dir_django_middleware
+  dir_django_utils --> dir_django_template
+  dir_django_utils -.-> dir_django_urls
+  dir_django_views -->|12| dir_django_http
+  dir_django_views -->|5| dir_django_middleware
+  dir_django_views -->|11| dir_django_template
+  dir_django_views -->|3| dir_django_urls
+  dir_django_views -->|36| dir_django_utils
+  linkStyle 0,1,2,3,4,6,15,16,17,19,20,21,22,25,26,30,34,35,50,56,57,60,64,65,66,67,68,69,74 stroke:#f57c00,stroke-width:2px
+  linkStyle 5,7,8,9,10,13,14,18,23,24,27,28,29,31,32,33,36,37,38,39,40,41,42,43,44,45,46,47,49,51,52,53,54,55,58,59,61,62,63,70,71,73,75,76,77,78,79 stroke:#f57c00,stroke-width:2px
