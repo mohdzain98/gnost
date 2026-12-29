@@ -8,7 +8,8 @@ from pathlib import Path
 import jsonschema
 import pytest
 
-from gnost.facts import PythonFactsExtractor, StyleCounts
+from gnost.facts import StyleCounts
+from tests.helpers import facts_of_source
 from gnost.learn import (
     MergedStyle,
     ProfileError,
@@ -88,7 +89,7 @@ class TestStyleProfile:
 
     def test_a_learned_file_keeps_counts_and_no_source_text(self) -> None:
         source = "def secret_name(token: str) -> None:\n    '''Hidden docstring.'''\n"
-        counts = PythonFactsExtractor(style=True).extract("a.py", source).style
+        counts = facts_of_source(source, style=True).style
         assert counts is not None
         text = json.dumps(profile(groups=counts.to_dict()).to_dict())
         assert (

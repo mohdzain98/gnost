@@ -5,7 +5,6 @@
 """
 
 from gnost.learn.collect import (
-    core_reads_es,
     es_files,
     read_counts,
     read_parts,
@@ -31,12 +30,22 @@ from gnost.learn.patterns import (
     read_sent_file,
     validate_patterns,
 )
-from gnost.learn.rules import StyleRule, StyleRules, derive_rules
+from gnost.learn.rules import (
+    MIN_CASES,
+    MIN_CASES_LIBRARY,
+    MIN_SHARE,
+    StyleRule,
+    StyleRules,
+    derive_rules,
+)
 from gnost.learn.store import LoadedProfiles, ProfileStore, learn_home
 from gnost.learn.style import learned_rules
 from gnost.learn.tooling import read_tooling
 
 __all__ = [
+    "MIN_CASES",
+    "MIN_CASES_LIBRARY",
+    "MIN_SHARE",
     "AgentPattern",
     "Evidence",
     "Dropped",
@@ -47,7 +56,6 @@ __all__ = [
     "build_request",
     "closest_to_typical",
     "project_id",
-    "core_reads_es",
     "es_files",
     "read_parts",
     "read_sent_file",

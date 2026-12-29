@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _load():
     spec = importlib.util.spec_from_file_location(
-        "build_npm", ROOT / "scripts" / "build_npm.py"
+        "build_npm", ROOT / "scripts" / "build" / "npm.py"
     )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

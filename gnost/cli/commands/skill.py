@@ -20,6 +20,7 @@ from gnost.ci.exit_codes import ExitCode
 from gnost.cli.commands.analysis import Analysis
 from gnost.config.settings import ConfigError, GnostConfig, load_config
 from gnost.learn import StyleRules, learned_rules, project_id, read_tooling
+from gnost.ui import UI_SUFFIXES, UiFacts, UiReader
 from gnost.skills import (
     ALL,
     KINDS,
@@ -144,7 +145,17 @@ def _context(
         read_findings(root, config.output_dir),
         _style(root) if kind == "style" else None,
         find_own_rules(root),
+        _ui(root, config) if kind in (ALL, "ui") else None,
     )
+
+
+def _ui(root: Path, config: GnostConfig) -> UiFacts | None:
+    """The UI counts of the project's files, or None when it has no UI code."""
+    files, _ = Analysis().collect_code_files(
+        str(root), exts=set(UI_SUFFIXES), exclude=config.exclude
+    )
+    facts = UiReader().read(root, files)
+    return None if facts.empty else facts
 
 
 def _style(root: Path) -> StyleRules | None:

@@ -1,15 +1,14 @@
-"""The building blocks of a rule: settings, what a rule reports, and the rule base class.
+"""The building blocks of a rule: the limits, what a hit is, and the rule definition.
 
-A `Rule` has an id shared by every language that has the same check (`ROB-EMPTY-CATCH`), the analyzer
+A `Rule` is data: an id shared by every language that has the same check (`ROB-EMPTY-CATCH`), the analyzer
 it belongs to (robustness, maintainability, observability, readability), a severity and a fix hint.
-`check` yields `RuleHit`s for one file; `finding` turns a hit into a `UnifiedFinding`.
+The Rust core finds the hits; `finding` turns one into a `UnifiedFinding`.
 """
 
 from __future__ import annotations
 
 import re
-from abc import ABC, abstractmethod
-from dataclasses import dataclass, field, fields
+from dataclasses import dataclass, fields
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 from gnost.analysis.core.models import (
@@ -19,7 +18,6 @@ from gnost.analysis.core.models import (
     SeverityLevel,
     UnifiedFinding,
 )
-from gnost.parsing import SourceTree
 
 TEST_PATH = re.compile(
     r"(^|/)(tests?|__tests__|__mocks__|e2e|cypress|spec)(/|$)|\.(test|spec|stories)\.[a-z]+$|(Tests?|IT)\.java$",
@@ -99,53 +97,32 @@ class RuleHit:
     severity: Optional[SeverityLevel] = None  # overrides the rule's severity when set
 
 
-@dataclass
-class RuleContext:
-    """Everything a rule may look at for one file."""
-
-    path: str  # shown in findings, relative to the analyzed folder
-    tree: SourceTree
-    language: str
-    settings: RuleSettings = field(default_factory=RuleSettings)
-
-    @property
-    def is_test(self) -> bool:
-        """True for test, mock and story files, where some rules stay quiet."""
-        return bool(TEST_PATH.search(self.path.replace("\\", "/")))
-
-    @property
-    def lines(self) -> List[str]:
-        """The source split into lines."""
-        return self.tree.source.decode("utf-8", "replace").splitlines()
+def is_test_path(path: str) -> bool:
+    """True for test, mock and story files, where some rules stay quiet."""
+    return bool(TEST_PATH.search(path.replace("\\", "/")))
 
 
-class Rule(ABC):
-    """One check. Subclasses set the class attributes and implement `check`."""
+@dataclass(frozen=True)
+class Rule:
+    """One check's definition. The Rust core runs it; this says how its hits are reported."""
 
-    id: str = ""
-    title: str = ""
-    analyzer: str = ""  # robustness | maintainability | observability | readability
-    severity: SeverityLevel = SeverityLevel.LOW
+    id: str
+    title: str
+    analyzer: str  # robustness | maintainability | observability | readability
+    severity: SeverityLevel
+    languages: Tuple[str, ...]
+    remediation: str
+    tags: Tuple[str, ...] = ()
     category: FindingCategory = FindingCategory.QUALITY
-    remediation: str = ""
     effort: ComplexityLevel = ComplexityLevel.SIMPLE
     confidence: float = 0.8
-    tags: Tuple[str, ...] = ()
-    languages: Tuple[str, ...] = ()  # set by each concrete rule
     skip_tests: bool = False  # stay quiet in test files
     aggregate: bool = (
         False  # one finding per file, with a count, instead of one per hit
     )
 
-    @abstractmethod
-    def check(self, ctx: RuleContext) -> Iterable[RuleHit]:
-        """Yield a hit for every place in this file where the rule applies."""
-
-    def collect(self, ctx: RuleContext) -> List[RuleHit]:
-        """The hits for a file, honouring `skip_tests` and `aggregate`."""
-        if self.skip_tests and ctx.is_test:
-            return []
-        hits = list(self.check(ctx))
+    def collect(self, hits: List[RuleHit]) -> List[RuleHit]:
+        """The hits of a file, folded into one when the rule aggregates."""
         if self.aggregate and len(hits) > 1:
             first = min(hits, key=lambda h: h.line)
             return [
@@ -159,7 +136,7 @@ class Rule(ABC):
         """The message of an aggregated finding."""
         return f"{first.message} ({count} in this file, the first is shown)"
 
-    def finding(self, hit: RuleHit, ctx: RuleContext) -> UnifiedFinding:
+    def finding(self, hit: RuleHit, path: str, language: str) -> UnifiedFinding:
         """Turn a hit into a finding in the shape the rest of `analyze` expects."""
         return UnifiedFinding(
             title=self.title,
@@ -168,12 +145,12 @@ class Rule(ABC):
             severity=hit.severity or self.severity,
             confidence_score=self.confidence,
             location=CodeLocation(
-                file_path=ctx.path, line_number=hit.line, function_name=hit.function
+                file_path=path, line_number=hit.line, function_name=hit.function
             ),
             rule_id=self.id,
             remediation_guidance=self.remediation,
             remediation_complexity=self.effort,
             source_analyzer=self.analyzer,
-            tags=set(self.tags) | {ctx.language, "rule_engine"},
-            extra_data={"language": ctx.language, "priority_score": 0.5},
+            tags=set(self.tags) | {language, "rule_engine"},
+            extra_data={"language": language, "priority_score": 0.5},
         )

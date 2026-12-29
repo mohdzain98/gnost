@@ -11,9 +11,9 @@ from gnost.core.caution import (
     normalize,
     rank_files,
     score_file,
-    _python_measures,
 )
 from gnost.core.cycles import find_cycles
+from gnost.facts import FactsStore
 from gnost.core.graph import DependencyGraph
 from gnost.languages.java import JavaAdapter
 from gnost.languages.javascript import JavaScriptAdapter
@@ -113,7 +113,15 @@ def test_severity_follows_score():
 # ---- measuring Python ----
 
 
-def test_python_measures_complexity_and_silent_handlers():
+def measures_of(tmp_path: Path, source: str):
+    """The measures the core reads from a file holding `source`, or None when it does not parse."""
+    path = tmp_path / "m.py"
+    path.write_text(source)
+    facts = FactsStore().get(str(path))
+    return facts.measures
+
+
+def test_python_measures_complexity_and_silent_handlers(tmp_path):
     src = (
         "import logging\n"
         "def busy(a, b):\n"
@@ -126,15 +134,15 @@ def test_python_measures_complexity_and_silent_handlers():
         "    try:\n        run()\n    except KeyError:\n        raise\n"
         "    try:\n        run()\n    except OSError:\n        value = None\n"
     )
-    complexity, silent = _python_measures(src)
-    assert complexity >= 5
+    measures = measures_of(tmp_path, src)
+    assert measures.complexity >= 5
     assert (
-        silent == 2
+        measures.silent_handlers == 2
     )  # `pass` and `value = None`; the logged and re-raised ones are fine
 
 
-def test_python_measures_syntax_error_returns_none():
-    assert _python_measures("def broken(:\n") == (None, None)
+def test_python_measures_syntax_error_returns_none(tmp_path):
+    assert measures_of(tmp_path, "def broken(:\n") is None
 
 
 # ---- generated code ----

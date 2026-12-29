@@ -19,7 +19,7 @@ OLD_STYLE = "Load command 1\n      cmd LC_VERSION_MIN_MACOSX\n  cmdsize 16\n    
 
 def script() -> ModuleType:
     spec = importlib.util.spec_from_file_location(
-        "check_macos_minos", ROOT / "scripts" / "check_macos_minos.py"
+        "check_macos_minos", ROOT / "scripts" / "check" / "macos_minos.py"
     )
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module

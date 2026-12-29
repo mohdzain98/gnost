@@ -95,5 +95,7 @@ On another platform, use `pipx install gnost`, `uvx gnost onboard .` or the Dock
 - Source: https://github.com/mohdzain98/gnost
 - Issues: https://github.com/mohdzain98/gnost/issues
 - Changelog: https://github.com/mohdzain98/gnost/blob/main/CHANGELOG.md
+- Roadmap: https://github.com/mohdzain98/gnost/blob/main/project-docs/ROADMAP.md
+- Ideas and votes: https://github.com/mohdzain98/gnost/discussions/27
 
 MIT licensed.

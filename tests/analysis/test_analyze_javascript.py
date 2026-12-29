@@ -10,12 +10,7 @@ import pytest
 
 import gnost.cli.app as app
 from gnost.ci.exit_codes import ExitCode
-from gnost.parsing import default_factory
 
-needs_grammars = pytest.mark.skipif(
-    not default_factory().available("javascript"),
-    reason="tree-sitter grammars are not installed",
-)
 
 PROBLEM_JS = (
     "function load(input) {\n"
@@ -56,7 +51,6 @@ def findings(project: Path) -> List[dict]:
     return report["findings"]
 
 
-@needs_grammars
 def test_javascript_and_typescript_files_are_analyzed(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -70,7 +64,6 @@ def test_javascript_and_typescript_files_are_analyzed(
     assert {"src/app.js", "src/reader.ts"} <= paths  # relative to the analyzed folder
 
 
-@needs_grammars
 def test_sarif_has_locations_for_javascript_findings(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -88,7 +81,6 @@ def test_sarif_has_locations_for_javascript_findings(
     assert all("partialFingerprints" in r for r in results)
 
 
-@needs_grammars
 def test_a_baseline_hides_known_javascript_findings_and_shows_new_ones(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -98,7 +90,6 @@ def test_a_baseline_hides_known_javascript_findings_and_shows_new_ones(
     assert analyze(monkeypatch, "--baseline", "--fail-on-new") == ExitCode.GATE_FAILED
 
 
-@needs_grammars
 def test_the_language_option_limits_the_files(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -114,7 +105,6 @@ def test_an_unknown_language_is_a_usage_error(
     assert analyze(monkeypatch, "--language", "cobol") == ExitCode.USAGE
 
 
-@needs_grammars
 def test_generated_minified_vendored_and_test_files_are_handled(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -138,7 +128,6 @@ def test_generated_minified_vendored_and_test_files_are_handled(
     }  # none of the skipped ones, no console.log in a test
 
 
-@needs_grammars
 def test_python_and_javascript_are_scored_together(
     project: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 ) -> None:
@@ -149,7 +138,6 @@ def test_python_and_javascript_are_scored_together(
     assert "src/app.js" in paths
 
 
-@needs_grammars
 def test_a_javascript_only_project_gets_every_analyzer_score(
     project: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 ) -> None:
@@ -176,7 +164,6 @@ PROBLEM_JAVA = (
 )
 
 
-@needs_grammars
 def test_java_files_are_analyzed_with_the_same_analyzers(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -197,7 +184,6 @@ def test_java_files_are_analyzed_with_the_same_analyzers(
     assert paths == {"src/main/java/demo/Service.java"}  # nothing from target/
 
 
-@needs_grammars
 def test_java_test_classes_are_exempt_from_the_noisy_rules(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -213,7 +199,6 @@ def test_java_test_classes_are_exempt_from_the_noisy_rules(
     )
 
 
-@needs_grammars
 def test_paths_stay_relative_when_the_folder_is_reached_through_a_symlink(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

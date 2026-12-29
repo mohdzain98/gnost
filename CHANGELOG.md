@@ -11,6 +11,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.11.0] — 2026-12-29
+
+### Removed
+
+- **The Python readers are gone; the Rust core is the only reader of files.** The Python file reader (`PythonFactsExtractor` and the import, symbol, route, measure and style readers), the tree-sitter import queries for JavaScript, TypeScript and Java, and their text-based fallbacks are removed. `GNOST_CORE=python` and the install without Rust no longer exist. A GNOST without its core (or with a core of another version) stops with one line saying how to get it. The output of `onboard` and `learn` is unchanged. Python files that the Python reader could not read (one sympy file nested deeper than its recursion limit) are now read.
+- `scripts/rust_facts_parity.py` and `scripts/rust_source_parity.py`, which compared the core with the Python readers. The facts of 83 edge-case files are saved in `tests/fixtures/facts/golden.json`, frozen from the Python readers, and a test compares the core with them (`GNOST_UPDATE_GOLDEN=1` rewrites them).
+
+- **The Python tree-sitter packages** (`tree-sitter`, `tree-sitter-javascript`, `-typescript`, `-java`) are no longer dependencies, and `gnost.parsing` and `GNOST_PARSER=regex` are removed. The grammars are in the core. `insights.json` `project.parsers` says `ast` for Python and `tree-sitter` for the other languages (the value `regex` no longer occurs).
+
+### Fixed
+
+- **A Python file with absurdly deep nesting could stop a scan.** Brackets nested past the limit of Python itself (200) or an expression chain of tens of thousands of terms overflowed the stack of the parser, which ends the whole process. Such a file with deep brackets is now flagged as not parsed, and the files are read on threads with a larger stack.
+
+### Changed
+
+- **One wheel fewer:** no wheel for Linux musl on ARM (Alpine on aarch64); it builds from the source package, which needs Rust, or use the npm, Docker or Maven channel. The other six wheels stay.
+- **The JavaScript, TypeScript and Java rules of `analyze` run in the Rust core.** Same rule ids, severities, messages, fix texts, categories, `[analyze.limits]`, `--limit`, SARIF levels and scores; the findings are equal to the Python engine's on two public and two private folders (about 100,000 findings). The rule step is 6 to 7 times faster (jsts 61 s to 10 s, java 31 s to 4 s on the benchmark folders). The definitions stay in Python (`gnost/analysis/rules/catalog.py`); a file the core cannot read is skipped with a shorter reason.
+- `make install` requires Rust: it offers to install it and stops with a message when it is missing.
+- `scripts/benchmark_core.py` times the core only and compares its output with an earlier run (`--baseline`); the saved hashes are in `docs/benchmarks/outputs-0.11.0.json`.
+- **`onboard` is much faster on large folders.** Grouping file paths in the Mermaid diagrams no longer compares every pair of paths, and the keyword filter and the folder lookup do their work once. On the benchmark folders `onboard` takes 4.2 s on guava (was 35.9 s) and 5.0 s on django, sqlalchemy, sympy and pytest (was 31.7 s). The files it writes are byte for byte the same.
+- **Python files are read by the core in groups of 512**, which lowers peak memory (252 MiB instead of 325 MiB on the benchmark folder) at no cost in time. `GNOST_READ_CHUNK` changes the group size (0 reads all at once). To cap memory for JavaScript, TypeScript and Java, set `RAYON_NUM_THREADS`.
+
+### Added
+
+- **The `gnost-ui` skill** (`gnost skill --kind ui`) says how a project writes its interface: Tailwind utility families, spacing, colours, variants, class helpers (`cn`, `cva`), CSS custom properties, units and `@apply`, and the component libraries it uses (shadcn/ui, Radix, MUI and others), read from JSX, TSX, HTML, Vue, Svelte, Astro, CSS and SCSS files and from `package.json`, `tailwind.config.*` and `components.json`. Only counts are kept, never class names or code. A convention needs 80% of 20 cases; what is only common is described. The counts are read from the project when the skill is written, so nothing is stored in `~/.gnost`. `--kind all` includes it when the project has Tailwind classes or CSS. The counts are read in the Rust core (`gnost_core/src/ui/`, 23 Rust tests; the contract of the core is now 9).
+- 33 Rust tests of the rules (`gnost_core/src/rules/tests.rs`), run by `cargo test` in the `rust` CI job: each names the rule, the line and the message it expects.
+- `tests/fixtures/rules/golden.json`: the findings of 32 edge-case files, frozen from the Python rule engine, compared with the core by `tests/analysis/test_golden_rules.py`.
+- **Benchmark page and tools.** [Performance and quality of the Rust core](https://gnost.readthedocs.io/en/latest/performance.html) lists whole-command times, parity and memory, measured on four public folders that `scripts/benchmark_corpora.py` builds from pinned versions. `scripts/benchmark_core.py` times them and compares their output with saved hashes. A one-off run on Linux and Windows found the core equal to the Python readers on every file, apart from one file the Python reader cannot read.
+
+---
+
 ## [0.10.1] — 2026-12-29
 
 ### Fixed

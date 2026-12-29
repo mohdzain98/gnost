@@ -1,0 +1,16 @@
+{
+  "name": "ui-app",
+  "private": true,
+  "dependencies": {
+    "react": "^18.3.0",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.5.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.10",
+    "prettier-plugin-tailwindcss": "^0.6.0",
+    "tailwindcss-animate": "^1.0.7"
+  }
+}

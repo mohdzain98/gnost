@@ -1,4 +1,4 @@
-"""`scripts/install_dev.py`: finds Rust, asks before installing it, and installs without it."""
+"""`scripts/dev/install.py`: finds Rust, asks before installing it, and stops when Rust is missing."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from typing import Sequence
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "install_dev.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "dev" / "install.py"
 
 
 def load() -> ModuleType:
@@ -52,7 +52,6 @@ def no_cargo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
     empty = tmp_path / "empty-bin"
     empty.mkdir()
     monkeypatch.delenv("CARGO_HOME", raising=False)
-    monkeypatch.setattr(install, "link_source_tree", lambda *a, **k: None)
     monkeypatch.setattr(install, "unlink_source_tree", lambda: None)
     return {"PATH": str(empty)}
 
@@ -117,7 +116,7 @@ class TestWithoutCargo:
         assert code == 0 and run.installed_rust() and run.installed_requirements()
         assert "Installing it runs: sh -c curl" in capsys.readouterr().out
 
-    def test_no_installs_without_the_core(
+    def test_no_stops_with_a_message_and_installs_nothing(
         self,
         tmp_path: Path,
         no_cargo: dict[str, str],
@@ -126,22 +125,21 @@ class TestWithoutCargo:
         run = Recorder()
         env = {**no_cargo, "GNOST_SETUP_RUST": "n"}
         code = install.main(env=env, home=tmp_path / "home", run=run, system="Darwin")
-        assert code == 0
+        assert code == 1
         assert not run.installed_rust() and not run.installed_requirements()
-        assert any(
-            "pytest" in " ".join(c) for c in run.commands
-        )  # the test dependencies
-        assert "Python readers" in capsys.readouterr().out
+        assert "https://rustup.rs" in capsys.readouterr().err
 
     def test_no_terminal_means_no(
         self, tmp_path: Path, no_cargo: dict[str, str], monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setattr(sys.stdin, "isatty", lambda: False)
         run = Recorder()
-        install.main(env=no_cargo, home=tmp_path / "home", run=run, system="Linux")
-        assert not run.installed_rust()
+        code = install.main(
+            env=no_cargo, home=tmp_path / "home", run=run, system="Linux"
+        )
+        assert code == 1 and not run.installed_rust()
 
-    def test_a_failed_rust_install_falls_back_to_python(
+    def test_a_failed_rust_install_is_an_error(
         self, tmp_path: Path, no_cargo: dict[str, str]
     ) -> None:
         run = Recorder()
@@ -152,11 +150,10 @@ class TestWithoutCargo:
             return 1 if "sh.rustup.rs" in " ".join(command) else 0
 
         env = {**no_cargo, "GNOST_SETUP_RUST": "y"}
-        assert (
-            install.main(env=env, home=tmp_path / "home", run=failing, system="Linux")
-            == 0
+        code = install.main(
+            env=env, home=tmp_path / "home", run=failing, system="Linux"
         )
-        assert not run.installed_requirements()
+        assert code == 1 and not run.installed_requirements()
 
 
 class TestWithCargo:
@@ -183,13 +180,3 @@ class TestCargoVersion:
         broken.write_text("not an executable")
         broken.chmod(0o644)
         assert install._version(str(broken)) == "cargo"
-
-
-class TestDependencies:
-    def test_the_package_itself_is_not_in_the_list(self) -> None:
-        names = " ".join(install.dependencies()).lower()
-        assert "tree-sitter" in names and "pytest" in names and "gnost" not in names
-
-    def test_tools_come_from_requirements_dev(self) -> None:
-        args = install.tool_requirements()
-        assert any(a.startswith("ruff==") for a in args) and "-e" not in args

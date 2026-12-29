@@ -8,25 +8,14 @@ Anything that is not a literal string is shown as `<dynamic>`.
 
 from __future__ import annotations
 
-import ast
 from typing import Dict, List, Optional, Set, Tuple
 
 from gnost.core.resolver import ImportResolver
 from gnost.facts import (
     Ref,
     RouteFacts,
-    read_routes,
 )
 from gnost.routes.models import Route, join_paths, resolve_prefixes
-
-
-def extract(path: str, content: str) -> Optional[RouteFacts]:
-    """Route facts of one file, or None when it cannot be parsed."""
-    try:
-        tree = ast.parse(content)
-    except (SyntaxError, ValueError):
-        return None
-    return read_routes(path, tree)
 
 
 # -------------------------

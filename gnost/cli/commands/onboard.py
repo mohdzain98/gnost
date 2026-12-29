@@ -623,15 +623,16 @@ def run(
         # capped so the file stays readable on big projects.
         MAX_FEATURES = 12
         by_keyword = {}
+        # Each node's text is lowered once; a keyword then selects nodes, not paths x nodes.
+        node_text = {
+            node: node.replace(scan_result.root, "").lower()
+            for p in flow_result.paths
+            for node in p.path
+        }
         for keyword in KEYWORDS:
-            hits = [
-                p
-                for p in flow_result.paths
-                if any(
-                    keyword.lower() in node.replace(scan_result.root, "").lower()
-                    for node in p.path
-                )
-            ]
+            wanted = keyword.lower()
+            matching = {n for n, text in node_text.items() if wanted in text}
+            hits = [p for p in flow_result.paths if not matching.isdisjoint(p.path)]
             too_broad = len(flow_result.paths) > 10 and len(hits) > 0.9 * len(
                 flow_result.paths
             )

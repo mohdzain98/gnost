@@ -65,7 +65,7 @@ Set it up
    pinned ``gnost@VERSION`` and the full project path, which works when the ``gnost`` on your PATH is an old install
    or your editor does not see your shell's PATH::
 
-      claude mcp add gnost -- /full/path/to/uvx gnost@0.10.1 mcp /full/path/to/project
+      claude mcp add gnost -- /full/path/to/uvx gnost@0.11.0 mcp /full/path/to/project
 
    With an up-to-date ``gnost`` on the PATH it is ``claude mcp add gnost -- gnost mcp .``.
 
@@ -127,6 +127,16 @@ The **project skill** (after ``gnost onboard``) is the map of the codebase: the 
 name only, never copied), then the commands read from its own files (install, run, test, and lint, format or type check),
 where it starts, the files that matter and the files that need care. GNOST's own ``gnost-*`` files are not listed.
 
+The **ui skill** (``gnost skill --kind ui``) says how the project writes its interface. GNOST counts, in the project's own
+files, the Tailwind utility classes (JSX, TSX, HTML, Vue, Svelte and Astro), calls to class helpers such as ``cn`` and
+``cva``, CSS and SCSS (custom properties, how colours and lengths are written, ``@apply``) and the component libraries it
+imports. It reads ``package.json``, ``tailwind.config.*`` and ``components.json`` for the stack. Only counts are kept,
+never class names or code. A choice becomes a convention only when at least 80% of its cases agree over at least 20
+cases (for example "space with the Tailwind scale, not arbitrary values"); what is only common, such as the most used
+utilities, the breakpoints and the spacing steps, is described and not required. The counts come from the project being
+read, so nothing is stored in ``~/.gnost``. ``--kind all`` includes the ui skill when the project has Tailwind classes
+or CSS, and leaves it out without a note when it has none; ``--kind ui`` on a project without any is an error.
+
 .. list-table::
    :header-rows: 1
 
@@ -156,7 +166,7 @@ and the Maven goals. ``--user`` ignores it, and an unknown name is an error that
 
 Gemini CLI loads project skills only in a trusted folder (run ``/trust`` in it), and ``gnost skill`` says so
 when it writes ``.agents/skills/``. Codex may list only the skill names to the model, so GNOST's names
-(``gnost-quality``, ``gnost-project``, ``gnost-style``) say what each is for.
+(``gnost-quality``, ``gnost-project``, ``gnost-style``, ``gnost-ui``) say what each is for.
 
 Every file says it is generated and which command refreshes it. A file is rewritten only when its text
 changes, so running the command again is safe.

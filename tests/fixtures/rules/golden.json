@@ -1,0 +1,2544 @@
+{
+"default": [
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"Busy.java",
+18,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"Busy.java",
+18,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"Busy.java",
+21,
+null,
+"low",
+"`catch (Throwable ...)` is too broad"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"Busy.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"Busy.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-UNSAFE-EXEC",
+"Busy.java",
+30,
+null,
+"high",
+"`Runtime.exec` runs a command that is not a literal"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"BusyIT.java",
+18,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"BusyIT.java",
+21,
+null,
+"low",
+"`catch (Throwable ...)` is too broad"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"BusyIT.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"BusyIT.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"__tests__/busy.test.js",
+24,
+null,
+"low",
+"`==` compares with type conversion (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"bad_bytes.java",
+2,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"bad_bytes.java",
+2,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"bad_bytes.js",
+3,
+null,
+"low",
+"`==` compares with type conversion"
+],
+[
+"robustness",
+"ROB-UNTYPED-ANY",
+"broken.ts",
+2,
+null,
+"low",
+"A value is typed as `any`"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.js",
+13,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.js",
+27,
+null,
+"medium",
+"The `.catch()` handler is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.js",
+27,
+null,
+"medium",
+"The `.catch()` handler is empty"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"busy.js",
+24,
+null,
+"low",
+"`==` compares with type conversion (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"busy.js",
+25,
+null,
+"high",
+"`eval()` runs a string as code"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"busy.js",
+25,
+null,
+"high",
+"`new Function()` builds code from a string"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"busy.js",
+26,
+null,
+"high",
+"`innerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"busy.js",
+26,
+null,
+"high",
+"`innerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.ts",
+13,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.ts",
+27,
+null,
+"medium",
+"The `.catch()` handler is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.ts",
+27,
+null,
+"medium",
+"The `.catch()` handler is empty"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"busy.ts",
+24,
+null,
+"low",
+"`==` compares with type conversion (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"busy.ts",
+25,
+null,
+"high",
+"`eval()` runs a string as code"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"busy.ts",
+25,
+null,
+"high",
+"`new Function()` builds code from a string"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"busy.ts",
+26,
+null,
+"high",
+"`innerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"busy.ts",
+26,
+null,
+"high",
+"`innerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"catches.java",
+4,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+4,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+5,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+6,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+7,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+8,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+9,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+10,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+11,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"catches.js",
+3,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"catches.js",
+4,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-UNTYPED-ANY",
+"file.ts",
+2,
+null,
+"low",
+"A value is typed as `any` (6 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-TS-SUPPRESS",
+"file.ts",
+3,
+null,
+"low",
+"`@ts-ignore` hides type errors (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"modules.cjs",
+1,
+null,
+"high",
+"`eval()` runs a string as code"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"no_newline.js",
+1,
+null,
+"low",
+"`==` compares with type conversion"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"no_newline.js",
+1,
+null,
+"high",
+"`eval()` runs a string as code"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"src/busy.spec.ts",
+24,
+null,
+"low",
+"`==` compares with type conversion (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"src/test/BusyTest.java",
+18,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"src/test/BusyTest.java",
+21,
+null,
+"low",
+"`catch (Throwable ...)` is too broad"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"src/test/BusyTest.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"src/test/BusyTest.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-TS-SUPPRESS",
+"types.d.ts",
+3,
+null,
+"low",
+"`@ts-ignore` hides type errors (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.jsx",
+4,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.jsx",
+6,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.jsx",
+8,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.tsx",
+4,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.tsx",
+6,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.tsx",
+8,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"Busy.java",
+6,
+"snake_case_method",
+"medium",
+"`snake_case_method` has a cyclomatic complexity of 16 (limit 10)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"Busy.java",
+6,
+"snake_case_method",
+"low",
+"`snake_case_method` nests blocks 6 levels deep (limit 4)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"BusyIT.java",
+6,
+"snake_case_method",
+"medium",
+"`snake_case_method` has a cyclomatic complexity of 16 (limit 10)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"BusyIT.java",
+6,
+"snake_case_method",
+"low",
+"`snake_case_method` nests blocks 6 levels deep (limit 4)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"__tests__/busy.test.js",
+4,
+"busy_function",
+"low",
+"`busy_function` nests blocks 5 levels deep (limit 4)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"__tests__/busy.test.js",
+4,
+"busy_function",
+"low",
+"`busy_function` takes 6 parameters (limit 5)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy.js",
+4,
+"busy_function",
+"low",
+"`busy_function` nests blocks 5 levels deep (limit 4)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"busy.js",
+4,
+"busy_function",
+"low",
+"`busy_function` takes 6 parameters (limit 5)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy.ts",
+4,
+"busy_function",
+"low",
+"`busy_function` nests blocks 5 levels deep (limit 4)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"busy.ts",
+4,
+"busy_function",
+"low",
+"`busy_function` takes 6 parameters (limit 5)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"catches.js",
+2,
+"f",
+"low",
+"`f` has a cyclomatic complexity of 13 (limit 10)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"src/busy.spec.ts",
+4,
+"busy_function",
+"low",
+"`busy_function` nests blocks 5 levels deep (limit 4)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"src/busy.spec.ts",
+4,
+"busy_function",
+"low",
+"`busy_function` takes 6 parameters (limit 5)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"src/test/BusyTest.java",
+6,
+"snake_case_method",
+"medium",
+"`snake_case_method` has a cyclomatic complexity of 16 (limit 10)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"src/test/BusyTest.java",
+6,
+"snake_case_method",
+"low",
+"`snake_case_method` nests blocks 6 levels deep (limit 4)"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
+"Busy.java",
+28,
+null,
+"info",
+"`System.out.println` is used for output (2 in this file, the first is shown)"
+],
+[
+"observability",
+"OBS-PRINT-STACKTRACE",
+"Busy.java",
+20,
+null,
+"low",
+"`printStackTrace()` is called"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
+"busy.js",
+23,
+null,
+"info",
+"`console.log` is used for output (3 in this file, the first is shown)"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
+"busy.ts",
+23,
+null,
+"info",
+"`console.log` is used for output (3 in this file, the first is shown)"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"catches.java",
+6,
+null,
+"low",
+"The error is caught but not logged, rethrown or used"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
+"catches.java",
+9,
+null,
+"info",
+"`System.err.println` is used for output"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"catches.js",
+6,
+null,
+"low",
+"The error is caught but not logged, rethrown or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"catches.js",
+10,
+null,
+"low",
+"The error is caught but not logged, rethrown or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"catches.js",
+14,
+null,
+"low",
+"The error is caught but not logged, rethrown or used"
+],
+[
+"readability",
+"RDB-NAMING",
+"Busy.java",
+6,
+null,
+"info",
+"Method `snake_case_method` should be camelCase (4 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"Busy.java",
+39,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"Busy.java",
+4,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"BusyIT.java",
+39,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"BusyIT.java",
+4,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"__tests__/busy.test.js",
+29,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"__tests__/busy.test.js",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-TODO",
+"bad_bytes.java",
+1,
+null,
+"info",
+"A `FIXME` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"bad_bytes.js",
+2,
+null,
+"info",
+"The line is 143 characters (limit 120)"
+],
+[
+"readability",
+"RDB-TODO",
+"bad_bytes.js",
+1,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
+"bom.js",
+1,
+null,
+"info",
+"A `FIXME` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"breaks.js",
+1,
+null,
+"info",
+"The line is 143 characters (limit 120)"
+],
+[
+"readability",
+"RDB-TODO",
+"breaks.js",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
+"broken.java",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
+"broken.js",
+3,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-NAMING",
+"busy.js",
+4,
+null,
+"info",
+"Function `busy_function` is in snake_case (3 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"busy.js",
+29,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"busy.js",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-NAMING",
+"busy.ts",
+4,
+null,
+"info",
+"Function `busy_function` is in snake_case (3 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"busy.ts",
+29,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"busy.ts",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"cr_only.js",
+3,
+null,
+"info",
+"The line is 143 characters (limit 120)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"crlf.java",
+3,
+null,
+"info",
+"The line is 133 characters (limit 120)"
+],
+[
+"readability",
+"RDB-TODO",
+"crlf.java",
+1,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"crlf.js",
+3,
+null,
+"info",
+"The line is 143 characters (limit 120)"
+],
+[
+"readability",
+"RDB-TODO",
+"crlf.js",
+1,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-NAMING",
+"names.js",
+2,
+null,
+"info",
+"Function `do_work` is in snake_case (3 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"src/busy.spec.ts",
+29,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"src/busy.spec.ts",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"src/test/BusyTest.java",
+39,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"src/test/BusyTest.java",
+4,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
+"unicode.js",
+3,
+null,
+"info",
+"A `TODO` comment is left in the code"
+]
+],
+"tight": [
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"Busy.java",
+18,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"Busy.java",
+18,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"Busy.java",
+21,
+null,
+"low",
+"`catch (Throwable ...)` is too broad"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"Busy.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"Busy.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-UNSAFE-EXEC",
+"Busy.java",
+30,
+null,
+"high",
+"`Runtime.exec` runs a command that is not a literal"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"BusyIT.java",
+18,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"BusyIT.java",
+21,
+null,
+"low",
+"`catch (Throwable ...)` is too broad"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"BusyIT.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"BusyIT.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"__tests__/busy.test.js",
+24,
+null,
+"low",
+"`==` compares with type conversion (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"bad_bytes.java",
+2,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"bad_bytes.java",
+2,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"bad_bytes.js",
+3,
+null,
+"low",
+"`==` compares with type conversion"
+],
+[
+"robustness",
+"ROB-UNTYPED-ANY",
+"broken.ts",
+2,
+null,
+"low",
+"A value is typed as `any`"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.js",
+13,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.js",
+27,
+null,
+"medium",
+"The `.catch()` handler is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.js",
+27,
+null,
+"medium",
+"The `.catch()` handler is empty"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"busy.js",
+24,
+null,
+"low",
+"`==` compares with type conversion (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"busy.js",
+25,
+null,
+"high",
+"`eval()` runs a string as code"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"busy.js",
+25,
+null,
+"high",
+"`new Function()` builds code from a string"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"busy.js",
+26,
+null,
+"high",
+"`innerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"busy.js",
+26,
+null,
+"high",
+"`innerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.ts",
+13,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.ts",
+27,
+null,
+"medium",
+"The `.catch()` handler is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"busy.ts",
+27,
+null,
+"medium",
+"The `.catch()` handler is empty"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"busy.ts",
+24,
+null,
+"low",
+"`==` compares with type conversion (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"busy.ts",
+25,
+null,
+"high",
+"`eval()` runs a string as code"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"busy.ts",
+25,
+null,
+"high",
+"`new Function()` builds code from a string"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"busy.ts",
+26,
+null,
+"high",
+"`innerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"busy.ts",
+26,
+null,
+"high",
+"`innerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"catches.java",
+4,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+4,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+5,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+6,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+7,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+8,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+9,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+10,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"catches.java",
+11,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"catches.js",
+3,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
+"catches.js",
+4,
+null,
+"medium",
+"The catch block is empty"
+],
+[
+"robustness",
+"ROB-UNTYPED-ANY",
+"file.ts",
+2,
+null,
+"low",
+"A value is typed as `any` (6 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-TS-SUPPRESS",
+"file.ts",
+3,
+null,
+"low",
+"`@ts-ignore` hides type errors (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"modules.cjs",
+1,
+null,
+"high",
+"`eval()` runs a string as code"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"no_newline.js",
+1,
+null,
+"low",
+"`==` compares with type conversion"
+],
+[
+"robustness",
+"ROB-UNSAFE-EVAL",
+"no_newline.js",
+1,
+null,
+"high",
+"`eval()` runs a string as code"
+],
+[
+"robustness",
+"ROB-LOOSE-EQUALITY",
+"src/busy.spec.ts",
+24,
+null,
+"low",
+"`==` compares with type conversion (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"src/test/BusyTest.java",
+18,
+null,
+"low",
+"`catch (Exception ...)` is too broad"
+],
+[
+"robustness",
+"ROB-CATCH-GENERIC",
+"src/test/BusyTest.java",
+21,
+null,
+"low",
+"`catch (Throwable ...)` is too broad"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"src/test/BusyTest.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-STRING-EQUALITY",
+"src/test/BusyTest.java",
+29,
+null,
+"medium",
+"A string is compared with `==`"
+],
+[
+"robustness",
+"ROB-TS-SUPPRESS",
+"types.d.ts",
+3,
+null,
+"low",
+"`@ts-ignore` hides type errors (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.jsx",
+4,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.jsx",
+6,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.jsx",
+8,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.tsx",
+4,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.tsx",
+6,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"robustness",
+"ROB-UNSAFE-HTML",
+"view.tsx",
+8,
+null,
+"high",
+"`dangerouslySetInnerHTML` is set from a value that is not a literal"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"Busy.java",
+6,
+"snake_case_method",
+"high",
+"`snake_case_method` has a cyclomatic complexity of 16 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"Busy.java",
+31,
+"r",
+"low",
+"`r` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"Busy.java",
+6,
+"snake_case_method",
+"medium",
+"`snake_case_method` is 29 lines long (limit 8)"
+],
+[
+"maintainability",
+"MNT-LONG-FILE",
+"Busy.java",
+1,
+null,
+"low",
+"The file has 43 lines (limit 40)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"Busy.java",
+6,
+"snake_case_method",
+"low",
+"`snake_case_method` nests blocks 6 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"Busy.java",
+31,
+"r",
+"low",
+"`r` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"Busy.java",
+6,
+"snake_case_method",
+"low",
+"`snake_case_method` takes 4 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"Busy.java",
+36,
+"Busy",
+"low",
+"`Busy` takes 4 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-GOD-CLASS",
+"Busy.java",
+5,
+null,
+"low",
+"`Busy` has 6 methods (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"BusyIT.java",
+6,
+"snake_case_method",
+"high",
+"`snake_case_method` has a cyclomatic complexity of 16 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"BusyIT.java",
+31,
+"r",
+"low",
+"`r` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"BusyIT.java",
+6,
+"snake_case_method",
+"low",
+"`snake_case_method` nests blocks 6 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"BusyIT.java",
+31,
+"r",
+"low",
+"`r` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"BusyIT.java",
+6,
+"snake_case_method",
+"low",
+"`snake_case_method` takes 4 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"BusyIT.java",
+36,
+"Busy",
+"low",
+"`Busy` takes 4 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-GOD-CLASS",
+"God.java",
+1,
+null,
+"medium",
+"`God` has 12 methods (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"__tests__/busy.test.js",
+4,
+"busy_function",
+"high",
+"`busy_function` has a cyclomatic complexity of 10 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"__tests__/busy.test.js",
+18,
+"handler",
+"low",
+"`handler` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"__tests__/busy.test.js",
+4,
+"busy_function",
+"low",
+"`busy_function` nests blocks 5 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"__tests__/busy.test.js",
+18,
+"handler",
+"low",
+"`handler` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"__tests__/busy.test.js",
+4,
+"busy_function",
+"low",
+"`busy_function` takes 6 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"busy.js",
+4,
+"busy_function",
+"high",
+"`busy_function` has a cyclomatic complexity of 10 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"busy.js",
+18,
+"handler",
+"low",
+"`handler` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"busy.js",
+4,
+"busy_function",
+"medium",
+"`busy_function` is 17 lines long (limit 8)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy.js",
+4,
+"busy_function",
+"low",
+"`busy_function` nests blocks 5 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy.js",
+18,
+"handler",
+"low",
+"`handler` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"busy.js",
+4,
+"busy_function",
+"low",
+"`busy_function` takes 6 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"busy.ts",
+4,
+"busy_function",
+"high",
+"`busy_function` has a cyclomatic complexity of 10 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"busy.ts",
+18,
+"handler",
+"low",
+"`handler` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"busy.ts",
+4,
+"busy_function",
+"medium",
+"`busy_function` is 17 lines long (limit 8)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy.ts",
+4,
+"busy_function",
+"low",
+"`busy_function` nests blocks 5 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy.ts",
+18,
+"handler",
+"low",
+"`handler` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"busy.ts",
+4,
+"busy_function",
+"low",
+"`busy_function` takes 6 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"catches.java",
+3,
+"f",
+"high",
+"`f` has a cyclomatic complexity of 9 (limit 3)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"catches.java",
+3,
+"f",
+"low",
+"`f` is 10 lines long (limit 8)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"catches.js",
+2,
+"f",
+"high",
+"`f` has a cyclomatic complexity of 13 (limit 3)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"catches.js",
+2,
+"f",
+"low",
+"`f` is 14 lines long (limit 8)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"file.ts",
+2,
+"f",
+"low",
+"`f` takes 3 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"file.ts",
+9,
+"arrow",
+"low",
+"`arrow` takes 3 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"src/busy.spec.ts",
+4,
+"busy_function",
+"high",
+"`busy_function` has a cyclomatic complexity of 10 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"src/busy.spec.ts",
+18,
+"handler",
+"low",
+"`handler` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"src/busy.spec.ts",
+4,
+"busy_function",
+"low",
+"`busy_function` nests blocks 5 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"src/busy.spec.ts",
+18,
+"handler",
+"low",
+"`handler` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"src/busy.spec.ts",
+4,
+"busy_function",
+"low",
+"`busy_function` takes 6 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"src/test/BusyTest.java",
+6,
+"snake_case_method",
+"high",
+"`snake_case_method` has a cyclomatic complexity of 16 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"src/test/BusyTest.java",
+31,
+"r",
+"low",
+"`r` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"src/test/BusyTest.java",
+6,
+"snake_case_method",
+"low",
+"`snake_case_method` nests blocks 6 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"src/test/BusyTest.java",
+31,
+"r",
+"low",
+"`r` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"src/test/BusyTest.java",
+6,
+"snake_case_method",
+"low",
+"`snake_case_method` takes 4 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"src/test/BusyTest.java",
+36,
+"Busy",
+"low",
+"`Busy` takes 4 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"types.d.ts",
+2,
+"f",
+"low",
+"`f` takes 3 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"types.d.ts",
+9,
+"arrow",
+"low",
+"`arrow` takes 3 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"view.jsx",
+2,
+"C",
+"low",
+"`C` is 9 lines long (limit 8)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"view.tsx",
+2,
+"C",
+"low",
+"`C` is 9 lines long (limit 8)"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
+"Busy.java",
+28,
+null,
+"info",
+"`System.out.println` is used for output (2 in this file, the first is shown)"
+],
+[
+"observability",
+"OBS-PRINT-STACKTRACE",
+"Busy.java",
+20,
+null,
+"low",
+"`printStackTrace()` is called"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
+"busy.js",
+23,
+null,
+"info",
+"`console.log` is used for output (3 in this file, the first is shown)"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
+"busy.ts",
+23,
+null,
+"info",
+"`console.log` is used for output (3 in this file, the first is shown)"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"catches.java",
+6,
+null,
+"low",
+"The error is caught but not logged, rethrown or used"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
+"catches.java",
+9,
+null,
+"info",
+"`System.err.println` is used for output"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"catches.js",
+6,
+null,
+"low",
+"The error is caught but not logged, rethrown or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"catches.js",
+10,
+null,
+"low",
+"The error is caught but not logged, rethrown or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"catches.js",
+14,
+null,
+"low",
+"The error is caught but not logged, rethrown or used"
+],
+[
+"readability",
+"RDB-NAMING",
+"Busy.java",
+6,
+null,
+"info",
+"Method `snake_case_method` should be camelCase (4 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"Busy.java",
+6,
+null,
+"info",
+"The line is 61 characters (limit 60) (9 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"Busy.java",
+39,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"Busy.java",
+4,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"BusyIT.java",
+6,
+null,
+"info",
+"The line is 61 characters (limit 60) (9 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"BusyIT.java",
+39,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"BusyIT.java",
+4,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"__tests__/busy.test.js",
+18,
+null,
+"info",
+"The line is 71 characters (limit 60) (5 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"__tests__/busy.test.js",
+29,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"__tests__/busy.test.js",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-TODO",
+"bad_bytes.java",
+1,
+null,
+"info",
+"A `FIXME` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"bad_bytes.js",
+2,
+null,
+"info",
+"The line is 143 characters (limit 60)"
+],
+[
+"readability",
+"RDB-TODO",
+"bad_bytes.js",
+1,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
+"bom.js",
+1,
+null,
+"info",
+"A `FIXME` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"breaks.js",
+1,
+null,
+"info",
+"The line is 143 characters (limit 60)"
+],
+[
+"readability",
+"RDB-TODO",
+"breaks.js",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
+"broken.java",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
+"broken.js",
+3,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-NAMING",
+"busy.js",
+4,
+null,
+"info",
+"Function `busy_function` is in snake_case (3 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"busy.js",
+18,
+null,
+"info",
+"The line is 71 characters (limit 60) (5 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"busy.js",
+29,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"busy.js",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-NAMING",
+"busy.ts",
+4,
+null,
+"info",
+"Function `busy_function` is in snake_case (3 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"busy.ts",
+18,
+null,
+"info",
+"The line is 71 characters (limit 60) (5 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"busy.ts",
+29,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"busy.ts",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"catches.java",
+8,
+null,
+"info",
+"The line is 71 characters (limit 60) (3 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"cr_only.js",
+3,
+null,
+"info",
+"The line is 143 characters (limit 60)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"crlf.java",
+3,
+null,
+"info",
+"The line is 133 characters (limit 60)"
+],
+[
+"readability",
+"RDB-TODO",
+"crlf.java",
+1,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"crlf.js",
+3,
+null,
+"info",
+"The line is 143 characters (limit 60)"
+],
+[
+"readability",
+"RDB-TODO",
+"crlf.js",
+1,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"file.ts",
+2,
+null,
+"info",
+"The line is 90 characters (limit 60) (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-NAMING",
+"names.js",
+2,
+null,
+"info",
+"Function `do_work` is in snake_case (3 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"src/busy.spec.ts",
+18,
+null,
+"info",
+"The line is 71 characters (limit 60) (5 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"src/busy.spec.ts",
+29,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"src/busy.spec.ts",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"src/test/BusyTest.java",
+6,
+null,
+"info",
+"The line is 61 characters (limit 60) (9 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"src/test/BusyTest.java",
+39,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"src/test/BusyTest.java",
+4,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"types.d.ts",
+2,
+null,
+"info",
+"The line is 90 characters (limit 60) (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"unicode.js",
+1,
+null,
+"info",
+"The line is 83 characters (limit 60)"
+],
+[
+"readability",
+"RDB-TODO",
+"unicode.js",
+3,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"view.jsx",
+6,
+null,
+"info",
+"The line is 64 characters (limit 60) (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"view.tsx",
+6,
+null,
+"info",
+"The line is 64 characters (limit 60) (2 in this file, the first is shown)"
+]
+]
+}

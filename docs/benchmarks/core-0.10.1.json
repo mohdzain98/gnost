@@ -1,0 +1,296 @@
+{
+  "gnost": "0.10.1 (PyPI wheel, macosx_11_0_arm64)",
+  "machine": "Apple M1, 8 cores, 16 GiB, macOS 26.5, Python 3.12.11",
+  "method": "median wall seconds of N runs, warm file cache, core vs GNOST_CORE=python (same package)",
+  "startup": {
+    "core": {
+      "wall": 0.19,
+      "cpu": 0.16,
+      "rss_mib": 40.6
+    },
+    "python": {
+      "wall": 0.2,
+      "cpu": 0.16,
+      "rss_mib": 40.6
+    }
+  },
+  "onboard": [
+    {
+      "corpus": "py-small",
+      "core": {
+        "wall": 0.38,
+        "cpu": 0.38,
+        "rss_mib": 55.8,
+        "exit": 0
+      },
+      "python": {
+        "wall": 1.28,
+        "cpu": 1.15,
+        "rss_mib": 50.5,
+        "exit": 0
+      },
+      "same_insights": true,
+      "insights_hash": {
+        "core": "a8afd78045603dd6",
+        "python": "a8afd78045603dd6"
+      }
+    },
+    {
+      "corpus": "java",
+      "core": {
+        "wall": 17.38,
+        "cpu": 21.13,
+        "rss_mib": 127.8,
+        "exit": 0
+      },
+      "python": {
+        "wall": 23.68,
+        "cpu": 22.54,
+        "rss_mib": 93.0,
+        "exit": 0
+      },
+      "same_insights": true,
+      "insights_hash": {
+        "core": "84134c12c3e5d241",
+        "python": "84134c12c3e5d241"
+      }
+    },
+    {
+      "corpus": "py-large",
+      "core": {
+        "wall": 49.85,
+        "cpu": 49.72,
+        "rss_mib": 172.6,
+        "exit": 0
+      },
+      "python": {
+        "wall": 61.21,
+        "cpu": 60.12,
+        "rss_mib": 133.9,
+        "exit": 0
+      },
+      "same_insights": true,
+      "insights_hash": {
+        "core": "ce7342f2f1c7e0c4",
+        "python": "ce7342f2f1c7e0c4"
+      }
+    },
+    {
+      "corpus": "jsts",
+      "core": {
+        "wall": 35.32,
+        "cpu": 50.23,
+        "rss_mib": 710.8,
+        "exit": 0
+      },
+      "python": {
+        "wall": 56.53,
+        "cpu": 53.96,
+        "rss_mib": 527.8,
+        "exit": 0
+      },
+      "same_insights": true,
+      "insights_hash": {
+        "core": "9ff4a9bba1c996fb",
+        "python": "9ff4a9bba1c996fb"
+      }
+    }
+  ],
+  "scaling": [
+    {
+      "corpus": "java",
+      "threads": 1,
+      "wall": 20.33,
+      "cpu": 19.38
+    },
+    {
+      "corpus": "java",
+      "threads": 2,
+      "wall": 18.61,
+      "cpu": 19.71
+    },
+    {
+      "corpus": "java",
+      "threads": 4,
+      "wall": 17.8,
+      "cpu": 20.06
+    },
+    {
+      "corpus": "java",
+      "threads": 8,
+      "wall": 17.75,
+      "cpu": 21.21
+    },
+    {
+      "corpus": "py-large",
+      "threads": 1,
+      "wall": 49.68,
+      "cpu": 48.93
+    },
+    {
+      "corpus": "py-large",
+      "threads": 2,
+      "wall": 49.38,
+      "cpu": 48.97
+    },
+    {
+      "corpus": "py-large",
+      "threads": 4,
+      "wall": 48.58,
+      "cpu": 48.51
+    },
+    {
+      "corpus": "py-large",
+      "threads": 8,
+      "wall": 48.43,
+      "cpu": 48.68
+    },
+    {
+      "corpus": "jsts",
+      "threads": 1,
+      "wall": 45.38,
+      "cpu": 42.39
+    },
+    {
+      "corpus": "jsts",
+      "threads": 2,
+      "wall": 41.17,
+      "cpu": 44.2
+    },
+    {
+      "corpus": "jsts",
+      "threads": 4,
+      "wall": 36.38,
+      "cpu": 44.84
+    },
+    {
+      "corpus": "jsts",
+      "threads": 8,
+      "wall": 35.96,
+      "cpu": 50.43
+    }
+  ],
+  "learn": [
+    {
+      "corpus": "py-small",
+      "core": {
+        "wall": 0.33,
+        "cpu": 0.34,
+        "rss_mib": 57.8,
+        "exit": 0
+      },
+      "python": {
+        "wall": 1.17,
+        "cpu": 1.11,
+        "rss_mib": 47.3,
+        "exit": 0
+      },
+      "same_profile": false,
+      "profile_hash": {
+        "core": "4a84decb219ac639",
+        "python": "d06f6c9dfed38c13"
+      }
+    },
+    {
+      "corpus": "java",
+      "core": {
+        "wall": 0.32,
+        "cpu": 0.25,
+        "rss_mib": 41.1,
+        "exit": 2
+      },
+      "python": {
+        "wall": 0.31,
+        "cpu": 0.25,
+        "rss_mib": 40.0,
+        "exit": 2
+      },
+      "same_profile": false,
+      "profile_hash": {
+        "core": null,
+        "python": null
+      }
+    },
+    {
+      "corpus": "py-large",
+      "core": {
+        "wall": 1.1,
+        "cpu": 1.81,
+        "rss_mib": 176.2,
+        "exit": 0
+      },
+      "python": {
+        "wall": 14.91,
+        "cpu": 14.48,
+        "rss_mib": 112.3,
+        "exit": 0
+      },
+      "same_profile": false,
+      "profile_hash": {
+        "core": "dbbe6aef18b58ada",
+        "python": "b40a4fa8f90d6bc0"
+      }
+    },
+    {
+      "corpus": "jsts",
+      "core": {
+        "wall": 5.91,
+        "cpu": 29.77,
+        "rss_mib": 633.5,
+        "exit": 0
+      },
+      "python": {
+        "wall": 1.11,
+        "cpu": 0.92,
+        "rss_mib": 42.9,
+        "exit": 0
+      },
+      "same_profile": false,
+      "profile_hash": {
+        "core": "b28d4506f5acbcd3",
+        "python": "bb0e15e37105388d"
+      }
+    }
+  ],
+  "facts_layer": {
+    "py-small": {
+      "files": 195,
+      "python_s": 0.91,
+      "core_s": 0.02,
+      "different": 0
+    },
+    "py-large": {
+      "files": 2962,
+      "python_s": 14.05,
+      "core_s": 0.42,
+      "different": 0
+    },
+    "javascript": {
+      "files": 13896,
+      "python_s": 39.32,
+      "core_s": 6.64,
+      "different": 0
+    },
+    "typescript": {
+      "files": 4136,
+      "python_s": 5.78,
+      "core_s": 0.96,
+      "different": 0
+    },
+    "java": {
+      "files": 3054,
+      "python_s": 6.49,
+      "core_s": 0.84,
+      "different": 0
+    }
+  },
+  "sizes_mib": {
+    "wheel_0.9.1": 1.67,
+    "wheel_0.10.1_macos_arm64": 3.68,
+    "wheel_0.10.1_linux_x86_64": 3.79,
+    "core_so_uncompressed": 7.03,
+    "binary_darwin_arm64_ci": 47.64,
+    "binary_baseline_0.6.1": 39.06
+  },
+  "profile_py_large_with_core": "scan and read 2 s of the profiled run; reporters/mermaid.py _deduplicate_paths is most of the rest (120 million _common_prefix calls)"
+}

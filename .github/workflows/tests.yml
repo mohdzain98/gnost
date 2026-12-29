@@ -53,22 +53,6 @@ jobs:
       - run: python -c "from gnost import _core; print('core contract', _core.CONTRACT)"
       - run: pytest -q
 
-  python-readers:
-    # The same suite without the core: GNOST_CORE=python is the fallback every user without a wheel gets.
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: gnost_core
-      - run: pip install -e ".[test]"
-      - run: pytest -q
-        env:
-          GNOST_CORE: python
-
   rust:
     # Format, lint and cargo tests of the Rust core; the parity test needs the built extension.
     runs-on: ubuntu-24.04
@@ -88,10 +72,10 @@ jobs:
           cargo fmt --check
           cargo clippy --all-targets -- -D warnings
           cargo test
-      - name: Build the extension and check parity with Python
+      - name: Build the extension and check it against the golden files
         run: |
           pip install -e ".[test]"
-          pytest tests/learn/test_rust_parity.py tests/facts -q
+          pytest tests/facts tests/analysis/test_golden_rules.py tests/ui -q
 
   installed-package:
     # Builds the wheel and the sdist, installs each non-editable outside the repo, and runs the CLI.
@@ -202,5 +186,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/vendor_js.py
+      - run: python scripts/dev/vendor_js.py
       - run: git diff --exit-code gnost/reporters/vendor

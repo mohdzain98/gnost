@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from gnost.core.cycles import IMPORT_TIME, Cycle, strongly_connected_components
@@ -131,9 +132,15 @@ def edge_styles(
 # -------------------------
 
 
-def _dir_parts(path: str, root: str) -> List[str]:
+@lru_cache(maxsize=100_000)
+def _dir_names(path: str, root: str) -> Tuple[str, ...]:
+    """Folder names of a file below root; cached, as grouping asks for each file many times."""
     rel = os.path.relpath(os.path.dirname(path), root).replace(os.sep, "/")
-    return [] if rel == "." else rel.split("/")
+    return () if rel == "." else tuple(rel.split("/"))
+
+
+def _dir_parts(path: str, root: str) -> List[str]:
+    return list(_dir_names(path, root))
 
 
 def common_prefix(paths: Iterable[str], root: str) -> List[str]:

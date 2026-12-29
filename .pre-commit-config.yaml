@@ -28,3 +28,13 @@ repos:
         args: ["--fix"]
       - id: ruff-format
         files: ^(gnost|tests)/
+
+  # Rust: format the core before it is committed (clippy and tests run in `make check` and CI)
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt --manifest-path gnost_core/Cargo.toml --all
+        language: system
+        files: ^gnost_core/.*\.rs$
+        pass_filenames: false

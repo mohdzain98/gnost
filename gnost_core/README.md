@@ -1,9 +1,8 @@
 # The Rust core
 
 GNOST's Rust core is the module `gnost._core`, built into the `gnost` wheel by maturin (`pyproject.toml`
-sets `manifest-path = "gnost_core/Cargo.toml"` and `module-name = "gnost._core"`). `gnost` uses it when it
-imports and `CONTRACT` matches, and falls back to its Python readers otherwise; `GNOST_CORE=python` turns
-it off. Today it reads the text facts, imports, entry reasons, framework signals, the call-graph symbols, route facts, complexity measures and the `gnost learn` style
+sets `manifest-path = "gnost_core/Cargo.toml"` and `module-name = "gnost._core"`). `gnost` stops with
+a clear message when it does not import or its `CONTRACT` does not match. It is the only reader of files. It reads the text facts, imports, entry reasons, framework signals, the call-graph symbols, route facts, complexity measures and the `gnost learn` style
 counts of Python files, and the imports and entry reasons of JavaScript, TypeScript and Java files. With the core, Python no longer parses a file it read.
 
 ## The contract
@@ -15,22 +14,44 @@ and imports, or `None`), `routes` (`RawRoutes`: decorators, mounts, `urlpatterns
 
 - Files are read in parallel with the GIL released; only plain values cross to Python.
 - `has_error` means the file did not parse (or could not be read): `imports` and `entry_reasons` then come
-  from text patterns, and `imported`, `called`, `symbols`, `routes`, `measures` and `style` are `None`. Python still reads such a file itself
-  until the Python readers are removed.
+  from text patterns, and `imported`, `called`, `symbols`, `routes`, `measures` and `style` are `None`.
 - `CONTRACT` is bumped whenever this shape changes. `gnost/facts/native.py` holds the same number and
-  ignores a core with another one.
+  refuses a core with another one.
 
 `extract_source(paths, want_style) -> list[RawSource]` reads JavaScript, TypeScript, TSX and Java files with tree-sitter, at the
-grammar versions the Python side pins (`tree-sitter-javascript 0.23.1`, `-typescript 0.23.2`, `-java 0.23.5`):
+grammar versions pinned in `Cargo.toml` (`tree-sitter-javascript 0.23.1`, `-typescript 0.23.2`, `-java 0.23.5`):
 `path`, `has_error`, `imports` (`(target, deferred)` in source order), `entry_reasons`, `generated` and, with `want_style`, `style` (the `es.` counts of `src/es_style.rs`, JS and TS only). Package manifests and
 framework detection stay in Python.
 
+`check_rules(jobs, limits) -> list[RawRules]` runs the JavaScript, TypeScript and Java rules of `gnost analyze`. A job is
+a path and the rule ids to run on it (Python picks them from `gnost/analysis/rules/catalog.py` and leaves out the rules
+that stay quiet in test files); `limits` holds the seven `RuleSettings` values. Each `RawRules` has `path`, `error`
+(`file too large`, `cannot be read`, `cannot parse`, else None) and `hits`: `(rule id, line, message, function, severity)`.
+Python folds aggregated rules into one finding and builds the `UnifiedFinding`s.
+
+`extract_ui(paths) -> list[RawUi]` counts how CSS, SCSS, HTML-like files (HTML, Vue, Svelte, Astro) and JavaScript or
+TypeScript files write their UI, for the `gnost-ui` skill: `path`, `has_error`, `generated` and `counts`, groups named
+`ui.<question>` (`ui.family`, `ui.spacing.kind`, `ui.color.source`, `ui.css.unit`, ...) holding counts only.
+
 ## Code map
 
-- `src/lib.rs`: `extract` and the module. `src/python.rs`: one parse, every fact of a file. `src/text.rs`: reads
-  a file like the Python side (bad UTF-8 dropped, newlines folded), counts lines, the generated check and the
-  rough complexity. `src/imports.rs`: imports, entry reasons and framework signals, and their text-pattern
-  fallback. `src/symbols.rs`: functions, classes, imports and calls for the call graph. `src/routes.rs`: decorators, mounts and `urlpatterns`. `src/measures.rs`: complexity as radon counts it and silent `except` blocks. `src/tree.rs`: statements in `ast.walk` order. `src/source.rs`, `src/ecmascript.rs`, `src/java.rs`, `src/syntax.rs`: the tree-sitter readers. `src/style.rs`: the same groups and options as `gnost/facts/style.py`.
+One folder per language; a new language is a new folder, and nothing else moves.
+
+- `src/lib.rs`: `extract`, `extract_source`, `check_rules`, `extract_ui` and the module. `src/source.rs`: reads one JavaScript, TypeScript or
+  Java file and hands it to the right language.
+- `src/common/`: what every language shares. `text.rs` reads a file like the Python side (bad UTF-8 dropped,
+  newlines folded), counts lines, the generated check and the rough complexity. `syntax.rs` wraps tree-sitter.
+  `mod.rs` holds `Groups`, the style counts that merge by adding.
+- `src/python/`: one parse, every fact of a Python file (`mod.rs`). `imports.rs`: imports, entry reasons and
+  framework signals, and their text-pattern fallback. `symbols.rs`: functions, classes, imports and calls for the
+  call graph. `routes.rs`: decorators, mounts and `urlpatterns`. `measures.rs`: complexity as radon counts it and
+  silent `except` blocks. `tree.rs`: statements in `ast.walk` order. `style.rs`: the style groups and options.
+- `src/ecmascript/`: imports and entry points of JavaScript, TypeScript and TSX (`mod.rs`), and their style
+  counts (`style.rs`). `src/java.rs`: imports and entry points of Java.
+- `src/rules/`: the `analyze` rules. `mod.rs` reads and parses each file and runs the requested rules in parallel.
+  `context.rs`: the file as the rules see it (`Ctx`) and `Hit`. `lang.rs`: the `Lang` trait, what differs between
+  languages. `shared.rs`: the rules that mean the same everywhere. `ecmascript.rs` and `java.rs`: a language's node
+  names, its own rules and its rule table.
 - Parser: [`ruff_python_parser`](https://github.com/astral-sh/ruff), pinned to one revision in `Cargo.toml`.
   It is not on crates.io and its API changes, so update the revision on purpose, then run the parity test.
 - The Rust version is pinned in `rust-toolchain.toml` at the repository root.
@@ -40,9 +61,15 @@ framework detection stay in Python.
 ```bash
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test   # in gnost_core/
 make core                                  # maturin develop --release: builds gnost/_core into .venv
-pytest tests/learn/test_rust_parity.py tests/facts
-python scripts/rust_facts_parity.py path/to/a/project --style   # both readers on real code, with timings
+pytest tests/facts                         # the golden tests (tests/fixtures/facts/golden.json)
+python scripts/bench/core.py --gnost "$(which gnost)" --corpus NAME=DIR --baseline FILE.json   # real code
 ```
 
-The parity test requires identical counts from both readers on edge-case snippets and on GNOST itself.
+Unit tests sit in the modules. `gnost_core/tests/` holds integration tests that call the public readers from outside the crate: facts, UI counts, and files that are not valid (bad bytes, deep nesting, missing).
+
+The golden test requires the saved facts of every edge-case snippet; they were frozen from the Python readers
+that 0.11.0 removed. `GNOST_UPDATE_GOLDEN=1 pytest tests/facts/test_golden_facts.py` rewrites them: review the diff.
 The version in `gnost_core/Cargo.toml` must equal `gnost.__version__` (`tests/packaging/test_core_version.py`).
+- `src/ui/`: the `gnost-ui` counts. `classes.rs`: one list of Tailwind classes (families, spacing, colour source,
+  variants, order). `css.rs`: stylesheets. `markup.rs`: HTML-like files. `script.rs`: `className`, class helpers and
+  imported UI libraries in JavaScript and TypeScript. `mod.rs`: picks the reader by extension.

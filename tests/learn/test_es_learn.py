@@ -43,7 +43,6 @@ def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setenv("HOME", str(tmp_path / "userhome"))
     monkeypatch.setenv("USERPROFILE", str(tmp_path / "userhome"))
     monkeypatch.setenv("GNOST_NO_UPDATE_CHECK", "1")
-    monkeypatch.delenv("GNOST_CORE", raising=False)
     return tmp_path / "learnhome"
 
 
@@ -100,17 +99,6 @@ class TestEsCounts:
         assert "es.naming.function" in stored[0].counts.groups
         text = "".join(p.read_text() for p in home.rglob("*.json"))
         assert "totalPrice" not in text and "bad " not in text
-
-    def test_without_the_core_javascript_is_skipped_with_a_message(
-        self,
-        tmp_path: Path,
-        monkeypatch: pytest.MonkeyPatch,
-        capsys: pytest.CaptureFixture[str],
-    ) -> None:
-        monkeypatch.setenv("GNOST_CORE", "python")
-        root = repo(tmp_path / "repo", files=2)
-        assert learn_command.run(str(root)) == 2
-        assert "need the Rust core" in capsys.readouterr().err
 
 
 class TestEsRules:

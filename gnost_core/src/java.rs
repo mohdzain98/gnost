@@ -7,7 +7,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 use tree_sitter::Node;
 
-use crate::syntax::{children, Syntax};
+use crate::common::syntax::{children, Syntax};
 
 const DECLARATIONS: [&str; 5] = [
     "class_declaration",

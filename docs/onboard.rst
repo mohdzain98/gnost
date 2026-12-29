@@ -57,9 +57,8 @@ imports are attributed to their class, wildcard imports (which name only a packa
 of a nested class points to the file of its outer class. This is why the diagram of a Spring Boot application is
 no longer nearly empty.
 
-``insights.json`` says how each language was read, under ``project.parsers`` (``ast``, ``tree-sitter`` or ``regex``).
-If the tree-sitter grammars cannot be loaded on a machine (no wheel for an unusual platform), GNOST falls back to the
-older text-based reader for that language and says so there. ``GNOST_PARSER=regex`` forces the fallback.
+The Rust core reads the files of every language. ``insights.json`` also says under ``project.parsers`` how each
+language is read: ``ast`` for Python, ``tree-sitter`` for JavaScript, TypeScript and Java.
 
 Architecture rules
 ------------------

@@ -92,7 +92,7 @@ Complete CLI usage::
 
     skill:
         path                    Project folder (default: .)
-        --kind KIND             all (default), quality, project or style
+        --kind KIND             all (default), quality, project, style or ui
         --writer NAME           Where to write it, repeatable (default: claude-skills and agents-skills;
                                 all = claude-skills, claude-rules, cursor, agents-skills, agents-md)
         --language NAME         Languages to cover, repeatable (default: those found in the project)
@@ -296,7 +296,7 @@ or add the action to a workflow yourself (it runs on pull requests into ``main``
 
    - uses: actions/checkout@v4
      with: { fetch-depth: 0 }      # full history, for hotspots and `gnost changes`
-   - uses: mohdzain98/gnost@v0.10.1
+   - uses: mohdzain98/gnost@v0.11.0
      with: { comment: "true", fail-under: "7.5" }   # needs `pull-requests: write`
 
 Pull requests from forks get a read-only token, so by default they get the report in the job summary instead
@@ -335,6 +335,7 @@ Use dedicated pages for details:
    scoring
    analyzer_guide
    calibration
+   performance
 
 .. toctree::
    :maxdepth: 2
@@ -481,3 +482,5 @@ Links
 - Maven Central: https://central.sonatype.com/artifact/io.github.mohdzain98/gnost-maven-plugin
 - Docker: https://github.com/mohdzain98/gnost/pkgs/container/gnost
 - Changelog: https://github.com/mohdzain98/gnost/blob/main/CHANGELOG.md
+- Roadmap: https://github.com/mohdzain98/gnost/blob/main/project-docs/ROADMAP.md
+- Ideas and votes: https://github.com/mohdzain98/gnost/discussions/27

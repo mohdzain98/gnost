@@ -11,7 +11,6 @@ from gnost.core.callgraph import (
     build_call_graph,
     build_tree,
     find_flows,
-    read_file,
 )
 from gnost.core.resolver import ImportResolver
 from gnost.languages.python import PythonAdapter
@@ -163,7 +162,6 @@ def test_unparsable_files_are_listed_not_fatal(tmp_path):
     root = project(tmp_path, {"ok.py": "def f(): ...\n", "bad.py": "def broken(:\n"})
     scan, graph = graph_of(root)
     assert [Path(p).name for p in graph.unparsed] == ["bad.py"]
-    assert read_file("x.py", "def f(:") is None
 
 
 # ---- flows ----

@@ -15,6 +15,7 @@ from gnost.languages.javascript import JavaScriptAdapter
 from gnost.languages.python import PythonAdapter
 from gnost.languages.typescript import TypeScriptAdapter
 from gnost.scanner.engine import ScannerEngine
+from tests.helpers import imports_of
 
 
 def _graph(edges, deferred=()):
@@ -111,7 +112,7 @@ def test_python_marks_function_and_type_checking_imports_deferred():
         "g = lambda: __import__('x')\n"
         "async def h():\n    from pkg import in_async\n"
     )
-    flags = {e.target: e.deferred for e in PythonAdapter().detect_imports("f.py", src)}
+    flags = {e.target: e.deferred for e in imports_of(PythonAdapter(), "f.py", src)}
     assert flags == {
         "eager_mod": False,
         "typing": False,
@@ -132,7 +133,7 @@ def test_js_marks_dynamic_and_type_only_imports_deferred():
         "import type { Y } from './both';\n"
     )
     for adapter in (JavaScriptAdapter(), TypeScriptAdapter()):
-        flags = {e.target: e.deferred for e in adapter.detect_imports("f.ts", src)}
+        flags = {e.target: e.deferred for e in imports_of(adapter, "f.ts", src)}
         assert flags == {
             "./a": False,
             "./types": True,

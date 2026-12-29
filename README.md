@@ -49,7 +49,7 @@ Pick the channel you already use. The same version is published to all of them.
 | uv / pipx | `uvx gnost onboard .` or `pipx run gnost onboard .` | Python 3.9+ |
 | npm | `npx gnost-cli onboard .` | Node 18+ (no Python) |
 | Docker | `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo ghcr.io/mohdzain98/gnost onboard /repo` | Docker (no Python) |
-| Maven | `mvn io.github.mohdzain98:gnost-maven-plugin:0.10.1:onboard` | Java 8+, Maven 3.6.3+ (no Python) |
+| Maven | `mvn io.github.mohdzain98:gnost-maven-plugin:0.11.0:onboard` | Java 8+, Maven 3.6.3+ (no Python) |
 
 The npm package carries a standalone binary for macOS (Apple silicon), Linux (x86_64) and Windows (x86_64).
 The Maven plugin is small: it uses a matching `gnost` found on your `PATH`, or downloads the same binary once from the
@@ -158,7 +158,7 @@ Run it on every pull request with the GitHub Action (a comment with the blast ra
 ```yaml
 - uses: actions/checkout@v4
   with: { fetch-depth: 0 }        # full history, for hotspots and `gnost changes`
-- uses: mohdzain98/gnost@v0.10.1
+- uses: mohdzain98/gnost@v0.11.0
   with: { comment: "true", fail-under: "7.5" }   # needs `pull-requests: write`
 ```
 
@@ -219,6 +219,9 @@ raw numbers and limits: [benchmarks/](benchmarks/README.md).
 - Legacy system analysis
 - Rapid technical due diligence
 
+## ⚡ Speed and roadmap
+- **Speed:** on public folders of 2,700 Python and 3,200 Java files `onboard` takes **about 5 s**, down from 32 to 50 s before the Rust core (Apple M1). Method, numbers and how to repeat them: [docs: performance](https://gnost.readthedocs.io/en/latest/performance.html).
+- **Roadmap:** where GNOST is going: [roadmap](project-docs/ROADMAP.md).
 
 ## 📦 Details
 ![Python](https://img.shields.io/pypi/pyversions/gnost?label=pip%3A%20Python)

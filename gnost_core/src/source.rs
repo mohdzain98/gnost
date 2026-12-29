@@ -6,24 +6,24 @@ use std::path::Path;
 use pyo3::prelude::*;
 use tree_sitter::{Language, Parser};
 
-use crate::style::Groups;
-use crate::syntax::Syntax;
-use crate::{ecmascript, es_style, java, text};
+use crate::common::syntax::Syntax;
+use crate::common::{text, Groups};
+use crate::{ecmascript, java};
 
 /// The imports of a file as (target, deferred) and the reasons it may be an entry point.
 #[pyclass(get_all)]
 #[derive(Clone, Debug)]
 pub struct RawSource {
-    path: String,
-    has_error: bool, // unreadable or not parsed: Python reads the file itself
-    imports: Vec<(String, bool)>,
-    entry_reasons: Vec<String>,
-    generated: bool,
-    style: Option<Groups>, // JS and TS only, when asked
+    pub path: String,
+    pub has_error: bool, // unreadable or not parsed: Python reads the file itself
+    pub imports: Vec<(String, bool)>,
+    pub entry_reasons: Vec<String>,
+    pub generated: bool,
+    pub style: Option<Groups>, // JS and TS only, when asked
 }
 
 #[derive(Clone, Copy)]
-enum Grammar {
+pub enum Grammar {
     JavaScript,
     TypeScript,
     Tsx,
@@ -32,7 +32,7 @@ enum Grammar {
 
 impl Grammar {
     /// The grammar for a file extension, as in `gnost/parsing/factory.py`.
-    fn of(path: &str) -> Option<Grammar> {
+    pub fn of(path: &str) -> Option<Grammar> {
         let ext = Path::new(path).extension()?.to_str()?.to_lowercase();
         match ext.as_str() {
             "js" | "jsx" | "mjs" | "cjs" => Some(Grammar::JavaScript),
@@ -43,7 +43,7 @@ impl Grammar {
         }
     }
 
-    fn language(self) -> Language {
+    pub fn language(self) -> Language {
         match self {
             Grammar::JavaScript => tree_sitter_javascript::LANGUAGE.into(),
             Grammar::TypeScript => tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into(),
@@ -88,7 +88,7 @@ pub fn read_source(path: &str, parser: &mut Parser, want_style: bool) -> RawSour
     };
     let style = (want_style && !matches!(grammar, Grammar::Java)).then(|| {
         let typescript = matches!(grammar, Grammar::TypeScript | Grammar::Tsx);
-        es_style::style_of(&syntax, path, &content, typescript)
+        ecmascript::style::style_of(&syntax, path, &content, typescript)
     });
     RawSource {
         path: path.to_string(),

@@ -16,16 +16,11 @@ from typing import List, Tuple
 import pytest
 
 from gnost.analysis.rules import RuleRegistry, RuleRunner, default_registry
-from gnost.parsing import default_factory
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "rules"
 REGISTRY = default_registry()
 EXPECT = re.compile(r"(?://|/\*)\s*expect:\s*([A-Z-]+)")
 EXPECT_FILE = re.compile(r"//\s*expect-file:\s*([A-Z-]+)")
-needs_grammars = pytest.mark.skipif(
-    not default_factory().available("javascript"),
-    reason="tree-sitter grammars are not installed",
-)
 
 
 def cases() -> List[Tuple[str, str]]:
@@ -59,7 +54,6 @@ def hit_lines(path: Path, rule_id: str, analyzer: str) -> List[int]:
     return sorted(f.location.line_number for f in run.findings if f.rule_id == rule_id)
 
 
-@needs_grammars
 @pytest.mark.parametrize("language, rule_id", cases())
 def test_the_bad_file_fires_on_the_marked_lines(language: str, rule_id: str) -> None:
     rule = next(r for r in REGISTRY.rules_for(language) if r.id == rule_id)
@@ -69,7 +63,6 @@ def test_the_bad_file_fires_on_the_marked_lines(language: str, rule_id: str) -> 
     assert hit_lines(bad, rule_id, rule.analyzer) == expected
 
 
-@needs_grammars
 @pytest.mark.parametrize("language, rule_id", cases())
 def test_the_good_file_stays_quiet(language: str, rule_id: str) -> None:
     rule = next(r for r in REGISTRY.rules_for(language) if r.id == rule_id)
@@ -100,10 +93,10 @@ def test_rule_ids_are_unique_per_language_and_well_formed() -> None:
 
 def test_a_duplicate_rule_id_is_refused() -> None:
     registry = RuleRegistry()
-    rule_class = type(REGISTRY.rules_for("javascript")[0])
-    registry.register(rule_class())
+    rule = REGISTRY.rules_for("javascript")[0]
+    registry.register(rule)
     with pytest.raises(ValueError, match="duplicate rule id"):
-        registry.register(rule_class())
+        registry.register(rule)
 
 
 def test_every_rule_says_what_to_do_about_it() -> None:

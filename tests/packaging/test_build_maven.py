@@ -5,8 +5,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+SCRIPTS = {
+    "build_maven": "build/maven.py",
+    "archive_utils": "build/archive_utils.py",
+    "channel_versions": "release/channel_versions.py",
+}
+
+
 def _load(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(
+        name, ROOT / "scripts" / SCRIPTS[name]
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

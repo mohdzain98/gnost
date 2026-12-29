@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "channel_versions", ROOT / "scripts" / "channel_versions.py"
+    "channel_versions", ROOT / "scripts" / "release" / "channel_versions.py"
 )
 channel_versions = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(channel_versions)

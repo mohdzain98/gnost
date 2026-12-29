@@ -33,7 +33,7 @@ It also has LOC reporting commands (`summary`, `stats`, `folders`, `files`), `op
 gnost/
   cli/            app.py (argparse, dispatch, score table); commands/onboard.py, commands/analysis.py
   scanner/        ScannerEngine (file walk, adapter matching), LOC counting, ignore filters
-  facts/          FileFacts (the per-file contract), FactsStore (reads and parses each file once per scan), the Python extractor and its readers (imports, entry reasons, routes, call-graph symbols, caution measures)
+  facts/          FileFacts (the per-file contract), FactsStore (the Rust core reads each file once per scan; the data classes of imports, entry reasons, routes, call-graph symbols, caution measures and style counts), native.py (the bridge to `gnost._core`)
   languages/      LanguageAdapter ABC + manifests.py (package.json / pyproject / pom readers) + python / javascript / typescript / java adapters
   core/           ImportResolver, DependencyGraph, cycles, caution (scoring), callgraph (function-level), FlowBuilder, ranker, InsightBuilder
   models/         insight dataclasses
@@ -90,7 +90,7 @@ Outputs: `ONBOARD.md` (including a Circular Dependencies section), `docs/insight
 ## 6. Repository layout notes
 
 - `docs/` — Sphinx/Read the Docs source (`index`, `onboard`, `analyze`, `analyzer_guide`). Note that `gnost onboard` and `gnost analyze -o` also write generated files into `docs/flow/` and `docs/analysis/` of the scanned repo.
-- `project-docs/tasks/` (git-ignored) — roadmap and plans. `test/` (git-ignored) — old manual samples; the tracked fixtures are in `tests/fixtures/`.
+- `project-docs/tasks/` (git-ignored) — roadmap and plans. The tracked fixtures are in `tests/fixtures/`.
 - `assets/report_example.png` — report screenshot used in README and docs.
 
 ## 7. Adding a language adapter (onboard)

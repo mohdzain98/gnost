@@ -16,7 +16,7 @@ MIB = 1024 * 1024
 
 def script() -> ModuleType:
     spec = importlib.util.spec_from_file_location(
-        "check_binary_size", ROOT / "scripts" / "check_binary_size.py"
+        "check_binary_size", ROOT / "scripts" / "check" / "binary_size.py"
     )
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module  # dataclasses look the module up by name

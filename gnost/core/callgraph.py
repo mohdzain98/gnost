@@ -17,7 +17,6 @@ followed: without types there is no way to know what they point at.
 
 from __future__ import annotations
 
-import ast
 import os
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
@@ -29,7 +28,6 @@ from gnost.facts import (
     CallRef,
     FileSymbols,
     FuncInfo,
-    read_symbols,
 )
 from gnost.scanner.models import ScanResult
 
@@ -49,20 +47,6 @@ class CallGraph:
     @property
     def edge_count(self) -> int:
         return sum(len(v) for v in self.edges.values())
-
-
-# -------------------------
-# Reading one file
-# -------------------------
-
-
-def read_file(path: str, content: str) -> Optional[FileSymbols]:
-    """Symbols of one file's text, or None when it cannot be parsed."""
-    try:
-        tree = ast.parse(content)
-    except (SyntaxError, ValueError):
-        return None
-    return read_symbols(path, tree)
 
 
 # -------------------------
