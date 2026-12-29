@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The binary size budget is 30 MiB over the 0.6.1 size (it was 15 MiB), for the Rust core and its grammars.
 - macOS builds target macOS 11 (Big Sur) or newer whatever runner builds them, and a release build fails if a wheel or the binary needs more. The macOS runner is the repository variable `MACOS_RUNNER` (default `macos-15`).
 
 ---

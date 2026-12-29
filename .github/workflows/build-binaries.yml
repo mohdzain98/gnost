@@ -54,7 +54,7 @@ jobs:
           workspaces: gnost_core
       - run: pip install ".[media]" pyinstaller  # media: Pillow, for the mind-map GIF; builds the Rust core
       - run: python scripts/build_binary.py
-      - name: Size budget (the archive may grow at most 15 MiB over the 0.6.1 size)
+      - name: Size budget (the archive may grow at most 30 MiB over the 0.6.1 size)
         run: python scripts/check_binary_size.py dist-binary
       - uses: actions/upload-artifact@v4
         with:

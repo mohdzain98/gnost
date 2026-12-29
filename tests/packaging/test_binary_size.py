@@ -111,4 +111,4 @@ def test_the_real_baseline_covers_the_three_platforms() -> None:
     mod = script()
     sizes = mod.SizeBudget()
     assert set(sizes.platforms) == {"darwin-arm64", "linux-x64", "win32-x64"}
-    assert sizes.budget == 15 * MIB
+    assert sizes.budget == 30 * MIB

@@ -89,7 +89,7 @@ jobs:
       # 4. Binary: same steps as build-binaries.yml, arm64 only
       - run: pip install ".[media]" pyinstaller  # media: Pillow, for the mind-map GIF
       - run: python scripts/build_binary.py
-      - name: Size budget (the archive may grow at most 15 MiB over the 0.6.1 size)
+      - name: Size budget (the archive may grow at most 30 MiB over the 0.6.1 size)
         run: python scripts/check_binary_size.py dist-binary
       - name: Smoke test the archive with a scrubbed environment
         run: bash scripts/smoke_archive.sh dist-binary darwin-arm64
