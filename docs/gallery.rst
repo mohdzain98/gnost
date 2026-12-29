@@ -34,6 +34,16 @@ the files that are risky to change. GitHub renders the Mermaid diagrams.
      - `ONBOARD.md <https://github.com/mohdzain98/gnost/blob/main/docs/gallery/express/ONBOARD.md>`_
      - `analysis.json <https://github.com/mohdzain98/gnost/blob/main/docs/gallery/express/analysis/analysis.json>`_
      - `mindmap.svg <https://github.com/mohdzain98/gnost/blob/main/docs/gallery/express/mindmap.svg>`_
+   * - `django <https://github.com/django/django>`_
+     - Python
+     - `ONBOARD.md <https://github.com/mohdzain98/gnost/blob/main/docs/gallery/django/ONBOARD.md>`_
+     - `analysis.json <https://github.com/mohdzain98/gnost/blob/main/docs/gallery/django/analysis/analysis.json>`_
+     - `mindmap.svg <https://github.com/mohdzain98/gnost/blob/main/docs/gallery/django/mindmap.svg>`_
+   * - `nextjs <https://github.com/vercel/next.js>`_
+     - JavaScript/TypeScript
+     - `ONBOARD.md <https://github.com/mohdzain98/gnost/blob/main/docs/gallery/nextjs/ONBOARD.md>`_
+     - `analysis.json <https://github.com/mohdzain98/gnost/blob/main/docs/gallery/nextjs/analysis/analysis.json>`_
+     - `mindmap.svg <https://github.com/mohdzain98/gnost/blob/main/docs/gallery/nextjs/mindmap.svg>`_
 
 Make one for your own project:
 

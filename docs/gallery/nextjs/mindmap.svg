@@ -1,0 +1,836 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1912.5 -1763.1 3945.6 3945.6" width="512" height="512" role="img" aria-labelledby="t">
+<title id="t">Project map of next.js: 5787 files</title>
+<style>
+  .b { stroke:#4f7cff; stroke-opacity:.35; fill:none }
+  .l { stroke:#2da44e; stroke-opacity:.45; fill:none; stroke-width:1.2 }
+  .d { fill:#4f7cff } .c { fill:#4f7cff; fill-opacity:.35; stroke:#4f7cff; stroke-width:1.5 }
+  .f { fill:#8b949e } .t { fill:#d29922 } .e { fill:#2da44e; stroke:#2da44e; stroke-width:2 }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+         dominant-baseline:central; paint-order:stroke; stroke:#ffffff; stroke-width:15.4px;
+         stroke-linejoin:round; fill:#1f2328 }
+  text.fl { font-size:45.7px; fill:#656d76; stroke-width:0 }
+  text.tl { font-size:56.2px; font-weight:600; fill:#9a6700; stroke-width:0 }
+  text.el { font-size:59.7px; font-weight:700; fill:#1a7f37; stroke-width:0 }
+  text.dl { font-size:59.7px; font-weight:700 }
+  text.rl { font-size:70.3px; font-weight:700; text-anchor:middle }
+  @media (prefers-color-scheme: dark) {
+    text { stroke:#0d1117; fill:#e6edf3 }
+    text.fl { fill:#8b949e } text.tl { fill:#d29922 } text.el { fill:#3fb950 }
+  }
+</style>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-309.1" y2="-3.7"/>
+<line class="b" stroke-width="1.5" x1="-309.1" y1="-3.7" x2="-618.3" y2="-7.5"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-308.8" y2="-15.0"/>
+<line class="b" stroke-width="1.5" x1="-308.8" y1="-15.0" x2="-617.9" y2="-22.5"/>
+<line class="b" stroke-width="1.5" x1="-308.8" y1="-15.0" x2="-617.2" y2="-37.5"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-308.0" y2="-26.2"/>
+<line class="b" stroke-width="1.5" x1="-308.0" y1="-26.2" x2="-616.1" y2="-52.4"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-296.2" y2="-88.7"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-614.6" y2="-67.4"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-612.8" y2="-82.3"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-610.6" y2="-97.1"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-608.1" y2="-111.9"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-605.2" y2="-126.6"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-602.0" y2="-141.2"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-598.4" y2="-155.8"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-594.4" y2="-170.3"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-590.1" y2="-184.6"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-585.5" y2="-198.9"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-580.5" y2="-213.0"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-575.1" y2="-227.1"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-569.4" y2="-240.9"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-563.4" y2="-254.7"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-557.1" y2="-268.3"/>
+<line class="b" stroke-width="1.5" x1="-296.2" y1="-88.7" x2="-550.4" y2="-281.7"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-271.7" y2="-147.5"/>
+<line class="b" stroke-width="1.5" x1="-271.7" y1="-147.5" x2="-543.4" y2="-295.0"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-262.3" y2="-163.7"/>
+<line class="b" stroke-width="1.5" x1="-262.3" y1="-163.7" x2="-536.1" y2="-308.1"/>
+<line class="b" stroke-width="1.5" x1="-262.3" y1="-163.7" x2="-528.5" y2="-321.0"/>
+<line class="b" stroke-width="1.5" x1="-262.3" y1="-163.7" x2="-520.5" y2="-333.7"/>
+<line class="b" stroke-width="1.5" x1="-262.3" y1="-163.7" x2="-512.3" y2="-346.2"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="305.9" y2="-44.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-503.7" y2="-358.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-494.9" y2="-370.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-485.7" y2="-382.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-476.3" y2="-394.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-466.6" y2="-405.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-456.6" y2="-416.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-446.4" y2="-427.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-435.9" y2="-438.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-425.1" y2="-449.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-414.1" y2="-459.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-402.8" y2="-469.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-391.3" y2="-478.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-379.6" y2="-488.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-367.7" y2="-497.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-355.5" y2="-505.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-343.1" y2="-514.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-330.6" y2="-522.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-317.8" y2="-530.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-304.8" y2="-538.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-291.7" y2="-545.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-278.4" y2="-552.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-264.9" y2="-558.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-251.3" y2="-565.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-237.5" y2="-570.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-223.6" y2="-576.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-209.5" y2="-581.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-195.3" y2="-586.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-181.1" y2="-591.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-166.7" y2="-595.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-152.2" y2="-599.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-137.6" y2="-602.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-122.9" y2="-606.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-108.2" y2="-608.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-93.4" y2="-611.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-78.5" y2="-613.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-63.6" y2="-615.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-48.7" y2="-616.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-33.7" y2="-617.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-18.7" y2="-618.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-3.7" y2="-618.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="11.2" y2="-618.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="26.2" y2="-617.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="41.2" y2="-616.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="56.2" y2="-615.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="71.1" y2="-614.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="86.0" y2="-612.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="100.8" y2="-610.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="115.6" y2="-607.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="130.3" y2="-604.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="144.9" y2="-601.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="159.4" y2="-597.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="173.9" y2="-593.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="188.2" y2="-589.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="202.4" y2="-584.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="216.6" y2="-579.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="230.5" y2="-573.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="244.4" y2="-568.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="258.1" y2="-561.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="271.7" y2="-555.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="285.0" y2="-548.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="298.3" y2="-541.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="311.3" y2="-534.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="324.2" y2="-526.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="336.9" y2="-518.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="349.3" y2="-510.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="361.6" y2="-501.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="373.7" y2="-492.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="385.5" y2="-483.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="397.1" y2="-473.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="408.5" y2="-464.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="419.6" y2="-454.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="430.5" y2="-443.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="441.2" y2="-433.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="451.6" y2="-422.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="461.7" y2="-411.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="471.5" y2="-400.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="481.1" y2="-388.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="490.4" y2="-376.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="499.3" y2="-364.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="508.0" y2="-352.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="516.4" y2="-340.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="524.5" y2="-327.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="532.3" y2="-314.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="539.8" y2="-301.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="547.0" y2="-288.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="553.8" y2="-275.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="560.3" y2="-261.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="566.5" y2="-247.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="572.3" y2="-234.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="577.8" y2="-220.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="583.0" y2="-206.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="587.8" y2="-191.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="592.3" y2="-177.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="596.4" y2="-163.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="600.2" y2="-148.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="603.6" y2="-133.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="606.7" y2="-119.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="609.4" y2="-104.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="611.8" y2="-89.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="613.8" y2="-74.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="615.4" y2="-59.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="616.7" y2="-45.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="617.6" y2="-30.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="618.1" y2="-15.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="618.3" y2="-0.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="618.1" y2="15.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="617.6" y2="30.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="616.7" y2="45.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="615.4" y2="59.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="613.8" y2="74.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="611.8" y2="89.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="609.4" y2="104.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="606.7" y2="119.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="603.6" y2="133.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="600.2" y2="148.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="596.4" y2="163.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="592.3" y2="177.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="587.8" y2="191.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="583.0" y2="206.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="577.8" y2="220.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="572.3" y2="234.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="566.5" y2="247.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="560.3" y2="261.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="553.8" y2="275.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="547.0" y2="288.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="539.8" y2="301.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="532.3" y2="314.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="524.5" y2="327.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="516.4" y2="340.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="508.0" y2="352.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="499.3" y2="364.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="490.4" y2="376.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="481.1" y2="388.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="471.5" y2="400.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="461.7" y2="411.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="451.6" y2="422.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="441.2" y2="433.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="430.5" y2="443.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="419.6" y2="454.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="408.5" y2="464.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="397.1" y2="473.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="385.5" y2="483.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="373.7" y2="492.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="361.6" y2="501.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="349.3" y2="510.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="336.9" y2="518.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="324.2" y2="526.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="311.3" y2="534.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="298.3" y2="541.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="285.0" y2="548.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="271.7" y2="555.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="258.1" y2="561.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="244.4" y2="568.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="230.5" y2="573.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="216.6" y2="579.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="202.4" y2="584.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="188.2" y2="589.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="173.9" y2="593.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="159.4" y2="597.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="144.9" y2="601.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="130.3" y2="604.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="115.6" y2="607.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="100.8" y2="610.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="86.0" y2="612.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="71.1" y2="614.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="56.2" y2="615.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="41.2" y2="616.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="26.2" y2="617.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="11.2" y2="618.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-3.7" y2="618.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-18.7" y2="618.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-33.7" y2="617.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-48.7" y2="616.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-63.6" y2="615.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-78.5" y2="613.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-93.4" y2="611.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-108.2" y2="608.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-122.9" y2="606.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-137.6" y2="602.8"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-152.2" y2="599.3"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-166.7" y2="595.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-181.1" y2="591.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-195.3" y2="586.6"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-209.5" y2="581.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-223.6" y2="576.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-237.5" y2="570.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-251.3" y2="565.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-264.9" y2="558.7"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-278.4" y2="552.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-291.7" y2="545.2"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-304.8" y2="538.0"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-317.8" y2="530.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-330.6" y2="522.5"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-343.1" y2="514.4"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-355.5" y2="505.9"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-367.7" y2="497.1"/>
+<line class="b" stroke-width="1.5" x1="305.9" y1="-44.8" x2="-379.6" y2="488.1"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-247.4" y2="185.3"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-391.3" y2="478.7"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-402.8" y2="469.1"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-414.1" y2="459.2"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-425.1" y2="449.0"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-435.9" y2="438.5"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-446.4" y2="427.8"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-456.6" y2="416.9"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-466.6" y2="405.7"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-476.3" y2="394.2"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-485.7" y2="382.6"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-494.9" y2="370.7"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-503.7" y2="358.6"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-512.3" y2="346.2"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-520.5" y2="333.7"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-528.5" y2="321.0"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-536.1" y2="308.1"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-543.4" y2="295.0"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-550.4" y2="281.7"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-557.1" y2="268.3"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-563.4" y2="254.7"/>
+<line class="b" stroke-width="1.5" x1="-247.4" y1="185.3" x2="-569.4" y2="240.9"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-290.2" y2="106.5"/>
+<line class="b" stroke-width="1.5" x1="-290.2" y1="106.5" x2="-575.1" y2="227.1"/>
+<line class="b" stroke-width="1.5" x1="-290.2" y1="106.5" x2="-580.5" y2="213.0"/>
+<line class="b" stroke-width="1.5" x1="-290.2" y1="106.5" x2="-585.5" y2="198.9"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-590.1" y2="184.6"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-298.2" y2="81.5"/>
+<line class="b" stroke-width="1.5" x1="-298.2" y1="81.5" x2="-594.4" y2="170.3"/>
+<line class="b" stroke-width="1.5" x1="-298.2" y1="81.5" x2="-598.4" y2="155.8"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-301.0" y2="70.6"/>
+<line class="b" stroke-width="1.5" x1="-301.0" y1="70.6" x2="-602.0" y2="141.2"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-304.1" y2="55.9"/>
+<line class="b" stroke-width="1.5" x1="-304.1" y1="55.9" x2="-605.2" y2="126.6"/>
+<line class="b" stroke-width="1.5" x1="-304.1" y1="55.9" x2="-608.1" y2="111.9"/>
+<line class="b" stroke-width="1.5" x1="-304.1" y1="55.9" x2="-610.6" y2="97.1"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-612.8" y2="82.3"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-614.6" y2="67.4"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-616.1" y2="52.4"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-617.2" y2="37.5"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-617.9" y2="22.5"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-618.3" y2="7.5"/>
+<circle class="d" cx="0.0" cy="0.0" r="23.0"/>
+<circle class="d" cx="-309.1" cy="-3.7" r="9.7"/>
+<rect class="c" x="-627.0" y="-16.2" width="17.5" height="17.5" rx="4"/>
+<circle class="d" cx="-308.8" cy="-15.0" r="9.3"/>
+<rect class="c" x="-626.1" y="-30.7" width="16.3" height="16.3" rx="4"/>
+<rect class="c" x="-623.2" y="-43.5" width="12.0" height="12.0" rx="4"/>
+<circle class="d" cx="-308.0" cy="-26.2" r="13.1"/>
+<rect class="c" x="-628.2" y="-64.5" width="24.1" height="24.1" rx="4"/>
+<circle class="d" cx="-296.2" cy="-88.7" r="16.0"/>
+<rect class="c" x="-621.6" y="-74.4" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="-628.8" y="-98.3" width="32.0" height="32.0" rx="4"/>
+<rect class="c" x="-618.1" y="-104.5" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="-614.1" y="-117.9" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-613.0" y="-134.4" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="-608.7" y="-148.0" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-607.1" y="-164.5" width="17.5" height="17.5" rx="4"/>
+<rect class="c" x="-601.1" y="-177.0" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-597.8" y="-192.3" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="-593.6" y="-207.1" width="16.3" height="16.3" rx="4"/>
+<rect class="c" x="-586.5" y="-219.0" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-581.1" y="-233.1" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-576.2" y="-247.7" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-570.2" y="-261.4" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-563.5" y="-274.7" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="-558.4" y="-289.7" width="16.0" height="16.0" rx="4"/>
+<circle class="d" cx="-271.7" cy="-147.5" r="7.7"/>
+<rect class="c" x="-550.1" y="-301.7" width="13.5" height="13.5" rx="4"/>
+<circle class="d" cx="-262.3" cy="-163.7" r="16.0"/>
+<rect class="c" x="-552.1" y="-324.1" width="32.0" height="32.0" rx="4"/>
+<rect class="c" x="-536.5" y="-329.0" width="16.0" height="16.0" rx="4"/>
+<rect class="c" x="-527.3" y="-340.4" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-522.8" y="-356.8" width="21.1" height="21.1" rx="4"/>
+<circle class="d" cx="305.9" cy="-44.8" r="16.0"/>
+<rect class="c" x="-511.6" y="-366.4" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="-501.9" y="-377.7" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="-493.6" y="-390.4" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="-485.3" y="-403.2" width="18.0" height="18.0" rx="4"/>
+<rect class="c" x="-473.0" y="-412.1" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="-463.1" y="-423.3" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="-453.1" y="-434.6" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-443.1" y="-445.8" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-432.4" y="-456.2" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-422.4" y="-467.5" width="16.6" height="16.6" rx="4"/>
+<rect class="c" x="-409.6" y="-475.8" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-398.6" y="-485.9" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-389.7" y="-498.2" width="20.2" height="20.2" rx="4"/>
+<rect class="c" x="-377.6" y="-507.0" width="19.8" height="19.8" rx="4"/>
+<rect class="c" x="-363.3" y="-513.7" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="-351.9" y="-523.1" width="17.5" height="17.5" rx="4"/>
+<rect class="c" x="-337.8" y="-529.8" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-328.9" y="-541.6" width="22.3" height="22.3" rx="4"/>
+<rect class="c" x="-315.1" y="-548.3" width="20.6" height="20.6" rx="4"/>
+<rect class="c" x="-302.5" y="-556.0" width="21.7" height="21.7" rx="4"/>
+<rect class="c" x="-287.6" y="-561.4" width="18.5" height="18.5" rx="4"/>
+<rect class="c" x="-275.4" y="-569.2" width="21.0" height="21.0" rx="4"/>
+<rect class="c" x="-261.6" y="-575.3" width="20.8" height="20.8" rx="4"/>
+<rect class="c" x="-248.0" y="-581.4" width="21.0" height="21.0" rx="4"/>
+<rect class="c" x="-234.0" y="-586.9" width="20.8" height="20.8" rx="4"/>
+<rect class="c" x="-220.1" y="-592.3" width="21.1" height="21.1" rx="4"/>
+<rect class="c" x="-205.7" y="-597.0" width="20.8" height="20.8" rx="4"/>
+<rect class="c" x="-191.3" y="-601.5" width="20.6" height="20.6" rx="4"/>
+<rect class="c" x="-178.5" y="-607.3" width="23.7" height="23.7" rx="4"/>
+<rect class="c" x="-159.4" y="-606.5" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-151.8" y="-617.0" width="28.4" height="28.4" rx="4"/>
+<rect class="c" x="-130.4" y="-613.4" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="-118.5" y="-619.1" width="20.6" height="20.6" rx="4"/>
+<rect class="c" x="-104.5" y="-622.3" width="22.2" height="22.2" rx="4"/>
+<rect class="c" x="-89.2" y="-624.0" width="21.3" height="21.3" rx="4"/>
+<rect class="c" x="-76.6" y="-628.0" width="26.0" height="26.0" rx="4"/>
+<rect class="c" x="-58.8" y="-626.5" width="20.2" height="20.2" rx="4"/>
+<rect class="c" x="-44.0" y="-627.7" width="20.6" height="20.6" rx="4"/>
+<rect class="c" x="-29.0" y="-628.3" width="20.6" height="20.6" rx="4"/>
+<rect class="c" x="-14.3" y="-628.9" width="21.1" height="21.1" rx="4"/>
+<rect class="c" x="0.6" y="-628.9" width="21.3" height="21.3" rx="4"/>
+<rect class="c" x="16.0" y="-628.1" width="20.6" height="20.6" rx="4"/>
+<rect class="c" x="30.9" y="-627.2" width="20.6" height="20.6" rx="4"/>
+<rect class="c" x="46.4" y="-625.6" width="19.6" height="19.6" rx="4"/>
+<rect class="c" x="63.6" y="-621.7" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="78.7" y="-619.5" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="92.3" y="-618.5" width="16.9" height="16.9" rx="4"/>
+<rect class="c" x="108.6" y="-614.4" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="123.5" y="-611.2" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="137.2" y="-608.7" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="152.0" y="-604.9" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="165.6" y="-601.7" width="16.6" height="16.6" rx="4"/>
+<rect class="c" x="181.0" y="-596.2" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="195.2" y="-591.5" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="209.3" y="-586.4" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="223.5" y="-580.7" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="238.0" y="-574.4" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="250.9" y="-569.1" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="263.7" y="-563.4" width="16.0" height="16.0" rx="4"/>
+<rect class="c" x="276.3" y="-557.4" width="17.5" height="17.5" rx="4"/>
+<rect class="c" x="291.3" y="-548.6" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="304.6" y="-541.0" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="317.5" y="-533.2" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="330.1" y="-525.2" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="342.9" y="-516.6" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="354.2" y="-509.0" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="366.7" y="-499.6" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="378.5" y="-490.4" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="389.9" y="-481.2" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="400.0" y="-472.6" width="16.9" height="16.9" rx="4"/>
+<rect class="c" x="411.8" y="-461.9" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="424.1" y="-450.2" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="434.8" y="-439.6" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="443.4" y="-430.6" width="16.3" height="16.3" rx="4"/>
+<rect class="c" x="453.7" y="-419.3" width="16.0" height="16.0" rx="4"/>
+<rect class="c" x="464.3" y="-407.2" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="474.1" y="-395.4" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="483.1" y="-383.9" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="492.6" y="-371.4" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="502.0" y="-358.4" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="508.0" y="-348.5" width="16.9" height="16.9" rx="4"/>
+<rect class="c" x="517.5" y="-334.4" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="525.6" y="-321.3" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="532.8" y="-308.6" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="539.7" y="-295.6" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="546.0" y="-282.8" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="551.6" y="-270.2" width="17.5" height="17.5" rx="4"/>
+<rect class="c" x="559.7" y="-254.6" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="565.3" y="-241.0" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="571.4" y="-226.5" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="575.8" y="-213.2" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="579.5" y="-200.1" width="16.6" height="16.6" rx="4"/>
+<rect class="c" x="585.1" y="-184.7" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="587.8" y="-171.7" width="17.2" height="17.2" rx="4"/>
+<rect class="c" x="592.6" y="-156.2" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="596.9" y="-140.7" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="599.3" y="-126.7" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="602.2" y="-111.7" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="605.0" y="-96.4" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="606.3" y="-82.3" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="609.0" y="-66.3" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="609.2" y="-52.4" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="611.2" y="-36.4" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="611.4" y="-21.7" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="610.9" y="-7.4" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="610.9" y="7.8" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="611.2" y="23.6" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="609.7" y="38.0" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="607.8" y="52.3" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="606.5" y="67.6" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="603.3" y="81.2" width="16.9" height="16.9" rx="4"/>
+<rect class="c" x="601.4" y="96.5" width="16.0" height="16.0" rx="4"/>
+<rect class="c" x="599.3" y="111.8" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="596.6" y="126.9" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="593.5" y="141.8" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="589.2" y="155.8" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="585.6" y="170.7" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="580.4" y="184.3" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="574.4" y="197.4" width="17.2" height="17.2" rx="4"/>
+<rect class="c" x="570.2" y="212.4" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="565.1" y="226.8" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="558.5" y="239.8" width="16.0" height="16.0" rx="4"/>
+<rect class="c" x="552.5" y="253.7" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="545.6" y="266.9" width="16.3" height="16.3" rx="4"/>
+<rect class="c" x="538.6" y="280.1" width="16.6" height="16.6" rx="4"/>
+<rect class="c" x="533.1" y="294.8" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="524.7" y="306.9" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="515.5" y="318.4" width="18.0" height="18.0" rx="4"/>
+<rect class="c" x="508.4" y="332.0" width="16.0" height="16.0" rx="4"/>
+<rect class="c" x="499.6" y="344.0" width="16.9" height="16.9" rx="4"/>
+<rect class="c" x="492.3" y="357.7" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="483.6" y="369.9" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="474.3" y="381.7" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="463.9" y="392.3" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="454.9" y="404.6" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="444.1" y="414.9" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="434.8" y="426.8" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="421.5" y="434.8" width="18.0" height="18.0" rx="4"/>
+<rect class="c" x="410.6" y="445.1" width="18.0" height="18.0" rx="4"/>
+<rect class="c" x="401.3" y="456.9" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="389.5" y="466.3" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="379.1" y="477.0" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="366.7" y="485.6" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="354.2" y="494.1" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="342.9" y="503.8" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="329.9" y="511.5" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="317.5" y="519.8" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="303.7" y="526.6" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="290.6" y="534.0" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="279.0" y="542.7" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="264.4" y="548.2" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="251.7" y="555.5" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="238.4" y="562.0" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="222.9" y="566.1" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="207.6" y="570.2" width="18.0" height="18.0" rx="4"/>
+<rect class="c" x="194.8" y="576.6" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="180.6" y="581.3" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="167.1" y="586.6" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="152.7" y="590.7" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="137.1" y="593.3" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="122.4" y="596.6" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="105.9" y="597.7" width="19.4" height="19.4" rx="4"/>
+<rect class="c" x="94.4" y="603.6" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="77.7" y="604.0" width="16.6" height="16.6" rx="4"/>
+<rect class="c" x="64.7" y="607.8" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="48.7" y="608.3" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="34.5" y="610.2" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="19.2" y="610.8" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="3.6" y="610.6" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="-12.1" y="610.0" width="16.6" height="16.6" rx="4"/>
+<rect class="c" x="-25.5" y="611.3" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-43.8" y="607.3" width="20.2" height="20.2" rx="4"/>
+<rect class="c" x="-56.7" y="608.4" width="16.0" height="16.0" rx="4"/>
+<rect class="c" x="-70.4" y="608.3" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-90.2" y="601.7" width="23.3" height="23.3" rx="4"/>
+<rect class="c" x="-100.8" y="603.8" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="-114.6" y="602.4" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="-129.3" y="599.6" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="-145.8" y="594.7" width="16.3" height="16.3" rx="4"/>
+<rect class="c" x="-160.5" y="591.0" width="16.6" height="16.6" rx="4"/>
+<rect class="c" x="-175.4" y="586.7" width="17.5" height="17.5" rx="4"/>
+<rect class="c" x="-187.8" y="584.5" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-204.9" y="577.1" width="19.2" height="19.2" rx="4"/>
+<rect class="c" x="-217.0" y="574.3" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="-231.9" y="568.2" width="16.6" height="16.6" rx="4"/>
+<rect class="c" x="-246.8" y="561.5" width="18.7" height="18.7" rx="4"/>
+<rect class="c" x="-258.3" y="558.0" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="-272.9" y="550.7" width="16.0" height="16.0" rx="4"/>
+<rect class="c" x="-285.4" y="545.1" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="-298.9" y="538.0" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-312.3" y="530.5" width="14.9" height="14.9" rx="4"/>
+<rect class="c" x="-325.0" y="523.2" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-337.3" y="515.8" width="13.5" height="13.5" rx="4"/>
+<rect class="c" x="-349.5" y="508.0" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="-363.7" y="497.7" width="16.3" height="16.3" rx="4"/>
+<rect class="c" x="-375.3" y="489.5" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="-387.6" y="480.1" width="16.0" height="16.0" rx="4"/>
+<circle class="d" cx="-247.4" cy="185.3" r="16.0"/>
+<rect class="c" x="-406.6" y="463.5" width="30.5" height="30.5" rx="4"/>
+<rect class="c" x="-410.1" y="461.8" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-421.3" y="451.9" width="14.5" height="14.5" rx="4"/>
+<rect class="c" x="-435.3" y="438.8" width="20.4" height="20.4" rx="4"/>
+<rect class="c" x="-446.2" y="428.2" width="20.6" height="20.6" rx="4"/>
+<rect class="c" x="-462.4" y="411.8" width="32.0" height="32.0" rx="4"/>
+<rect class="c" x="-462.6" y="410.9" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-482.6" y="389.7" width="32.0" height="32.0" rx="4"/>
+<rect class="c" x="-482.3" y="388.2" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-493.4" y="374.9" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="-501.9" y="363.7" width="14.0" height="14.0" rx="4"/>
+<rect class="c" x="-510.1" y="352.2" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="-518.3" y="340.2" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-526.5" y="327.7" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-534.5" y="315.0" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-544.1" y="300.1" width="16.0" height="16.0" rx="4"/>
+<rect class="c" x="-549.8" y="288.6" width="12.8" height="12.8" rx="4"/>
+<rect class="c" x="-556.4" y="275.7" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-564.9" y="260.4" width="15.7" height="15.7" rx="4"/>
+<rect class="c" x="-571.1" y="247.0" width="15.3" height="15.3" rx="4"/>
+<rect class="c" x="-575.4" y="234.9" width="12.0" height="12.0" rx="4"/>
+<circle class="d" cx="-290.2" cy="106.5" r="7.7"/>
+<rect class="c" x="-581.1" y="221.1" width="12.0" height="12.0" rx="4"/>
+<rect class="c" x="-586.5" y="207.0" width="12.0" height="12.0" rx="4"/>
+<circle class="f" cx="-585.5" cy="198.9" r="3.0"/>
+<rect class="c" x="-604.0" y="170.7" width="27.9" height="27.9" rx="4"/>
+<circle class="d" cx="-298.2" cy="81.5" r="7.4"/>
+<rect class="c" x="-600.4" y="164.3" width="12.0" height="12.0" rx="4"/>
+<circle class="f" cx="-598.4" cy="155.8" r="3.0"/>
+<circle class="d" cx="-301.0" cy="70.6" r="7.4"/>
+<rect class="c" x="-608.4" y="134.8" width="12.8" height="12.8" rx="4"/>
+<circle class="d" cx="-304.1" cy="55.9" r="15.3"/>
+<rect class="c" x="-615.1" y="116.7" width="19.8" height="19.8" rx="4"/>
+<rect class="c" x="-621.0" y="99.0" width="25.7" height="25.7" rx="4"/>
+<rect class="c" x="-616.6" y="91.1" width="12.0" height="12.0" rx="4"/>
+<circle class="f" cx="-612.8" cy="82.3" r="3.0"/>
+<circle class="f" cx="-614.6" cy="67.4" r="4.5"/>
+<circle class="f" cx="-616.1" cy="52.4" r="3.0"/>
+<circle class="f" cx="-617.2" cy="37.5" r="3.0"/>
+<circle class="f" cx="-617.9" cy="22.5" r="3.0"/>
+<circle class="f" cx="-618.3" cy="7.5" r="3.0"/>
+<text class="rl"><tspan x="0" y="0.0">next.js</tspan></text>
+<text class="dl" text-anchor="end" x="-324.9" y="-3.7" transform="rotate(0.69 -309.1 -3.7)">.agents</text>
+<text class="dl" text-anchor="end" x="-633.0" y="-7.5" transform="rotate(0.69 -618.3 -7.5)">skills (14)</text>
+<text class="dl" text-anchor="end" x="-324.1" y="-15.0" transform="rotate(2.78 -308.8 -15.0)">.github</text>
+<text class="dl" text-anchor="end" x="-632.1" y="-22.5" transform="rotate(2.08 -617.9 -22.5)">actions (10)</text>
+<text class="dl" text-anchor="end" x="-629.2" y="-37.5" transform="rotate(3.47 -617.2 -37.5)">scripts (1)</text>
+<text class="dl" text-anchor="end" x="-327.1" y="-26.2" transform="rotate(4.86 -308.0 -26.2)">apps</text>
+<text class="dl" text-anchor="end" x="-634.2" y="-52.4" transform="rotate(4.86 -616.1 -52.4)">bundle-analyzer (50)</text>
+<text class="dl" text-anchor="end" x="-318.2" y="-88.7" transform="rotate(16.68 -296.2 -88.7)">bench</text>
+<text class="dl" text-anchor="end" x="-627.6" y="-67.4" transform="rotate(6.25 -614.6 -67.4)">app-router-server (4)</text>
+<text class="dl" text-anchor="end" x="-634.8" y="-82.3" transform="rotate(7.64 -612.8 -82.3)">basic-app (204)</text>
+<text class="dl" text-anchor="end" x="-624.1" y="-97.1" transform="rotate(9.03 -610.6 -97.1)">dev-validation (6)</text>
+<text class="dl" text-anchor="end" x="-620.1" y="-111.9" transform="rotate(10.42 -608.1 -111.9)">fuzzponent (1)</text>
+<text class="dl" text-anchor="end" x="-619.0" y="-126.6" transform="rotate(11.81 -605.2 -126.6)">heavy-npm-deps (8)</text>
+<text class="dl" text-anchor="end" x="-614.7" y="-141.2" transform="rotate(13.20 -602.0 -141.2)">large-app-router (3)</text>
+<text class="dl" text-anchor="end" x="-613.1" y="-155.8" transform="rotate(14.59 -598.4 -155.8)">module-cost (14)</text>
+<text class="dl" text-anchor="end" x="-607.1" y="-170.3" transform="rotate(15.98 -594.4 -170.3)">nested-deps (3)</text>
+<text class="dl" text-anchor="end" x="-603.8" y="-184.6" transform="rotate(17.37 -590.1 -184.6)">nested-deps-app-router (7)</text>
+<text class="dl" text-anchor="end" x="-599.6" y="-198.9" transform="rotate(18.76 -585.5 -198.9)">nested-deps-app-router-many-pages (10)</text>
+<text class="dl" text-anchor="end" x="-592.5" y="-213.0" transform="rotate(20.15 -580.5 -213.0)">next-minimal-server (1)</text>
+<text class="dl" text-anchor="end" x="-587.1" y="-227.1" transform="rotate(21.54 -575.1 -227.1)">recursive-copy (1)</text>
+<text class="dl" text-anchor="end" x="-582.2" y="-240.9" transform="rotate(22.93 -569.4 -240.9)">recursive-delete (3)</text>
+<text class="dl" text-anchor="end" x="-576.2" y="-254.7" transform="rotate(24.32 -563.4 -254.7)">render-pipeline (3)</text>
+<text class="dl" text-anchor="end" x="-569.5" y="-268.3" transform="rotate(25.71 -557.1 -268.3)">rendering (2)</text>
+<text class="dl" text-anchor="end" x="-564.4" y="-281.7" transform="rotate(27.10 -550.4 -281.7)">vercel (9)</text>
+<text class="dl" text-anchor="end" x="-285.4" y="-147.5" transform="rotate(28.49 -271.7 -147.5)">crates</text>
+<text class="dl" text-anchor="end" x="-556.1" y="-295.0" transform="rotate(28.49 -543.4 -295.0)">next-core (3)</text>
+<text class="dl" text-anchor="end" x="-284.3" y="-163.7" transform="rotate(31.97 -262.3 -163.7)">evals</text>
+<text class="dl" text-anchor="end" x="-558.1" y="-308.1" transform="rotate(29.88 -536.1 -308.1)">evals (306)</text>
+<text class="dl" text-anchor="end" x="-542.5" y="-321.0" transform="rotate(31.27 -528.5 -321.0)">lib (9)</text>
+<text class="dl" text-anchor="end" x="-533.3" y="-333.7" transform="rotate(32.66 -520.5 -333.7)">metrics (3)</text>
+<text class="dl" text-anchor="end" x="-528.8" y="-346.2" transform="rotate(34.05 -512.3 -346.2)">next-upgrade (31)</text>
+<text class="dl" text-anchor="start" x="327.9" y="-44.8" transform="rotate(-8.34 305.9 -44.8)">examples</text>
+<text class="dl" text-anchor="end" x="-517.6" y="-358.6" transform="rotate(35.44 -503.7 -358.6)">active-class-name (8)</text>
+<text class="dl" text-anchor="end" x="-507.9" y="-370.7" transform="rotate(36.83 -494.9 -370.7)">api-routes-apollo-server (4)</text>
+<text class="dl" text-anchor="end" x="-499.6" y="-382.6" transform="rotate(38.22 -485.7 -382.6)">api-routes-apollo-server-and-client (8)</text>
+<text class="dl" text-anchor="end" x="-491.3" y="-394.2" transform="rotate(39.61 -476.3 -394.2)">api-routes-apollo-server-and-client-auth (16)</text>
+<text class="dl" text-anchor="end" x="-479.0" y="-405.7" transform="rotate(41.00 -466.6 -405.7)">api-routes-cors (2)</text>
+<text class="dl" text-anchor="end" x="-469.1" y="-416.9" transform="rotate(42.39 -456.6 -416.9)">api-routes-graphql (2)</text>
+<text class="dl" text-anchor="end" x="-459.1" y="-427.8" transform="rotate(43.78 -446.4 -427.8)">api-routes-middleware (3)</text>
+<text class="dl" text-anchor="end" x="-449.1" y="-438.5" transform="rotate(45.17 -435.9 -438.5)">api-routes-rest (5)</text>
+<text class="dl" text-anchor="end" x="-438.4" y="-449.0" transform="rotate(46.56 -425.1 -449.0)">auth (5)</text>
+<text class="dl" text-anchor="end" x="-428.4" y="-459.2" transform="rotate(47.95 -414.1 -459.2)">auth0 (11)</text>
+<text class="dl" text-anchor="end" x="-415.6" y="-469.1" transform="rotate(49.34 -402.8 -469.1)">basic-css (3)</text>
+<text class="dl" text-anchor="end" x="-404.6" y="-478.7" transform="rotate(50.73 -391.3 -478.7)">blog (5)</text>
+<text class="dl" text-anchor="end" x="-395.7" y="-488.1" transform="rotate(52.12 -379.6 -488.1)">blog-starter (26)</text>
+<text class="dl" text-anchor="end" x="-383.6" y="-497.1" transform="rotate(53.51 -367.7 -497.1)">blog-with-comment (24)</text>
+<text class="dl" text-anchor="end" x="-369.3" y="-505.9" transform="rotate(54.90 -355.5 -505.9)">cache-handler-redis (8)</text>
+<text class="dl" text-anchor="end" x="-357.9" y="-514.4" transform="rotate(56.29 -343.1 -514.4)">cache-handler-redis-turbo (14)</text>
+<text class="dl" text-anchor="end" x="-343.8" y="-522.5" transform="rotate(57.68 -330.6 -522.5)">cloudflare-turnstile (5)</text>
+<text class="dl" text-anchor="end" x="-334.9" y="-530.4" transform="rotate(59.07 -317.8 -530.4)">cms-agilitycms (38)</text>
+<text class="dl" text-anchor="end" x="-321.1" y="-538.0" transform="rotate(60.46 -304.8 -538.0)">cms-builder-io (28)</text>
+<text class="dl" text-anchor="end" x="-308.5" y="-545.2" transform="rotate(61.85 -291.7 -545.2)">cms-buttercms (34)</text>
+<text class="dl" text-anchor="end" x="-293.6" y="-552.1" transform="rotate(63.24 -278.4 -552.1)">cms-contentful (18)</text>
+<text class="dl" text-anchor="end" x="-281.4" y="-558.7" transform="rotate(64.63 -264.9 -558.7)">cms-cosmic (30)</text>
+<text class="dl" text-anchor="end" x="-267.6" y="-565.0" transform="rotate(66.02 -251.3 -565.0)">cms-datocms (29)</text>
+<text class="dl" text-anchor="end" x="-254.0" y="-570.9" transform="rotate(67.41 -237.5 -570.9)">cms-dotcms (30)</text>
+<text class="dl" text-anchor="end" x="-240.0" y="-576.5" transform="rotate(68.80 -223.6 -576.5)">cms-drupal (29)</text>
+<text class="dl" text-anchor="end" x="-226.1" y="-581.7" transform="rotate(70.19 -209.5 -581.7)">cms-enterspeed (31)</text>
+<text class="dl" text-anchor="end" x="-211.7" y="-586.6" transform="rotate(71.58 -195.3 -586.6)">cms-ghost (29)</text>
+<text class="dl" text-anchor="end" x="-197.3" y="-591.2" transform="rotate(72.97 -181.1 -591.2)">cms-graphcms (28)</text>
+<text class="dl" text-anchor="end" x="-184.5" y="-595.4" transform="rotate(74.36 -166.7 -595.4)">cms-kontent-ai (47)</text>
+<text class="dl" text-anchor="end" x="-165.4" y="-599.3" transform="rotate(75.75 -152.2 -599.3)">cms-makeswift (5)</text>
+<text class="dl" text-anchor="end" x="-157.8" y="-602.8" transform="rotate(77.14 -137.6 -602.8)">cms-payload (85)</text>
+<text class="dl" text-anchor="end" x="-136.4" y="-606.0" transform="rotate(78.53 -122.9 -606.0)">cms-plasmic (6)</text>
+<text class="dl" text-anchor="end" x="-124.5" y="-608.8" transform="rotate(79.92 -108.2 -608.8)">cms-prepr (28)</text>
+<text class="dl" text-anchor="end" x="-110.5" y="-611.2" transform="rotate(81.31 -93.4 -611.2)">cms-prismic (37)</text>
+<text class="dl" text-anchor="end" x="-95.2" y="-613.3" transform="rotate(82.70 -78.5 -613.3)">cms-sanity (32)</text>
+<text class="dl" text-anchor="end" x="-82.6" y="-615.0" transform="rotate(84.09 -63.6 -615.0)">cms-sitecore-xmcloud (64)</text>
+<text class="dl" text-anchor="end" x="-64.8" y="-616.4" transform="rotate(85.48 -48.7 -616.4)">cms-sitefinity (26)</text>
+<text class="dl" text-anchor="end" x="-50.0" y="-617.4" transform="rotate(86.87 -33.7 -617.4)">cms-storyblok (28)</text>
+<text class="dl" text-anchor="end" x="-35.0" y="-618.0" transform="rotate(88.26 -18.7 -618.0)">cms-takeshape (28)</text>
+<text class="dl" text-anchor="end" x="-20.3" y="-618.3" transform="rotate(89.65 -3.7 -618.3)">cms-tina (31)</text>
+<text class="dl" text-anchor="start" x="27.9" y="-618.2" transform="rotate(-88.96 11.2 -618.2)">cms-umbraco (32)</text>
+<text class="dl" text-anchor="start" x="42.5" y="-617.8" transform="rotate(-87.57 26.2 -617.8)">cms-umbraco-heartcore (28)</text>
+<text class="dl" text-anchor="start" x="57.5" y="-616.9" transform="rotate(-86.18 41.2 -616.9)">cms-webiny (28)</text>
+<text class="dl" text-anchor="start" x="72.0" y="-615.8" transform="rotate(-84.79 56.2 -615.8)">cms-wordpress (23)</text>
+<text class="dl" text-anchor="start" x="84.5" y="-614.2" transform="rotate(-83.40 71.1 -614.2)">convex (6)</text>
+<text class="dl" text-anchor="start" x="99.2" y="-612.3" transform="rotate(-82.01 86.0 -612.3)">custom-server (5)</text>
+<text class="dl" text-anchor="start" x="115.3" y="-610.0" transform="rotate(-80.62 100.8 -610.0)">eve (12)</text>
+<text class="dl" text-anchor="start" x="128.6" y="-607.4" transform="rotate(-79.23 115.6 -607.4)">github-pages (4)</text>
+<text class="dl" text-anchor="start" x="143.0" y="-604.4" transform="rotate(-77.84 130.3 -604.4)">hello-world (3)</text>
+<text class="dl" text-anchor="start" x="158.5" y="-601.1" transform="rotate(-76.45 144.9 -601.1)">i18n-routing (7)</text>
+<text class="dl" text-anchor="start" x="172.9" y="-597.4" transform="rotate(-75.06 159.4 -597.4)">i18n-routing-pages (6)</text>
+<text class="dl" text-anchor="start" x="188.2" y="-593.4" transform="rotate(-73.67 173.9 -593.4)">image-component (11)</text>
+<text class="dl" text-anchor="start" x="201.5" y="-589.0" transform="rotate(-72.28 188.2 -589.0)">image-secure-compute (5)</text>
+<text class="dl" text-anchor="start" x="215.7" y="-584.2" transform="rotate(-70.89 202.4 -584.2)">inngest (5)</text>
+<text class="dl" text-anchor="start" x="229.8" y="-579.2" transform="rotate(-69.50 216.6 -579.2)">markdoc (5)</text>
+<text class="dl" text-anchor="start" x="243.5" y="-573.7" transform="rotate(-68.11 230.5 -573.7)">mdx (4)</text>
+<text class="dl" text-anchor="start" x="256.8" y="-568.0" transform="rotate(-66.72 244.4 -568.0)">mdx-pages (2)</text>
+<text class="dl" text-anchor="start" x="271.3" y="-561.9" transform="rotate(-65.33 258.1 -561.9)">next-forms (5)</text>
+<text class="dl" text-anchor="start" x="285.7" y="-555.4" transform="rotate(-63.94 271.7 -555.4)">panda-css (9)</text>
+<text class="dl" text-anchor="start" x="299.8" y="-548.7" transform="rotate(-62.55 285.0 -548.7)">prisma-postgres (14)</text>
+<text class="dl" text-anchor="start" x="311.3" y="-541.6" transform="rotate(-61.16 298.3 -541.6)">radix-ui (4)</text>
+<text class="dl" text-anchor="start" x="324.1" y="-534.2" transform="rotate(-59.77 311.3 -534.2)">react-remove-properties (3)</text>
+<text class="dl" text-anchor="start" x="336.9" y="-526.5" transform="rotate(-58.38 324.2 -526.5)">remove-console (3)</text>
+<text class="dl" text-anchor="start" x="349.6" y="-518.5" transform="rotate(-56.99 336.9 -518.5)">reproduction-template (3)</text>
+<text class="dl" text-anchor="start" x="361.8" y="-510.2" transform="rotate(-55.60 349.3 -510.2)">reproduction-template-pages (2)</text>
+<text class="dl" text-anchor="start" x="375.1" y="-501.5" transform="rotate(-54.21 361.6 -501.5)">with-ably (6)</text>
+<text class="dl" text-anchor="start" x="386.7" y="-492.6" transform="rotate(-52.82 373.7 -492.6)">with-absolute-imports (4)</text>
+<text class="dl" text-anchor="start" x="398.5" y="-483.4" transform="rotate(-51.43 385.5 -483.4)">with-algolia-react-instantsearch (4)</text>
+<text class="dl" text-anchor="start" x="410.4" y="-473.9" transform="rotate(-50.04 397.1 -473.9)">with-ant-design (5)</text>
+<text class="dl" text-anchor="start" x="423.0" y="-464.2" transform="rotate(-48.65 408.5 -464.2)">with-apivideo (12)</text>
+<text class="dl" text-anchor="start" x="433.5" y="-454.1" transform="rotate(-47.26 419.6 -454.1)">with-apollo (8)</text>
+<text class="dl" text-anchor="start" x="443.0" y="-443.8" transform="rotate(-45.87 430.5 -443.8)">with-azure-cosmos (2)</text>
+<text class="dl" text-anchor="start" x="453.6" y="-433.2" transform="rotate(-44.48 441.2 -433.2)">with-biome (2)</text>
+<text class="dl" text-anchor="start" x="465.7" y="-422.4" transform="rotate(-43.09 451.6 -422.4)">with-chakra-ui (10)</text>
+<text class="dl" text-anchor="start" x="475.7" y="-411.3" transform="rotate(-41.70 461.7 -411.3)">with-clerk (9)</text>
+<text class="dl" text-anchor="start" x="484.7" y="-400.0" transform="rotate(-40.31 471.5 -400.0)">with-compiled-css (5)</text>
+<text class="dl" text-anchor="start" x="494.1" y="-388.4" transform="rotate(-38.92 481.1 -388.4)">with-context-api (4)</text>
+<text class="dl" text-anchor="start" x="503.6" y="-376.7" transform="rotate(-37.53 490.4 -376.7)">with-cookies-next (5)</text>
+<text class="dl" text-anchor="start" x="512.1" y="-364.7" transform="rotate(-36.14 499.3 -364.7)">with-couchbase (3)</text>
+<text class="dl" text-anchor="start" x="520.0" y="-352.4" transform="rotate(-34.75 508.0 -352.4)">with-custom-babel-config (1)</text>
+<text class="dl" text-anchor="start" x="530.9" y="-340.0" transform="rotate(-33.36 516.4 -340.0)">with-cypress (12)</text>
+<text class="dl" text-anchor="start" x="537.5" y="-327.4" transform="rotate(-31.97 524.5 -327.4)">with-docker (4)</text>
+<text class="dl" text-anchor="start" x="545.1" y="-314.6" transform="rotate(-30.58 532.3 -314.6)">with-docker-compose (3)</text>
+<text class="dl" text-anchor="start" x="552.8" y="-301.6" transform="rotate(-29.19 539.8 -301.6)">with-docker-export-output (4)</text>
+<text class="dl" text-anchor="start" x="560.2" y="-288.4" transform="rotate(-27.80 547.0 -288.4)">with-docker-multi-env (5)</text>
+<text class="dl" text-anchor="start" x="567.6" y="-275.0" transform="rotate(-26.41 553.8 -275.0)">with-dynamic-import (8)</text>
+<text class="dl" text-anchor="start" x="575.0" y="-261.5" transform="rotate(-25.02 560.3 -261.5)">with-edgedb (14)</text>
+<text class="dl" text-anchor="start" x="579.2" y="-247.8" transform="rotate(-23.63 566.5 -247.8)">with-elasticsearch (3)</text>
+<text class="dl" text-anchor="start" x="585.3" y="-234.0" transform="rotate(-22.24 572.3 -234.0)">with-emotion (4)</text>
+<text class="dl" text-anchor="start" x="590.2" y="-220.1" transform="rotate(-20.85 577.8 -220.1)">with-eslint (2)</text>
+<text class="dl" text-anchor="start" x="596.2" y="-206.0" transform="rotate(-19.46 583.0 -206.0)">with-expo-typescript (5)</text>
+<text class="dl" text-anchor="start" x="602.1" y="-191.8" transform="rotate(-18.07 587.8 -191.8)">with-facebook-pixel (11)</text>
+<text class="dl" text-anchor="start" x="605.5" y="-177.5" transform="rotate(-16.68 592.3 -177.5)">with-fela (5)</text>
+<text class="dl" text-anchor="start" x="611.0" y="-163.0" transform="rotate(-15.29 596.4 -163.0)">with-fingerprintjs-pro (13)</text>
+<text class="dl" text-anchor="start" x="613.9" y="-148.5" transform="rotate(-13.90 600.2 -148.5)">with-firebase (7)</text>
+<text class="dl" text-anchor="start" x="616.4" y="-133.9" transform="rotate(-12.51 603.6 -133.9)">with-firebase-cloud-messaging (3)</text>
+<text class="dl" text-anchor="start" x="620.2" y="-119.2" transform="rotate(-11.12 606.7 -119.2)">with-firebase-hosting (6)</text>
+<text class="dl" text-anchor="start" x="622.7" y="-104.5" transform="rotate(-9.73 609.4 -104.5)">with-flow (5)</text>
+<text class="dl" text-anchor="start" x="624.5" y="-89.7" transform="rotate(-8.34 611.8 -89.7)">with-formspree (3)</text>
+<text class="dl" text-anchor="start" x="627.2" y="-74.8" transform="rotate(-6.95 613.8 -74.8)">with-framer-motion (6)</text>
+<text class="dl" text-anchor="start" x="627.8" y="-59.9" transform="rotate(-5.56 615.4 -59.9)">with-goober (2)</text>
+<text class="dl" text-anchor="start" x="630.1" y="-45.0" transform="rotate(-4.17 616.7 -45.0)">with-google-analytics (6)</text>
+<text class="dl" text-anchor="start" x="630.0" y="-30.0" transform="rotate(-2.78 617.6 -30.0)">with-google-maps-embed (2)</text>
+<text class="dl" text-anchor="start" x="630.9" y="-15.0" transform="rotate(-1.39 618.1 -15.0)">with-google-tag-manager (3)</text>
+<text class="dl" text-anchor="start" x="631.8" y="-0.0" transform="rotate(-0.00 618.3 -0.0)">with-graphql-hooks (6)</text>
+<text class="dl" text-anchor="start" x="631.4" y="15.0" transform="rotate(1.39 618.1 15.0)">with-gsap (5)</text>
+<text class="dl" text-anchor="start" x="630.0" y="30.0" transform="rotate(2.78 617.6 30.0)">with-hls-js (2)</text>
+<text class="dl" text-anchor="start" x="629.7" y="45.0" transform="rotate(4.17 616.7 45.0)">with-http2 (4)</text>
+<text class="dl" text-anchor="start" x="629.1" y="59.9" transform="rotate(5.56 615.4 59.9)">with-i18n-next-intl (7)</text>
+<text class="dl" text-anchor="start" x="627.0" y="74.8" transform="rotate(6.95 613.8 74.8)">with-ionic (5)</text>
+<text class="dl" text-anchor="start" x="626.2" y="89.7" transform="rotate(8.34 611.8 89.7)">with-iron-session-cache-components (12)</text>
+<text class="dl" text-anchor="start" x="623.4" y="104.5" transform="rotate(9.73 609.4 104.5)">with-jest (9)</text>
+<text class="dl" text-anchor="start" x="620.2" y="119.2" transform="rotate(11.12 606.7 119.2)">with-jest-babel (6)</text>
+<text class="dl" text-anchor="start" x="616.6" y="133.9" transform="rotate(12.51 603.6 133.9)">with-jotai (4)</text>
+<text class="dl" text-anchor="start" x="612.9" y="148.5" transform="rotate(13.90 600.2 148.5)">with-kea (3)</text>
+<text class="dl" text-anchor="start" x="609.7" y="163.0" transform="rotate(15.29 596.4 163.0)">with-knex (5)</text>
+<text class="dl" text-anchor="start" x="605.0" y="177.5" transform="rotate(16.68 592.3 177.5)">with-linaria (3)</text>
+<text class="dl" text-anchor="start" x="601.3" y="191.8" transform="rotate(18.07 587.8 191.8)">with-lingui (6)</text>
+<text class="dl" text-anchor="start" x="597.6" y="206.0" transform="rotate(19.46 583.0 206.0)">with-magic (13)</text>
+<text class="dl" text-anchor="start" x="591.5" y="220.1" transform="rotate(20.85 577.8 220.1)">with-mantine (7)</text>
+<text class="dl" text-anchor="start" x="585.6" y="234.0" transform="rotate(22.24 572.3 234.0)">with-meilisearch (5)</text>
+<text class="dl" text-anchor="start" x="580.5" y="247.8" transform="rotate(23.63 566.5 247.8)">with-mobx (9)</text>
+<text class="dl" text-anchor="start" x="574.1" y="261.5" transform="rotate(25.02 560.3 261.5)">with-mobx-state-tree (8)</text>
+<text class="dl" text-anchor="start" x="568.0" y="275.0" transform="rotate(26.41 553.8 275.0)">with-mongodb (10)</text>
+<text class="dl" text-anchor="start" x="561.3" y="288.4" transform="rotate(27.80 547.0 288.4)">with-mongodb-mongoose (11)</text>
+<text class="dl" text-anchor="start" x="552.5" y="301.6" transform="rotate(29.19 539.8 301.6)">with-mqtt-js (3)</text>
+<text class="dl" text-anchor="start" x="546.0" y="314.6" transform="rotate(30.58 532.3 314.6)">with-msw (7)</text>
+<text class="dl" text-anchor="start" x="539.5" y="327.4" transform="rotate(31.97 524.5 327.4)">with-mux-video (16)</text>
+<text class="dl" text-anchor="start" x="530.4" y="340.0" transform="rotate(33.36 516.4 340.0)">with-mysql (9)</text>
+<text class="dl" text-anchor="start" x="522.5" y="352.4" transform="rotate(34.75 508.0 352.4)">with-neo4j (12)</text>
+<text class="dl" text-anchor="start" x="512.3" y="364.7" transform="rotate(36.14 499.3 364.7)">with-next-seo (4)</text>
+<text class="dl" text-anchor="start" x="503.1" y="376.7" transform="rotate(37.53 490.4 376.7)">with-next-sitemap (3)</text>
+<text class="dl" text-anchor="start" x="493.8" y="388.4" transform="rotate(38.92 481.1 388.4)">with-next-translate (3)</text>
+<text class="dl" text-anchor="start" x="485.2" y="400.0" transform="rotate(40.31 471.5 400.0)">with-opentelemetry (7)</text>
+<text class="dl" text-anchor="start" x="474.4" y="411.3" transform="rotate(41.70 461.7 411.3)">with-orbit-components (3)</text>
+<text class="dl" text-anchor="start" x="465.0" y="422.4" transform="rotate(43.09 451.6 422.4)">with-overmind (6)</text>
+<text class="dl" text-anchor="start" x="453.6" y="433.2" transform="rotate(44.48 441.2 433.2)">with-oxlint (2)</text>
+<text class="dl" text-anchor="start" x="445.5" y="443.8" transform="rotate(45.87 430.5 443.8)">with-passport (16)</text>
+<text class="dl" text-anchor="start" x="434.6" y="454.1" transform="rotate(47.26 419.6 454.1)">with-passport-and-next-connect (16)</text>
+<text class="dl" text-anchor="start" x="421.7" y="464.2" transform="rotate(48.65 408.5 464.2)">with-plausible (5)</text>
+<text class="dl" text-anchor="start" x="410.8" y="473.9" transform="rotate(50.04 397.1 473.9)">with-playwright (7)</text>
+<text class="dl" text-anchor="start" x="397.9" y="483.4" transform="rotate(51.43 385.5 483.4)">with-polyfills (2)</text>
+<text class="dl" text-anchor="start" x="386.7" y="492.6" transform="rotate(52.82 373.7 492.6)">with-portals (4)</text>
+<text class="dl" text-anchor="start" x="375.1" y="501.5" transform="rotate(54.21 361.6 501.5)">with-prefetching (6)</text>
+<text class="dl" text-anchor="start" x="361.8" y="510.2" transform="rotate(55.60 349.3 510.2)">with-react-bootstrap (2)</text>
+<text class="dl" text-anchor="start" x="349.9" y="518.5" transform="rotate(56.99 336.9 518.5)">with-react-ga4 (4)</text>
+<text class="dl" text-anchor="start" x="336.9" y="526.5" transform="rotate(58.38 324.2 526.5)">with-react-hook-form (3)</text>
+<text class="dl" text-anchor="start" x="325.0" y="534.2" transform="rotate(59.77 311.3 534.2)">with-react-intl (7)</text>
+<text class="dl" text-anchor="start" x="311.9" y="541.6" transform="rotate(61.16 298.3 541.6)">with-react-md-typescript (7)</text>
+<text class="dl" text-anchor="start" x="297.0" y="548.7" transform="rotate(62.55 285.0 548.7)">with-react-multi-carousel (1)</text>
+<text class="dl" text-anchor="start" x="284.9" y="555.4" transform="rotate(63.94 271.7 555.4)">with-react-native-web (5)</text>
+<text class="dl" text-anchor="start" x="270.5" y="561.9" transform="rotate(65.33 258.1 561.9)">with-reactstrap (2)</text>
+<text class="dl" text-anchor="start" x="256.4" y="568.0" transform="rotate(66.72 244.4 568.0)">with-rebass (1)</text>
+<text class="dl" text-anchor="start" x="244.2" y="573.7" transform="rotate(68.11 230.5 573.7)">with-redis (7)</text>
+<text class="dl" text-anchor="start" x="231.6" y="579.2" transform="rotate(69.50 216.6 579.2)">with-redux (16)</text>
+<text class="dl" text-anchor="start" x="216.1" y="584.2" transform="rotate(70.89 202.4 584.2)">with-relay-modern (7)</text>
+<text class="dl" text-anchor="start" x="201.9" y="589.0" transform="rotate(72.28 188.2 589.0)">with-route-as-modal (7)</text>
+<text class="dl" text-anchor="start" x="186.6" y="593.4" transform="rotate(73.67 173.9 593.4)">with-rspack (3)</text>
+<text class="dl" text-anchor="start" x="172.2" y="597.4" transform="rotate(75.06 159.4 597.4)">with-sass (3)</text>
+<text class="dl" text-anchor="start" x="158.7" y="601.1" transform="rotate(76.45 144.9 601.1)">with-segment-analytics (8)</text>
+<text class="dl" text-anchor="start" x="144.1" y="604.4" transform="rotate(77.84 130.3 604.4)">with-segment-analytics-pages-router (8)</text>
+<text class="dl" text-anchor="start" x="131.3" y="607.4" transform="rotate(79.23 115.6 607.4)">with-sentry (22)</text>
+<text class="dl" text-anchor="start" x="113.2" y="610.0" transform="rotate(80.62 100.8 610.0)">with-service-worker (2)</text>
+<text class="dl" text-anchor="start" x="100.3" y="612.3" transform="rotate(82.01 86.0 612.3)">with-sfcc (11)</text>
+<text class="dl" text-anchor="start" x="83.5" y="614.2" transform="rotate(83.40 71.1 614.2)">with-shallow-routing (2)</text>
+<text class="dl" text-anchor="start" x="69.6" y="615.8" transform="rotate(84.79 56.2 615.8)">with-sitemap (6)</text>
+<text class="dl" text-anchor="start" x="54.0" y="616.9" transform="rotate(86.18 41.2 616.9)">with-slate (3)</text>
+<text class="dl" text-anchor="start" x="39.2" y="617.8" transform="rotate(87.57 26.2 617.8)">with-static-export (4)</text>
+<text class="dl" text-anchor="start" x="24.9" y="618.2" transform="rotate(88.96 11.2 618.2)">with-stencil (7)</text>
+<text class="dl" text-anchor="end" x="-18.1" y="618.3" transform="rotate(270.35 -3.7 618.3)">with-storybook (11)</text>
+<text class="dl" text-anchor="end" x="-31.5" y="618.0" transform="rotate(271.74 -18.7 618.0)">with-strict-csp (3)</text>
+<text class="dl" text-anchor="end" x="-49.8" y="617.4" transform="rotate(273.13 -33.7 617.4)">with-stripe-typescript (26)</text>
+<text class="dl" text-anchor="end" x="-62.7" y="616.4" transform="rotate(274.52 -48.7 616.4)">with-styled-components (9)</text>
+<text class="dl" text-anchor="end" x="-76.4" y="615.0" transform="rotate(275.91 -63.6 615.0)">with-styled-jsx (3)</text>
+<text class="dl" text-anchor="end" x="-96.2" y="613.3" transform="rotate(277.30 -78.5 613.3)">with-supabase (44)</text>
+<text class="dl" text-anchor="end" x="-106.8" y="611.2" transform="rotate(278.69 -93.4 611.2)">with-three-js (6)</text>
+<text class="dl" text-anchor="end" x="-120.6" y="608.8" transform="rotate(280.08 -108.2 608.8)">with-turbopack (2)</text>
+<text class="dl" text-anchor="end" x="-135.3" y="606.0" transform="rotate(281.47 -122.9 606.0)">with-turbopack-loaders (2)</text>
+<text class="dl" text-anchor="end" x="-151.8" y="602.8" transform="rotate(282.86 -137.6 602.8)">with-turso (10)</text>
+<text class="dl" text-anchor="end" x="-166.5" y="599.3" transform="rotate(284.25 -152.2 599.3)">with-typescript (11)</text>
+<text class="dl" text-anchor="end" x="-181.4" y="595.4" transform="rotate(285.64 -166.7 595.4)">with-typescript-graphql (14)</text>
+<text class="dl" text-anchor="end" x="-193.8" y="591.2" transform="rotate(287.03 -181.1 591.2)">with-typescript-types (3)</text>
+<text class="dl" text-anchor="end" x="-210.9" y="586.6" transform="rotate(288.42 -195.3 586.6)">with-unsplash (21)</text>
+<text class="dl" text-anchor="end" x="-223.0" y="581.7" transform="rotate(289.81 -209.5 581.7)">with-urql (6)</text>
+<text class="dl" text-anchor="end" x="-237.9" y="576.5" transform="rotate(291.20 -223.6 576.5)">with-vanilla-extract (11)</text>
+<text class="dl" text-anchor="end" x="-252.8" y="570.9" transform="rotate(292.59 -237.5 570.9)">with-vercel-blob (19)</text>
+<text class="dl" text-anchor="end" x="-264.3" y="565.0" transform="rotate(293.98 -251.3 565.0)">with-videojs (4)</text>
+<text class="dl" text-anchor="end" x="-278.9" y="558.7" transform="rotate(295.37 -264.9 558.7)">with-vitest (9)</text>
+<text class="dl" text-anchor="end" x="-291.4" y="552.1" transform="rotate(296.76 -278.4 552.1)">with-web-worker (4)</text>
+<text class="dl" text-anchor="end" x="-304.9" y="545.2" transform="rotate(298.15 -291.7 545.2)">with-webassembly (5)</text>
+<text class="dl" text-anchor="end" x="-318.3" y="538.0" transform="rotate(299.54 -304.8 538.0)">with-xstate (6)</text>
+<text class="dl" text-anchor="end" x="-331.0" y="530.4" transform="rotate(300.93 -317.8 530.4)">with-yarn-workspaces (5)</text>
+<text class="dl" text-anchor="end" x="-343.3" y="522.5" transform="rotate(302.32 -330.6 522.5)">with-yoga (3)</text>
+<text class="dl" text-anchor="end" x="-355.5" y="514.4" transform="rotate(303.71 -343.1 514.4)">with-youtube-embed (2)</text>
+<text class="dl" text-anchor="end" x="-369.7" y="505.9" transform="rotate(305.10 -355.5 505.9)">with-zones (10)</text>
+<text class="dl" text-anchor="end" x="-381.3" y="497.1" transform="rotate(306.49 -367.7 497.1)">with-zustand (7)</text>
+<text class="dl" text-anchor="end" x="-393.6" y="488.1" transform="rotate(307.88 -379.6 488.1)">workflow (9)</text>
+<text class="dl" text-anchor="end" x="-269.4" y="185.3" transform="rotate(323.17 -247.4 185.3)">packages</text>
+<text class="dl" text-anchor="end" x="-412.6" y="478.7" transform="rotate(309.27 -391.3 478.7)">create-next-app (105)</text>
+<text class="dl" text-anchor="end" x="-416.1" y="469.1" transform="rotate(310.66 -402.8 469.1)">eslint-config-next (5)</text>
+<text class="dl" text-anchor="end" x="-427.3" y="459.2" transform="rotate(312.05 -414.1 459.2)">eslint-plugin-internal (5)</text>
+<text class="dl" text-anchor="end" x="-441.3" y="449.0" transform="rotate(313.44 -425.1 449.0)">eslint-plugin-next (27)</text>
+<text class="dl" text-anchor="end" x="-452.2" y="438.5" transform="rotate(314.83 -435.9 438.5)">font (28)</text>
+<text class="dl" text-anchor="end" x="-468.4" y="427.8" transform="rotate(316.22 -446.4 427.8)">next (2126)</text>
+<text class="dl" text-anchor="end" x="-468.6" y="416.9" transform="rotate(317.61 -456.6 416.9)">next-bundle-analyzer (1)</text>
+<text class="dl" text-anchor="end" x="-488.6" y="405.7" transform="rotate(319.00 -466.6 405.7)">next-codemod (540)</text>
+<text class="dl" text-anchor="end" x="-488.3" y="394.2" transform="rotate(320.39 -476.3 394.2)">next-env (1)</text>
+<text class="dl" text-anchor="end" x="-499.4" y="382.6" transform="rotate(321.78 -485.7 382.6)">next-mcp (7)</text>
+<text class="dl" text-anchor="end" x="-507.9" y="370.7" transform="rotate(323.17 -494.9 370.7)">next-mdx (4)</text>
+<text class="dl" text-anchor="end" x="-516.1" y="358.6" transform="rotate(324.56 -503.7 358.6)">next-playwright (2)</text>
+<text class="dl" text-anchor="end" x="-524.3" y="346.2" transform="rotate(325.95 -512.3 346.2)">next-plugin-storybook (1)</text>
+<text class="dl" text-anchor="end" x="-532.5" y="333.7" transform="rotate(327.34 -520.5 333.7)">next-polyfill-module (1)</text>
+<text class="dl" text-anchor="end" x="-540.5" y="321.0" transform="rotate(328.73 -528.5 321.0)">next-polyfill-nomodule (1)</text>
+<text class="dl" text-anchor="end" x="-550.1" y="308.1" transform="rotate(330.12 -536.1 308.1)">next-routing (9)</text>
+<text class="dl" text-anchor="end" x="-555.8" y="295.0" transform="rotate(331.51 -543.4 295.0)">next-rspack (2)</text>
+<text class="dl" text-anchor="end" x="-562.4" y="281.7" transform="rotate(332.90 -550.4 281.7)">next-swc (1)</text>
+<text class="dl" text-anchor="end" x="-570.9" y="268.3" transform="rotate(334.29 -557.1 268.3)">react-refresh-utils (8)</text>
+<text class="dl" text-anchor="end" x="-577.1" y="254.7" transform="rotate(335.68 -563.4 254.7)">third-parties (7)</text>
+<text class="dl" text-anchor="end" x="-581.4" y="240.9" transform="rotate(337.07 -569.4 240.9)">tracing-napi (1)</text>
+<text class="dl" text-anchor="end" x="-304.0" y="106.5" transform="rotate(339.85 -290.2 106.5)">rspack</text>
+<text class="dl" text-anchor="end" x="-587.1" y="227.1" transform="rotate(338.46 -575.1 227.1)">crates (1)</text>
+<text class="dl" text-anchor="end" x="-592.5" y="213.0" transform="rotate(339.85 -580.5 213.0)">lib (1)</text>
+<text class="fl" text-anchor="end" x="-594.5" y="198.9" transform="rotate(341.24 -585.5 198.9)">change-npm-name.js</text>
+<text class="dl" text-anchor="end" x="-610.0" y="184.6" transform="rotate(342.63 -590.1 184.6)">scripts (80)</text>
+<text class="dl" text-anchor="end" x="-311.6" y="81.5" transform="rotate(344.71 -298.2 81.5)">test-config-errors</text>
+<text class="dl" text-anchor="end" x="-606.4" y="170.3" transform="rotate(344.02 -594.4 170.3)">app (1)</text>
+<text class="fl" text-anchor="end" x="-607.4" y="155.8" transform="rotate(345.41 -598.4 155.8)">next.config.js</text>
+<text class="dl" text-anchor="end" x="-314.4" y="70.6" transform="rotate(346.80 -301.0 70.6)">turbo</text>
+<text class="dl" text-anchor="end" x="-614.4" y="141.2" transform="rotate(346.80 -602.0 141.2)">generators (2)</text>
+<text class="dl" text-anchor="end" x="-325.4" y="55.9" transform="rotate(349.58 -304.1 55.9)">turbopack</text>
+<text class="dl" text-anchor="end" x="-621.1" y="126.6" transform="rotate(348.19 -605.2 126.6)">benchmark-apps (24)</text>
+<text class="dl" text-anchor="end" x="-627.0" y="111.9" transform="rotate(349.58 -608.1 111.9)">crates (62)</text>
+<text class="dl" text-anchor="end" x="-622.6" y="97.1" transform="rotate(350.97 -610.6 97.1)">scripts (1)</text>
+<text class="fl" text-anchor="end" x="-621.8" y="82.3" transform="rotate(352.36 -612.8 82.3)">eslint.config.mjs</text>
+<text class="fl" text-anchor="end" x="-625.1" y="67.4" transform="rotate(353.75 -614.6 67.4)">jest.config.js</text>
+<text class="fl" text-anchor="end" x="-625.1" y="52.4" transform="rotate(355.14 -616.1 52.4)">jest.config.turbopack.js</text>
+<text class="fl" text-anchor="end" x="-626.2" y="37.5" transform="rotate(356.53 -617.2 37.5)">lint-staged.config.js</text>
+<text class="fl" text-anchor="end" x="-626.9" y="22.5" transform="rotate(357.92 -617.9 22.5)">run-evals.js</text>
+<text class="fl" text-anchor="end" x="-627.3" y="7.5" transform="rotate(359.31 -618.3 7.5)">run-tests.js</text>
+</svg>
