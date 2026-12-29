@@ -92,7 +92,7 @@ Complete CLI usage::
 
     skill:
         path                    Project folder (default: .)
-        --kind KIND             all (default), quality, project or style
+        --kind KIND             all (default), quality, project, style or ui
         --writer NAME           Where to write it, repeatable (default: claude-skills and agents-skills;
                                 all = claude-skills, claude-rules, cursor, agents-skills, agents-md)
         --language NAME         Languages to cover, repeatable (default: those found in the project)

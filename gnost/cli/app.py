@@ -452,7 +452,7 @@ def main():
             "    path                 Project folder (default: .); run `gnost onboard` first\n\n"
             "  skill:\n"
             "    path                 Project folder (default: .)\n"
-            "    --kind KIND          all (default), quality, project or style\n"
+            "    --kind KIND          all (default), quality, project, style or ui\n"
             "    --writer NAME        Where to write it, repeatable (default: claude-skills and agents-skills)\n"
             "    --language NAME      Languages to cover, repeatable (default: those found)\n"
             "    --dry-run            Show what would be written\n"

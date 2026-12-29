@@ -7,6 +7,7 @@ mod java;
 mod python;
 mod rules;
 mod source;
+mod ui;
 
 use pyo3::prelude::*;
 use rayon::prelude::*;
@@ -15,7 +16,7 @@ use python::RawFacts;
 use source::RawSource;
 
 /// Bumped when the shape of `RawFacts` changes; Python refuses a core with another number.
-const CONTRACT: u32 = 8;
+const CONTRACT: u32 = 9;
 
 /// The facts of each path, in order, read in parallel with the GIL released.
 #[pyfunction]
@@ -51,6 +52,19 @@ fn check_rules(
     rules::check(py, jobs, &limits)
 }
 
+/// The UI counts (Tailwind classes, CSS, component libraries) of each path, in order, in parallel.
+#[pyfunction]
+fn extract_ui(py: Python<'_>, paths: Vec<String>) -> Vec<ui::RawUi> {
+    py.detach(|| {
+        paths
+            .par_iter()
+            .map_init(tree_sitter::Parser::new, |parser, path| {
+                ui::read_ui(path, parser)
+            })
+            .collect()
+    })
+}
+
 #[pymodule]
 fn _core(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("CONTRACT", CONTRACT)?;
@@ -58,9 +72,11 @@ fn _core(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<python::RawSymbols>()?;
     module.add_class::<python::RawRoutes>()?;
     module.add_class::<RawSource>()?;
+    module.add_class::<ui::RawUi>()?;
     module.add_class::<rules::RawRules>()?;
     module.add_function(wrap_pyfunction!(extract, module)?)?;
     module.add_function(wrap_pyfunction!(extract_source, module)?)?;
     module.add_function(wrap_pyfunction!(check_rules, module)?)?;
+    module.add_function(wrap_pyfunction!(extract_ui, module)?)?;
     Ok(())
 }

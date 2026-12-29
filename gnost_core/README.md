@@ -29,11 +29,15 @@ that stay quiet in test files); `limits` holds the seven `RuleSettings` values. 
 (`file too large`, `cannot be read`, `cannot parse`, else None) and `hits`: `(rule id, line, message, function, severity)`.
 Python folds aggregated rules into one finding and builds the `UnifiedFinding`s.
 
+`extract_ui(paths) -> list[RawUi]` counts how CSS, SCSS, HTML-like files (HTML, Vue, Svelte, Astro) and JavaScript or
+TypeScript files write their UI, for the `gnost-ui` skill: `path`, `has_error`, `generated` and `counts`, groups named
+`ui.<question>` (`ui.family`, `ui.spacing.kind`, `ui.color.source`, `ui.css.unit`, ...) holding counts only.
+
 ## Code map
 
 One folder per language; a new language is a new folder, and nothing else moves.
 
-- `src/lib.rs`: `extract`, `extract_source`, `check_rules` and the module. `src/source.rs`: reads one JavaScript, TypeScript or
+- `src/lib.rs`: `extract`, `extract_source`, `check_rules`, `extract_ui` and the module. `src/source.rs`: reads one JavaScript, TypeScript or
   Java file and hands it to the right language.
 - `src/common/`: what every language shares. `text.rs` reads a file like the Python side (bad UTF-8 dropped,
   newlines folded), counts lines, the generated check and the rough complexity. `syntax.rs` wraps tree-sitter.
@@ -64,3 +68,6 @@ python scripts/benchmark_core.py --gnost "$(which gnost)" --corpus NAME=DIR --ba
 The golden test requires the saved facts of every edge-case snippet; they were frozen from the Python readers
 that 0.11.0 removed. `GNOST_UPDATE_GOLDEN=1 pytest tests/facts/test_golden_facts.py` rewrites them: review the diff.
 The version in `gnost_core/Cargo.toml` must equal `gnost.__version__` (`tests/packaging/test_core_version.py`).
+- `src/ui/`: the `gnost-ui` counts. `classes.rs`: one list of Tailwind classes (families, spacing, colour source,
+  variants, order). `css.rs`: stylesheets. `markup.rs`: HTML-like files. `script.rs`: `className`, class helpers and
+  imported UI libraries in JavaScript and TypeScript. `mod.rs`: picks the reader by extension.

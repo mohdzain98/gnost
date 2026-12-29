@@ -407,7 +407,7 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
      - What it does
    * - ``gnost.kind``
      - ``--kind``
-     - ``quality``, ``project``, ``style`` or ``all`` (default; ``all`` leaves ``style`` out).
+     - ``quality``, ``project``, ``style``, ``ui`` or ``all`` (default; ``all`` leaves ``style`` out, and ``ui`` out for a project without Tailwind classes or CSS).
    * - ``gnost.writer``
      - ``--writer``
      - Comma-separated targets: ``claude-skills`` and ``agents-skills`` (default; ``agent-skills`` is the old name of ``claude-skills``), ``claude-rules``, ``cursor``,

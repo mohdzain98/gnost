@@ -1,6 +1,6 @@
 """Skills: short, generated instructions that coding agents read before they write code.
 
-`QualitySkill`, `ProjectSkill` and `StyleSkill` build a `SkillDocument`; a `SkillWriter` per agent puts it where that agent
+`QualitySkill`, `ProjectSkill`, `StyleSkill` and `UiSkill` build a `SkillDocument`; a `SkillWriter` per agent puts it where that agent
 looks; `publish` runs the chosen writers.
 """
 
@@ -18,6 +18,7 @@ from gnost.skills.project import ProjectSkill
 from gnost.skills.quality import QualitySkill
 from gnost.skills.reword import SkillRewriter, validate_rewrite
 from gnost.skills.style import StyleSkill
+from gnost.skills.ui import UiSkill
 from gnost.skills.writers import (
     AGENT_WRITERS,
     WRITER_ALIASES,
@@ -48,6 +49,7 @@ __all__ = [
     "SkillRewriter",
     "SkillWriter",
     "StyleSkill",
+    "UiSkill",
     "WriteResult",
     "build_skills",
     "canonical_writer",

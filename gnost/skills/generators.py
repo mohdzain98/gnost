@@ -1,7 +1,8 @@
 """Which skills exist and how to build each from a `SkillContext`.
 
-`GENERATORS` maps a kind to a function; a new skill is one entry. `all` leaves out the personal ones. `build_skills` runs the
-chosen kinds: an explicit kind that cannot be built is an error, while `all` skips it and says why.
+`GENERATORS` maps a kind to a function; a new skill is one entry. `all` leaves out the personal ones. `build_skills`
+runs the chosen kinds: an explicit kind that cannot be built is an error, while `all` skips it and says why
+(without a note for the ui skill of a project that has no UI code).
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from gnost.skills.model import SkillContext, SkillDocument, SkillError
 from gnost.skills.project import ProjectSkill
 from gnost.skills.quality import QualitySkill
 from gnost.skills.style import StyleSkill
+from gnost.skills.ui import UiSkill
 from gnost.utils.layout import OutputLayout
 
 ALL = "all"
@@ -45,12 +47,23 @@ def _style(context: SkillContext) -> SkillDocument:
     return StyleSkill(context.style).build()
 
 
+def _ui(context: SkillContext) -> SkillDocument:
+    """The ui skill; needs UI files (Tailwind classes or CSS) in the project."""
+    if context.ui is None:
+        raise SkillError("no UI code found (Tailwind classes or CSS) in this project")
+    return UiSkill(context.ui).build()
+
+
 GENERATORS: dict[str, Callable[[SkillContext], SkillDocument]] = {
     "quality": _quality,
     "project": _project,
     "style": _style,
+    "ui": _ui,
 }
 PERSONAL = frozenset({"style"})  # your habits: written only when asked for by name
+QUIET = frozenset(
+    {"ui"}
+)  # left out of `all` without a note when the project has no such code
 KINDS = (ALL, *GENERATORS)
 
 
@@ -89,5 +102,6 @@ def build_skills(
         except SkillError as exc:
             if kind != ALL:
                 raise
-            skipped.append(f"{name} skill skipped: {exc}")
+            if name not in QUIET:
+                skipped.append(f"{name} skill skipped: {exc}")
     return skills, skipped

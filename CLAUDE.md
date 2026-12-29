@@ -23,6 +23,7 @@ package, a Maven plugin, a Docker image and a GitHub Action.
 - `gnost/core/`: import graph, cycles, flow, call graph, caution and risk scoring, insights
 - `gnost/analysis/`: the `analyze` engine. Python goes to the external tools; JS, TS and Java go to the rule
   engine in `analysis/rules/` (definitions in Python, checks in `gnost_core/src/rules/`)
+- `gnost/ui/` the counts behind the `gnost-ui` skill (Tailwind classes, CSS, component libraries; read by the core)
 - `gnost/ci/` scorecard, baseline, SARIF. `gnost/changes/` change reports. `gnost/mcp/` read-only MCP server
 - `gnost/reporters/`: Markdown, Mermaid, HTML pages (their scripts are `templates/*.js`), mind map, 3D view
 - `gnost/vcs/` git and the GitHub language bar. `gnost/config/` reads `.gnost.toml`
