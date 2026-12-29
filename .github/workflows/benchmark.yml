@@ -3,7 +3,11 @@ name: Benchmark
 # On demand only (never on pull requests). Builds the pinned public corpora, compares the facts of every file
 # between the Rust core and the Python readers on Linux and Windows, and times GNOST with and without the
 # core on Linux. Leave `version` empty to measure this commit, or give a PyPI version to measure the wheel.
+# It also starts when this file is pushed on a release branch, because a manual run needs the file on `main`.
 on:
+  push:
+    branches: ["release/**"]
+    paths: [".github/workflows/benchmark.yml"]
   workflow_dispatch:
     inputs:
       version:
