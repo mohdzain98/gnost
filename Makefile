@@ -14,10 +14,10 @@ help: ## Show this help
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
 setup: ## One-time: create .venv and install the git pre-commit hook
-	bash scripts/setup_dev.sh
+	bash scripts/dev/setup.sh
 
 install: ## Install GNOST (editable) and all development tools; offers to install Rust for the core
-	$(PYTHON) scripts/install_dev.py
+	$(PYTHON) scripts/dev/install.py
 
 core: ## Rebuild the Rust core into the active environment (release build; needs maturin)
 	maturin develop --release

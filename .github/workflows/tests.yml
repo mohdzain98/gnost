@@ -186,5 +186,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/vendor_js.py
+      - run: python scripts/dev/vendor_js.py
       - run: git diff --exit-code gnost/reporters/vendor

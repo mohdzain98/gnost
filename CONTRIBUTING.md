@@ -18,6 +18,12 @@ We welcome contributions in the following areas:
 
 If you’re unsure where to start, open a discussion or issue first.
 
+## What is written in what
+Reading and checking files is Rust (`gnost_core/`); the graph, scoring, reports, CLI, skills and the rule texts are
+Python; npm and Maven only start the `gnost` binary. Please do not write code in a language it does not need: a new
+file reader or fact goes in Rust, new policy goes in Python. The full split is in `CLAUDE.md`, and the plan for a new
+language is in `gnost_core/src/go/README.md`.
+
 ## Setup
 You need Python 3.9 or newer, git and `make` (on Windows use Git Bash or WSL). [Rust](https://rustup.rs) is
 required, because GNOST reads every file with its Rust core: `make install` looks for it, and if it is missing it asks
@@ -99,7 +105,7 @@ GNOST_UPDATE_GOLDEN=1 pytest tests/facts/test_golden_facts.py   # rewrite the sa
 - Rebuild with `make core` after every change in `gnost_core/`, or Python keeps using the old build.
 - The saved facts in `tests/fixtures/facts/golden.json` were frozen from the Python readers, which 0.11.0 removed:
   a Rust change that alters a fact fails the golden test, and rewriting the file is a reviewed change. Check a change
-  on real code with `scripts/benchmark_core.py --baseline`, which compares the output of `onboard` and `learn`.
+  on real code with `scripts/bench/core.py --baseline`, which compares the output of `onboard` and `learn`.
 - Changing what crosses the boundary means bumping `CONTRACT` in `gnost_core/src/lib.rs` and in `gnost/facts/native.py`.
 - The grammar versions (`tree-sitter-*`) in `gnost_core/Cargo.toml` are pinned; other versions give other trees. The
   Ruff parser is pinned to one git revision on purpose.

@@ -1,7 +1,7 @@
 # Rust core benchmark: GNOST 0.11.0 (development build) against 0.10.1
 
 Public version: `docs/performance.rst`. Raw numbers: `docs/benchmarks/core-0.11.0.json`. Harness:
-`scripts/benchmark_core.py`. Corpora: `scripts/benchmark_corpora.py` (pinned, public, rebuildable;
+`scripts/bench/core.py`. Corpora: `scripts/bench/corpora.py` (pinned, public, rebuildable;
 they replace the private folders of `BENCHMARK_CORE_0.10.1.md`, which stays as the 0.10.1 record).
 Linux and Windows: a one-off run of a temporary workflow (`benchmark.yml`, removed afterwards), run 52517911718 on release/0.11.0 at 5e75fa4 (see the last section).
 

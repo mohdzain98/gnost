@@ -16,10 +16,11 @@ from pathlib import Path
 from typing import Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release"))
 from archive_utils import dereference  # noqa: E402
 from channel_versions import read_version, to_npm  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "packaging" / "npm" / "gnost-cli"
 PLATFORMS = ("darwin-arm64", "linux-x64", "win32-x64")
 # Platform packages live in the @gnost-cli scope. Windows is "windows", not "win32":

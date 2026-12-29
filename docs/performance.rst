@@ -3,7 +3,7 @@ Performance and quality of the Rust core
 
 What the Rust core (new in 0.10.0) changes, and what 0.11.0 changes on top of it. The Python readers that the core
 replaced were removed in 0.11.0; every comparison with them below was made while they still existed. The numbers come from
-`the benchmark script <https://github.com/mohdzain/gnost/blob/main/scripts/benchmark_core.py>`__ run on four public
+`the benchmark script <https://github.com/mohdzain/gnost/blob/main/scripts/bench/core.py>`__ run on four public
 folders anyone can rebuild (see "Repeat it" below); the
 `raw results <https://github.com/mohdzain/gnost/blob/main/docs/benchmarks/core-0.11.0.json>`__ are on GitHub.
 
@@ -14,7 +14,7 @@ Method
 readers. *0.10.1* is the published package; *0.11* is this release. Each time is the median of 2 to 3 runs with a
 warm file cache, on an Apple M1 (8 cores, 16 GiB, macOS 26, Python 3.12), with the machine otherwise idle.
 The four folders are built from pinned versions by
-`one script <https://github.com/mohdzain/gnost/blob/main/scripts/benchmark_corpora.py>`__:
+`one script <https://github.com/mohdzain/gnost/blob/main/scripts/bench/corpora.py>`__:
 
 - **py-small**: GNOST's own package, 195 Python files.
 - **py-large**: django, sqlalchemy, sympy and pytest, 2,723 Python files.
@@ -366,8 +366,8 @@ Build the four folders (this downloads the pinned packages, about five minutes),
 
 .. code-block:: console
 
-   $ python scripts/benchmark_corpora.py .cache/bench
-   $ python scripts/benchmark_core.py --gnost $(which gnost) \
+   $ python scripts/bench/corpora.py .cache/bench
+   $ python scripts/bench/core.py --gnost $(which gnost) \
        --corpus py-small=.cache/bench/py-small --corpus py-large=.cache/bench/py-large \
        --corpus jsts=.cache/bench/jsts --corpus java=.cache/bench/java \
        --baseline docs/benchmarks/outputs-0.11.0.json

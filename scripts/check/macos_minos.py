@@ -1,7 +1,7 @@
 """Fails the build when a macOS wheel or binary needs a newer macOS than the one we support.
 
 Reads the minimum macOS of every Mach-O file (with vtool) in the given wheels, folders and files,
-and the version in each wheel's file name. Run: python scripts/check_macos_minos.py 11.0 dist dist-binary/bundle
+and the version in each wheel's file name. Run: python scripts/check/macos_minos.py 11.0 dist dist-binary/bundle
 A build on a newer runner keeps working on older macOS only if this passes.
 """
 

@@ -219,6 +219,9 @@ raw numbers and limits: [benchmarks/](benchmarks/README.md).
 - Legacy system analysis
 - Rapid technical due diligence
 
+## ⚡ Speed and roadmap
+- **Speed:** on public folders of 2,700 Python and 3,200 Java files `onboard` takes **about 5 s**, down from 32 to 50 s before the Rust core (Apple M1). Method, numbers and how to repeat them: [docs: performance](https://gnost.readthedocs.io/en/latest/performance.html).
+- **Roadmap:** where GNOST is going: [roadmap](project-docs/ROADMAP.md).
 
 ## 📦 Details
 ![Python](https://img.shields.io/pypi/pyversions/gnost?label=pip%3A%20Python)

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Smoke-test an unpacked gnost bundle: scripts/smoke_binary.sh <bundle-dir> <expected-version>
+# Smoke-test an unpacked gnost bundle: scripts/smoke/binary.sh <bundle-dir> <expected-version>
 set -euo pipefail
 BUNDLE="$(cd "$1" && pwd)"
 EXPECTED="$2"
-REPO="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 BIN="$BUNDLE/gnost"
 [ -x "$BIN" ] || BIN="$BUNDLE/gnost.exe"
 # The Rust core is a compiled file inside the bundle.

@@ -8,7 +8,7 @@ Pick the channel you already use.
 
    .. tab-item:: pip / uv
 
-      Needs Python 3.9 or newer. The wheel carries a compiled Rust core for Linux (glibc and musl) and
+      Needs Python 3.9 or newer. The wheel carries a compiled Rust core for Linux (glibc on x86_64 and ARM, musl on x86_64) and
       macOS 11 or newer on 64-bit x86 or ARM, and for Windows on x64. On another platform pip builds it from source, which
       needs `Rust <https://rustup.rs>`_; or use the npm or Docker channel instead. GNOST reads every file with
       this core, so it does not run without it.

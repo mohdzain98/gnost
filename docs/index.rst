@@ -482,3 +482,5 @@ Links
 - Maven Central: https://central.sonatype.com/artifact/io.github.mohdzain98/gnost-maven-plugin
 - Docker: https://github.com/mohdzain98/gnost/pkgs/container/gnost
 - Changelog: https://github.com/mohdzain98/gnost/blob/main/CHANGELOG.md
+- Roadmap: https://github.com/mohdzain98/gnost/blob/main/project-docs/ROADMAP.md
+- Ideas and votes: https://github.com/mohdzain98/gnost/discussions/27

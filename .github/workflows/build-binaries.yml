@@ -5,11 +5,11 @@ on:
   workflow_call:
   pull_request:
     paths:
-      - "scripts/build_binary.py"
+      - "scripts/build/binary.py"
       - "gnost_core/**"
       - "rust-toolchain.toml"
-      - "scripts/smoke_binary.sh"
-      - "scripts/check_binary_size.py"
+      - "scripts/smoke/binary.sh"
+      - "scripts/check/binary_size.py"
       - "packaging/binary-size-baseline.json"
       - "pyproject.toml"  # a new dependency can grow the binary
       - "requirements.txt"
@@ -53,9 +53,9 @@ jobs:
         with:
           workspaces: gnost_core
       - run: pip install ".[media]" pyinstaller  # media: Pillow, for the mind-map GIF; builds the Rust core
-      - run: python scripts/build_binary.py
+      - run: python scripts/build/binary.py
       - name: Size budget (the archive may grow at most 30 MiB over the 0.6.1 size)
-        run: python scripts/check_binary_size.py dist-binary
+        run: python scripts/check/binary_size.py dist-binary
       - uses: actions/upload-artifact@v4
         with:
           name: gnost-${{ matrix.tag }}
@@ -86,7 +86,7 @@ jobs:
           name: gnost-${{ matrix.tag }}
           path: artifact
       - name: Unpack, verify checksum, smoke test
-        run: bash scripts/smoke_archive.sh artifact ${{ matrix.tag }}
+        run: bash scripts/smoke/archive.sh artifact ${{ matrix.tag }}
       - name: Linux binary on Debian 12 (older glibc than the runner)
         if: matrix.tag == 'linux-x64'
         run: |

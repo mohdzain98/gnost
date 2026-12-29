@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 from typing import List
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist-binary"
 OS_NAMES = {"Darwin": "darwin", "Linux": "linux", "Windows": "win32"}
 ARCH_NAMES = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x64", "AMD64": "x64"}
@@ -99,7 +99,7 @@ def main() -> int:
     """Build, archive and report the size."""
     import PyInstaller.__main__
 
-    sys.path.insert(0, str(ROOT / "scripts"))
+    sys.path.insert(0, str(ROOT / "scripts" / "release"))
     from channel_versions import read_version
 
     shutil.rmtree(DIST, ignore_errors=True)

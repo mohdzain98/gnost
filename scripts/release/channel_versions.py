@@ -12,7 +12,7 @@ PRE_NAMES = {"a": "alpha", "b": "beta", "rc": "rc"}
 
 def read_version() -> str:
     """Read __version__ from gnost/__init__.py without importing the package."""
-    init = Path(__file__).resolve().parent.parent / "gnost" / "__init__.py"
+    init = Path(__file__).resolve().parents[2] / "gnost" / "__init__.py"
     match = re.search(r'__version__\s*=\s*"([^"]+)"', init.read_text(encoding="utf-8"))
     if not match:
         raise SystemExit("__version__ not found")

@@ -1,6 +1,6 @@
 """Build the showcase gallery: run `gnost onboard` on well-known projects and keep the guides.
 
-Usage: python scripts/build_gallery.py [--analysis-only] [name ...]   (needs network and git)
+Usage: python scripts/gallery.py [--analysis-only] [name ...]   (needs network and git)
 Writes docs/gallery/<name>/ONBOARD.md, its flow/ pages, mindmap.svg (the project map) and
 analysis/analysis.json; docs/gallery.rst links to them.
 """

@@ -1,5 +1,6 @@
 dist/
 build/
+!scripts/build/
 *.egg-info/
 __pycache__/
 *.pyc
@@ -10,15 +11,10 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .DS_Store
-test/
-# The Maven plugin's unit tests live in src/test (the rule above would hide them).
-!packaging/maven/gnost-maven-plugin/src/test/
-!packaging/npm/gnost-cli/test/
 planners/
 setup.md
 project-docs/tasks
 docs/_build/
-test-results/
 .codegraph/
 .claude/worktrees/
 dist-binary/
@@ -31,5 +27,5 @@ gnost/_core*.so
 gnost/_core*.pyd
 gnost_core/target/
 
-# unpacked binary bundle of scripts/smoke_archive.sh
+# unpacked binary bundle of scripts/smoke/archive.sh
 unpacked/

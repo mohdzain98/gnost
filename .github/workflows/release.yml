@@ -30,14 +30,14 @@ jobs:
         env:
           RC_MACOS: ${{ vars.RC_MACOS }}
         run: |
-          VERSION="$(python3 scripts/channel_versions.py pypi)"
+          VERSION="$(python3 scripts/release/channel_versions.py pypi)"
           TAG="${GITHUB_REF_NAME#v}"
           if [ "$TAG" != "$VERSION" ]; then
             echo "Tag $GITHUB_REF_NAME does not match gnost/__init__.py version $VERSION"; exit 1
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "npm=$(python3 scripts/channel_versions.py npm)" >> "$GITHUB_OUTPUT"
-          echo "maven=$(python3 scripts/channel_versions.py maven)" >> "$GITHUB_OUTPUT"
+          echo "npm=$(python3 scripts/release/channel_versions.py npm)" >> "$GITHUB_OUTPUT"
+          echo "maven=$(python3 scripts/release/channel_versions.py maven)" >> "$GITHUB_OUTPUT"
           if echo "$VERSION" | grep -Eq '(a|b|rc)[0-9]+$'; then IS_RC=true; else IS_RC=false; fi
           echo "is_rc=$IS_RC" >> "$GITHUB_OUTPUT"
           if [ "$IS_RC" = "true" ] && [ "$RC_MACOS" != "true" ]; then MACOS=false; else MACOS=true; fi
@@ -94,7 +94,6 @@ jobs:
           - { os: ubuntu-24.04, target: x86_64, linux: auto }
           - { os: ubuntu-24.04-arm, target: aarch64, linux: auto }
           - { os: ubuntu-24.04, target: x86_64, linux: musllinux_1_2 }
-          - { os: ubuntu-24.04-arm, target: aarch64, linux: musllinux_1_2 }
           - { os: windows-2022, target: x64, linux: "off" }
     runs-on: ${{ matrix.os }}
     steps:
@@ -272,7 +271,7 @@ jobs:
           EXCLUDE=""
           if [ "$WINDOWS" != "true" ]; then EXCLUDE="win32-x64"; fi
           if [ "$MACOS" != "true" ]; then EXCLUDE="$EXCLUDE,darwin-arm64"; fi
-          GNOST_NPM_EXCLUDE="$EXCLUDE" python scripts/build_npm.py artifacts npm-out
+          GNOST_NPM_EXCLUDE="$EXCLUDE" python scripts/build/npm.py artifacts npm-out
       - name: Publish (platform packages first, then gnost-cli)
         env:
           IS_RC: ${{ needs.meta.outputs.is_rc }}
@@ -349,7 +348,7 @@ jobs:
       - name: Smoke test the plugin against the GitHub Release
         env:
           RELEASE: ${{ needs.meta.outputs.version }}
-        run: scripts/smoke_maven.sh artifacts "$RELEASE" github
+        run: scripts/smoke/maven.sh artifacts "$RELEASE" github
 
   publish-maven:
     # Final tags only. Uploads the signed plugin to the Central Portal and waits for
@@ -408,7 +407,7 @@ jobs:
           CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
         run: |
-          OPTS="$(python3 ../../scripts/build_maven.py ../../artifacts "$RELEASE")"
+          OPTS="$(python3 ../../scripts/build/maven.py ../../artifacts "$RELEASE")"
           # shellcheck disable=SC2086
           ./mvnw -B -Prelease $OPTS deploy | tee "$RUNNER_TEMP/deploy.log"
       - name: Leave it for a person to publish

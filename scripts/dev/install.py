@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 from typing import Callable, Mapping, Sequence
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RUSTUP_SH = "https://sh.rustup.rs"
 RUSTUP_EXE = "https://win.rustup.rs/{arch}"  # x86_64 or aarch64
 PTH_NAME = "gnost-dev.pth"  # the link an older install left

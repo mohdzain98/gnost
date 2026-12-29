@@ -1,4 +1,4 @@
-"""`scripts/install_dev.py`: finds Rust, asks before installing it, and stops when Rust is missing."""
+"""`scripts/dev/install.py`: finds Rust, asks before installing it, and stops when Rust is missing."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from typing import Sequence
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "install_dev.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "dev" / "install.py"
 
 
 def load() -> ModuleType:

@@ -95,5 +95,7 @@ Setup and details: [Use GNOST with coding agents](https://gnost.readthedocs.io/e
 - Source: https://github.com/mohdzain98/gnost
 - Issues: https://github.com/mohdzain98/gnost/issues
 - Changelog: https://github.com/mohdzain98/gnost/blob/main/CHANGELOG.md
+- Roadmap: https://github.com/mohdzain98/gnost/blob/main/project-docs/ROADMAP.md
+- Ideas and votes: https://github.com/mohdzain98/gnost/discussions/27
 
 MIT licensed.

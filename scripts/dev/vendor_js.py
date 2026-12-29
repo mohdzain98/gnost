@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 from typing import Dict, List
 
-VENDOR = Path(__file__).resolve().parent.parent / "gnost" / "reporters" / "vendor"
+VENDOR = Path(__file__).resolve().parents[2] / "gnost" / "reporters" / "vendor"
 
 # One place for the pinned versions. Upgrading a library is a reviewed change here.
 LIBS: List[Dict[str, str]] = [

@@ -1,7 +1,7 @@
 """Time GNOST on folders of real code, and compare its output with an earlier run.
 
 Each corpus must be its own git root (run `git init` in it), or GNOST analyses the repository above it.
-Usage: python scripts/benchmark_core.py --gnost PATH --corpus NAME=DIR[@RUNS] ... [--baseline FILE.json]
+Usage: python scripts/bench/core.py --gnost PATH --corpus NAME=DIR[@RUNS] ... [--baseline FILE.json]
 """
 
 from __future__ import annotations

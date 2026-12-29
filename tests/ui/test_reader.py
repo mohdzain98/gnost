@@ -56,6 +56,18 @@ class TestUiReader:
         facts = UiReader().read(tmp_path, files_of(tmp_path))
         assert facts.files == 1
 
+    def test_a_file_over_the_size_limit_is_left_out(self, tmp_path: Path) -> None:
+        write(tmp_path, "huge.css", "a{color:red}" * 100_000)
+        write(tmp_path, "real.html", '<div class="grid"></div>')
+        facts = UiReader().read(tmp_path, files_of(tmp_path))
+        assert facts.files == 1
+
+    def test_deeply_nested_markup_does_not_crash_the_reader(
+        self, tmp_path: Path
+    ) -> None:
+        write(tmp_path, "deep.html", "<div>" * 20_000 + "x" + "</div>" * 20_000)
+        UiReader().read(tmp_path, files_of(tmp_path))
+
     def test_a_project_without_ui_code_is_empty(self, tmp_path: Path) -> None:
         facts = UiReader().read(tmp_path, [])
         assert facts == UiFacts(facts.counts, 0, UiStack())

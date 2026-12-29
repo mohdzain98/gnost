@@ -40,7 +40,7 @@ jobs:
             V="$IN_VERSION"; N="$IN_NPM"; RC="$IN_RC"
           else
             V="$(curl -fsS https://pypi.org/pypi/gnost/json | python3 -c 'import json,sys;print(json.load(sys.stdin)["info"]["version"])')"
-            N="$(python3 scripts/channel_versions.py npm "$V")"; RC=false
+            N="$(python3 scripts/release/channel_versions.py npm "$V")"; RC=false
           fi
           echo "version=$V" >> "$GITHUB_OUTPUT"
           echo "npm=$N" >> "$GITHUB_OUTPUT"

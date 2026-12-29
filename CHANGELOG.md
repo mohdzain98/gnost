@@ -16,8 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **The Python tree-sitter packages** (`tree-sitter`, `tree-sitter-javascript`, `-typescript`, `-java`) are no longer dependencies, and `gnost.parsing` and `GNOST_PARSER=regex` are removed. The grammars are in the core. `insights.json` `project.parsers` says `ast` for Python and `tree-sitter` for the other languages (the value `regex` no longer occurs).
 
+### Fixed
+
+- **A Python file with absurdly deep nesting could stop a scan.** Brackets nested past the limit of Python itself (200) or an expression chain of tens of thousands of terms overflowed the stack of the parser, which ends the whole process. Such a file with deep brackets is now flagged as not parsed, and the files are read on threads with a larger stack.
+
 ### Changed
 
+- **One wheel fewer:** no wheel for Linux musl on ARM (Alpine on aarch64); it builds from the source package, which needs Rust, or use the npm, Docker or Maven channel. The other six wheels stay.
 - **The JavaScript, TypeScript and Java rules of `analyze` run in the Rust core.** Same rule ids, severities, messages, fix texts, categories, `[analyze.limits]`, `--limit`, SARIF levels and scores; the findings are equal to the Python engine's on two public and two private folders (about 100,000 findings). The rule step is 6 to 7 times faster (jsts 61 s to 10 s, java 31 s to 4 s on the benchmark folders). The definitions stay in Python (`gnost/analysis/rules/catalog.py`); a file the core cannot read is skipped with a shorter reason.
 - `make install` requires Rust: it offers to install it and stops with a message when it is missing.
 - `scripts/benchmark_core.py` times the core only and compares its output with an earlier run (`--baseline`); the saved hashes are in `docs/benchmarks/outputs-0.11.0.json`.

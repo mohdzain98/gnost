@@ -2,7 +2,7 @@
 
 What the Rust core (`gnost._core`, new in 0.10.0) changes in speed, results and size. Measured on the
 published `gnost==0.10.1` wheel on 2026-12-29. The public version of this page is `docs/performance.rst`;
-the raw numbers are in `docs/benchmarks/core-0.10.1.json`; the harness is `scripts/benchmark_core.py`.
+the raw numbers are in `docs/benchmarks/core-0.10.1.json`; the harness is `scripts/bench/core.py`.
 
 ## Setup
 
@@ -95,7 +95,7 @@ One laptop, macOS only, warm cache. Linux and Windows were not measured. The two
 
 ```
 cp -cR SOURCE .cache/X/corpus/NAME     # APFS clone; then `git init` inside each corpus
-python scripts/benchmark_core.py --gnost .cache/X/venv/bin/gnost \
+python scripts/bench/core.py --gnost .cache/X/venv/bin/gnost \
   --corpus py-small=DIR@5 --corpus java=DIR@3 --corpus py-large=DIR@2 --corpus jsts=DIR@2 \
   --scaling py-large --scaling jsts --scaling java --out results.json
 python scripts/rust_facts_parity.py DIR --style        # Python facts

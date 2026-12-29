@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from typing import Dict, List
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release"))
 from channel_versions import read_version  # noqa: E402
 
 PLATFORMS = ("darwin-arm64", "linux-x64", "win32-x64")

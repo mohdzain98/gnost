@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def script() -> ModuleType:
     spec = importlib.util.spec_from_file_location(
-        "benchmark_corpora", ROOT / "scripts" / "benchmark_corpora.py"
+        "benchmark_corpora", ROOT / "scripts" / "bench" / "corpora.py"
     )
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module  # dataclasses look the module up by name

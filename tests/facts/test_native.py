@@ -70,6 +70,21 @@ def test_a_file_that_does_not_parse_is_flagged(tmp_path: Path, raw: bytes) -> No
     assert core.extract([str(path)], True)[0].has_error
 
 
+def test_brackets_nested_past_the_limit_of_python_are_flagged_not_a_crash(
+    tmp_path: Path,
+) -> None:
+    deep = "x = " + "[" * 5000 + "1" + "]" * 5000 + "\n"
+    path = write(tmp_path, "deep.py", deep)
+    assert core.extract([path], True)[0].has_error
+
+
+def test_a_very_long_expression_is_read_without_overflowing_the_stack(
+    tmp_path: Path,
+) -> None:
+    path = write(tmp_path, "chain.py", "x = " + " + ".join(["1"] * 50_000) + "\n")
+    assert not core.extract([path], True)[0].has_error
+
+
 def test_bad_bytes_are_dropped_like_a_lossy_read(tmp_path: Path) -> None:
     path = tmp_path / "bytes.py"
     path.write_bytes(b"import a\n\xff\xfe\nimport b  # \xc3\n")

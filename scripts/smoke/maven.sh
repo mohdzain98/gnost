@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # End-to-end check of the Maven plugin on this machine.
-# Usage: scripts/smoke_maven.sh <archive-dir> <version> [github]
+# Usage: scripts/smoke/maven.sh <archive-dir> <version> [github]
 # <archive-dir> holds the release archives gnost-<version>-<platform>.tar.gz|zip.
 # Builds the plugin with the checksums of those archives, installs it into a throwaway
 # local repository, then runs it on a tiny Java project. By default the download comes
@@ -10,14 +10,14 @@ set -euo pipefail
 
 ARCHIVES="$(cd "$1" && pwd)"
 RELEASE="$2"
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 REPO="$WORK/m2"
 MVNW="$ROOT/packaging/maven/mvnw"
 
 # Same options the release build uses: the release version and each archive's SHA-256.
-OPTS="$(python3 "$ROOT/scripts/build_maven.py" "$ARCHIVES" "$RELEASE")"
+OPTS="$(python3 "$ROOT/scripts/build/maven.py" "$ARCHIVES" "$RELEASE")"
 VERSION="$(cd "$ROOT/packaging/maven" && "$MVNW" -B -q -Dmaven.repo.local="$REPO" help:evaluate -Dexpression=project.version -DforceStdout | tail -1)"
 # shellcheck disable=SC2086
 (cd "$ROOT/packaging/maven" && "$MVNW" -B -q -Dmaven.repo.local="$REPO" $OPTS install)

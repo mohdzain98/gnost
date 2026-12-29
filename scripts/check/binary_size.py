@@ -2,7 +2,7 @@
 
 `SizeBudget` compares gnost-<version>-<platform>.(tar.gz|zip) with the 0.6.1 sizes stored in
 packaging/binary-size-baseline.json plus a budget (30 MiB). On failure it lists the biggest bundled
-folders so the cause is visible. Run: python scripts/check_binary_size.py dist-binary
+folders so the cause is visible. Run: python scripts/check/binary_size.py dist-binary
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "packaging" / "binary-size-baseline.json"
 MIB = 1024 * 1024
 ARCHIVE = re.compile(r"^gnost-.+-(?P<platform>[a-z0-9]+-[a-z0-9]+)\.(?:tar\.gz|zip)$")

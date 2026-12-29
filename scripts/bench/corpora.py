@@ -2,7 +2,7 @@
 
 Every version is pinned, so the same folders can be rebuilt on macOS, Linux and Windows. Each folder is
 made a git repository of its own (GNOST analyses the repository above a folder). Needs git, pip and npm.
-Usage: python scripts/benchmark_corpora.py DEST   (prints one NAME=FOLDER line for each, for the harness)
+Usage: python scripts/bench/corpora.py DEST   (prints one NAME=FOLDER line for each, for the harness)
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, List, Tuple
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 PY_PACKAGES = ("django==5.1.4", "sqlalchemy==2.0.36", "sympy==1.13.3", "pytest==8.3.4")
 NPM_PACKAGES = (
     "typescript@5.7.2",

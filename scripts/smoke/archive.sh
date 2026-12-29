@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Unpack a gnost binary archive, check its checksum and smoke-test it with a scrubbed environment:
-# scripts/smoke_archive.sh <archive-dir> <platform-tag>   (for example: dist-binary darwin-arm64)
+# scripts/smoke/archive.sh <archive-dir> <platform-tag>   (for example: dist-binary darwin-arm64)
 set -euo pipefail
 DIR="$1"
 TAG="$2"
@@ -15,7 +15,7 @@ else
 fi
 cd ..
 if [ "${RUNNER_OS:-}" = "Windows" ]; then
-  bash scripts/smoke_binary.sh unpacked/gnost "$VERSION"
+  bash scripts/smoke/binary.sh unpacked/gnost "$VERSION"
 else
-  env -i HOME="$HOME" PATH="/usr/bin:/bin" bash scripts/smoke_binary.sh unpacked/gnost "$VERSION"
+  env -i HOME="$HOME" PATH="/usr/bin:/bin" bash scripts/smoke/binary.sh unpacked/gnost "$VERSION"
 fi
