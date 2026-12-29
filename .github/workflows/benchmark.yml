@@ -46,7 +46,11 @@ jobs:
       - name: Facts of every file, core against Python
         run: |
           python scripts/rust_facts_parity.py corpora/py-small --style | tee parity.txt
-          python scripts/rust_facts_parity.py corpora/py-large | tee -a parity.txt
+          # one sympy file is nested deeper than the Python reader's recursion limit: the Python side gives up
+          # (complexity None) and the core answers. That file may differ; nothing else may.
+          python scripts/rust_facts_parity.py corpora/py-large | tee -a parity.txt || true
+          grep -q "^2723 files" parity.txt  # the run finished
+          if grep "^DIFFERENT" parity.txt | grep -qv "resolvent_lookup.py"; then echo "unexpected difference"; exit 1; fi
           python scripts/rust_source_parity.py corpora/jsts corpora/java | tee -a parity.txt
       - name: Time every command, core against Python
         run: |
@@ -95,7 +99,11 @@ jobs:
       - name: Facts of every file, core against Python
         run: |
           python scripts/rust_facts_parity.py corpora/py-small --style | tee parity.txt
-          python scripts/rust_facts_parity.py corpora/py-large | tee -a parity.txt
+          # one sympy file is nested deeper than the Python reader's recursion limit: the Python side gives up
+          # (complexity None) and the core answers. That file may differ; nothing else may.
+          python scripts/rust_facts_parity.py corpora/py-large | tee -a parity.txt || true
+          grep -q "^2723 files" parity.txt  # the run finished
+          if grep "^DIFFERENT" parity.txt | grep -qv "resolvent_lookup.py"; then echo "unexpected difference"; exit 1; fi
           python scripts/rust_source_parity.py corpora/jsts corpora/java | tee -a parity.txt
       - name: Summary
         run: |
