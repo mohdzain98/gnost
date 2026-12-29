@@ -414,57 +414,30 @@ class MermaidFlowReporter:
             ]
         )
 
-    def _common_prefix(self, paths: list[list[str]]) -> list[str]:
-        """
-        Compute the common prefix across multiple execution paths.
-        """
-        if not paths:
-            return []
-
-        prefix = paths[0]
-
-        for path in paths[1:]:
-            i = 0
-            while i < len(prefix) and i < len(path) and prefix[i] == path[i]:
-                i += 1
-            prefix = prefix[:i]
-
-            if not prefix:
-                break
-
-        return prefix
-
     def _deduplicate_paths(
         self,
         paths: list[list[str]],
         min_prefix: int = 2,
     ) -> list[list[list[str]]]:
         """
-        Group near-identical execution paths based on common prefix length.
+        Group execution paths that start with the same `min_prefix` nodes.
 
-        Returns a list of path groups.
-        Each group is a list[list[str]].
+        Returns the groups in order of their first path; a path shorter than
+        `min_prefix` stays alone (everything is one group when it is 0 or less).
         """
         groups: list[list[list[str]]] = []
-        used = set()
+        by_prefix: dict[tuple[str, ...], list[list[str]]] = {}
 
-        for i, p in enumerate(paths):
-            if i in used:
+        for path in paths:
+            if len(path) < min_prefix:
+                groups.append([path])
                 continue
-
-            group = [p]
-            used.add(i)
-
-            for j in range(i + 1, len(paths)):
-                if j in used:
-                    continue
-
-                other = paths[j]
-                if len(self._common_prefix([p, other])) >= min_prefix:
-                    group.append(other)
-                    used.add(j)
-
-            groups.append(group)
+            key = tuple(path[:min_prefix]) if min_prefix > 0 else ()
+            group = by_prefix.get(key)
+            if group is None:
+                group = by_prefix[key] = []
+                groups.append(group)
+            group.append(path)
 
         return groups
 

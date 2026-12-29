@@ -335,6 +335,7 @@ Use dedicated pages for details:
    scoring
    analyzer_guide
    calibration
+   performance
 
 .. toctree::
    :maxdepth: 2

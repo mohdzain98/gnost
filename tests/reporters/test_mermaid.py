@@ -329,3 +329,52 @@ def test_cli_passes_diagram_options_through(fixture_repo, monkeypatch):
     )
     main()
     assert "dir_" in (root / ".gnost/flow/FLOW-full.mmd").read_text(encoding="utf-8")
+
+
+def reference_groups(paths, min_prefix):
+    """The pairwise grouping `_deduplicate_paths` replaced: the oracle for the fast one."""
+    groups, used = [], set()
+    for i, p in enumerate(paths):
+        if i in used:
+            continue
+        group = [p]
+        used.add(i)
+        for j in range(i + 1, len(paths)):
+            if j in used:
+                continue
+            n = 0
+            while n < len(p) and n < len(paths[j]) and p[n] == paths[j][n]:
+                n += 1
+            if n >= min_prefix:
+                group.append(paths[j])
+                used.add(j)
+        groups.append(group)
+    return groups
+
+
+def test_path_groups_equal_the_pairwise_grouping_on_many_shapes():
+    import random
+
+    rng = random.Random(7)
+    names = ["a", "b", "c"]
+    paths = [
+        list(rng.choice(names) for _ in range(rng.randint(0, 5))) for _ in range(300)
+    ]
+    reporter = MermaidFlowReporter(flow_for({}, f("a.py")), ROOT)
+    for min_prefix in (-1, 0, 1, 2, 3, 6):
+        assert reporter._deduplicate_paths(paths, min_prefix) == reference_groups(
+            paths, min_prefix
+        )
+
+
+def test_path_groups_of_thousands_of_paths_are_found_without_pairwise_work():
+    paths = [[f"entry{i % 7}", f"mid{i % 50}", f"leaf{i}"] for i in range(30000)]
+    reporter = MermaidFlowReporter(flow_for({}, f("a.py")), ROOT)
+    groups = reporter._deduplicate_paths(paths, 2)
+    assert len(groups) == 350 and sum(len(g) for g in groups) == 30000
+
+
+def test_cached_folder_lookups_hand_out_lists_that_are_safe_to_change():
+    first = common_prefix([f("src/a/x.py"), f("src/a/y.py")], ROOT)
+    first.append("junk")
+    assert common_prefix([f("src/a/x.py"), f("src/a/y.py")], ROOT) == ["src", "a"]

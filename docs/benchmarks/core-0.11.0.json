@@ -1,0 +1,470 @@
+{
+ "about": "GNOST 0.11.0 development build against published 0.10.1, on the pinned public corpora (scripts/benchmark_corpora.py); Apple M1, 8 cores",
+ "machine": "8 cores, darwin",
+ "memory_experiment": {
+  "jsts_read_by_threads": {
+   "1": {
+    "mib": 315,
+    "s": 7.66
+   },
+   "2": {
+    "mib": 457,
+    "s": 5.09
+   },
+   "4": {
+    "mib": 653,
+    "s": 3.57
+   },
+   "8": {
+    "mib": 904,
+    "s": 2.27
+   }
+  },
+  "py-large_read_by_chunk": {
+   "0": {
+    "mib": 325,
+    "s": 0.93
+   },
+   "32": {
+    "mib": 219,
+    "s": 1.01
+   },
+   "512": {
+    "mib": 252,
+    "s": 0.9
+   }
+  }
+ },
+ "published_0_10_1": {
+  "learn": [
+   {
+    "core": {
+     "cpu": 0.3,
+     "exit": 0,
+     "rss_mib": 57.1,
+     "wall": 0.31
+    },
+    "corpus": "py-small",
+    "profile_hash": {
+     "core": "2a2f7c3c1c31ef94",
+     "python": "e21401d32b42f214"
+    },
+    "python": {
+     "cpu": 1.12,
+     "exit": 0,
+     "rss_mib": 47.1,
+     "wall": 1.18
+    },
+    "same_profile": false
+   },
+   {
+    "core": {
+     "cpu": 0.26,
+     "exit": 0,
+     "rss_mib": 42.8,
+     "wall": 0.33
+    },
+    "corpus": "java",
+    "profile_hash": {
+     "core": "b78b311827fe138d",
+     "python": null
+    },
+    "python": {
+     "cpu": 0.24,
+     "exit": 2,
+     "rss_mib": 40.2,
+     "wall": 0.34
+    },
+    "same_profile": false
+   },
+   {
+    "core": {
+     "cpu": 3.34,
+     "exit": 0,
+     "rss_mib": 348.4,
+     "wall": 1.77
+    },
+    "corpus": "py-large",
+    "profile_hash": {
+     "core": "45a3f36c4a4b72e2",
+     "python": null
+    },
+    "python": {
+     "cpu": 30.66,
+     "exit": 1,
+     "rss_mib": 201.0,
+     "wall": 31.0
+    },
+    "same_profile": false
+   },
+   {
+    "core": {
+     "cpu": 8.09,
+     "exit": 0,
+     "rss_mib": 669.0,
+     "wall": 2.86
+    },
+    "corpus": "jsts",
+    "profile_hash": {
+     "core": "da750e557f8c9947",
+     "python": null
+    },
+    "python": {
+     "cpu": 0.27,
+     "exit": 2,
+     "rss_mib": 41.0,
+     "wall": 0.36
+    },
+    "same_profile": false
+   }
+  ],
+  "onboard": [
+   {
+    "core": {
+     "cpu": 0.36,
+     "exit": 0,
+     "rss_mib": 55.8,
+     "wall": 0.35
+    },
+    "corpus": "py-small",
+    "insights_hash": {
+     "core": "a29096d39e959f08",
+     "python": "a29096d39e959f08"
+    },
+    "python": {
+     "cpu": 1.11,
+     "exit": 0,
+     "rss_mib": 50.4,
+     "wall": 1.22
+    },
+    "same_insights": true
+   },
+   {
+    "core": {
+     "cpu": 31.43,
+     "exit": 0,
+     "rss_mib": 118.9,
+     "wall": 35.87
+    },
+    "corpus": "java",
+    "insights_hash": {
+     "core": "a18c78968e98fb14",
+     "python": "a18c78968e98fb14"
+    },
+    "python": {
+     "cpu": 31.34,
+     "exit": 0,
+     "rss_mib": 95.0,
+     "wall": 32.39
+    },
+    "same_insights": true
+   },
+   {
+    "core": {
+     "cpu": 32.14,
+     "exit": 0,
+     "rss_mib": 243.6,
+     "wall": 31.72
+    },
+    "corpus": "py-large",
+    "insights_hash": {
+     "core": "9bfed068728becc1",
+     "python": "9bfed068728becc1"
+    },
+    "python": {
+     "cpu": 49.09,
+     "exit": 0,
+     "rss_mib": 166.0,
+     "wall": 49.72
+    },
+    "same_insights": true
+   },
+   {
+    "core": {
+     "cpu": 12.08,
+     "exit": 0,
+     "rss_mib": 738.0,
+     "wall": 7.47
+    },
+    "corpus": "jsts",
+    "insights_hash": {
+     "core": "8868aff9705f1d1e",
+     "python": "8868aff9705f1d1e"
+    },
+    "python": {
+     "cpu": 13.0,
+     "exit": 0,
+     "rss_mib": 516.3,
+     "wall": 13.51
+    },
+    "same_insights": true
+   }
+  ],
+  "scaling": [
+   {
+    "corpus": "jsts",
+    "cpu": 9.56,
+    "threads": 1,
+    "wall": 10.01
+   },
+   {
+    "corpus": "jsts",
+    "cpu": 10.72,
+    "threads": 2,
+    "wall": 8.7
+   },
+   {
+    "corpus": "jsts",
+    "cpu": 10.17,
+    "threads": 4,
+    "wall": 7.96
+   },
+   {
+    "corpus": "jsts",
+    "cpu": 11.6,
+    "threads": 8,
+    "wall": 7.26
+   }
+  ]
+ },
+ "reading_only": {
+  "java": {
+   "core_s": 1.16,
+   "differences": 0,
+   "files": 3226,
+   "python_s": 6.66
+  },
+  "javascript": {
+   "core_s": 2.57,
+   "differences": 0,
+   "files": 2479,
+   "python_s": 10.86
+  },
+  "py-large": {
+   "core_s": 1.06,
+   "differences": 1,
+   "files": 2723,
+   "python_s": 31.76
+  },
+  "py-small": {
+   "core_s": 0.02,
+   "differences": 0,
+   "files": 195,
+   "python_s": 0.8
+  },
+  "typescript": {
+   "core_s": 0.21,
+   "differences": 0,
+   "files": 687,
+   "python_s": 1.0
+  }
+ },
+ "startup": {
+  "core": {
+   "cpu": 0.16,
+   "rss_mib": 40.6,
+   "wall": 0.2
+  },
+  "python": {
+   "cpu": 0.16,
+   "rss_mib": 40.7,
+   "wall": 0.21
+  }
+ },
+ "this_branch": {
+  "learn": [
+   {
+    "core": {
+     "cpu": 0.32,
+     "exit": 0,
+     "rss_mib": 57.6,
+     "wall": 0.32
+    },
+    "corpus": "py-small",
+    "profile_hash": {
+     "core": "1c02529d9b87a1a2",
+     "python": "1c02529d9b87a1a2"
+    },
+    "python": {
+     "cpu": 1.14,
+     "exit": 0,
+     "rss_mib": 47.3,
+     "wall": 1.21
+    },
+    "python_exit": 0,
+    "same_profile": true
+   },
+   {
+    "core": {
+     "cpu": 0.27,
+     "exit": 0,
+     "rss_mib": 42.7,
+     "wall": 0.32
+    },
+    "corpus": "java",
+    "profile_hash": {
+     "core": "44136fa355b3678a",
+     "python": null
+    },
+    "python": {
+     "cpu": 0.24,
+     "exit": 2,
+     "rss_mib": 40.2,
+     "wall": 0.31
+    },
+    "python_exit": "no Python files",
+    "same_profile": false
+   },
+   {
+    "core": {
+     "cpu": 3.35,
+     "exit": 0,
+     "rss_mib": 273.5,
+     "wall": 1.82
+    },
+    "corpus": "py-large",
+    "profile_hash": {
+     "core": "689a47d765d4d94d",
+     "python": null
+    },
+    "python": {
+     "cpu": 31.53,
+     "exit": 1,
+     "rss_mib": 191.2,
+     "wall": 32.57
+    },
+    "python_exit": 1,
+    "same_profile": false
+   },
+   {
+    "core": {
+     "cpu": 8.53,
+     "exit": 0,
+     "rss_mib": 802.5,
+     "wall": 2.78
+    },
+    "corpus": "jsts",
+    "profile_hash": {
+     "core": "44136fa355b3678a",
+     "python": null
+    },
+    "python": {
+     "cpu": 0.28,
+     "exit": 2,
+     "rss_mib": 41.1,
+     "wall": 0.36
+    },
+    "python_exit": "no Python files",
+    "same_profile": false
+   }
+  ],
+  "onboard": [
+   {
+    "core": {
+     "cpu": 0.38,
+     "exit": 0,
+     "rss_mib": 55.9,
+     "wall": 0.42
+    },
+    "corpus": "py-small",
+    "insights_hash": {
+     "core": "a29096d39e959f08",
+     "python": "a29096d39e959f08"
+    },
+    "python": {
+     "cpu": 1.1,
+     "exit": 0,
+     "rss_mib": 50.5,
+     "wall": 1.21
+    },
+    "same_insights": true
+   },
+   {
+    "core": {
+     "cpu": 5.87,
+     "exit": 0,
+     "rss_mib": 121.9,
+     "wall": 4.17
+    },
+    "corpus": "java",
+    "insights_hash": {
+     "core": "a18c78968e98fb14",
+     "python": "a18c78968e98fb14"
+    },
+    "python": {
+     "cpu": 6.28,
+     "exit": 0,
+     "rss_mib": 96.3,
+     "wall": 6.74
+    },
+    "same_insights": true
+   },
+   {
+    "core": {
+     "cpu": 5.52,
+     "exit": 0,
+     "rss_mib": 213.8,
+     "wall": 4.99
+    },
+    "corpus": "py-large",
+    "insights_hash": {
+     "core": "9bfed068728becc1",
+     "python": "9bfed068728becc1"
+    },
+    "python": {
+     "cpu": 22.13,
+     "exit": 0,
+     "rss_mib": 165.0,
+     "wall": 22.62
+    },
+    "same_insights": true
+   },
+   {
+    "core": {
+     "cpu": 10.09,
+     "exit": 0,
+     "rss_mib": 622.0,
+     "wall": 5.57
+    },
+    "corpus": "jsts",
+    "insights_hash": {
+     "core": "8868aff9705f1d1e",
+     "python": "8868aff9705f1d1e"
+    },
+    "python": {
+     "cpu": 10.94,
+     "exit": 0,
+     "rss_mib": 516.3,
+     "wall": 11.49
+    },
+    "same_insights": true
+   }
+  ],
+  "scaling": [
+   {
+    "corpus": "jsts",
+    "cpu": 7.55,
+    "threads": 1,
+    "wall": 8.01
+   },
+   {
+    "corpus": "jsts",
+    "cpu": 8.19,
+    "threads": 2,
+    "wall": 6.28
+   },
+   {
+    "corpus": "jsts",
+    "cpu": 8.2,
+    "threads": 4,
+    "wall": 6.01
+   },
+   {
+    "corpus": "jsts",
+    "cpu": 9.45,
+    "threads": 8,
+    "wall": 5.39
+   }
+  ]
+ }
+}

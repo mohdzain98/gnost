@@ -7,7 +7,7 @@ readers do the work. A file the core could not parse is flagged and read by Pyth
 from __future__ import annotations
 
 import os
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -19,6 +19,10 @@ from gnost.facts.symbols import CallRef, FileSymbols, FuncInfo
 from gnost.languages.base import ImportEdge
 
 CONTRACT = 7  # must equal CONTRACT in gnost_core/src/lib.rs
+READ_CHUNK = (
+    512  # files per call to the core; its raw results are freed after each chunk
+)
+CHUNK_ENV = "GNOST_READ_CHUNK"  # 0 reads every file in one call
 
 
 @dataclass(frozen=True)
@@ -47,6 +51,20 @@ def load_core() -> Any | None:
     except ImportError:
         return None
     return _core if getattr(_core, "CONTRACT", None) == CONTRACT else None
+
+
+def chunks(paths: Sequence[str]) -> Iterator[list[str]]:
+    """The paths in groups of `READ_CHUNK` (or `GNOST_READ_CHUNK`), so the core's output stays small.
+
+    Only Python files use it: it cuts their peak memory, while for JS, TS and Java it only costs time.
+    """
+    try:
+        size = int(os.environ.get(CHUNK_ENV, READ_CHUNK))
+    except ValueError:
+        size = READ_CHUNK
+    size = size if size > 0 else max(len(paths), 1)
+    for start in range(0, len(paths), size):
+        yield list(paths[start : start + size])
 
 
 def _symbols(path: str, raw: Any) -> FileSymbols:
@@ -109,7 +127,11 @@ def read_native(
     core: Any, paths: Sequence[str], want_style: bool
 ) -> dict[str, NativeFacts]:
     """The core's facts for each path, by path."""
-    return {raw.path: _native(raw) for raw in core.extract(list(paths), want_style)}
+    return {
+        raw.path: _native(raw)
+        for chunk in chunks(paths)
+        for raw in core.extract(chunk, want_style)
+    }
 
 
 @dataclass(frozen=True)

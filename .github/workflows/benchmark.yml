@@ -1,0 +1,99 @@
+name: Benchmark
+
+# On demand only (never on pull requests). Builds the pinned public corpora, compares the facts of every file
+# between the Rust core and the Python readers on Linux and Windows, and times GNOST with and without the
+# core on Linux. Leave `version` empty to measure this commit, or give a PyPI version to measure the wheel.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "gnost version on PyPI to measure (empty: build this commit)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gnost_core
+      - name: Install gnost
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python -m pip install --upgrade pip
+          if [ -n "$VERSION" ]; then pip install "gnost==$VERSION"; else pip install .; fi
+          python -c "from gnost import _core; print('core contract', _core.CONTRACT)"
+      - name: Build the corpora
+        run: python scripts/benchmark_corpora.py corpora | tee corpora.txt
+      - name: Facts of every file, core against Python
+        run: |
+          python scripts/rust_facts_parity.py corpora/py-small corpora/py-large --style | tee parity.txt
+          python scripts/rust_source_parity.py corpora/jsts corpora/java | tee -a parity.txt
+      - name: Time every command, core against Python
+        run: |
+          ARGS=$(sed 's/^/--corpus /;s/$/@2/' corpora.txt | tr '\n' ' ')
+          python scripts/benchmark_core.py --gnost "$(which gnost)" $ARGS --scaling jsts --work work --out benchmark.json | tee timings.txt
+      - name: Summary
+        run: |
+          { echo '### Parity'; echo '```'; cat parity.txt; echo '```'; echo '### Timings'; echo '```'; cat timings.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-linux
+          path: |
+            benchmark.json
+            parity.txt
+            timings.txt
+
+  windows-parity:
+    # The timing harness needs POSIX process accounting, so Windows runs the parity check only.
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Allow long paths (cargo checks out the Ruff repository, which has some)
+        run: |
+          git config --global core.longpaths true
+          echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gnost_core
+      - name: Install gnost
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python -m pip install --upgrade pip
+          if [ -n "$VERSION" ]; then pip install "gnost==$VERSION"; else pip install .; fi
+      - run: python scripts/benchmark_corpora.py corpora
+      - name: Facts of every file, core against Python
+        run: |
+          python scripts/rust_facts_parity.py corpora/py-small corpora/py-large --style | tee parity.txt
+          python scripts/rust_source_parity.py corpora/jsts corpora/java | tee -a parity.txt
+      - name: Summary
+        run: |
+          { echo '### Parity (Windows)'; echo '```'; cat parity.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-windows
+          path: parity.txt

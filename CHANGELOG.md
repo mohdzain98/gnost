@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **`onboard` is much faster on large folders.** Grouping file paths in the Mermaid diagrams no longer compares every pair of paths, and the keyword filter and the folder lookup do their work once. On the benchmark folders `onboard` takes 4.2 s on guava (was 35.9 s) and 5.0 s on django, sqlalchemy, sympy and pytest (was 31.7 s). The files it writes are byte for byte the same.
+- **Python files are read by the core in groups of 512**, which lowers peak memory (252 MiB instead of 325 MiB on the benchmark folder) at no cost in time. `GNOST_READ_CHUNK` changes the group size (0 reads all at once). To cap memory for JavaScript, TypeScript and Java, set `RAYON_NUM_THREADS`.
+
+### Added
+
+- **Benchmark page and tools.** [Performance and quality of the Rust core](https://gnost.readthedocs.io/en/latest/performance.html) lists whole-command times, parity and memory, measured on four public folders that `scripts/benchmark_corpora.py` builds from pinned versions. `scripts/benchmark_core.py` times and compares them, and the manual `benchmark` workflow runs both on Linux and Windows.
+
 ---
 
 ## [0.10.1] — 2026-12-29
