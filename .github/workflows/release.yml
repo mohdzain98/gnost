@@ -422,7 +422,7 @@ jobs:
     needs: [meta, publish-pypi, publish-docker, publish-npm]
     uses: ./.github/workflows/verify-install.yml
     with:
-      macos: ${{ needs.meta.outputs.macos }}
+      macos: "false"  # the macos job already ran on macOS; the weekly verify keeps the macOS legs
       version: ${{ needs.meta.outputs.version }}
       npm_version: ${{ needs.meta.outputs.npm }}
       is_rc: ${{ needs.meta.outputs.is_rc == 'true' }}
