@@ -85,5 +85,6 @@ See `project-docs/tasks/ROADMAP.md` for the full ladder and `project-docs/tasks/
 - **0.9.0**: GNOST for AI agents (`gnost learn`, quality/style/project skills, bring-your-own-agent); first step: parse each file once into `FileFacts`.
 - **0.9.1**: configurable `analyze` limits; `[skill] writers` in `.gnost.toml`; Jupyter notebooks, HTML and CSS in `stats` and the summary.
 - **0.10.0**: released 2026-12-28. `gnost learn` and the style skill for JavaScript and TypeScript, on a faster, more stable core; a "blend" profile role for learning from repositories that are not yours.
+- **0.10.1**: released 2026-12-29. A cancelled job can no longer let a release publish (0.10.0 reached PyPI without its macOS wheels); one macOS job; macOS 11 is the minimum.
 - **0.11.0**: one engine (the older code paths removed after parity); the Tailwind and CSS skill.
 - **0.12.0**: one new full language; Go first, then Kotlin, C#, Rust.
