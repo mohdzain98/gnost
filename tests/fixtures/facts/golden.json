@@ -1,0 +1,4847 @@
+{
+ "ecmascript": {
+  "app.js": {
+   "expected": [
+    [
+     [
+      "a",
+      false
+     ],
+     [
+      "b",
+      false
+     ],
+     [
+      "./d",
+      false
+     ],
+     [
+      "side",
+      false
+     ],
+     [
+      "reexp",
+      false
+     ],
+     [
+      "named",
+      false
+     ],
+     [
+      "req",
+      false
+     ],
+     [
+      "lazy",
+      true
+     ],
+     [
+      "tpl",
+      false
+     ]
+    ],
+    [
+     "Common JS entry filename"
+    ]
+   ],
+   "source": "import a from 'a';\nimport {b, c} from \"b\";\nimport * as d from './d';\nimport 'side';\nexport * from 'reexp';\nexport {x} from 'named';\nconst r = require('req');\nconst l = import('lazy');\nrequire(dyn);\nrequire(`tpl`);\nrequire(`t${x}`);\nimport('a\\n');\n"
+  },
+  "broken.js": {
+   "expected": [
+    [
+     [
+      "ok",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "import a from 'ok';\nfunction ( {\nrequire('after');\n"
+  },
+  "c.cjs": {
+   "expected": [
+    [
+     [
+      "c",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "const a = require('c');\n"
+  },
+  "comments.js": {
+   "expected": [
+    [
+     [
+      "real",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "// import fake from 'fake'\n/* require('fake2') */\nconst s = \"import x from 'str'\";\nimport real from 'real';\n"
+  },
+  "crlf.js": {
+   "expected": [
+    [
+     [
+      "a",
+      false
+     ],
+     [
+      "b",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "import a from 'a';\r\nimport b from 'b';\r\n"
+  },
+  "dupes.js": {
+   "expected": [
+    [
+     [
+      "dup",
+      false
+     ],
+     [
+      "only-lazy",
+      true
+     ],
+     [
+      "x",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "import a from 'dup';\nimport('dup');\nimport('only-lazy');\nimport type {T} from 'x';\nimport y from 'x';\n"
+  },
+  "empty.js": {
+   "expected": [
+    [],
+    []
+   ],
+   "source": ""
+  },
+  "index.js": {
+   "expected": [
+    [],
+    [
+     "Common JS entry filename"
+    ]
+   ],
+   "source": "module.exports = 1;\n"
+  },
+  "module.mjs": {
+   "expected": [
+    [
+     [
+      "m",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "import a from 'm';\n"
+  },
+  "nolisten.js": {
+   "expected": [
+    [],
+    []
+   ],
+   "source": "foo.listen(1);\nmylisten(2)\n"
+  },
+  "server.js": {
+   "expected": [
+    [],
+    [
+     "Common JS entry filename",
+     "Server listen() call"
+    ]
+   ],
+   "source": "const app = express();\napp.listen(3000);\n"
+  },
+  "server2.js": {
+   "expected": [
+    [],
+    [
+     "Server listen() call"
+    ]
+   ],
+   "source": "http.createServer(h)\nhttps.listen (443)\n"
+  },
+  "types.ts": {
+   "expected": [
+    [
+     [
+      "t1",
+      true
+     ],
+     [
+      "t2",
+      true
+     ],
+     [
+      "t3",
+      false
+     ],
+     [
+      "t4",
+      true
+     ],
+     [
+      "t5",
+      true
+     ],
+     [
+      "t6",
+      false
+     ],
+     [
+      "eqreq",
+      false
+     ],
+     [
+      "empty",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "import type {T} from 't1';\nimport {type A, type B} from 't2';\nimport {type C, D} from 't3';\nimport type X, {Y} from 't4';\nexport type {Z} from 't5';\nexport {type W} from 't6';\nimport eq = require('eqreq');\nimport {} from 'empty';\nimport e from '';\n"
+  },
+  "unicode.js": {
+   "expected": [
+    [
+     [
+      "ünï",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "import é from 'ünï';\nconst s = 'ü';\n"
+  },
+  "view.tsx": {
+   "expected": [
+    [
+     [
+      "react",
+      false
+     ],
+     [
+      "inner",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "import React from 'react';\nconst V = () => <div>{require('inner')}</div>;\nexport default V;\n"
+  },
+  "x.jsx": {
+   "expected": [
+    [
+     [
+      "r",
+      false
+     ],
+     [
+      "j",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "import R from 'r';\nconst a = <A b={require('j')}/>;\n"
+  }
+ },
+ "java": {
+  "Broken.java": {
+   "expected": [
+    [
+     [
+      "b.Missing",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "package b;\nclass { void (\nimport a.B;\nclass Q { Missing m; }\n"
+  },
+  "Dupes.java": {
+   "expected": [
+    [
+     [
+      "x.Y",
+      false
+     ],
+     [
+      "d.Z",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "package d;\nimport x.Y;\nimport x.Y;\nclass D { Y y; Z z; Z zz; }\n"
+  },
+  "Main.java": {
+   "expected": [
+    [
+     [
+      "java.util.List",
+      false
+     ],
+     [
+      "org.junit.Assert",
+      false
+     ],
+     [
+      "org.x.Util",
+      false
+     ],
+     [
+      "org.z.Z",
+      false
+     ],
+     [
+      "com.acme.ArrayList",
+      false
+     ],
+     [
+      "com.acme.CommandLineRunner",
+      false
+     ],
+     [
+      "com.acme.Config",
+      false
+     ],
+     [
+      "com.acme.Helper",
+      false
+     ],
+     [
+      "com.acme.Model",
+      false
+     ],
+     [
+      "com.acme.Service",
+      false
+     ],
+     [
+      "com.acme.SpringBootApplication",
+      false
+     ],
+     [
+      "com.acme.String",
+      false
+     ],
+     [
+      "com.acme.Thing",
+      false
+     ],
+     [
+      "com.acme.other",
+      false
+     ]
+    ],
+    [
+     "public static void main",
+     "@SpringBootApplication",
+     "CommandLineRunner"
+    ]
+   ],
+   "source": "package com.acme;\n\nimport java.util.List;\nimport static org.junit.Assert.assertEquals;\nimport static org.x.Util.*;\nimport org.y.*;\nimport org.z.Z;\n\n@SpringBootApplication\npublic class Main implements CommandLineRunner {\n    public static void main(String[] args) {\n        Helper.run();\n        Config.VALUE.go();\n        List<Model> m = new ArrayList<>();\n        other.Thing t;\n        lower.run();\n    }\n    @Service class Inner {}\n}\n"
+  },
+  "NoPackage.java": {
+   "expected": [
+    [
+     [
+      "a.B",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "import a.B;\nclass C { D d; }\n"
+  },
+  "Runner.java": {
+   "expected": [
+    [],
+    [
+     "CommandLineRunner"
+    ]
+   ],
+   "source": "class A implements CommandLineRunner {}\n"
+  },
+  "Static.java": {
+   "expected": [
+    [
+     [
+      "a.b.C",
+      false
+     ],
+     [
+      "a.b.D",
+      false
+     ],
+     [
+      "simple",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "package s;\nimport static a.b.C.member;\nimport static a.b.D.*;\nimport static simple;\nclass S { }\n"
+  },
+  "Types.java": {
+   "expected": [
+    [
+     [
+      "p.q.Base",
+      false
+     ],
+     [
+      "p.q.Unknown",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "package p.q;\ninterface I {}\nenum E { A }\nrecord R(int x) {}\n@interface An {}\nclass K extends Base implements I { E e; R r; An a; Unknown u; }\n"
+  },
+  "Unicode.java": {
+   "expected": [
+    [
+     [
+      "u.Éa",
+      false
+     ],
+     [
+      "u.ünder",
+      false
+     ]
+    ],
+    []
+   ],
+   "source": "package u;\nclass Ü { Éa x; ünder y; }\n"
+  }
+ },
+ "python": {
+  "blank": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 0,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "blank.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": []
+    }
+   },
+   "source": "\n\n  \n"
+  },
+  "calls": {
+   "facts": {
+    "called": [
+     "",
+     "FastAPI",
+     "Flask",
+     "f",
+     "route",
+     "run",
+     "uvicorn.run"
+    ],
+    "complexity": 0.0,
+    "entry_reasons": [
+     "FastAPI app initialization",
+     "Flask app initialization",
+     "uvicorn.run"
+    ],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "fastapi",
+     "flask"
+    ],
+    "imports": [
+     [
+      "fastapi",
+      [],
+      0,
+      false
+     ],
+     [
+      "flask",
+      [
+       "Flask"
+      ],
+      0,
+      false
+     ]
+    ],
+    "loc": 11,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [
+      {
+       "handler": "index",
+       "line": 6,
+       "methods": [
+        "GET"
+       ],
+       "path": "/",
+       "receiver": "app"
+      }
+     ],
+     "framework_hint": {
+      "api": "FastAPI",
+      "app": "Flask"
+     },
+     "imports": {
+      "Flask": [
+       "flask",
+       "Flask",
+       0
+      ],
+      "fastapi": [
+       "fastapi",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "calls.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "index",
+       "calls.py",
+       "index",
+       6,
+       []
+      ],
+      [
+       "<module>",
+       "calls.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "Flask",
+         3
+        ],
+        [
+         "attr",
+         "fastapi",
+         "FastAPI",
+         4
+        ],
+        [
+         "name",
+         null,
+         "f",
+         7
+        ],
+        [
+         "attr",
+         "uvicorn",
+         "run",
+         9
+        ],
+        [
+         "attr",
+         "other",
+         "run",
+         10
+        ]
+       ]
+      ]
+     ],
+     "imports": [
+      [
+       "fastapi",
+       [
+        "fastapi",
+        null,
+        0
+       ]
+      ],
+      [
+       "Flask",
+       [
+        "flask",
+        "Flask",
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import fastapi\nfrom flask import Flask\napp = Flask(__name__)\napi = fastapi.FastAPI()\n@app.route('/')\ndef index(): ...\nf()()\nx[0]()\nuvicorn.run(app)\nother.run(app)\nfoo.uvicorn.run()\n"
+  },
+  "calls_in_expressions": {
+   "facts": {
+    "called": [
+     "g",
+     "get",
+     "h",
+     "i",
+     "j",
+     "k",
+     "l",
+     "m",
+     "n",
+     "o",
+     "p",
+     "q",
+     "r"
+    ],
+    "complexity": 2.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 4,
+    "measures": [
+     3.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "calls_in_expressions.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "calls_in_expressions.py",
+       "f",
+       1,
+       [
+        [
+         "name",
+         null,
+         "j",
+         2
+        ],
+        [
+         "name",
+         null,
+         "k",
+         2
+        ],
+        [
+         "name",
+         null,
+         "l",
+         2
+        ],
+        [
+         "name",
+         null,
+         "m",
+         2
+        ],
+        [
+         "name",
+         null,
+         "n",
+         2
+        ],
+        [
+         "name",
+         null,
+         "o",
+         2
+        ]
+       ]
+      ],
+      [
+       "<module>",
+       "calls_in_expressions.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "p",
+         3
+        ],
+        [
+         "name",
+         null,
+         "q",
+         4
+        ],
+        [
+         "name",
+         null,
+         "r",
+         4
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "def f(a=g(), *, b: h() = 1) -> i():\n    return [j() for _ in k()] + {l(): m() for _ in n()}.get(o())\nx = lambda: p()\ny = f'{q()}{r(1)}'\n"
+  },
+  "calls_in_fstring_spec": {
+   "facts": {
+    "called": [
+     "q",
+     "r",
+     "s"
+    ],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 2,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "calls_in_fstring_spec.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "calls_in_fstring_spec.py",
+       "f",
+       1,
+       [
+        [
+         "name",
+         null,
+         "q",
+         2
+        ],
+        [
+         "name",
+         null,
+         "r",
+         2
+        ],
+        [
+         "name",
+         null,
+         "s",
+         2
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "def f():\n    return f'{q()}{r(1)!s:{s()}}'\n"
+  },
+  "complexity": {
+   "facts": {
+    "called": null,
+    "complexity": 5.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": true,
+    "imported": null,
+    "imports": [],
+    "loc": 9,
+    "measures": null,
+    "routes": null,
+    "symbols": null
+   },
+   "source": "if a and b or c:\n    pass\nx = a ?? b\ny = c?.d\nz = a ? b : c\nwhile x: pass\nfor i in x: pass\nraise\nelif_ = 1\n"
+  },
+  "crlf": {
+   "facts": {
+    "called": [],
+    "complexity": 1.0,
+    "entry_reasons": [
+     "__main__ guard"
+    ],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "a"
+    ],
+    "imports": [
+     [
+      "a",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 3,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "a": [
+       "a",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "crlf.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "<main>",
+       "crlf.py",
+       "<main>",
+       3,
+       []
+      ]
+     ],
+     "imports": [
+      [
+       "a",
+       [
+        "a",
+        null,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import a\r\nif __name__ == '__main__':\r\n    pass\r\n"
+  },
+  "elif_type_checking": {
+   "facts": {
+    "called": [],
+    "complexity": 3.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "imports": [
+     [
+      "a",
+      [],
+      0,
+      false
+     ],
+     [
+      "b",
+      [],
+      0,
+      true
+     ],
+     [
+      "c",
+      [],
+      0,
+      false
+     ],
+     [
+      "d",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 8,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "a": [
+       "a",
+       null,
+       0
+      ],
+      "b": [
+       "b",
+       null,
+       0
+      ],
+      "c": [
+       "c",
+       null,
+       0
+      ],
+      "d": [
+       "d",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "elif_type_checking.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": [
+      [
+       "a",
+       [
+        "a",
+        null,
+        0
+       ]
+      ],
+      [
+       "b",
+       [
+        "b",
+        null,
+        0
+       ]
+      ],
+      [
+       "c",
+       [
+        "c",
+        null,
+        0
+       ]
+      ],
+      [
+       "d",
+       [
+        "d",
+        null,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "if X:\n    import a\nelif TYPE_CHECKING:\n    import b\nelif Y:\n    import c\nelse:\n    import d\n"
+  },
+  "empty": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 0,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "empty.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": []
+    }
+   },
+   "source": ""
+  },
+  "entry_text": {
+   "facts": {
+    "called": null,
+    "complexity": 0.0,
+    "entry_reasons": [
+     "FastAPI app initialization",
+     "Flask app initialization",
+     "uvicorn.run"
+    ],
+    "generated": false,
+    "has_error": true,
+    "imported": null,
+    "imports": [
+     [
+      "x",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 4,
+    "measures": null,
+    "routes": null,
+    "symbols": null
+   },
+   "source": "Flask (app)\nFastAPI(\nuvicorn.run(x)\n  from x import y\n"
+  },
+  "from": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "a",
+     "m"
+    ],
+    "imports": [
+     [
+      "",
+      [
+       "e"
+      ],
+      1,
+      false
+     ],
+     [
+      "a",
+      [
+       "b",
+       "c"
+      ],
+      0,
+      false
+     ],
+     [
+      "m",
+      [],
+      0,
+      false
+     ],
+     [
+      "pkg.mod",
+      [
+       "f"
+      ],
+      2,
+      false
+     ]
+    ],
+    "loc": 4,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "*": [
+       "m",
+       "*",
+       0
+      ],
+      "b": [
+       "a",
+       "b",
+       0
+      ],
+      "d": [
+       "a",
+       "c",
+       0
+      ],
+      "e": [
+       "",
+       "e",
+       1
+      ],
+      "f": [
+       "pkg.mod",
+       "f",
+       2
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "from.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": [
+      [
+       "b",
+       [
+        "a",
+        "b",
+        0
+       ]
+      ],
+      [
+       "d",
+       [
+        "a",
+        "c",
+        0
+       ]
+      ],
+      [
+       "e",
+       [
+        "",
+        "e",
+        1
+       ]
+      ],
+      [
+       "f",
+       [
+        "pkg.mod",
+        "f",
+        2
+       ]
+      ],
+      [
+       "*",
+       [
+        "m",
+        "*",
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "from a import b, c as d\nfrom . import e\nfrom ..pkg.mod import f\nfrom m import *\n"
+  },
+  "generated_marker": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": true,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 2,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "generated_marker.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": []
+    }
+   },
+   "source": "# This file is auto-generated. Do not touch.\nx = 1\n"
+  },
+  "guard": {
+   "facts": {
+    "called": [
+     "main"
+    ],
+    "complexity": 1.0,
+    "entry_reasons": [
+     "__main__ guard"
+    ],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 3,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "guard.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "main",
+       "guard.py",
+       "main",
+       1,
+       []
+      ],
+      [
+       "<main>",
+       "guard.py",
+       "<main>",
+       3,
+       [
+        [
+         "name",
+         null,
+         "main",
+         3
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "def main(): ...\nif __name__ == '__main__':\n    main()\n"
+  },
+  "guard_elif": {
+   "facts": {
+    "called": [],
+    "complexity": 2.0,
+    "entry_reasons": [
+     "__main__ guard"
+    ],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 4,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "guard_elif.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": []
+    }
+   },
+   "source": "if x:\n    pass\nelif __name__ == \"__main__\":\n    pass\n"
+  },
+  "guard_in_function": {
+   "facts": {
+    "called": [],
+    "complexity": 1.0,
+    "entry_reasons": [
+     "__main__ guard"
+    ],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 3,
+    "measures": [
+     2.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "guard_in_function.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "guard_in_function.py",
+       "f",
+       1,
+       []
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "def f():\n    if __name__ == '__main__':\n        pass\n"
+  },
+  "guard_reversed": {
+   "facts": {
+    "called": [],
+    "complexity": 1.0,
+    "entry_reasons": [
+     "__main__ guard"
+    ],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 2,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "guard_reversed.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "<main>",
+       "guard_reversed.py",
+       "<main>",
+       2,
+       []
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "if '__main__' == __name__:\n    pass\n"
+  },
+  "late_marker": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 6,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "late_marker.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": []
+    }
+   },
+   "source": "a\nb\nc\nd\ne\n# do not edit\n"
+  },
+  "match": {
+   "facts": {
+    "called": [],
+    "complexity": 1.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "c",
+     "m"
+    ],
+    "imports": [
+     [
+      "c",
+      [],
+      0,
+      true
+     ],
+     [
+      "m",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 5,
+    "measures": [
+     2.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "c": [
+       "c",
+       null,
+       0
+      ],
+      "m": [
+       "m",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "match.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "match.py",
+       "f",
+       2,
+       []
+      ]
+     ],
+     "imports": [
+      [
+       "m",
+       [
+        "m",
+        null,
+        0
+       ]
+      ],
+      [
+       "c",
+       [
+        "c",
+        null,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import m\ndef f(x):\n    match x:\n        case 1:\n            import c\n"
+  },
+  "measures": {
+   "facts": {
+    "called": [],
+    "complexity": 13.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 29,
+    "measures": [
+     19.0,
+     1
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "measures.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "measures.py",
+       "f",
+       1,
+       []
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "def f(a, b):\n    if a and b or c:\n        pass\n    elif d:\n        pass\n    else:\n        pass\n    for x in a:\n        pass\n    else:\n        pass\n    while a: pass\n    assert a\n    y = 1 if a else 2\n    z = [i for i in a if i if j for k in l]\n    lam = lambda q: q and r\n    try:\n        pass\n    except A:\n        pass\n    except B:\n        raise\n    else:\n        pass\n    finally:\n        pass\n    def closure():\n        if a: pass\n    return {k: v for k, v in a}\n"
+  },
+  "measures_classes": {
+   "facts": {
+    "called": [],
+    "complexity": 8.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 18,
+    "measures": [
+     4.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "measures_classes.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [
+      [
+       "A",
+       []
+      ],
+      [
+       "B",
+       []
+      ],
+      [
+       "C",
+       []
+      ]
+     ],
+     "functions": [
+      [
+       "A.m",
+       "measures_classes.py",
+       "A.m",
+       3,
+       []
+      ],
+      [
+       "A.n",
+       "measures_classes.py",
+       "A.n",
+       5,
+       []
+      ],
+      [
+       "C.only",
+       "measures_classes.py",
+       "C.only",
+       15,
+       []
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "class A:\n    x = 1 if a else 2\n    def m(self):\n        if a: pass\n    def n(self):\n        for i in a:\n            if i: pass\n    class Inner:\n        def deep(self):\n            if a: pass\n            if b: pass\nclass B:\n    pass\nclass C:\n    def only(self):\n        while a: pass\n    if x:\n        def cond(self): pass\n"
+  },
+  "measures_handlers": {
+   "facts": {
+    "called": [
+     "a",
+     "b",
+     "error",
+     "print",
+     "warn"
+    ],
+    "complexity": 8.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 20,
+    "measures": [
+     2.0,
+     4
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "measures_handlers.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "measures_handlers.py",
+       "f",
+       18,
+       []
+      ],
+      [
+       "<module>",
+       "measures_handlers.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "a",
+         2
+        ],
+        [
+         "attr",
+         "log",
+         "error",
+         6
+        ],
+        [
+         "name",
+         null,
+         "warn",
+         8
+        ],
+        [
+         "name",
+         null,
+         "print",
+         10
+        ],
+        [
+         "name",
+         null,
+         "b",
+         13
+        ],
+        [
+         "attr",
+         "make",
+         "error",
+         16
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "try:\n    a()\nexcept A:\n    pass\nexcept B:\n    log.error('x')\nexcept C:\n    warn('x')\nexcept D:\n    print('x')\nexcept E:\n    try:\n        b()\n    except F:\n        pass\nexcept make.error():\n    pass\ndef f():\n    try: pass\n    except Exception: x = 1\n"
+  },
+  "measures_match": {
+   "facts": {
+    "called": [],
+    "complexity": 8.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 14,
+    "measures": [
+     7.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "measures_match.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "measures_match.py",
+       "f",
+       1,
+       []
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "def f(x):\n    match x:\n        case 1:\n            pass\n        case [a, b] if a and b:\n            pass\n        case _:\n            pass\n    match x:\n        case 1: pass\n        case other: pass\n    match x:\n        case 1: pass\n        case 2 | 3: pass\n"
+  },
+  "measures_module": {
+   "facts": {
+    "called": [
+     "c",
+     "d"
+    ],
+    "complexity": 3.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 10,
+    "measures": [
+     2.0,
+     1
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "measures_module.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "<module>",
+       "measures_module.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "c",
+         8
+        ],
+        [
+         "name",
+         null,
+         "d",
+         10
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "if a:\n    def f():\n        if b: pass\ntry:\n    def g(): pass\nexcept E:\n    pass\nwith c():\n    def h():\n        with d(): pass\n"
+  },
+  "modules": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "concurrent",
+     "os",
+     "xml"
+    ],
+    "imports": [
+     [
+      "",
+      [
+       "y"
+      ],
+      1,
+      false
+     ],
+     [
+      "a",
+      [
+       "z"
+      ],
+      1,
+      false
+     ],
+     [
+      "concurrent.futures",
+      [
+       "x"
+      ],
+      0,
+      false
+     ],
+     [
+      "os.path",
+      [],
+      0,
+      false
+     ],
+     [
+      "xml.etree",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 4,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "os": [
+       "os",
+       null,
+       0
+      ],
+      "x": [
+       "concurrent.futures",
+       "x",
+       0
+      ],
+      "xml": [
+       "xml",
+       null,
+       0
+      ],
+      "y": [
+       "",
+       "y",
+       1
+      ],
+      "z": [
+       "a",
+       "z",
+       1
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "modules.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": [
+      [
+       "os",
+       [
+        "os",
+        null,
+        0
+       ]
+      ],
+      [
+       "xml",
+       [
+        "xml",
+        null,
+        0
+       ]
+      ],
+      [
+       "x",
+       [
+        "concurrent.futures",
+        "x",
+        0
+       ]
+      ],
+      [
+       "y",
+       [
+        "",
+        "y",
+        1
+       ]
+      ],
+      [
+       "z",
+       [
+        "a",
+        "z",
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import os.path, xml.etree\nfrom concurrent.futures import x\nfrom . import y\nfrom .a import z\n"
+  },
+  "nested": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "in_async",
+     "in_class",
+     "inner",
+     "member",
+     "top",
+     "x"
+    ],
+    "imports": [
+     [
+      "in_async",
+      [],
+      0,
+      true
+     ],
+     [
+      "in_class",
+      [],
+      0,
+      true
+     ],
+     [
+      "inner",
+      [],
+      0,
+      true
+     ],
+     [
+      "member",
+      [],
+      0,
+      false
+     ],
+     [
+      "top",
+      [],
+      0,
+      false
+     ],
+     [
+      "x",
+      [
+       "y"
+      ],
+      0,
+      true
+     ]
+    ],
+    "loc": 11,
+    "measures": [
+     2.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "in_async": [
+       "in_async",
+       null,
+       0
+      ],
+      "in_class": [
+       "in_class",
+       null,
+       0
+      ],
+      "inner": [
+       "inner",
+       null,
+       0
+      ],
+      "member": [
+       "member",
+       null,
+       0
+      ],
+      "top": [
+       "top",
+       null,
+       0
+      ],
+      "y": [
+       "x",
+       "y",
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "nested.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [
+      [
+       "C",
+       []
+      ]
+     ],
+     "functions": [
+      [
+       "f",
+       "nested.py",
+       "f",
+       2,
+       []
+      ],
+      [
+       "C.m",
+       "nested.py",
+       "C.m",
+       8,
+       []
+      ],
+      [
+       "g",
+       "nested.py",
+       "g",
+       10,
+       []
+      ]
+     ],
+     "imports": [
+      [
+       "top",
+       [
+        "top",
+        null,
+        0
+       ]
+      ],
+      [
+       "inner",
+       [
+        "inner",
+        null,
+        0
+       ]
+      ],
+      [
+       "member",
+       [
+        "member",
+        null,
+        0
+       ]
+      ],
+      [
+       "in_async",
+       [
+        "in_async",
+        null,
+        0
+       ]
+      ],
+      [
+       "in_class",
+       [
+        "in_class",
+        null,
+        0
+       ]
+      ],
+      [
+       "y",
+       [
+        "x",
+        "y",
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import top\ndef f():\n    import inner\n    class K:\n        import in_class\nclass C:\n    import member\n    def m(self):\n        from x import y\nasync def g():\n    import in_async\n"
+  },
+  "not_a_guard": {
+   "facts": {
+    "called": [],
+    "complexity": 3.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 6,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "not_a_guard.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": []
+    }
+   },
+   "source": "if __name__ != '__main__':\n    pass\nif __name__ == 'other':\n    pass\nif a == b == c:\n    pass\n"
+  },
+  "null": {
+   "facts": {
+    "called": null,
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": true,
+    "imported": null,
+    "imports": [
+     [
+      "a",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 2,
+    "measures": null,
+    "routes": null,
+    "symbols": null
+   },
+   "source": "import a\u0000\nprint 'x'\n"
+  },
+  "plain": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "a",
+     "os",
+     "x",
+     "y"
+    ],
+    "imports": [
+     [
+      "a.b",
+      [],
+      0,
+      false
+     ],
+     [
+      "os",
+      [],
+      0,
+      false
+     ],
+     [
+      "x",
+      [],
+      0,
+      false
+     ],
+     [
+      "y",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 3,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "c": [
+       "a.b",
+       null,
+       0
+      ],
+      "os": [
+       "os",
+       null,
+       0
+      ],
+      "x": [
+       "x",
+       null,
+       0
+      ],
+      "y": [
+       "y",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "plain.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": [
+      [
+       "os",
+       [
+        "os",
+        null,
+        0
+       ]
+      ],
+      [
+       "c",
+       [
+        "a.b",
+        null,
+        0
+       ]
+      ],
+      [
+       "x",
+       [
+        "x",
+        null,
+        0
+       ]
+      ],
+      [
+       "y",
+       [
+        "y",
+        null,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import os\nimport a.b as c\nimport x, y\n"
+  },
+  "python2": {
+   "facts": {
+    "called": null,
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": true,
+    "imported": null,
+    "imports": [
+     [
+      "os",
+      [],
+      0,
+      false
+     ],
+     [
+      "",
+      [],
+      1,
+      false
+     ],
+     [
+      "up",
+      [],
+      2,
+      false
+     ]
+    ],
+    "loc": 4,
+    "measures": null,
+    "routes": null,
+    "symbols": null
+   },
+   "source": "import os\nprint 'hello'\nfrom . import sib\nfrom ..up import thing\n"
+  },
+  "routes": {
+   "facts": {
+    "called": [
+     "APIRouter",
+     "Blueprint",
+     "DefaultRouter",
+     "FastAPI",
+     "Router",
+     "api_route",
+     "get",
+     "include_router",
+     "middleware",
+     "post",
+     "register",
+     "register_blueprint",
+     "route",
+     "websocket"
+    ],
+    "complexity": 0.0,
+    "entry_reasons": [
+     "FastAPI app initialization"
+    ],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "fastapi",
+     "flask"
+    ],
+    "imports": [
+     [
+      "fastapi",
+      [],
+      0,
+      false
+     ],
+     [
+      "flask",
+      [
+       "Flask",
+       "Blueprint"
+      ],
+      0,
+      false
+     ]
+    ],
+    "loc": 35,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [
+      {
+       "handler": "a",
+       "line": 15,
+       "methods": [
+        "GET"
+       ],
+       "path": "/a",
+       "receiver": "app"
+      },
+      {
+       "handler": "b",
+       "line": 17,
+       "methods": [
+        "POST"
+       ],
+       "path": "/b",
+       "receiver": "api"
+      },
+      {
+       "handler": "c",
+       "line": 19,
+       "methods": [
+        "GET",
+        "POST"
+       ],
+       "path": "/c",
+       "receiver": "bp"
+      },
+      {
+       "handler": "d",
+       "line": 21,
+       "methods": [
+        "GET"
+       ],
+       "path": "/d",
+       "receiver": "bp"
+      },
+      {
+       "handler": "e",
+       "line": 23,
+       "methods": [
+        "PUT"
+       ],
+       "path": "/e",
+       "receiver": "app"
+      },
+      {
+       "handler": "ws",
+       "line": 25,
+       "methods": [
+        "WS"
+       ],
+       "path": "/ws",
+       "receiver": "app"
+      },
+      {
+       "handler": "f",
+       "line": 27,
+       "methods": [
+        "GET"
+       ],
+       "path": "<dynamic>",
+       "receiver": "app"
+      },
+      {
+       "handler": "g",
+       "line": 29,
+       "methods": [
+        "GET"
+       ],
+       "path": "<dynamic>",
+       "receiver": "app"
+      }
+     ],
+     "framework_hint": {
+      "api": "FastAPI",
+      "app": "FastAPI",
+      "bp": "Flask",
+      "r2": "FastAPI",
+      "rest": "Django"
+     },
+     "imports": {
+      "Blueprint": [
+       "flask",
+       "Blueprint",
+       0
+      ],
+      "Flask": [
+       "flask",
+       "Flask",
+       0
+      ],
+      "fastapi": [
+       "fastapi",
+       null,
+       0
+      ]
+     },
+     "mounts": [
+      {
+       "prefix": "/api",
+       "receiver": "app",
+       "target": [
+        "api",
+        null
+       ]
+      },
+      {
+       "prefix": "",
+       "receiver": "app",
+       "target": [
+        "chat",
+        "router"
+       ]
+      },
+      {
+       "prefix": "",
+       "receiver": "app",
+       "target": [
+        "bp",
+        null
+       ]
+      }
+     ],
+     "own_prefix": {
+      "api": "/v1",
+      "bp": "/bp"
+     },
+     "path": "routes.py",
+     "registered": [
+      {
+       "handler": "UserViewSet",
+       "line": 11,
+       "methods": [
+        "ANY"
+       ],
+       "path": "users",
+       "receiver": "rest"
+      },
+      {
+       "handler": "XSet",
+       "line": 12,
+       "methods": [
+        "ANY"
+       ],
+       "path": "x",
+       "receiver": "rest"
+      }
+     ],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "a",
+       "routes.py",
+       "a",
+       15,
+       []
+      ],
+      [
+       "b",
+       "routes.py",
+       "b",
+       17,
+       []
+      ],
+      [
+       "c",
+       "routes.py",
+       "c",
+       19,
+       []
+      ],
+      [
+       "d",
+       "routes.py",
+       "d",
+       21,
+       []
+      ],
+      [
+       "e",
+       "routes.py",
+       "e",
+       23,
+       []
+      ],
+      [
+       "ws",
+       "routes.py",
+       "ws",
+       25,
+       []
+      ],
+      [
+       "f",
+       "routes.py",
+       "f",
+       27,
+       []
+      ],
+      [
+       "g",
+       "routes.py",
+       "g",
+       29,
+       []
+      ],
+      [
+       "h",
+       "routes.py",
+       "h",
+       31,
+       []
+      ],
+      [
+       "i",
+       "routes.py",
+       "i",
+       33,
+       []
+      ],
+      [
+       "j",
+       "routes.py",
+       "j",
+       35,
+       []
+      ],
+      [
+       "<module>",
+       "routes.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "FastAPI",
+         3
+        ],
+        [
+         "name",
+         null,
+         "APIRouter",
+         4
+        ],
+        [
+         "name",
+         null,
+         "Blueprint",
+         5
+        ],
+        [
+         "name",
+         null,
+         "DefaultRouter",
+         6
+        ],
+        [
+         "name",
+         null,
+         "Router",
+         7
+        ],
+        [
+         "attr",
+         "app",
+         "include_router",
+         8
+        ],
+        [
+         "attr",
+         "app",
+         "include_router",
+         9
+        ],
+        [
+         "attr",
+         "app",
+         "register_blueprint",
+         10
+        ],
+        [
+         "attr",
+         "rest",
+         "register",
+         11
+        ],
+        [
+         "attr",
+         "rest",
+         "register",
+         12
+        ],
+        [
+         "attr",
+         "rest",
+         "register",
+         13
+        ]
+       ]
+      ]
+     ],
+     "imports": [
+      [
+       "fastapi",
+       [
+        "fastapi",
+        null,
+        0
+       ]
+      ],
+      [
+       "Flask",
+       [
+        "flask",
+        "Flask",
+        0
+       ]
+      ],
+      [
+       "Blueprint",
+       [
+        "flask",
+        "Blueprint",
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import fastapi\nfrom flask import Flask, Blueprint\napp = FastAPI(title='x')\napi = APIRouter(prefix='/v1', tags=['t'])\nbp = Blueprint('bp', __name__, url_prefix='/bp')\nrest = DefaultRouter()\nr2 = Router(prefix='')\napp.include_router(api, prefix='/api')\napp.include_router(chat.router)\napp.register_blueprint(bp, url_prefix=dyn)\nrest.register('users', UserViewSet)\nrest.register('x', views.XSet)\nrest.register(dyn, Y)\n@app.get('/a')\nasync def a(): ...\n@api.post(path='/b')\ndef b(): ...\n@bp.route('/c', methods=['get', 'post'])\ndef c(): ...\n@bp.route(rule='/d')\ndef d(): ...\n@app.api_route('/e', methods=('put',))\ndef e(): ...\n@app.websocket('/ws')\nasync def ws(): ...\n@app.get(dyn)\ndef f(): ...\n@app.get(f'/{x}')\ndef g(): ...\n@app.middleware('http')\ndef h(): ...\n@plain\ndef i(): ...\n@a.b.get('/n')\ndef j(): ...\n"
+  },
+  "routes_nested": {
+   "facts": {
+    "called": [
+     "APIRouter",
+     "FastAPI",
+     "Flask",
+     "get",
+     "include_router",
+     "register_blueprint",
+     "route"
+    ],
+    "complexity": 0.0,
+    "entry_reasons": [
+     "FastAPI app initialization",
+     "Flask app initialization"
+    ],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 12,
+    "measures": [
+     2.0,
+     0
+    ],
+    "routes": {
+     "decls": [
+      {
+       "handler": "inner",
+       "line": 5,
+       "methods": [
+        "GET"
+       ],
+       "path": "/in",
+       "receiver": "app"
+      },
+      {
+       "handler": "m",
+       "line": 9,
+       "methods": [
+        "GET"
+       ],
+       "path": "/m",
+       "receiver": "r"
+      }
+     ],
+     "framework_hint": {
+      "app": "Flask",
+      "r": "FastAPI",
+      "router": "FastAPI"
+     },
+     "imports": {},
+     "mounts": [
+      {
+       "prefix": "",
+       "receiver": "app",
+       "target": [
+        "bp",
+        null
+       ]
+      },
+      {
+       "prefix": "",
+       "receiver": "app",
+       "target": [
+        "a",
+        null
+       ]
+      },
+      {
+       "prefix": "",
+       "receiver": "app",
+       "target": [
+        "b",
+        null
+       ]
+      }
+     ],
+     "own_prefix": {
+      "r": "/k",
+      "router": "/late"
+     },
+     "path": "routes_nested.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [
+      [
+       "K",
+       []
+      ]
+     ],
+     "functions": [
+      [
+       "build",
+       "routes_nested.py",
+       "build",
+       1,
+       [
+        [
+         "name",
+         null,
+         "Flask",
+         2
+        ],
+        [
+         "attr",
+         "app",
+         "register_blueprint",
+         3
+        ],
+        [
+         "attr",
+         "app",
+         "route",
+         4
+        ]
+       ]
+      ],
+      [
+       "K.m",
+       "routes_nested.py",
+       "K.m",
+       9,
+       []
+      ],
+      [
+       "<module>",
+       "routes_nested.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "FastAPI",
+         10
+        ],
+        [
+         "attr",
+         "app",
+         "include_router",
+         11
+        ],
+        [
+         "attr",
+         "app",
+         "include_router",
+         11
+        ],
+        [
+         "name",
+         null,
+         "APIRouter",
+         12
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "def build():\n    app = Flask(__name__)\n    app.register_blueprint(bp)\n    @app.route('/in')\n    def inner(): ...\nclass K:\n    r = APIRouter(prefix='/k')\n    @r.get('/m')\n    def m(self): ...\napp = FastAPI()\nx = [app.include_router(a), app.include_router(b)]\nrouter = APIRouter(prefix='/late')\n"
+  },
+  "routes_urls": {
+   "facts": {
+    "called": [
+     "as_view",
+     "foo",
+     "include",
+     "path",
+     "re_path",
+     "url"
+    ],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 18,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "routes_urls.py",
+     "registered": [],
+     "urlpatterns": [
+      {
+       "include": null,
+       "include_router": null,
+       "line": 2,
+       "pattern": "a/",
+       "view": "views.a"
+      },
+      {
+       "include": null,
+       "include_router": null,
+       "line": 3,
+       "pattern": "b/",
+       "view": "V.as_view"
+      },
+      {
+       "include": null,
+       "include_router": null,
+       "line": 4,
+       "pattern": "^c$",
+       "view": "c"
+      },
+      {
+       "include": "pkg.urls",
+       "include_router": null,
+       "line": 5,
+       "pattern": "d",
+       "view": ""
+      },
+      {
+       "include": null,
+       "include_router": "router",
+       "line": 6,
+       "pattern": "e/",
+       "view": ""
+      },
+      {
+       "include": null,
+       "include_router": null,
+       "line": 7,
+       "pattern": "f/",
+       "view": ""
+      },
+      {
+       "include": null,
+       "include_router": null,
+       "line": 8,
+       "pattern": "<dynamic>",
+       "view": "include"
+      },
+      {
+       "include": null,
+       "include_router": null,
+       "line": 9,
+       "pattern": "g/",
+       "view": "<dynamic>"
+      },
+      {
+       "include": null,
+       "include_router": null,
+       "line": 12,
+       "pattern": "k/",
+       "view": "a.b.c"
+      },
+      {
+       "include": null,
+       "include_router": null,
+       "line": 14,
+       "pattern": "z/",
+       "view": "z"
+      },
+      {
+       "include": null,
+       "include_router": null,
+       "line": 15,
+       "pattern": "q/",
+       "view": "q"
+      },
+      {
+       "include": null,
+       "include_router": null,
+       "line": 16,
+       "pattern": "t/",
+       "view": "t"
+      }
+     ]
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "<module>",
+       "routes_urls.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "path",
+         2
+        ],
+        [
+         "name",
+         null,
+         "path",
+         3
+        ],
+        [
+         "attr",
+         "V",
+         "as_view",
+         3
+        ],
+        [
+         "name",
+         null,
+         "re_path",
+         4
+        ],
+        [
+         "name",
+         null,
+         "url",
+         5
+        ],
+        [
+         "name",
+         null,
+         "include",
+         5
+        ],
+        [
+         "name",
+         null,
+         "path",
+         6
+        ],
+        [
+         "name",
+         null,
+         "include",
+         6
+        ],
+        [
+         "name",
+         null,
+         "path",
+         7
+        ],
+        [
+         "name",
+         null,
+         "include",
+         7
+        ],
+        [
+         "name",
+         null,
+         "path",
+         8
+        ],
+        [
+         "name",
+         null,
+         "include",
+         8
+        ],
+        [
+         "name",
+         null,
+         "path",
+         9
+        ],
+        [
+         "name",
+         null,
+         "path",
+         10
+        ],
+        [
+         "name",
+         null,
+         "foo",
+         11
+        ],
+        [
+         "name",
+         null,
+         "path",
+         12
+        ],
+        [
+         "name",
+         null,
+         "path",
+         14
+        ],
+        [
+         "name",
+         null,
+         "path",
+         15
+        ],
+        [
+         "name",
+         null,
+         "path",
+         16
+        ],
+        [
+         "name",
+         null,
+         "path",
+         17
+        ],
+        [
+         "name",
+         null,
+         "path",
+         18
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "urlpatterns = [\n    path('a/', views.a),\n    path('b/', V.as_view()),\n    re_path(r'^c$', c),\n    url('d', include('pkg.urls')),\n    path('e/', include(router.urls)),\n    path('f/', include(other.mod)),\n    path(dyn, include()),\n    path('g/', lambda r: 1),\n    path('h/'),\n    foo('i', j),\n    path('k/', a.b.c),\n]\nurlpatterns += [path('z/', z)]\nurlpatterns += path('q/', q),\nurlpatterns = (path('t/', t),)\nurlpatterns = {path('s/', s)}\nother = [path('o/', o)]\n"
+  },
+  "same_target": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "a",
+     "b"
+    ],
+    "imports": [
+     [
+      "a",
+      [],
+      0,
+      false
+     ],
+     [
+      "a",
+      [],
+      0,
+      false
+     ],
+     [
+      "a",
+      [
+       "y"
+      ],
+      0,
+      false
+     ],
+     [
+      "b",
+      [],
+      0,
+      false
+     ],
+     [
+      "b",
+      [
+       "z"
+      ],
+      0,
+      false
+     ]
+    ],
+    "loc": 5,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "a": [
+       "a",
+       null,
+       0
+      ],
+      "b": [
+       "b",
+       null,
+       0
+      ],
+      "y": [
+       "a",
+       "y",
+       0
+      ],
+      "z": [
+       "b",
+       "z",
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "same_target.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": [
+      [
+       "b",
+       [
+        "b",
+        null,
+        0
+       ]
+      ],
+      [
+       "a",
+       [
+        "a",
+        null,
+        0
+       ]
+      ],
+      [
+       "z",
+       [
+        "b",
+        "z",
+        0
+       ]
+      ],
+      [
+       "y",
+       [
+        "a",
+        "y",
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import b\nimport a\nfrom b import z\nimport a\nfrom a import y\n"
+  },
+  "symbols": {
+   "facts": {
+    "called": null,
+    "complexity": 2.0,
+    "entry_reasons": [
+     "__main__ guard"
+    ],
+    "generated": false,
+    "has_error": true,
+    "imported": null,
+    "imports": [
+     [
+      "a.b",
+      [],
+      0,
+      false
+     ],
+     [
+      "m",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 19,
+    "measures": null,
+    "routes": null,
+    "symbols": null
+   },
+   "source": "import a.b as ab, c.d\nfrom m import n as k, *\nclass A(B, mod.C, D):\n    x = helper()\n    def m(self):\n        self.go(); cls.make(); obj.run(); plain()\n    async def n(self): other.thing()\n    class Inner:\n        def hidden(self): nope()\n@deco(1)\ndef f(a=g(), *, b=h()):\n    return [i() for i in j()]\n@deco2\nasync def f2(): k.call(x)(y)\nf()\nvalue = compute(1)\nif __name__ == '__main__':\n    main()\n    other.run()\n"
+  },
+  "symbols_deep_imports": {
+   "facts": {
+    "called": [],
+    "complexity": 3.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "m",
+     "q",
+     "t",
+     "top",
+     "w",
+     "w2"
+    ],
+    "imports": [
+     [
+      "m",
+      [
+       "top"
+      ],
+      0,
+      true
+     ],
+     [
+      "q",
+      [
+       "t"
+      ],
+      0,
+      false
+     ],
+     [
+      "t",
+      [],
+      0,
+      false
+     ],
+     [
+      "t",
+      [],
+      0,
+      false
+     ],
+     [
+      "top",
+      [],
+      0,
+      false
+     ],
+     [
+      "top",
+      [],
+      0,
+      true
+     ],
+     [
+      "w",
+      [],
+      0,
+      false
+     ],
+     [
+      "w",
+      [],
+      0,
+      false
+     ],
+     [
+      "w2",
+      [
+       "w"
+      ],
+      0,
+      false
+     ]
+    ],
+    "loc": 16,
+    "measures": [
+     1.0,
+     1
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "inner": [
+       "top",
+       null,
+       0
+      ],
+      "t": [
+       "q",
+       "t",
+       0
+      ],
+      "t2": [
+       "t",
+       null,
+       0
+      ],
+      "top": [
+       "m",
+       "top",
+       0
+      ],
+      "w": [
+       "w2",
+       "w",
+       0
+      ],
+      "w3": [
+       "w",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "symbols_deep_imports.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "symbols_deep_imports.py",
+       "f",
+       2,
+       []
+      ]
+     ],
+     "imports": [
+      [
+       "top",
+       [
+        "m",
+        "top",
+        0
+       ]
+      ],
+      [
+       "inner",
+       [
+        "top",
+        null,
+        0
+       ]
+      ],
+      [
+       "t",
+       [
+        "q",
+        "t",
+        0
+       ]
+      ],
+      [
+       "w",
+       [
+        "w2",
+        "w",
+        0
+       ]
+      ],
+      [
+       "t2",
+       [
+        "t",
+        null,
+        0
+       ]
+      ],
+      [
+       "w3",
+       [
+        "w",
+        null,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import top\ndef f():\n    import top as inner\n    from m import top\ntry:\n    import t\nexcept E:\n    import t as t2\nelse:\n    from q import t\nif A:\n    import w\nelif B:\n    from w2 import w\nelse:\n    import w as w3\n"
+  },
+  "symbols_guard_variants": {
+   "facts": {
+    "called": [
+     "a",
+     "b"
+    ],
+    "complexity": 3.0,
+    "entry_reasons": [
+     "__main__ guard"
+    ],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 8,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "symbols_guard_variants.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "<main>",
+       "symbols_guard_variants.py",
+       "<main>",
+       6,
+       []
+      ],
+      [
+       "<module>",
+       "symbols_guard_variants.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "a",
+         4
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "if x:\n    pass\nelif __name__ == '__main__':\n    a()\nif __name__ == '__main__':\n    pass\nelse:\n    b()\n"
+  },
+  "symbols_lines": {
+   "facts": {
+    "called": [
+     "e",
+     "z"
+    ],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 8,
+    "measures": [
+     2.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "symbols_lines.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [
+      [
+       "K",
+       []
+      ]
+     ],
+     "functions": [
+      [
+       "K.p",
+       "symbols_lines.py",
+       "K.p",
+       7,
+       [
+        [
+         "name",
+         null,
+         "z",
+         8
+        ]
+       ]
+      ],
+      [
+       "a",
+       "symbols_lines.py",
+       "a",
+       11,
+       []
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "\n\n@d\n@e()\nclass K:\n    @property\n    def p(self):\n        z()\n\n\nasync def a():\n    pass\n"
+  },
+  "symbols_match_imports": {
+   "facts": {
+    "called": [],
+    "complexity": 1.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "q",
+     "t"
+    ],
+    "imports": [
+     [
+      "q",
+      [
+       "u"
+      ],
+      0,
+      false
+     ],
+     [
+      "t",
+      [],
+      0,
+      false
+     ],
+     [
+      "t",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 5,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "t": [
+       "t",
+       null,
+       0
+      ],
+      "u": [
+       "q",
+       "u",
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "symbols_match_imports.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": [
+      [
+       "t",
+       [
+        "t",
+        null,
+        0
+       ]
+      ],
+      [
+       "u",
+       [
+        "q",
+        "u",
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import t\nmatch x:\n    case 1:\n        import t\n        from q import u\n"
+  },
+  "symbols_no_calls": {
+   "facts": {
+    "called": [],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "os"
+    ],
+    "imports": [
+     [
+      "os",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 3,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "os": [
+       "os",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "symbols_no_calls.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "symbols_no_calls.py",
+       "f",
+       3,
+       []
+      ]
+     ],
+     "imports": [
+      [
+       "os",
+       [
+        "os",
+        null,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import os\nx = 1\ndef f(): pass\n"
+  },
+  "symbols_redefined": {
+   "facts": {
+    "called": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "f"
+    ],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 8,
+    "measures": [
+     2.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "symbols_redefined.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [
+      [
+       "K",
+       []
+      ]
+     ],
+     "functions": [
+      [
+       "f",
+       "symbols_redefined.py",
+       "f",
+       3,
+       [
+        [
+         "name",
+         null,
+         "c",
+         3
+        ]
+       ]
+      ],
+      [
+       "g",
+       "symbols_redefined.py",
+       "g",
+       2,
+       [
+        [
+         "name",
+         null,
+         "b",
+         2
+        ]
+       ]
+      ],
+      [
+       "K.f",
+       "symbols_redefined.py",
+       "K.f",
+       8,
+       [
+        [
+         "name",
+         null,
+         "d",
+         8
+        ]
+       ]
+      ],
+      [
+       "<module>",
+       "symbols_redefined.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "f",
+         6
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "def f(): a()\ndef g(): b()\ndef f(): c()\nclass K: pass\nclass K(Base): pass\nf()\nclass K:\n    def f(self): d()\n"
+  },
+  "symbols_same_line": {
+   "facts": {
+    "called": [
+     "",
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "g",
+     "h",
+     "j",
+     "k"
+    ],
+    "complexity": 0.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [],
+    "imports": [],
+    "loc": 3,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {},
+     "mounts": [],
+     "own_prefix": {},
+     "path": "symbols_same_line.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "f",
+       "symbols_same_line.py",
+       "f",
+       1,
+       [
+        [
+         "name",
+         null,
+         "a",
+         2
+        ],
+        [
+         "name",
+         null,
+         "b",
+         2
+        ],
+        [
+         "name",
+         null,
+         "c",
+         2
+        ],
+        [
+         "name",
+         null,
+         "d",
+         2
+        ],
+        [
+         "name",
+         null,
+         "e",
+         2
+        ],
+        [
+         "name",
+         null,
+         "g",
+         2
+        ],
+        [
+         "name",
+         null,
+         "h",
+         3
+        ],
+        [
+         "name",
+         null,
+         "j",
+         3
+        ],
+        [
+         "name",
+         null,
+         "k",
+         3
+        ]
+       ]
+      ]
+     ],
+     "imports": []
+    }
+   },
+   "source": "def f():\n    x = a(b()) + c(d(e()), g())\n    h(i)(j(k()))\n"
+  },
+  "syntax": {
+   "facts": {
+    "called": null,
+    "complexity": 1.0,
+    "entry_reasons": [
+     "__main__ guard"
+    ],
+    "generated": false,
+    "has_error": true,
+    "imported": null,
+    "imports": [
+     [
+      "a",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 3,
+    "measures": null,
+    "routes": null,
+    "symbols": null
+   },
+   "source": "import a\ndef (:\nif __name__ == '__main__':\n"
+  },
+  "try_import": {
+   "facts": {
+    "called": [
+     "ctx"
+    ],
+    "complexity": 2.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "done",
+     "fast",
+     "inside",
+     "loop",
+     "slow"
+    ],
+    "imports": [
+     [
+      "done",
+      [],
+      0,
+      false
+     ],
+     [
+      "fast",
+      [],
+      0,
+      false
+     ],
+     [
+      "inside",
+      [],
+      0,
+      false
+     ],
+     [
+      "loop",
+      [],
+      0,
+      false
+     ],
+     [
+      "slow",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 10,
+    "measures": [
+     1.0,
+     1
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "done": [
+       "done",
+       null,
+       0
+      ],
+      "fast": [
+       "fast",
+       null,
+       0
+      ],
+      "inside": [
+       "inside",
+       null,
+       0
+      ],
+      "loop": [
+       "loop",
+       null,
+       0
+      ],
+      "slow": [
+       "slow",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "try_import.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [
+      [
+       "<module>",
+       "try_import.py",
+       "<module>",
+       1,
+       [
+        [
+         "name",
+         null,
+         "ctx",
+         7
+        ]
+       ]
+      ]
+     ],
+     "imports": [
+      [
+       "fast",
+       [
+        "fast",
+        null,
+        0
+       ]
+      ],
+      [
+       "done",
+       [
+        "done",
+        null,
+        0
+       ]
+      ],
+      [
+       "inside",
+       [
+        "inside",
+        null,
+        0
+       ]
+      ],
+      [
+       "loop",
+       [
+        "loop",
+        null,
+        0
+       ]
+      ],
+      [
+       "slow",
+       [
+        "slow",
+        null,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "try:\n    import fast\nexcept ImportError:\n    import slow\nfinally:\n    import done\nwith ctx():\n    import inside\nfor i in x:\n    import loop\n"
+  },
+  "type_checking": {
+   "facts": {
+    "called": [],
+    "complexity": 3.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "elif_branch",
+     "last",
+     "only_types",
+     "runtime",
+     "t",
+     "typing"
+    ],
+    "imports": [
+     [
+      "elif_branch",
+      [],
+      0,
+      false
+     ],
+     [
+      "last",
+      [],
+      0,
+      false
+     ],
+     [
+      "only_types",
+      [],
+      0,
+      true
+     ],
+     [
+      "runtime",
+      [],
+      0,
+      false
+     ],
+     [
+      "t",
+      [
+       "U"
+      ],
+      0,
+      true
+     ],
+     [
+      "typing",
+      [
+       "TYPE_CHECKING"
+      ],
+      0,
+      false
+     ],
+     [
+      "typing",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 12,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "TYPE_CHECKING": [
+       "typing",
+       "TYPE_CHECKING",
+       0
+      ],
+      "U": [
+       "t",
+       "U",
+       0
+      ],
+      "elif_branch": [
+       "elif_branch",
+       null,
+       0
+      ],
+      "last": [
+       "last",
+       null,
+       0
+      ],
+      "only_types": [
+       "only_types",
+       null,
+       0
+      ],
+      "runtime": [
+       "runtime",
+       null,
+       0
+      ],
+      "typing": [
+       "typing",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "type_checking.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": [
+      [
+       "TYPE_CHECKING",
+       [
+        "typing",
+        "TYPE_CHECKING",
+        0
+       ]
+      ],
+      [
+       "typing",
+       [
+        "typing",
+        null,
+        0
+       ]
+      ],
+      [
+       "only_types",
+       [
+        "only_types",
+        null,
+        0
+       ]
+      ],
+      [
+       "runtime",
+       [
+        "runtime",
+        null,
+        0
+       ]
+      ],
+      [
+       "U",
+       [
+        "t",
+        "U",
+        0
+       ]
+      ],
+      [
+       "elif_branch",
+       [
+        "elif_branch",
+        null,
+        0
+       ]
+      ],
+      [
+       "last",
+       [
+        "last",
+        null,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "from typing import TYPE_CHECKING\nif TYPE_CHECKING:\n    import only_types\nelse:\n    import runtime\nimport typing\nif typing.TYPE_CHECKING:\n    from t import U\nelif X:\n    import elif_branch\nelse:\n    import last\n"
+  },
+  "unicode": {
+   "facts": {
+    "called": [],
+    "complexity": 1.0,
+    "entry_reasons": [],
+    "generated": false,
+    "has_error": false,
+    "imported": [
+     "émoji"
+    ],
+    "imports": [
+     [
+      "émoji",
+      [],
+      0,
+      false
+     ]
+    ],
+    "loc": 4,
+    "measures": [
+     1.0,
+     0
+    ],
+    "routes": {
+     "decls": [],
+     "framework_hint": {},
+     "imports": {
+      "émoji": [
+       "émoji",
+       null,
+       0
+      ]
+     },
+     "mounts": [],
+     "own_prefix": {},
+     "path": "unicode.py",
+     "registered": [],
+     "urlpatterns": []
+    },
+    "symbols": {
+     "classes": [],
+     "functions": [],
+     "imports": [
+      [
+       "émoji",
+       [
+        "émoji",
+        null,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   "source": "import émoji\nname = 'ünïcode'\nif x:\n    pass\n"
+  }
+ },
+ "python_style": {
+  "async": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 2,
+     "present": 1
+    },
+    "docstring.style": {
+     "plain": 1
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "function.lines": {
+     "2": 1,
+     "3": 1
+    },
+    "function.params": {
+     "0": 1,
+     "1": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "naming.function": {
+     "snake": 1
+    },
+    "structure.top_level": {
+     "function": 2
+    },
+    "typehints.params": {
+     "bare": 1
+    },
+    "typehints.returns": {
+     "bare": 2
+    }
+   },
+   "has_error": false,
+   "source": "async def run_it(self, cls, other):\n    '''Doc.'''\n    return other\n@decorator\nasync def go():\n    pass\n"
+  },
+  "blank": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 1
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    }
+   },
+   "has_error": false,
+   "source": "\n\n   \n"
+  },
+  "continued": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 2
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "function.lines": {
+     "4": 1
+    },
+    "function.params": {
+     "2": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "structure.top_level": {
+     "function": 1
+    },
+    "typehints.params": {
+     "bare": 2
+    },
+    "typehints.returns": {
+     "bare": 1
+    }
+   },
+   "has_error": false,
+   "source": "def f(a,\n      b):\n    return (a +\n            b)\n"
+  },
+  "crlf": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 1,
+     "present": 1
+    },
+    "docstring.style": {
+     "plain": 1
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "function.lines": {
+     "3": 1
+    },
+    "function.params": {
+     "0": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "naming.constant": {
+     "lower": 1
+    },
+    "naming.function": {
+     "snake": 1
+    },
+    "structure.top_level": {
+     "function": 1
+    },
+    "typehints.returns": {
+     "bare": 1
+    }
+   },
+   "has_error": false,
+   "source": "def a_b():\r\n    '''d'''\r\n    return 1\r\n\r\nx = 1\r\n"
+  },
+  "docstrings": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 2,
+     "present": 4
+    },
+    "docstring.style": {
+     "google": 1,
+     "numpy": 1,
+     "plain": 1,
+     "rest": 1
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "function.lines": {
+     "2": 3,
+     "4": 2
+    },
+    "function.params": {
+     "0": 5
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "structure.top_level": {
+     "function": 5
+    },
+    "typehints.returns": {
+     "bare": 5
+    }
+   },
+   "has_error": false,
+   "source": "def a():\n    \"\"\"Plain.\"\"\"\ndef b():\n    \"\"\"Args:\n        x: y\n    \"\"\"\ndef c():\n    \"\"\"Parameters\n    ----------\n    \"\"\"\ndef d():\n    \"\"\":param x: y\"\"\"\ndef e():\n    \"\"\n"
+  },
+  "empty": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 1
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    }
+   },
+   "has_error": false,
+   "source": ""
+  },
+  "errors": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 2
+    },
+    "errors.except": {
+     "bare": 1,
+     "broad": 1,
+     "specific": 1
+    },
+    "errors.exception_classes": {
+     "defined": 1
+    },
+    "errors.raise_in_handler": {
+     "from": 1,
+     "plain": 1
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "naming.class": {
+     "pascal": 1
+    },
+    "structure.top_level": {
+     "class": 1
+    }
+   },
+   "has_error": false,
+   "source": "try:\n    pass\nexcept:\n    raise ValueError('x')\nexcept Exception as e:\n    raise KeyError('y') from e\nexcept (A, B):\n    pass\nclass MyError(Exception): pass\n"
+  },
+  "imports": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 1
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "imports.form": {
+     "from": 2,
+     "import": 2,
+     "relative": 1
+    },
+    "imports.future_annotations": {
+     "present": 1
+    },
+    "libs.cli": {
+     "argparse": 1
+    },
+    "libs.http": {
+     "httpx": 1,
+     "requests": 1
+    },
+    "tests.framework": {
+     "pytest": 1
+    }
+   },
+   "has_error": false,
+   "source": "from __future__ import annotations\nimport pytest, requests.api\nfrom . import sibling\nfrom httpx import get\nimport argparse\n"
+  },
+  "match": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 2
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "function.lines": {
+     "4": 1
+    },
+    "function.params": {
+     "1": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "structure.top_level": {
+     "function": 1
+    },
+    "typehints.params": {
+     "bare": 1
+    },
+    "typehints.returns": {
+     "bare": 1
+    }
+   },
+   "has_error": false,
+   "source": "def f(x):\n    match x:\n        case 1:\n            return 'a'\n"
+  },
+  "naming": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 5
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "function.lines": {
+     "1": 2
+    },
+    "function.params": {
+     "0": 2
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "naming.class": {
+     "other": 1,
+     "pascal": 1
+    },
+    "naming.constant": {
+     "lower": 1,
+     "upper": 1
+    },
+    "naming.function": {
+     "camel": 1,
+     "snake": 1
+    },
+    "structure.top_level": {
+     "class": 2
+    },
+    "typehints.returns": {
+     "bare": 2
+    }
+   },
+   "has_error": false,
+   "source": "MAX_SIZE = 3\n_hidden = (1, 2)\nclass Cart:\n    def total_price(self): pass\n    def toCamel(self): pass\nclass lower_class: pass\n"
+  },
+  "nested": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 4
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "function.lines": {
+     "2": 1,
+     "6": 1
+    },
+    "function.params": {
+     "0": 1,
+     "1": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "naming.class": {
+     "pascal": 1
+    },
+    "naming.function": {
+     "snake": 1
+    },
+    "structure.top_level": {
+     "function": 1
+    },
+    "typehints.params": {
+     "bare": 1
+    },
+    "typehints.returns": {
+     "bare": 2
+    }
+   },
+   "has_error": false,
+   "source": "def outer():\n    def inner_one(a):\n        return a\n    class Inner:\n        pass\n    return inner_one\n"
+  },
+  "output": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 1
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "imports.form": {
+     "import": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "output.channel": {
+     "logging": 2,
+     "print": 1
+    }
+   },
+   "has_error": false,
+   "source": "import logging\nlogger = logging.getLogger()\nprint('x')\nlogger.info('y')\nlog.warn('z')\n"
+  },
+  "strings": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 1
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "strings.format": {
+     "format": 1,
+     "fstring": 4,
+     "percent": 1
+    }
+   },
+   "has_error": false,
+   "source": "a = f\"{x:>{w}} {y}\"\nb = \"{}\".format(1)\nc = \"%s\" % 1\nd = f\"{f'{z}'}\"\n"
+  },
+  "tests": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 3
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "function.lines": {
+     "1": 2
+    },
+    "function.params": {
+     "0": 1,
+     "1": 1
+    },
+    "imports.form": {
+     "import": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "naming.function": {
+     "snake": 1
+    },
+    "structure.top_level": {
+     "function": 2
+    },
+    "tests.framework": {
+     "pytest": 1
+    },
+    "tests.markers": {
+     "fixture": 1,
+     "parametrize": 1
+    },
+    "typehints.params": {
+     "bare": 1
+    },
+    "typehints.returns": {
+     "bare": 2
+    }
+   },
+   "has_error": false,
+   "source": "import pytest\n@pytest.fixture\ndef a(): ...\n@pytest.mark.parametrize('x', [1])\ndef test_b(x): ...\n"
+  },
+  "types": {
+   "counts": {
+    "docstring.coverage": {
+     "missing": 2
+    },
+    "file.lines": {
+     "0": 1
+    },
+    "function.lines": {
+     "1": 1
+    },
+    "function.params": {
+     "2": 1
+    },
+    "imports.form": {
+     "from": 1
+    },
+    "imports.future_annotations": {
+     "absent": 1
+    },
+    "structure.top_level": {
+     "function": 1
+    },
+    "typehints.generics": {
+     "builtin": 1,
+     "typing": 1
+    },
+    "typehints.optional": {
+     "Optional": 2,
+     "x_or_none": 2
+    },
+    "typehints.params": {
+     "annotated": 3,
+     "bare": 1
+    },
+    "typehints.returns": {
+     "annotated": 1
+    }
+   },
+   "has_error": false,
+   "source": "from typing import List, Optional\ndef f(a: Optional[int], b: int | None, *args: List[str], **kw) -> dict[str, int | None]: ...\nx: Optional[int] = None\n"
+  }
+ }
+}

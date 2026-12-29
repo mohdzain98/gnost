@@ -6,7 +6,8 @@ import json
 
 import pytest
 
-from gnost.facts import FactsStore, PythonFactsExtractor, StyleCounts, merge_counts
+from gnost.facts import StyleCounts, merge_counts
+from tests.helpers import facts_of_source
 
 SAMPLE = '''"""Module doc."""
 from __future__ import annotations
@@ -47,7 +48,7 @@ def camelCase(a: list[int] | None = None):
 
 
 def counts(source: str = SAMPLE) -> dict[str, dict[str, int]]:
-    facts = PythonFactsExtractor(style=True).extract("a.py", source)
+    facts = facts_of_source(source, style=True)
     assert facts.style is not None
     return {g: dict(o) for g, o in facts.style.groups.items()}
 
@@ -125,16 +126,14 @@ class TestStyleReading:
             assert secret not in text
 
     def test_it_is_only_read_when_asked_for(self) -> None:
-        assert PythonFactsExtractor().extract("a.py", SAMPLE).style is None
+        assert facts_of_source(SAMPLE).style is None
 
     def test_a_file_that_does_not_parse_has_no_style(self) -> None:
-        facts = PythonFactsExtractor(style=True).extract("a.py", "def (:\n")
+        facts = facts_of_source("def (:\n", style=True)
         assert facts.has_error and facts.style is None
 
     def test_the_store_can_be_built_to_read_style(self) -> None:
-        store = FactsStore([PythonFactsExtractor(style=True)])
-        facts = store.get("a.py", SAMPLE)
-        assert facts is not None and facts.style is not None
+        assert facts_of_source(SAMPLE, style=True).style is not None
 
 
 class TestStyleCounts:
@@ -152,7 +151,7 @@ class TestStyleCounts:
         assert merge_counts([]).to_dict() == {}
 
     def test_two_files_merge_to_the_sum_of_their_counts(self) -> None:
-        one = PythonFactsExtractor(style=True).extract("a.py", SAMPLE).style
+        one = facts_of_source(SAMPLE, style=True).style
         assert one is not None
         double = merge_counts([one, one]).to_dict()
         assert double["naming.class"] == {"pascal": 4}

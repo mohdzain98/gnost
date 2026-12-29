@@ -1,7 +1,7 @@
-"""Time GNOST with and without the Rust core on folders of real code, and compare the results.
+"""Time GNOST on folders of real code, and compare its output with an earlier run.
 
 Each corpus must be its own git root (run `git init` in it), or GNOST analyses the repository above it.
-Usage: python scripts/benchmark_core.py --gnost PATH --corpus NAME=DIR[@RUNS] ... [--out FILE.json]
+Usage: python scripts/benchmark_core.py --gnost PATH --corpus NAME=DIR[@RUNS] ... [--baseline FILE.json]
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import sys
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 MIB = 1024 * 1024
 RSS_UNIT = (
@@ -41,7 +41,7 @@ class Sample:
 
 
 def measure(cmd: List[str], env: Dict[str, str], cwd: Optional[Path] = None) -> Sample:
-    """Run cmd once and read its own resource use (not its children's) from wait4."""
+    """Run cmd once and read its own resource use (not its children's) from wait4, where there is one."""
     start = time.perf_counter()
     with subprocess.Popen(
         cmd,
@@ -52,20 +52,16 @@ def measure(cmd: List[str], env: Dict[str, str], cwd: Optional[Path] = None) -> 
         text=True,
     ) as proc:
         out = proc.stdout.read() if proc.stdout else ""
-        _, status, usage = os.wait4(proc.pid, 0)
-        proc.returncode = (
-            os.waitstatus_to_exitcode(status)
-            if hasattr(os, "waitstatus_to_exitcode")
-            else status
-        )
+        if hasattr(os, "wait4"):
+            _, status, usage = os.wait4(proc.pid, 0)
+            proc.returncode = os.waitstatus_to_exitcode(status)
+            cpu = usage.ru_utime + usage.ru_stime
+            rss = usage.ru_maxrss * RSS_UNIT / MIB
+        else:  # Windows has no wait4: wall time and exit code only
+            proc.wait()
+            cpu = rss = 0.0
     wall = time.perf_counter() - start
-    return Sample(
-        wall,
-        usage.ru_utime + usage.ru_stime,
-        usage.ru_maxrss * RSS_UNIT / MIB,
-        proc.returncode,
-        out,
-    )
+    return Sample(wall, cpu, rss, proc.returncode, out)
 
 
 def median(samples: List[Sample]) -> Dict[str, float]:
@@ -83,52 +79,43 @@ def digest(path: Path) -> Optional[str]:
 
 
 def profile_digest(path: Path) -> Optional[str]:
-    """Hash of a learn profile's Python counts; the core's `es.*` counts and file total are left out."""
+    """Hash of the counts of a learn profile (its date and name are left out)."""
     if not path.exists():
         return None
     counts = json.loads(path.read_text())["counts"]
-    python = {k: v for k, v in sorted(counts.items()) if not k.startswith("es.")}
-    return hashlib.sha256(json.dumps(python).encode()).hexdigest()[:16]
+    return hashlib.sha256(json.dumps(counts, sort_keys=True).encode()).hexdigest()[:16]
 
 
 class Benchmark:
-    """Runs the commands against one gnost executable, in core mode or in Python-readers mode."""
+    """Runs the commands against one gnost executable."""
 
     def __init__(self, gnost: Path, work: Path) -> None:
         self.gnost = gnost
         self.work = work
 
-    def env(
-        self, python_readers: bool, threads: Optional[int] = None
-    ) -> Dict[str, str]:
-        """The environment for one mode; update checks off, optional rayon thread count."""
-        env = {
-            k: v
-            for k, v in os.environ.items()
-            if k not in ("GNOST_CORE", "RAYON_NUM_THREADS")
-        }
+    def env(self, threads: Optional[int] = None) -> Dict[str, str]:
+        """The environment of one run; update checks off, optional rayon thread count."""
+        env = {k: v for k, v in os.environ.items() if k != "RAYON_NUM_THREADS"}
         env["GNOST_NO_UPDATE_CHECK"] = "1"
         env["GNOST_LEARN_DIR"] = str(self.work / "learn")
-        if python_readers:
-            env["GNOST_CORE"] = "python"
         if threads:
             env["RAYON_NUM_THREADS"] = str(threads)
         return env
 
     def onboard(
-        self, corpus: Path, python_readers: bool, threads: Optional[int] = None
+        self, corpus: Path, threads: Optional[int] = None
     ) -> Tuple[Sample, Optional[str]]:
         """Run `gnost onboard` and return its sample and the hash of the insights file it wrote."""
         shutil.rmtree(corpus / ".gnost", ignore_errors=True)
         cmd = [str(self.gnost), "onboard", str(corpus), "--no-progress", "--no-html"]
-        sample = measure(cmd, self.env(python_readers, threads))
+        sample = measure(cmd, self.env(threads))
         return sample, digest(corpus / ".gnost" / "insights.json")
 
-    def learn(self, corpus: Path, python_readers: bool) -> Tuple[Sample, Optional[str]]:
+    def learn(self, corpus: Path) -> Tuple[Sample, Optional[str]]:
         """Run `gnost learn` into a scratch profile folder; return the sample and the profile's hash."""
         folder = self.work / "learn"
         shutil.rmtree(folder, ignore_errors=True)
-        env = self.env(python_readers)
+        env = self.env()
         env["HOME"] = env["USERPROFILE"] = str(
             self.work
         )  # a profile is never written to the real home
@@ -136,59 +123,44 @@ class Benchmark:
         files = sorted((folder / "profiles").glob("*.json"))
         return sample, profile_digest(files[0]) if files else None
 
-    def startup(self, python_readers: bool, runs: int) -> Dict[str, float]:
+    def startup(self, runs: int) -> Dict[str, float]:
         """Median time of `gnost version`, the cost of starting and importing."""
         samples = [
-            measure([str(self.gnost), "version"], self.env(python_readers))
-            for _ in range(runs)
+            measure([str(self.gnost), "version"], self.env()) for _ in range(runs)
         ]
         return median(samples)
 
 
-def compare_onboard(
-    bench: Benchmark, name: str, corpus: Path, runs: int
+def time_command(
+    label: str, name: str, runs: int, once: Callable[[], Tuple[Sample, Optional[str]]]
 ) -> Dict[str, object]:
-    """Time onboard in both modes and check that the insights file is identical."""
-    result: Dict[str, object] = {"corpus": name}
-    hashes = {}
-    for mode, python_readers in (("core", False), ("python", True)):
-        pairs = [bench.onboard(corpus, python_readers) for _ in range(runs)]
-        result[mode] = {**median([p[0] for p in pairs]), "exit": pairs[-1][0].code}
-        hashes[mode] = pairs[-1][1]
-        print(f"onboard {name:<9} {mode:<7} {result[mode]}", flush=True)
-    result["same_insights"] = (
-        hashes["core"] is not None and hashes["core"] == hashes["python"]
-    )
-    result["insights_hash"] = hashes
+    """Run a command `runs` times: the median sample, its exit code and the hash of its output."""
+    pairs = [once() for _ in range(runs)]
+    result: Dict[str, object] = {
+        "corpus": name,
+        "core": {**median([p[0] for p in pairs]), "exit": pairs[-1][0].code},
+        "hash": pairs[-1][1],
+    }
+    print(f"{label:<7} {name:<9} {result['core']} {result['hash']}", flush=True)
     return result
 
 
-def compare_learn(
-    bench: Benchmark, name: str, corpus: Path, runs: int
-) -> Dict[str, object]:
-    """Time learn in both modes and check that the profile it keeps is the same."""
-    result: Dict[str, object] = {"corpus": name}
-    hashes = {}
-    for mode, python_readers in (("core", False), ("python", True)):
-        pairs = [bench.learn(corpus, python_readers) for _ in range(runs)]
-        result[mode] = {**median([p[0] for p in pairs]), "exit": pairs[-1][0].code}
-        hashes[mode] = pairs[-1][1]
-        print(f"learn   {name:<9} {mode:<7} {result[mode]}", flush=True)
-    result["same_profile"] = (
-        hashes["core"] is not None and hashes["core"] == hashes["python"]
-    )
-    result["python_exit"] = NOTHING_TO_LEARN.get(
-        result["python"]["exit"], result["python"]["exit"]
-    )
-    result["profile_hash"] = hashes
-    return result
+def differences(report: Dict[str, object], baseline: Dict[str, object]) -> List[str]:
+    """The commands whose output hash is not the one of the baseline run."""
+    found: List[str] = []
+    for command in ("onboard", "learn"):
+        earlier = {r["corpus"]: r["hash"] for r in baseline.get(command, [])}
+        for row in report.get(command, []):
+            if row["corpus"] in earlier and row["hash"] != earlier[row["corpus"]]:
+                found.append(f"{command} {row['corpus']}")
+    return found
 
 
 def scaling(bench: Benchmark, name: str, corpus: Path) -> List[Dict[str, object]]:
     """Time onboard with the core on 1, 2, 4 and 8 threads."""
     rows = []
     for threads in THREADS:
-        sample, _ = bench.onboard(corpus, False, threads)
+        sample, _ = bench.onboard(corpus, threads)
         rows.append(
             {
                 "corpus": name,
@@ -222,6 +194,11 @@ def main(argv: List[str]) -> int:
         default=[],
         help="corpus names to time on 1-8 threads",
     )
+    parser.add_argument(
+        "--baseline",
+        type=Path,
+        help="an earlier --out file: its output hashes must match",
+    )
     parser.add_argument("--skip-learn", action="store_true")
     parser.add_argument("--skip-onboard", action="store_true")
     parser.add_argument("--work", type=Path, default=Path(".cache/benchmark"))
@@ -234,25 +211,37 @@ def main(argv: List[str]) -> int:
         "machine": f"{os.cpu_count()} cores, {sys.platform}",
         "version": subprocess.run(
             [str(bench.gnost), "version"],
-            env=bench.env(False),
+            env=bench.env(),
             capture_output=True,
             text=True,
         ).stdout.strip(),
     }
-    report["startup"] = {
-        "core": bench.startup(False, 10),
-        "python": bench.startup(True, 10),
-    }
+    report["startup"] = bench.startup(10)
     print("startup", report["startup"], flush=True)
     if not args.skip_onboard:
-        report["onboard"] = [compare_onboard(bench, n, p, r) for n, p, r in corpora]
+        report["onboard"] = [
+            time_command("onboard", n, r, lambda p=p: bench.onboard(p))
+            for n, p, r in corpora
+        ]
     if not args.skip_learn:
-        report["learn"] = [compare_learn(bench, n, p, min(r, 2)) for n, p, r in corpora]
+        report["learn"] = [
+            time_command("learn", n, min(r, 2), lambda p=p: bench.learn(p))
+            for n, p, r in corpora
+        ]
     report["scaling"] = [
         row for n, p, _ in corpora if n in args.scaling for row in scaling(bench, n, p)
     ]
     args.out.write_text(json.dumps(report, indent=2, default=asdict) + "\n")
     print(f"wrote {args.out}")
+    if args.baseline:
+        changed = differences(report, json.loads(args.baseline.read_text()))
+        print(
+            "output differs from the baseline:"
+            if changed
+            else "output equals the baseline",
+            *changed,
+        )
+        return 1 if changed else 0
     return 0
 
 

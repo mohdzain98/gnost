@@ -1,4 +1,4 @@
-"""The tree-sitter layer: parser factory, JS/TS/Java queries, fallbacks and same-package Java edges."""
+"""The tree-sitter layer (parser factory) and what the Rust core reads from JS, TS and Java files: imports, same-package Java edges."""
 
 from __future__ import annotations
 
@@ -13,8 +13,8 @@ from gnost.languages.java import JavaAdapter
 from gnost.languages.javascript import JavaScriptAdapter
 from gnost.languages.typescript import TypeScriptAdapter
 from gnost.parsing import ParserFactory, default_factory
-from gnost.parsing.queries import EcmaScriptQueries, JavaQueries
 from gnost.scanner.engine import ScannerEngine
+from tests.helpers import imports_of
 
 FACTORY = default_factory()
 needs_grammars = pytest.mark.skipif(
@@ -91,12 +91,7 @@ def test_comments_and_strings_cannot_fake_an_import() -> None:
         "const text = \"import c from 'in-a-string'\";\n"
         "import real from './real';\n"
     )
-    assert pairs(JavaScriptAdapter().detect_imports("f.js", source)) == [
-        ("./real", False)
-    ]
-    # the text reader is the one that is fooled; that is why the tree is used
-    regex = JavaScriptAdapter(regex_factory()).detect_imports("f.js", source)
-    assert len(regex) > 1
+    assert pairs(imports_of(JavaScriptAdapter(), "f.js", source)) == [("./real", False)]
 
 
 @needs_grammars
@@ -107,7 +102,7 @@ def test_every_import_form_in_javascript() -> None:
         "const e = require('./e');\nconst f = () => import('./f');\n"
         "const g = require(`./template`);\nconst h = require(name);\n"
     )
-    got = dict(pairs(JavaScriptAdapter().detect_imports("m.js", source)))
+    got = dict(pairs(imports_of(JavaScriptAdapter(), "m.js", source)))
     assert got == {
         "./a": False,
         "./b": False,
@@ -128,7 +123,7 @@ def test_type_only_imports_are_deferred_in_typescript() -> None:
         "import {type D, E} from './c';\nexport type {F} from './f';\n"
         "import x = require('./x');\nimport {y} from './y';\nimport type {Y} from './y';\n"
     )
-    got = dict(pairs(TypeScriptAdapter().detect_imports("m.ts", source)))
+    got = dict(pairs(imports_of(TypeScriptAdapter(), "m.ts", source)))
     assert got["./a"] is True and got["./b"] is True and got["./f"] is True
     assert got["./c"] is False  # one real name makes it a real import
     assert got["./x"] is False
@@ -138,11 +133,9 @@ def test_type_only_imports_are_deferred_in_typescript() -> None:
 @needs_grammars
 def test_tsx_and_jsx_files_parse() -> None:
     tsx = "import React from 'react';\nexport const A = () => <div>{import('./lazy')}</div>;\n"
-    assert (
-        dict(pairs(TypeScriptAdapter().detect_imports("a.tsx", tsx)))["react"] is False
-    )
+    assert dict(pairs(imports_of(TypeScriptAdapter(), "a.tsx", tsx)))["react"] is False
     jsx = "import B from './b';\nconst C = () => <B/>;\n"
-    assert pairs(JavaScriptAdapter().detect_imports("c.jsx", jsx)) == [("./b", False)]
+    assert pairs(imports_of(JavaScriptAdapter(), "c.jsx", jsx)) == [("./b", False)]
 
 
 @needs_grammars
@@ -150,31 +143,22 @@ def test_a_syntax_error_does_not_lose_the_rest_of_the_file() -> None:
     source = (
         "import ok from './ok';\nfunction broken( {{{ \nimport also from './also';\n"
     )
-    got = dict(pairs(JavaScriptAdapter().detect_imports("bad.js", source)))
+    got = dict(pairs(imports_of(JavaScriptAdapter(), "bad.js", source)))
     assert "./ok" in got
 
 
 @needs_grammars
 def test_empty_binary_and_non_utf8_content_do_not_crash() -> None:
     adapter = JavaScriptAdapter()
-    assert adapter.detect_imports("e.js", "") == []
-    assert adapter.detect_imports("b.js", "\x00\x01\x02 import") == []
-    assert adapter.detect_imports("n.js", "const s = '\udcff'; import a from './a';")
+    assert imports_of(adapter, "e.js", "") == []
+    assert imports_of(adapter, "b.js", "\x00\x01\x02 import") == []
+    assert imports_of(adapter, "n.js", "const s = '\udcff'; import a from './a';")
 
 
 @needs_grammars
 def test_very_deep_nesting_does_not_hit_the_recursion_limit() -> None:
     source = "const x = " + "(" * 4000 + "1" + ")" * 4000 + ";\nimport a from './a';\n"
-    assert ("./a", False) in pairs(JavaScriptAdapter().detect_imports("d.js", source))
-
-
-def test_the_regex_fallback_matches_the_tree_on_ordinary_code() -> None:
-    source = "import a from './a';\nconst b = require('./b');\nimport('./c');\n"
-    tree = dict(pairs(JavaScriptAdapter().detect_imports("m.js", source)))
-    regex = dict(
-        pairs(JavaScriptAdapter(regex_factory()).detect_imports("m.js", source))
-    )
-    assert tree == regex == {"./a": False, "./b": False, "./c": True}
+    assert ("./a", False) in pairs(imports_of(JavaScriptAdapter(), "d.js", source))
 
 
 # ---------------------------------------------------------------------- Java
@@ -188,20 +172,8 @@ JAVA = (
 
 
 @needs_grammars
-def test_java_queries() -> None:
-    tree = FACTORY.parse("java", JAVA.encode())
-    queries = JavaQueries()
-    assert queries.package(tree) == "p.q"
-    assert queries.imports(tree) == ["a.B", "a.C", "a.D"]
-    assert queries.declared_types(tree) == {"X", "Inner"}
-    assert {"Service", "Base", "Port", "Helper", "Util", "Config", "Missing"} <= (
-        queries.referenced_types(tree)
-    )
-
-
-@needs_grammars
 def test_java_adds_same_package_candidates_but_not_imported_or_own_names() -> None:
-    edges = JavaAdapter().detect_imports("X.java", JAVA)
+    edges = imports_of(JavaAdapter(), "X.java", JAVA)
     targets = [e.target for e in edges]
     assert targets[:3] == ["a.B", "a.C", "a.D"]  # explicit imports first
     assert "p.q.Helper" in targets and "p.q.Util" in targets and "p.q.Base" in targets
@@ -211,15 +183,8 @@ def test_java_adds_same_package_candidates_but_not_imported_or_own_names() -> No
 
 
 def test_java_without_a_package_has_no_same_package_candidates() -> None:
-    edges = JavaAdapter().detect_imports("A.java", "class A { B b; }")
+    edges = imports_of(JavaAdapter(), "A.java", "class A { B b; }")
     assert [e.target for e in edges] == []
-
-
-def test_java_regex_fallback_reads_plain_imports_only() -> None:
-    edges = JavaAdapter(regex_factory()).detect_imports(
-        "A.java", "package p;\nimport a.B;\nimport a.*;\nclass A { Same s; }\n"
-    )
-    assert [e.target for e in edges] == ["a.B"]
 
 
 @needs_grammars
@@ -271,20 +236,6 @@ def test_a_nested_class_import_resolves_to_the_outer_file(tmp_path: Path) -> Non
 
 
 # ------------------------------------------------------------ query classes direct
-
-
-@needs_grammars
-def test_ecmascript_queries_report_duplicates_in_source_order() -> None:
-    tree = FACTORY.parse("javascript", b"import a from 'x'; require('x'); import('y');")
-    refs = EcmaScriptQueries().imports(tree)
-    assert [(r.target, r.deferred) for r in refs] == [
-        ("x", False),
-        ("x", False),
-        ("y", True),
-    ]
-
-
-# -------------------------------------------------------------------- the report
 
 
 @needs_grammars

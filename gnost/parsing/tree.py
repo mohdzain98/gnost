@@ -2,7 +2,7 @@
 
 `SourceTree` keeps the bytes the tree was built from, so node text can be read back, and walks
 the tree without recursion (deep expressions cannot hit the recursion limit). Grammar-specific node
-names do not appear here; they live in `gnost.parsing.queries`.
+names do not appear here; the `analyze` rules know them.
 """
 
 from __future__ import annotations

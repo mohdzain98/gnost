@@ -2,14 +2,11 @@
 
 import json
 import os
-import re
 from typing import List, Optional
 
 from gnost.facts.native import NativeSources
 from gnost.languages.base import LanguageAdapter, EntryPoint, ImportEdge
 from gnost.languages.manifests import find_manifests
-from gnost.parsing import ParserFactory, default_factory
-from gnost.parsing.queries import EcmaScriptQueries
 
 
 class JavaScriptAdapter(LanguageAdapter):
@@ -17,14 +14,11 @@ class JavaScriptAdapter(LanguageAdapter):
     extensions = [".js", ".jsx", ".mjs", ".cjs"]
     entry_stems = {"index", "main", "server", "app"}
 
-    def __init__(self, parser_factory: Optional[ParserFactory] = None) -> None:
-        self.parsers = parser_factory or default_factory()
-        self.queries = EcmaScriptQueries()
+    def __init__(self) -> None:
         self.native = NativeSources()
 
     def prefetch(self, files: List[str]) -> None:
-        if self.parsers.enabled:
-            self.native.prefetch(files)
+        self.native.prefetch(files)
 
     # -------------------------
     # Entry Points
@@ -41,24 +35,10 @@ class JavaScriptAdapter(LanguageAdapter):
                     EntryPoint(file=file, reason="Common JS entry filename")
                 )
 
-            read = self.native.get(file)
+            read = self.native.read(file)
             if read is not None:
                 entry_points.extend(
                     EntryPoint(file=file, reason=r) for r in read.entry_reasons
-                )
-                continue
-
-            try:
-                with open(file, "r", encoding="utf-8", errors="ignore") as f:
-                    content = f.read()
-            except Exception:
-                continue
-
-            if re.search(
-                r"\b(?:app|server|srv|fastify|koa|http\w*)\.listen\s*\(", content
-            ) or re.search(r"\bcreateServer\s*\(", content):
-                entry_points.append(
-                    EntryPoint(file=file, reason="Server listen() call")
                 )
 
         return entry_points
@@ -67,57 +47,20 @@ class JavaScriptAdapter(LanguageAdapter):
     # Imports
     # -------------------------
 
-    # `from` clause of import/export, possibly spanning lines:
-    #   import a from 'x'  |  import { a,\n b } from 'x'  |  export * from 'x'
-    _FROM_RE = re.compile(
-        r"""\b(?:import|export)\s+(?:type\s+)?[^'";]*?\bfrom\s*['"]([^'"\n]+)['"]"""
-    )
-    _SIDE_EFFECT_RE = re.compile(r"""\bimport\s*['"]([^'"\n]+)['"]""")
-    _DYNAMIC_RE = re.compile(r"""\bimport\s*\(\s*['"]([^'"\n]+)['"]\s*\)""")
-    _REQUIRE_RE = re.compile(r"""\brequire\s*\(\s*['"]([^'"\n]+)['"]\s*\)""")
-
-    _TYPE_PREFIX_RE = re.compile(r"(?:import|export)\s+type\b")
-
     def detect_imports(self, file_path: str, content: str) -> List[ImportEdge]:
         """Imports with a flag for those that do not run when the module loads
         (dynamic `import()` and `import type`), so they cannot cause an
         import-time cycle. One eager import of a target makes its edge eager.
 
-        Read with tree-sitter (comments and strings cannot fool it); the text-based
-        code below is the fallback when no grammar is available."""
-        read = self.native.get(file_path)
-        found = list(read.imports) if read is not None else None
-        if found is None:
-            found = self._tree_imports(file_path, content)
-        if found is None:
-            found = self._regex_imports(content)
+        The Rust core reads the file from disk (`content` is not used); an unreadable file has none."""
+        read = self.native.read(file_path)
         deferred: dict = {}
-        for target, is_deferred in found:
+        for target, is_deferred in read.imports if read is not None else ():
             deferred[target] = deferred.get(target, True) and is_deferred
         return [
             ImportEdge(source=file_path, target=t, deferred=d)
             for t, d in deferred.items()
         ]
-
-    def _tree_imports(self, file_path: str, content: str) -> Optional[List[tuple]]:
-        """(target, deferred) pairs from the syntax tree, or None when it cannot be parsed."""
-        grammar = self.parsers.grammar_for(os.path.splitext(file_path)[1])
-        if grammar is None:
-            return None
-        tree = self.parsers.parse(grammar, content.encode("utf-8", "replace"))
-        if tree is None:
-            return None
-        return [(ref.target, ref.deferred) for ref in self.queries.imports(tree)]
-
-    def _regex_imports(self, content: str) -> List[tuple]:
-        """The text-based reader (fallback): (target, deferred) pairs."""
-        found: List[tuple] = []  # (target, deferred)
-        for m in self._FROM_RE.finditer(content):
-            found.append((m.group(1), bool(self._TYPE_PREFIX_RE.match(m.group(0)))))
-        for regex in (self._SIDE_EFFECT_RE, self._REQUIRE_RE):
-            found.extend((t, False) for t in regex.findall(content))
-        found.extend((t, True) for t in self._DYNAMIC_RE.findall(content))
-        return found
 
     # -------------------------
     # Framework Detection

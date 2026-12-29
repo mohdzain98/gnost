@@ -1,9 +1,8 @@
 # The Rust core
 
 GNOST's Rust core is the module `gnost._core`, built into the `gnost` wheel by maturin (`pyproject.toml`
-sets `manifest-path = "gnost_core/Cargo.toml"` and `module-name = "gnost._core"`). `gnost` uses it when it
-imports and `CONTRACT` matches, and falls back to its Python readers otherwise; `GNOST_CORE=python` turns
-it off. Today it reads the text facts, imports, entry reasons, framework signals, the call-graph symbols, route facts, complexity measures and the `gnost learn` style
+sets `manifest-path = "gnost_core/Cargo.toml"` and `module-name = "gnost._core"`). `gnost` stops with
+a clear message when it does not import or its `CONTRACT` does not match. It is the only reader of files. It reads the text facts, imports, entry reasons, framework signals, the call-graph symbols, route facts, complexity measures and the `gnost learn` style
 counts of Python files, and the imports and entry reasons of JavaScript, TypeScript and Java files. With the core, Python no longer parses a file it read.
 
 ## The contract
@@ -15,10 +14,9 @@ and imports, or `None`), `routes` (`RawRoutes`: decorators, mounts, `urlpatterns
 
 - Files are read in parallel with the GIL released; only plain values cross to Python.
 - `has_error` means the file did not parse (or could not be read): `imports` and `entry_reasons` then come
-  from text patterns, and `imported`, `called`, `symbols`, `routes`, `measures` and `style` are `None`. Python still reads such a file itself
-  until the Python readers are removed.
+  from text patterns, and `imported`, `called`, `symbols`, `routes`, `measures` and `style` are `None`.
 - `CONTRACT` is bumped whenever this shape changes. `gnost/facts/native.py` holds the same number and
-  ignores a core with another one.
+  refuses a core with another one.
 
 `extract_source(paths, want_style) -> list[RawSource]` reads JavaScript, TypeScript, TSX and Java files with tree-sitter, at the
 grammar versions the Python side pins (`tree-sitter-javascript 0.23.1`, `-typescript 0.23.2`, `-java 0.23.5`):
@@ -37,8 +35,7 @@ One folder per language; a new language is a new folder, and nothing else moves.
 - `src/python/`: one parse, every fact of a Python file (`mod.rs`). `imports.rs`: imports, entry reasons and
   framework signals, and their text-pattern fallback. `symbols.rs`: functions, classes, imports and calls for the
   call graph. `routes.rs`: decorators, mounts and `urlpatterns`. `measures.rs`: complexity as radon counts it and
-  silent `except` blocks. `tree.rs`: statements in `ast.walk` order. `style.rs`: the same groups and options as
-  `gnost/facts/style.py`.
+  silent `except` blocks. `tree.rs`: statements in `ast.walk` order. `style.rs`: the style groups and options.
 - `src/ecmascript/`: imports and entry points of JavaScript, TypeScript and TSX (`mod.rs`), and their style
   counts (`style.rs`). `src/java.rs`: imports and entry points of Java.
 - Parser: [`ruff_python_parser`](https://github.com/astral-sh/ruff), pinned to one revision in `Cargo.toml`.
@@ -50,9 +47,10 @@ One folder per language; a new language is a new folder, and nothing else moves.
 ```bash
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test   # in gnost_core/
 make core                                  # maturin develop --release: builds gnost/_core into .venv
-pytest tests/learn/test_rust_parity.py tests/facts
-python scripts/rust_facts_parity.py path/to/a/project --style   # both readers on real code, with timings
+pytest tests/facts                         # the golden tests (tests/fixtures/facts/golden.json)
+python scripts/benchmark_core.py --gnost "$(which gnost)" --corpus NAME=DIR --baseline FILE.json   # real code
 ```
 
-The parity test requires identical counts from both readers on edge-case snippets and on GNOST itself.
+The golden test requires the saved facts of every edge-case snippet; they were frozen from the Python readers
+that 0.11.0 removed. `GNOST_UPDATE_GOLDEN=1 pytest tests/facts/test_golden_facts.py` rewrites them: review the diff.
 The version in `gnost_core/Cargo.toml` must equal `gnost.__version__` (`tests/packaging/test_core_version.py`).

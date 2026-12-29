@@ -1,0 +1,31 @@
+{
+ "about": "Output hashes of gnost onboard (insights.json) and gnost learn (profile counts) on the pinned public corpora (not py-small: it is this repository's own folder and changes with every commit), taken on macOS arm64 with the 0.11.0 development build. scripts/benchmark_core.py --baseline compares against them.",
+ "onboard": [
+  {
+   "corpus": "java",
+   "hash": "a18c78968e98fb14"
+  },
+  {
+   "corpus": "py-large",
+   "hash": "9bfed068728becc1"
+  },
+  {
+   "corpus": "jsts",
+   "hash": "8868aff9705f1d1e"
+  }
+ ],
+ "learn": [
+  {
+   "corpus": "java",
+   "hash": "2925ce123e3e3d3d"
+  },
+  {
+   "corpus": "py-large",
+   "hash": "0a1a1b76aea5a5f8"
+  },
+  {
+   "corpus": "jsts",
+   "hash": "d27b4517925b5c0b"
+  }
+ ]
+}

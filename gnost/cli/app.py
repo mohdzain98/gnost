@@ -46,6 +46,7 @@ from gnost.reporters.mermaid import DEFAULT_MAX_EDGES
 from gnost.cli.commands.analysis import Analysis
 from gnost.ci.baseline import BaselineError
 from gnost.ci.exit_codes import ExitCode
+from gnost.facts.native import CoreMissingError
 from gnost.ci.run import CiOptions, CiRun
 from gnost.ci.scorecard import ScoreCard
 from gnost.analysis.utils.tool_command import RUN_TOOL_FLAG, run_tool_entry
@@ -1014,7 +1015,7 @@ def _run_remote_or_local(args: argparse.Namespace) -> int:
             args.source = target.url.text
             args.repo_slug = target.url.slug  # results go to .gnost/<repo-name>/
             return _dispatch(args)
-    except RemoteError as exc:
+    except (RemoteError, CoreMissingError) as exc:
         print(f"gnost: {exc}", file=sys.stderr)
         return ExitCode.USAGE
 

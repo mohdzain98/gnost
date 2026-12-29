@@ -9,14 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+
+- **The Python readers are gone; the Rust core is the only reader of files.** The Python file reader (`PythonFactsExtractor` and the import, symbol, route, measure and style readers), the tree-sitter import queries for JavaScript, TypeScript and Java, and their text-based fallbacks are removed. `GNOST_CORE=python` and the install without Rust no longer exist. A GNOST without its core (or with a core of another version) stops with one line saying how to get it. The output of `onboard` and `learn` is unchanged. Python files that the Python reader could not read (one sympy file nested deeper than its recursion limit) are now read.
+- `scripts/rust_facts_parity.py` and `scripts/rust_source_parity.py`, which compared the core with the Python readers. The facts of 83 edge-case files are saved in `tests/fixtures/facts/golden.json`, frozen from the Python readers, and a test compares the core with them (`GNOST_UPDATE_GOLDEN=1` rewrites them).
+
 ### Changed
 
+- `make install` requires Rust: it offers to install it and stops with a message when it is missing.
+- `scripts/benchmark_core.py` times the core only and compares its output with an earlier run (`--baseline`); the saved hashes are in `docs/benchmarks/outputs-0.11.0.json`.
 - **`onboard` is much faster on large folders.** Grouping file paths in the Mermaid diagrams no longer compares every pair of paths, and the keyword filter and the folder lookup do their work once. On the benchmark folders `onboard` takes 4.2 s on guava (was 35.9 s) and 5.0 s on django, sqlalchemy, sympy and pytest (was 31.7 s). The files it writes are byte for byte the same.
 - **Python files are read by the core in groups of 512**, which lowers peak memory (252 MiB instead of 325 MiB on the benchmark folder) at no cost in time. `GNOST_READ_CHUNK` changes the group size (0 reads all at once). To cap memory for JavaScript, TypeScript and Java, set `RAYON_NUM_THREADS`.
 
 ### Added
 
-- **Benchmark page and tools.** [Performance and quality of the Rust core](https://gnost.readthedocs.io/en/latest/performance.html) lists whole-command times, parity and memory, measured on four public folders that `scripts/benchmark_corpora.py` builds from pinned versions. `scripts/benchmark_core.py` times and compares them, and the manual `benchmark` workflow runs both on Linux and Windows.
+- **Benchmark page and tools.** [Performance and quality of the Rust core](https://gnost.readthedocs.io/en/latest/performance.html) lists whole-command times, parity and memory, measured on four public folders that `scripts/benchmark_corpora.py` builds from pinned versions. `scripts/benchmark_core.py` times them and compares their output with saved hashes. A one-off run on Linux and Windows found the core equal to the Python readers on every file, apart from one file the Python reader cannot read.
 
 ---
 

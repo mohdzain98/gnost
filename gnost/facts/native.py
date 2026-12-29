@@ -1,7 +1,7 @@
 """The bridge to the Rust core (`gnost._core`): many files read at once, as plain facts.
 
-The core is used when it imports and `GNOST_CORE` is not `python`; otherwise the Python
-readers do the work. A file the core could not parse is flagged and read by Python.
+The core is the only reader of Python, JavaScript, TypeScript and Java files. A file it could
+not parse comes back flagged `has_error`, with the facts it can still read from the text.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ CHUNK_ENV = "GNOST_READ_CHUNK"  # 0 reads every file in one call
 
 @dataclass(frozen=True)
 class NativeFacts:
-    """What the core read from one file; `has_error` means Python must read it."""
+    """What the core read from one file; `has_error` means it did not parse."""
 
     has_error: bool
     loc: int
@@ -42,15 +42,25 @@ class NativeFacts:
     style: StyleCounts | None = None
 
 
-def load_core() -> Any | None:
-    """The `gnost._core` module, or None when it is missing, off or of another contract."""
-    if os.environ.get("GNOST_CORE", "").lower() == "python":
-        return None
+class CoreMissingError(RuntimeError):
+    """The Rust core is not installed, or is not the version this GNOST expects."""
+
+
+def load_core() -> Any:
+    """The `gnost._core` module; raises `CoreMissingError` when it is missing or of another contract."""
     try:
         from gnost import _core
-    except ImportError:
-        return None
-    return _core if getattr(_core, "CONTRACT", None) == CONTRACT else None
+    except ImportError as error:
+        raise CoreMissingError(
+            "the Rust core (gnost._core) is not installed: install GNOST from a wheel "
+            "(pip install gnost) or build it with `make install`"
+        ) from error
+    if getattr(_core, "CONTRACT", None) != CONTRACT:
+        raise CoreMissingError(
+            f"the Rust core has contract {getattr(_core, 'CONTRACT', None)}, "
+            f"this GNOST needs {CONTRACT}: reinstall GNOST or rebuild the core"
+        )
+    return _core
 
 
 def chunks(paths: Sequence[str]) -> Iterator[list[str]]:
@@ -147,7 +157,7 @@ class SourceFacts:
 class NativeSources:
     """The core's reading of the JS, TS and Java files of a scan, by path.
 
-    Empty when the core is off, so an adapter asks `get` and falls back to its own reader.
+    A file the core could not read is left out, so `get` returns None for it.
     """
 
     def __init__(self) -> None:
@@ -156,8 +166,6 @@ class NativeSources:
     def prefetch(self, paths: Sequence[str], want_style: bool = False) -> None:
         """Read the files in one call; files the core could not read are left out."""
         core = load_core()
-        if core is None:
-            return
         for raw in core.extract_source(list(paths), want_style):
             if not raw.has_error:
                 self._found[raw.path] = SourceFacts(
@@ -169,4 +177,10 @@ class NativeSources:
 
     def get(self, path: str) -> SourceFacts | None:
         """The facts of a file the core read, else None."""
+        return self._found.get(path)
+
+    def read(self, path: str) -> SourceFacts | None:
+        """The facts of a file, read now when the scan did not prefetch it; None if unreadable."""
+        if path not in self._found:
+            self.prefetch([path])
         return self._found.get(path)

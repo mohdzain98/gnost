@@ -1,6 +1,6 @@
-"""Tests for file facts: each Python file is read and parsed once, and every consumer shares the result.
+"""Tests for file facts: the core reads each Python file once, and every consumer shares the result.
 
-The facts extractor, the store and the consumers (adapter, route finder, call graph, caution scorer)
+The facts store and the consumers (adapter, route finder, call graph, caution scorer)
 are checked here; the golden snapshots in test_onboard_snapshots.py pin that nothing they produce changed.
 """
 
@@ -17,7 +17,6 @@ from gnost.core.caution import collect_metrics
 from gnost.core.graph import DependencyGraph
 from gnost.core.resolver import ImportResolver
 from gnost.facts import FactsStore, FileFacts
-from gnost.facts import PythonFactsExtractor
 from gnost.languages.python import PythonAdapter
 from gnost.routes import find_routes
 from gnost.scanner.engine import ScannerEngine
@@ -60,11 +59,20 @@ def _project(root: Path, files: Dict[str, str]) -> Path:
     return root
 
 
-class TestPythonFactsExtractor:
-    """One parse of a `.py` file yields all its facts."""
+def facts_of(folder: Path, name: str, source: str) -> FileFacts:
+    """The facts the core reads from a file holding `source`."""
+    path = folder / name
+    path.write_text(source, encoding="utf-8")
+    facts = FactsStore().get(str(path))
+    assert facts is not None
+    return facts
 
-    def test_the_facts_of_one_file(self) -> None:
-        facts = PythonFactsExtractor().extract("app.py", APP)
+
+class TestFileFacts:
+    """One read of a `.py` file yields all its facts."""
+
+    def test_the_facts_of_one_file(self, tmp_path: Path) -> None:
+        facts = facts_of(tmp_path, "app.py", APP)
         assert isinstance(facts, FileFacts) and not facts.has_error
         imports = {(e.target, e.level, e.deferred) for e in facts.imports}
         assert ("os", 0, False) in imports and ("json", 0, True) in imports
@@ -87,9 +95,9 @@ class TestPythonFactsExtractor:
         assert facts.loc == len([line for line in APP.splitlines() if line.strip()])
         assert not facts.generated
 
-    def test_a_file_that_does_not_parse_still_has_facts(self) -> None:
+    def test_a_file_that_does_not_parse_still_has_facts(self, tmp_path: Path) -> None:
         source = "import os\nfrom . import x\n\nif __name__ == '__main__':\n    print 'py2'\n"
-        facts = PythonFactsExtractor().extract("old.py", source)
+        facts = facts_of(tmp_path, "old.py", source)
         assert facts.has_error
         assert {(e.target, e.level) for e in facts.imports} == {("os", 0), ("", 1)}
         assert facts.entry_reasons == ("__main__ guard",)
@@ -99,47 +107,51 @@ class TestPythonFactsExtractor:
 
 
 class TestFactsStore:
-    """The store caches facts by path and notices changes."""
+    """The store reads each file once and keeps the result."""
 
-    def test_the_store_parses_each_file_once(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_the_store_reads_each_file_once(self, tmp_path: Path) -> None:
         target = tmp_path / "app.py"
         target.write_text(APP, encoding="utf-8")
-        parses: List[int] = []
-        real = ast.parse
-        monkeypatch.setattr(
-            ast, "parse", lambda *a, **k: parses.append(1) or real(*a, **k)
-        )
         store = FactsStore()
         first = store.get(str(target))
-        assert store.get(str(target)) is first and store.get(str(target), APP) is first
-        assert len(parses) == 1
+        assert first is not None and store.get(str(target)) is first
+        assert store.has_native(str(target))
 
-    def test_the_store_notices_changed_text_and_missing_files(
+    def test_missing_and_other_files_have_no_facts(self, tmp_path: Path) -> None:
+        store = FactsStore()
+        (tmp_path / "notes.txt").write_text("import os", encoding="utf-8")
+        assert store.get(str(tmp_path / "gone.py")) is None  # unreadable
+        assert store.get(str(tmp_path / "notes.txt")) is None  # not Python
+        assert store.handles("x.py") and not store.handles("x.js")
+
+    def test_a_prefetch_reads_many_files_before_they_are_asked_for(
         self, tmp_path: Path
     ) -> None:
+        paths = []
+        for index in range(3):
+            path = tmp_path / f"m{index}.py"
+            path.write_text(f"import mod{index}\n", encoding="utf-8")
+            paths.append(str(path))
         store = FactsStore()
-        target = tmp_path / "a.py"
-        target.write_text("import os\n", encoding="utf-8")
-        one = store.get(str(target))
-        assert one is not None and [e.target for e in one.imports] == ["os"]
-        two = store.get(str(target), "import sys\n")  # explicit text that differs
-        assert two is not one and [e.target for e in two.imports] == ["sys"]
-        assert store.get(str(tmp_path / "gone.py")) is None  # unreadable
-        assert (
-            store.get(str(tmp_path / "notes.txt"), "import os") is None
-        )  # no extractor
-        assert store.handles("x.py") and not store.handles("x.js")
+        store.prefetch(paths + [str(tmp_path / "a.txt")])
+        assert all(store.has_native(p) for p in paths)
+        facts = store.get(paths[1])
+        assert facts is not None and [e.target for e in facts.imports] == ["mod1"]
+
+    def test_a_store_made_for_style_counts_them(self, tmp_path: Path) -> None:
+        path = tmp_path / "s.py"
+        path.write_text("def a_b():\n    return 1\n", encoding="utf-8")
+        assert FactsStore().get(str(path)).style is None
+        counted = FactsStore(style=True).get(str(path))
+        assert counted is not None and counted.style is not None
 
 
 class TestFactsInAScan:
     """A scan shares one store between the adapter and the consumers."""
 
-    def test_a_scan_parses_each_python_file_once_for_every_consumer(
+    def test_a_scan_never_parses_python_in_python(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("GNOST_CORE", "python")
         root = _project(
             tmp_path,
             {
@@ -167,43 +179,7 @@ class TestFactsInAScan:
 
         files = [f for f in scan.files if f.language == "python"]
         assert len(files) == 5
-        # one parse per file, however many consumers read it (the broken file is attempted once too)
-        assert len(parses) == len(files)
-        assert scan.facts is not None
-
-    def test_with_the_core_python_parses_only_the_files_the_core_could_not(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        pytest.importorskip("gnost._core")
-        monkeypatch.delenv("GNOST_CORE", raising=False)
-        root = _project(
-            tmp_path,
-            {
-                "pkg/__init__.py": "",
-                "pkg/app.py": APP,
-                "pkg/helpers.py": "def pong():\n    return {'ok': True}\n",
-                "pkg/models.py": "class Model:\n    pass\n",
-                "pkg/broken.py": "def broken(:\n",
-            },
-        )
-        parses: List[str] = []
-        real = ast.parse
-        monkeypatch.setattr(
-            ast, "parse", lambda *a, **k: parses.append("p") or real(*a, **k)
-        )
-
-        scan = ScannerEngine([PythonAdapter()]).scan(
-            str(root)
-        )  # entry points, framework, imports
-        scan.routes = find_routes(scan)  # route finder
-        resolver = ImportResolver(str(root), scan.files)
-        build_call_graph(scan, resolver)  # call graph
-        graph = DependencyGraph()
-        collect_metrics(scan, graph, [])  # caution scorer
-
-        files = [f for f in scan.files if f.language == "python"]
-        assert len(files) == 5
-        assert len(parses) == 1  # only the broken file; the core read the rest
+        assert parses == []  # the core read every file, the broken one included
         assert scan.facts is not None
 
     def test_consumers_give_the_same_answers_from_facts(self, tmp_path: Path) -> None:

@@ -2,7 +2,8 @@
 
 `ParserFactory` loads each grammar the first time it is needed and keeps one parser per language.
 If a grammar cannot be loaded (no wheel for the platform) or `GNOST_PARSER=regex` is set, `parse`
-returns None and callers use their older text-based code, so a missing grammar never stops a scan.
+returns None and the rule engine skips the file, so a missing grammar never stops a scan.
+The Rust core, not this layer, reads imports and entry points.
 """
 
 from __future__ import annotations

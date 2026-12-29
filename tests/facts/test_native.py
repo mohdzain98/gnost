@@ -1,14 +1,17 @@
-"""The bridge to the Rust core: the switch, the store's prefetch and the fallback to Python."""
+"""The bridge to the Rust core: loading it, reading in chunks, and files it cannot read."""
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pytest
 
-from gnost.facts import FactsStore, PythonFactsExtractor
-from gnost.facts import native
-from gnost.facts.native import load_core, read_native
+import gnost
+from gnost.facts import FactsStore, native
+from gnost.facts.native import CoreMissingError, load_core, read_native
+
+core = pytest.importorskip("gnost._core")
 
 SOURCE = "def my_func(a: int) -> int:\n    return a\n"
 
@@ -19,50 +22,59 @@ def write(tmp_path: Path, name: str, text: str) -> str:
     return str(path)
 
 
-def test_the_core_can_be_switched_off(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("GNOST_CORE", "python")
-    assert load_core() is None
+def test_the_core_loads() -> None:
+    assert load_core() is core
 
 
-def test_prefetch_does_nothing_when_the_core_is_off(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+def test_a_core_with_another_contract_is_refused(
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("GNOST_CORE", "python")
-    store = FactsStore([PythonFactsExtractor(style=True)])
-    path = write(tmp_path, "a.py", SOURCE)
-    assert store.prefetch([path], want_style=True) is False
-    facts = store.get(path)
-    assert facts is not None and facts.style is not None
+    assert core.CONTRACT == native.CONTRACT
+    monkeypatch.setattr(native, "CONTRACT", native.CONTRACT + 1)
+    with pytest.raises(CoreMissingError, match="contract"):
+        load_core()
 
 
-def test_facts_are_the_same_with_and_without_the_core(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    pytest.importorskip("gnost._core")
-    monkeypatch.delenv("GNOST_CORE", raising=False)
-    paths = [write(tmp_path, "a.py", SOURCE), write(tmp_path, "b.py", "def (:\n")]
-    with_core = FactsStore([PythonFactsExtractor(style=True)])
-    assert with_core.prefetch(paths, want_style=True) is True
-    monkeypatch.setenv("GNOST_CORE", "python")
-    without = FactsStore([PythonFactsExtractor(style=True)])
-    for path in paths:
-        assert with_core.get(path) == without.get(path)
+def test_a_missing_core_says_how_to_get_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(sys.modules, "gnost._core", None)
+    monkeypatch.delattr(
+        gnost, "_core"
+    )  # `from gnost import _core` finds the attribute first
+    with pytest.raises(CoreMissingError, match="not installed"):
+        load_core()
 
 
 def test_a_file_the_core_cannot_read_is_flagged(tmp_path: Path) -> None:
-    core = pytest.importorskip("gnost._core")
-    found = read_native(core, [str(tmp_path / "missing.py")], True)
-    assert found[str(tmp_path / "missing.py")].has_error
+    missing = str(tmp_path / "missing.py")
+    assert read_native(core, [missing], True)[missing].has_error
+    assert FactsStore().get(missing) is None  # the store leaves it out
 
 
-def test_a_core_with_another_contract_is_not_used(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    core = pytest.importorskip("gnost._core")
-    monkeypatch.delenv("GNOST_CORE", raising=False)
-    assert core.CONTRACT == native.CONTRACT
-    monkeypatch.setattr(native, "CONTRACT", native.CONTRACT + 1)
-    assert load_core() is None
+def test_results_keep_the_order_of_the_paths(tmp_path: Path) -> None:
+    paths = [write(tmp_path, f"m{i}.py", "x = 1\n" * i) for i in range(20)]
+    assert [raw.path for raw in core.extract(paths, True)] == paths
+
+
+def test_the_line_count_is_the_one_of_code_lines(tmp_path: Path) -> None:
+    path = write(tmp_path, "lines.py", "def a_b():\r\n    '''d'''\r\n\r\nx = 1\r\n")
+    (raw,) = core.extract([path], False)
+    assert raw.loc == 3  # blank lines are not counted
+
+
+@pytest.mark.parametrize(
+    "raw", [b"x = 1\x00\n", b"def (:\n"], ids=["null-byte", "syntax-error"]
+)
+def test_a_file_that_does_not_parse_is_flagged(tmp_path: Path, raw: bytes) -> None:
+    path = tmp_path / "raw.py"
+    path.write_bytes(raw)
+    assert core.extract([str(path)], True)[0].has_error
+
+
+def test_bad_bytes_are_dropped_like_a_lossy_read(tmp_path: Path) -> None:
+    path = tmp_path / "bytes.py"
+    path.write_bytes(b"import a\n\xff\xfe\nimport b  # \xc3\n")
+    facts = FactsStore().get(str(path))
+    assert facts is not None and [e.target for e in facts.imports] == ["a", "b"]
 
 
 def test_paths_are_read_in_chunks_that_can_be_changed(
@@ -82,9 +94,6 @@ def test_paths_are_read_in_chunks_that_can_be_changed(
 def test_a_read_in_chunks_gives_the_same_facts_as_one_call(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    core = load_core()
-    if core is None:
-        pytest.skip("the Rust core is not built")
     paths = [
         write(tmp_path, f"m{i}.py", SOURCE.replace("my_func", f"f{i}"))
         for i in range(9)
@@ -94,3 +103,14 @@ def test_a_read_in_chunks_gives_the_same_facts_as_one_call(
     monkeypatch.setenv("GNOST_READ_CHUNK", "2")
     assert read_native(core, paths, True) == whole
     assert list(whole) == paths
+
+
+def test_a_source_file_is_read_when_the_scan_did_not_prefetch_it(
+    tmp_path: Path,
+) -> None:
+    path = write(tmp_path, "a.js", "import a from 'a';\n")
+    sources = native.NativeSources()
+    assert sources.get(path) is None
+    found = sources.read(path)
+    assert found is not None and found.imports == (("a", False),)
+    assert sources.read(str(tmp_path / "gone.js")) is None

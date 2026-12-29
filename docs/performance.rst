@@ -1,7 +1,8 @@
 Performance and quality of the Rust core
 ========================================
 
-What the Rust core (new in 0.10.0) changes, and what 0.11.0 changes on top of it. The numbers come from
+What the Rust core (new in 0.10.0) changes, and what 0.11.0 changes on top of it. The Python readers that the core
+replaced were removed in 0.11.0; every comparison with them below was made while they still existed. The numbers come from
 `the benchmark script <https://github.com/mohdzain/gnost/blob/main/scripts/benchmark_core.py>`__ run on four public
 folders anyone can rebuild (see "Repeat it" below); the
 `raw results <https://github.com/mohdzain/gnost/blob/main/docs/benchmarks/core-0.11.0.json>`__ are on GitHub.
@@ -126,8 +127,8 @@ Reading files
 -------------
 
 The facts layer alone (read and parse every file, one process): the part the core replaces. It was measured with
-the parity scripts for `Python <https://github.com/mohdzain/gnost/blob/main/scripts/rust_facts_parity.py>`__ and for
-`JavaScript, TypeScript and Java <https://github.com/mohdzain/gnost/blob/main/scripts/rust_source_parity.py>`__, which
+the parity scripts of release 0.10.1 for `Python <https://github.com/mohdzain/gnost/blob/v0.10.1/scripts/rust_facts_parity.py>`__ and for
+`JavaScript, TypeScript and Java <https://github.com/mohdzain/gnost/blob/v0.10.1/scripts/rust_source_parity.py>`__, which
 also compare every file.
 
 .. list-table::
@@ -216,6 +217,101 @@ Two things lower it, measured on the reading step alone:
   (3.6 s), 457 on 2 (5.1 s) and 315 on 1 (7.7 s). Set ``RAYON_NUM_THREADS`` (for example to 2) on a small machine or
   a container with a memory limit.
 
+Linux and Windows
+-----------------
+
+A one-off GitHub Actions run (a benchmark workflow that has since been removed) ran the same folders on GitHub's
+hosted Linux (ubuntu-24.04) and Windows (windows-2022) machines, while the Python readers still existed. These are
+shared machines, so their timings vary more than a laptop's. The
+`raw results <https://github.com/mohdzain/gnost/blob/main/docs/benchmarks/ci-0.11.0.json>`__ are on GitHub.
+
+The facts of every file, core against Python reader, give the same answer as on macOS:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Files compared
+     - macOS
+     - Linux
+     - Windows
+   * - Python, py-small (195)
+     - 0 differences
+     - 0 differences
+     - 0 differences
+   * - Python, py-large (2,723)
+     - 1 difference
+     - 1 difference
+     - 1 difference
+   * - JavaScript, TypeScript and Java (6,394)
+     - 0 differences
+     - 0 differences
+     - 0 differences
+
+The one difference is the sympy file described above, on all three systems.
+
+Reading only (seconds, Python reader against core):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 25 25
+
+   * - Folder
+     - Linux
+     - Windows
+     - Faster (Linux, Windows)
+   * - py-small
+     - 1.25 and 0.04
+     - 1.37 and 0.08
+     - 35x, 18x
+   * - py-large
+     - 42.46 and 1.42
+     - 45.56 and 1.76
+     - 30x, 26x
+   * - JavaScript
+     - 16.25 and 3.08
+     - 18.15 and 5.29
+     - 5.3x, 3.4x
+   * - TypeScript
+     - 0.97 and 0.19
+     - 1.24 and 0.38
+     - 5.1x, 3.3x
+   * - Java
+     - 7.51 and 1.21
+     - 9.18 and 2.06
+     - 6.2x, 4.5x
+
+``gnost onboard`` on Linux (seconds, whole command):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 25 25
+
+   * - Folder
+     - Python
+     - Core
+     - Faster
+   * - py-small
+     - 1.39
+     - 0.29
+     - 4.8x
+   * - java
+     - 7.39
+     - 4.13
+     - 1.8x
+   * - py-large
+     - 29.25
+     - 4.95
+     - 5.9x
+   * - jsts
+     - 16.37
+     - 6.36
+     - 2.6x
+
+``gnost learn`` on Linux takes 1.45 s with the Python reader and 0.26 s with the core on py-small; on py-large the
+Python reader stops with the same ``RecursionError`` after 13.0 s and the core finishes in 1.9 s. The Windows job
+checks the facts only: it has no process accounting for whole-command memory and CPU.
+
 Size
 ----
 
@@ -225,10 +321,11 @@ wheel per platform). The macOS binary is 47.6 MiB against 39.1 MiB for 0.6.1.
 Limits of these numbers
 -----------------------
 
-One laptop, macOS only, warm cache. Linux and Windows are measured by the
-`benchmark workflow <https://github.com/mohdzain/gnost/blob/main/.github/workflows/benchmark.yml>`__, which you can run
-by hand from the Actions tab; it also compares the core with the Python readers on every file. ``GNOST_CORE=python``
-runs the core's fallback, which is not byte for byte the code of 0.9.1.
+The timings above the Linux and Windows section come from one laptop (macOS, warm cache); the Linux and Windows
+section comes from one run on shared machines. The saved output hashes
+(`docs/benchmarks/outputs-0.11.0.json <https://github.com/mohdzain/gnost/blob/main/docs/benchmarks/outputs-0.11.0.json>`__)
+let you check on your own machine that ``onboard`` and ``learn`` give the same output (``--baseline``). The *Python* columns are the Python readers of 0.10.1 and of the 0.11 development build, run with
+``GNOST_CORE=python`` (a switch that 0.11.0 removed); they are not byte for byte the code of 0.9.1.
 
 Repeat it
 ---------
@@ -240,6 +337,7 @@ Build the four folders (this downloads the pinned packages, about five minutes),
    $ python scripts/benchmark_corpora.py .cache/bench
    $ python scripts/benchmark_core.py --gnost $(which gnost) \
        --corpus py-small=.cache/bench/py-small --corpus py-large=.cache/bench/py-large \
-       --corpus jsts=.cache/bench/jsts --corpus java=.cache/bench/java
+       --corpus jsts=.cache/bench/jsts --corpus java=.cache/bench/java \
+       --baseline docs/benchmarks/outputs-0.11.0.json
 
 Each folder is its own git repository, or GNOST would analyze the repository above it.

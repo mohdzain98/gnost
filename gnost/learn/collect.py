@@ -1,6 +1,6 @@
 """Reading a repository for `gnost learn`: style counts of its code files and its GNOST score.
 
-Python is read by the Python readers or the Rust core; JavaScript and TypeScript only by the core.
+The Rust core reads the Python, JavaScript and TypeScript files.
 Files are only parsed, never imported or run. A file that does not parse, and generated
 files, are left out of the counts.
 """
@@ -11,8 +11,8 @@ import json
 from collections.abc import Sequence
 from pathlib import Path
 
-from gnost.facts import FactsStore, PythonFactsExtractor, StyleCounts, merge_counts
-from gnost.facts.native import NativeSources, load_core
+from gnost.facts import FactsStore, StyleCounts, merge_counts
+from gnost.facts.native import NativeSources
 from gnost.scanner.filters import is_gitignored, load_gitignore
 from gnost.utils.layout import OutputLayout
 
@@ -30,11 +30,11 @@ def read_parts(files: Sequence[str], root: Path) -> list[tuple[str, StyleCounts]
 
     Files the repository's .gitignore covers (a `build/lib` copy, say) are not counted twice.
     """
-    store = FactsStore([PythonFactsExtractor(style=True)])
+    store = FactsStore(style=True)
     ignored = load_gitignore(str(root))
     parts: list[tuple[str, StyleCounts]] = []
     counted = [p for p in files if not is_gitignored(p, str(root), ignored)]
-    store.prefetch(counted, want_style=True)
+    store.prefetch(counted)
     for path in counted:
         facts = store.get(path)
         if facts is not None and facts.style is not None and not facts.generated:
@@ -47,13 +47,8 @@ def es_files(files: Sequence[str]) -> list[str]:
     return [p for p in files if p.endswith(ES_SUFFIXES) and not p.endswith(".d.ts")]
 
 
-def core_reads_es() -> bool:
-    """True when the Rust core is in use, the only reader of JavaScript and TypeScript style."""
-    return load_core() is not None
-
-
 def _read_es_parts(files: Sequence[str]) -> list[tuple[str, StyleCounts]]:
-    """The style counts of the JS and TS files; none when the core is not in use."""
+    """The style counts of the JS and TS files."""
     paths = es_files(files)
     sources = NativeSources()
     sources.prefetch(paths, want_style=True)

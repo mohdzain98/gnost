@@ -17,7 +17,6 @@ for a language is simply left out (the score is then marked `partial`).
 
 from __future__ import annotations
 
-import ast
 import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
@@ -26,7 +25,7 @@ from gnost.core.cycles import IMPORT_TIME, Cycle
 from gnost.core.graph import DependencyGraph
 from gnost.scanner.models import ScanResult
 
-from gnost.facts import count_lines, estimated_complexity, is_generated, read_measures
+from gnost.facts import count_lines, estimated_complexity, is_generated
 
 SIGNALS = ("cycles", "size", "impact", "coupling", "complexity", "observability")
 
@@ -181,16 +180,6 @@ def _read(path: str) -> str:
             return f.read()
     except OSError:
         return ""
-
-
-def _python_measures(content: str) -> Tuple[Optional[float], Optional[int]]:
-    """(highest function complexity, silent except blocks) of a Python file's text."""
-    try:
-        tree = ast.parse(content)
-    except (SyntaxError, ValueError):
-        return None, None
-    measures = read_measures(tree)
-    return measures.complexity, measures.silent_handlers
 
 
 def collect_metrics(

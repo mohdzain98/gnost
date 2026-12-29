@@ -53,22 +53,6 @@ jobs:
       - run: python -c "from gnost import _core; print('core contract', _core.CONTRACT)"
       - run: pytest -q
 
-  python-readers:
-    # The same suite without the core: GNOST_CORE=python is the fallback every user without a wheel gets.
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: gnost_core
-      - run: pip install -e ".[test]"
-      - run: pytest -q
-        env:
-          GNOST_CORE: python
-
   rust:
     # Format, lint and cargo tests of the Rust core; the parity test needs the built extension.
     runs-on: ubuntu-24.04

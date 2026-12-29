@@ -4,6 +4,7 @@ from gnost.languages.java import JavaAdapter
 from gnost.languages.javascript import JavaScriptAdapter
 from gnost.languages.python import PythonAdapter
 from gnost.languages.typescript import TypeScriptAdapter
+from tests.helpers import imports_of
 
 
 def _write(tmp_path: Path, name: str, text: str) -> str:
@@ -21,7 +22,7 @@ def _targets(edges) -> list:
 
 def test_python_imports():
     src = "import os\nimport a.b\nfrom x.y import z\nfrom q import r\n"
-    assert sorted(_targets(PythonAdapter().detect_imports("f.py", src))) == [
+    assert sorted(_targets(imports_of(PythonAdapter(), "f.py", src))) == [
         "a.b",
         "os",
         "q",
@@ -38,7 +39,7 @@ def test_python_imports_keep_names_levels_and_nested_imports():
     )
     edges = {
         (e.target, tuple(e.names), e.level)
-        for e in PythonAdapter().detect_imports("f.py", src)
+        for e in imports_of(PythonAdapter(), "f.py", src)
     }
     assert edges == {
         ("pkg", ("a", "b"), 0),
@@ -50,7 +51,7 @@ def test_python_imports_keep_names_levels_and_nested_imports():
 
 def test_python_imports_fall_back_to_regex_on_syntax_error():
     src = "import os\nfrom . import x\nprint 'py2'\n"
-    edges = PythonAdapter().detect_imports("f.py", src)
+    edges = imports_of(PythonAdapter(), "f.py", src)
     assert {(e.target, e.level) for e in edges} == {("os", 0), ("", 1)}
 
 
@@ -96,7 +97,7 @@ def test_python_entry_file_name():
 def test_js_imports():
     src = "import a from './a';\nconst b = require('./b');\nimport {c} from \"pkg\";\n"
     # source order, as the syntax tree gives it
-    assert _targets(JavaScriptAdapter().detect_imports("f.js", src)) == [
+    assert _targets(imports_of(JavaScriptAdapter(), "f.js", src)) == [
         "./a",
         "./b",
         "pkg",
@@ -114,7 +115,7 @@ def test_js_imports_multiline_dynamic_reexport_and_side_effect():
         "const r = require('./cjs');\n"
         "// import fake from './not-a-statement-but-unavoidable';\n"
     )
-    targets = set(_targets(JavaScriptAdapter().detect_imports("f.ts", src)))
+    targets = set(_targets(imports_of(JavaScriptAdapter(), "f.ts", src)))
     assert {
         "./multi",
         "./types",
@@ -191,7 +192,7 @@ def test_java_imports_and_framework(tmp_path):
     adapter = JavaAdapter()
     src = "package p;\nimport a.b.C;\nimport static a.b.Util.helper;\nimport a.c.*;\n"
     # a static import names its class; a wildcard import names only a package, so it is skipped
-    assert _targets(adapter.detect_imports("A.java", src)) == ["a.b.C", "a.b.Util"]
+    assert _targets(imports_of(adapter, "A.java", src)) == ["a.b.C", "a.b.Util"]
     spring = _write(tmp_path, "S.java", "import org.springframework.web.X;")
     boot = _write(tmp_path, "B.java", "@SpringBootApplication")
     plain = _write(tmp_path, "P.java", "class P {}")

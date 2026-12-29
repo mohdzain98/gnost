@@ -40,13 +40,8 @@ class PythonAdapter(LanguageAdapter):
         return entry_points
 
     def detect_imports(self, file_path: str, content: str) -> List[ImportEdge]:
-        store = self._store()
-        # a file the core read is not parsed again from the text
-        facts = (
-            store.get(file_path)
-            if store.has_native(file_path)
-            else store.get(file_path, content)
-        )
+        """The imports the Rust core read from the file on disk (`content` is not used)."""
+        facts = self._store().get(file_path)
         return list(facts.imports) if facts else []
 
     # -------------------------

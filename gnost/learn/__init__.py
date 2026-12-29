@@ -5,7 +5,6 @@
 """
 
 from gnost.learn.collect import (
-    core_reads_es,
     es_files,
     read_counts,
     read_parts,
@@ -47,7 +46,6 @@ __all__ = [
     "build_request",
     "closest_to_typical",
     "project_id",
-    "core_reads_es",
     "es_files",
     "read_parts",
     "read_sent_file",

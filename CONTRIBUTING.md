@@ -20,10 +20,9 @@ If you’re unsure where to start, open a discussion or issue first.
 
 ## Setup
 You need Python 3.9 or newer, git and `make` (on Windows use Git Bash or WSL). [Rust](https://rustup.rs) is
-optional: `make install` looks for it, and if it is missing it asks `Install Rust now? [y/N]`. Yes runs the official
-rustup installer for your system and builds the Rust core in `gnost_core/` (`rust-toolchain.toml` pins the version);
-no installs GNOST from the source tree, and the Python readers do the work, as `GNOST_CORE=python` does. Run
-`make install` again after installing Rust to build the core. Set `GNOST_SETUP_RUST=y` or `n` to answer in scripts.
+required, because GNOST reads every file with its Rust core: `make install` looks for it, and if it is missing it asks
+`Install Rust now? [y/N]`. Yes runs the official rustup installer for your system and builds the core in `gnost_core/`
+(`rust-toolchain.toml` pins the version); no stops with a message. Set `GNOST_SETUP_RUST=y` or `n` to answer in scripts.
 
 ```bash
 git clone https://github.com/<your-username>/gnost.git   # your fork
@@ -93,18 +92,17 @@ is in Rust, work across files stays in Python, and `FileFacts` is all that cross
 ```bash
 cd gnost_core && cargo fmt && cargo clippy --all-targets -- -D warnings && cargo test   # what CI runs on the crate
 make core                                          # maturin develop --release: rebuilds gnost/_core into .venv
-pytest tests/facts                                 # the parity tests: Rust must equal the Python readers
-python scripts/rust_facts_parity.py path/to/code   # Python files, both readers, with timings
-python scripts/rust_source_parity.py path/to/code  # JS, TS and Java files, both readers
+pytest tests/facts                                 # the golden tests: the core must give the saved facts
+GNOST_UPDATE_GOLDEN=1 pytest tests/facts/test_golden_facts.py   # rewrite the saved facts, then review the git diff
 ```
 
 - Rebuild with `make core` after every change in `gnost_core/`, or Python keeps using the old build.
-- The Python readers (`gnost/facts/`, the adapters) are the oracle until 0.11.0: a Rust change is correct when the
-  parity tests and the parity scripts show 0 differences on real code, not only on snippets.
+- The saved facts in `tests/fixtures/facts/golden.json` were frozen from the Python readers, which 0.11.0 removed:
+  a Rust change that alters a fact fails the golden test, and rewriting the file is a reviewed change. Check a change
+  on real code with `scripts/benchmark_core.py --baseline`, which compares the output of `onboard` and `learn`.
 - Changing what crosses the boundary means bumping `CONTRACT` in `gnost_core/src/lib.rs` and in `gnost/facts/native.py`.
 - The grammar versions (`tree-sitter-*`) must equal the ones pinned in `pyproject.toml`; other versions give other
   trees. The Ruff parser is pinned to one git revision on purpose.
-- `GNOST_CORE=python` turns the core off, which is also how to check the Python side alone.
 
 ## Binary size
 The standalone binary (npm and Maven download it) must stay small. CI fails a build whose archive is more than

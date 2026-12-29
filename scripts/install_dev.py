@@ -1,14 +1,13 @@
 """Install GNOST and the development tools, asking before it installs Rust.
 
-Used by `make install`. With Rust the Rust core is built; without it GNOST is installed from the
-source tree and the Python readers do the work (the same as GNOST_CORE=python).
+Used by `make install`. GNOST reads files only with its Rust core, so Rust is required: the
+script offers to install it, and stops with a message when it is not there.
 """
 
 from __future__ import annotations
 
 import os
 import platform
-import re
 import shutil
 import subprocess
 import sys
@@ -21,7 +20,7 @@ from typing import Callable, Mapping, Sequence
 ROOT = Path(__file__).resolve().parents[1]
 RUSTUP_SH = "https://sh.rustup.rs"
 RUSTUP_EXE = "https://win.rustup.rs/{arch}"  # x86_64 or aarch64
-PTH_NAME = "gnost-dev.pth"
+PTH_NAME = "gnost-dev.pth"  # the link an older install left
 Runner = Callable[[Sequence[str]], int]
 
 
@@ -96,50 +95,8 @@ def install_rust(system: str, machine: str, run: Runner) -> bool:
     return run(command) == 0
 
 
-def dependencies() -> list[str]:
-    """The runtime and test dependencies from pyproject.toml, without the gnost package itself."""
-    try:
-        import tomllib
-    except ModuleNotFoundError:  # Python 3.9 and 3.10
-        from pip._vendor import tomli as tomllib  # type: ignore[no-redef]
-    data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    project = data["project"]
-    return [*project.get("dependencies", []), *project["optional-dependencies"]["test"]]
-
-
-def tool_requirements() -> list[str]:
-    """The pip arguments for the development tools in requirements-dev.txt (not `-e .`)."""
-    args: list[str] = []
-    for line in (
-        (ROOT / "requirements-dev.txt").read_text(encoding="utf-8").splitlines()
-    ):
-        line = re.sub(r"\s+#.*$", "", line).strip()
-        if line.startswith("-r "):
-            args += ["-r", str(ROOT / line[3:].strip())]
-        elif line and not line.startswith(("#", "-e")):
-            args.append(line)
-    return args
-
-
-def link_source_tree(scripts_dir: Path | None = None) -> None:
-    """Make `import gnost` and the `gnost` command work from this folder without building the core."""
-    purelib = Path(sysconfig.get_paths()["purelib"])
-    (purelib / PTH_NAME).write_text(f"{ROOT}\n", encoding="utf-8")
-    scripts = scripts_dir or Path(sysconfig.get_paths()["scripts"])
-    body = "from gnost.cli import main\nraise SystemExit(main())\n"
-    if os.name == "nt":
-        (scripts / "gnost.cmd").write_text(
-            f'@"{sys.executable}" -c "{body.replace(chr(10), "; ")}" %*\n',
-            encoding="utf-8",
-        )
-    else:
-        launcher = scripts / "gnost"
-        launcher.write_text(f"#!{sys.executable}\n{body}", encoding="utf-8")
-        launcher.chmod(0o755)
-
-
 def unlink_source_tree() -> None:
-    """Remove the source-tree link once the real editable install exists."""
+    """Remove the link an older `make install` made when Rust was missing."""
     (Path(sysconfig.get_paths()["purelib"]) / PTH_NAME).unlink(missing_ok=True)
 
 
@@ -149,7 +106,7 @@ def main(
     run: Runner | None = None,
     system: str | None = None,
 ) -> int:
-    """Install with the core when Rust is there (or the user lets us install it), else without."""
+    """Install with the core when Rust is there or the user lets us install it; 1 when it is missing."""
     env = dict(os.environ if env is None else env)
     home = home or Path.home()
     system = system or platform.system()
@@ -161,9 +118,7 @@ def main(
     if cargo:
         print(f"Rust found: {_version(cargo)}")
     else:
-        print(
-            "Rust was not found. It builds GNOST's fast core; without it GNOST uses its Python readers."
-        )
+        print("Rust was not found. GNOST needs it to build its core.")
         command = rustup_command(system, platform.machine())
         if command is not None:
             print(f"Installing it runs: {' '.join(command)}")
@@ -173,19 +128,14 @@ def main(
             cargo = cargo_path(env, home)
             if cargo:
                 env["PATH"] = f"{Path(cargo).parent}{os.pathsep}{env.get('PATH', '')}"
-    if cargo:
-        unlink_source_tree()
-        return run([*pip, "-r", str(ROOT / "requirements-dev.txt")])
-    print(
-        "Installing without the Rust core: the Python readers do the work (GNOST_CORE=python)."
-    )
-    code = run([*pip, *dependencies(), *tool_requirements()])
-    if code == 0:
-        link_source_tree()
+    if not cargo:
         print(
-            "Install Rust later (https://rustup.rs) and run `make install` again to build the core."
+            "GNOST needs Rust to build its core: install it from https://rustup.rs and run `make install` again.",
+            file=sys.stderr,
         )
-    return code
+        return 1
+    unlink_source_tree()
+    return run([*pip, "-r", str(ROOT / "requirements-dev.txt")])
 
 
 if __name__ == "__main__":

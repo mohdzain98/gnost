@@ -39,23 +39,30 @@ def test_measure_reads_the_output_and_exit_code_of_a_process() -> None:
     assert done.wall > 0 and done.rss_mib > 0
 
 
-def test_the_core_and_python_modes_set_the_right_environment(tmp_path: Path) -> None:
-    mod = script()
-    bench = mod.Benchmark(Path("gnost"), tmp_path)
-    assert "GNOST_CORE" not in bench.env(False)
-    assert bench.env(True)["GNOST_CORE"] == "python"
-    assert bench.env(False, 4)["RAYON_NUM_THREADS"] == "4"
-    assert bench.env(False)["GNOST_NO_UPDATE_CHECK"] == "1"
-
-
-def test_a_profile_digest_ignores_the_core_only_javascript_counts(
+def test_a_run_sets_the_thread_count_and_turns_update_checks_off(
     tmp_path: Path,
 ) -> None:
     mod = script()
-    plain, richer = tmp_path / "a.json", tmp_path / "b.json"
-    plain.write_text('{"files": 3, "counts": {"x": {"a": 1}}}')
-    richer.write_text('{"files": 5, "counts": {"x": {"a": 1}, "es.y": {"b": 2}}}')
-    assert mod.profile_digest(plain) == mod.profile_digest(richer)
-    richer.write_text('{"files": 5, "counts": {"x": {"a": 2}}}')
-    assert mod.profile_digest(plain) != mod.profile_digest(richer)
+    bench = mod.Benchmark(Path("gnost"), tmp_path)
+    assert "RAYON_NUM_THREADS" not in bench.env()
+    assert bench.env(4)["RAYON_NUM_THREADS"] == "4"
+    assert bench.env()["GNOST_NO_UPDATE_CHECK"] == "1"
+
+
+def test_a_profile_digest_covers_the_counts_only(tmp_path: Path) -> None:
+    mod = script()
+    one, two = tmp_path / "a.json", tmp_path / "b.json"
+    one.write_text('{"learned": "2026-01-01", "counts": {"x": {"a": 1}}}')
+    two.write_text('{"learned": "2026-02-02", "counts": {"x": {"a": 1}}}')
+    assert mod.profile_digest(one) == mod.profile_digest(two)
+    two.write_text('{"learned": "2026-02-02", "counts": {"x": {"a": 2}}}')
+    assert mod.profile_digest(one) != mod.profile_digest(two)
     assert mod.profile_digest(tmp_path / "none.json") is None
+
+
+def test_only_the_outputs_that_changed_are_reported() -> None:
+    mod = script()
+    earlier = {"onboard": [{"corpus": "a", "hash": "1"}, {"corpus": "b", "hash": "2"}]}
+    now = {"onboard": [{"corpus": "a", "hash": "1"}, {"corpus": "b", "hash": "9"}]}
+    assert mod.differences(now, earlier) == ["onboard b"]
+    assert mod.differences(earlier, earlier) == []
