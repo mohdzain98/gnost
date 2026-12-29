@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
 RUNNER = "vars.MACOS_RUNNER || 'macos-15'"
@@ -40,3 +42,20 @@ def test_every_release_gate_stops_when_a_needed_job_was_cancelled() -> None:
     ]
     assert gates
     assert [g for g in gates if "!contains(needs.*.result, 'cancelled')" not in g] == []
+
+
+def _test_jobs() -> dict:
+    text = (ROOT / ".github" / "workflows" / "tests.yml").read_text()
+    return yaml.safe_load(text)["jobs"]
+
+
+def test_a_docs_only_pull_request_skips_every_test_job_but_lint() -> None:
+    jobs = _test_jobs()
+    gate = "needs.changes.outputs.code == 'true'"
+    gated = {name for name, job in jobs.items() if job.get("if") == gate}
+    assert gated == set(jobs) - {"changes", "lint"}
+    assert all(jobs[name]["needs"] == "changes" for name in gated)
+
+
+def test_the_job_the_ruleset_requires_keeps_its_name_when_it_is_skipped() -> None:
+    assert _test_jobs()["other-os"]["name"] == "other-os (windows-2022)"

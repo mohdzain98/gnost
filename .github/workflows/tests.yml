@@ -2,7 +2,9 @@ name: Tests
 
 # Tests run on every pull request. Merging does not run them again (the release
 # workflow has its own gate); a weekly run keeps the README badge and the
-# dependency check fresh.
+# dependency check fresh. A pull request that changes only docs/, project-docs/ or
+# assets/ runs the lint (formatting) job and skips the rest; a skipped job counts as
+# passed for the required check.
 on:
   pull_request:
   schedule:
@@ -15,6 +17,23 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    # `code` is false only for a pull request whose files are all docs, project-docs or assets.
+    runs-on: ubuntu-24.04
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: files
+        run: |
+          CODE=true
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            if ! git diff --name-only HEAD^1 HEAD | grep -Evq '^(docs|project-docs|assets)/'; then CODE=false; fi
+          fi
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+
   lint:
     # Style problems are found once and fast, before the long matrix below.
     # `ruff format` is the project's formatter (it replaces black and isort, and
@@ -32,6 +51,8 @@ jobs:
         run: ruff format --check --diff gnost tests scripts
 
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
 
     strategy:
@@ -55,6 +76,8 @@ jobs:
 
   rust:
     # Format, lint and cargo tests of the Rust core; the parity test needs the built extension.
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -79,6 +102,8 @@ jobs:
 
   installed-package:
     # Builds the wheel and the sdist, installs each non-editable outside the repo, and runs the CLI.
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     strategy:
       matrix:
@@ -112,10 +137,10 @@ jobs:
 
   other-os:
     # Windows has found real bugs; keep it required (branch protection on main).
-    strategy:
-      matrix:
-        os: [windows-2022]
-    runs-on: ${{ matrix.os }}
+    name: other-os (windows-2022)  # the name the ruleset requires; a skipped matrix job would lose it
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -136,6 +161,8 @@ jobs:
       - run: pytest -q
 
   npm-launcher:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -147,6 +174,8 @@ jobs:
 
   maven-plugin:
     # The plugin targets Java 8 and Maven 3.6.3 (the wrapper pins that Maven).
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -180,6 +209,8 @@ jobs:
 
   vendored-libraries:
     # The embedded browser libraries must still match the pinned checksums.
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
