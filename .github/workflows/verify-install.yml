@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
       macos:
-        # 'false' leaves the macOS checks out (a release candidate built without macOS)
+        # 'false' leaves the macOS checks out (releases pass it: the macos job ran there; the weekly run keeps them)
         type: string
         default: "true"
   schedule:

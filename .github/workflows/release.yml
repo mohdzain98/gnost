@@ -145,7 +145,7 @@ jobs:
 
   github-release:
     # The macOS jobs may be skipped (release candidates); a failure anywhere still stops it.
-    if: ${{ !cancelled() && !failure() }}
+    if: ${{ !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') }}
     needs: [meta, gate, wheels, macos, sdist, binaries]
     runs-on: ubuntu-24.04
     permissions:
@@ -171,7 +171,7 @@ jobs:
           fi
 
   publish-pypi:
-    if: ${{ !cancelled() && !failure() }}
+    if: ${{ !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') }}
     needs: [meta, gate, wheels, macos, sdist, binaries]
     runs-on: ubuntu-24.04
     environment: ${{ needs.meta.outputs.is_rc == 'true' && 'testpypi' || 'pypi' }}
@@ -190,7 +190,7 @@ jobs:
 
   publish-docker:
     # `!failure()`: a skipped macOS job upstream (release candidates) must not skip the image.
-    if: ${{ !cancelled() && !failure() }}
+    if: ${{ !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') }}
     needs: [meta, publish-pypi]
     runs-on: ubuntu-24.04
     permissions:
@@ -242,7 +242,7 @@ jobs:
             PIP_EXTRA=${{ steps.tags.outputs.pip_extra }}
 
   publish-npm:
-    if: ${{ !cancelled() && !failure() }}
+    if: ${{ !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') }}
     needs: [meta, gate, windows-tests, binaries, macos, publish-pypi]
     runs-on: ubuntu-24.04
     environment: npm
@@ -304,7 +304,7 @@ jobs:
     # Release (so the download path is tested). It has no secrets and uploads nothing,
     # so a release candidate never reaches Maven Central.
     # Set the repository variable SKIP_MAVEN to "true" to skip it (and publish-maven).
-    if: ${{ !cancelled() && !failure() && vars.SKIP_MAVEN != 'true' }}
+    if: ${{ !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') && vars.SKIP_MAVEN != 'true' }}
     needs: [meta, gate, windows-tests, binaries, macos, github-release, publish-npm, publish-docker]
     runs-on: ubuntu-24.04
     permissions:
@@ -418,11 +418,11 @@ jobs:
           echo "Publish ${{ needs.meta.outputs.maven }} at https://central.sonatype.com/publishing/deployments" >> "$GITHUB_STEP_SUMMARY"
 
   verify:
-    if: ${{ !cancelled() && !failure() }}
+    if: ${{ !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') }}
     needs: [meta, publish-pypi, publish-docker, publish-npm]
     uses: ./.github/workflows/verify-install.yml
     with:
-      macos: ${{ needs.meta.outputs.macos }}
+      macos: "false"  # the macos job already ran on macOS; the weekly verify keeps the macOS legs
       version: ${{ needs.meta.outputs.version }}
       npm_version: ${{ needs.meta.outputs.npm }}
       is_rc: ${{ needs.meta.outputs.is_rc == 'true' }}

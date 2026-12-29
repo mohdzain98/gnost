@@ -1,7 +1,7 @@
 """Fails the build when a binary archive grew more than the budget over its baseline.
 
 `SizeBudget` compares gnost-<version>-<platform>.(tar.gz|zip) with the 0.6.1 sizes stored in
-packaging/binary-size-baseline.json plus a budget (15 MiB). On failure it lists the biggest bundled
+packaging/binary-size-baseline.json plus a budget (30 MiB). On failure it lists the biggest bundled
 folders so the cause is visible. Run: python scripts/check_binary_size.py dist-binary
 """
 
@@ -54,7 +54,7 @@ class SizeBudget:
 
     def __init__(self, baseline_path: Path = BASELINE) -> None:
         data = json.loads(baseline_path.read_text(encoding="utf-8"))
-        self.budget = int(data.get("budget_mib", 15) * MIB)
+        self.budget = int(data.get("budget_mib", 30) * MIB)
         self.platforms: Dict[str, int] = {
             k: int(v) for k, v in data["platforms"].items()
         }

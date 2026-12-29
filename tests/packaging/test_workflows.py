@@ -29,3 +29,14 @@ def test_the_macos_workflow_sets_the_deployment_target_once() -> None:
     assert text.count("MACOSX_DEPLOYMENT_TARGET") == 1
     assert 'MACOSX_DEPLOYMENT_TARGET: "11.0"' in text
     assert "check_macos_minos.py 11.0" in text
+
+
+def test_every_release_gate_stops_when_a_needed_job_was_cancelled() -> None:
+    text = (ROOT / ".github" / "workflows" / "release.yml").read_text()
+    gates = [
+        line
+        for line in text.splitlines()
+        if line.strip().startswith("if:") and "!failure()" in line
+    ]
+    assert gates
+    assert [g for g in gates if "!contains(needs.*.result, 'cancelled')" not in g] == []

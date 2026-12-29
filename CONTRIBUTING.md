@@ -108,7 +108,7 @@ python scripts/rust_source_parity.py path/to/code  # JS, TS and Java files, both
 
 ## Binary size
 The standalone binary (npm and Maven download it) must stay small. CI fails a build whose archive is more than
-15 MiB larger than the 0.6.1 size in `packaging/binary-size-baseline.json`. A new dependency that grows it needs a
+30 MiB larger than the 0.6.1 size in `packaging/binary-size-baseline.json`. A new dependency that grows it needs a
 reason in the pull request; raising the baseline is a deliberate, reviewed change.
 
 ## Documentation

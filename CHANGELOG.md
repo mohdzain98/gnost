@@ -9,9 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+---
+
+## [0.10.1] — 2026-12-29
+
+### Fixed
+
+- **A cancelled job no longer lets a release publish.** In 0.10.0 the macOS job was cancelled while waiting for a runner, and the publish jobs started anyway, so PyPI got 0.10.0 without its macOS wheels. Use 0.10.1, which has them.
+
 ### Changed
 
+- The binary size budget is 30 MiB over the 0.6.1 size (it was 15 MiB), for the Rust core and its grammars.
 - macOS builds target macOS 11 (Big Sur) or newer whatever runner builds them, and a release build fails if a wheel or the binary needs more. The macOS runner is the repository variable `MACOS_RUNNER` (default `macos-15`).
+- The macOS builds run in one job (tests, both wheels, the binary and its smoke test), and the release verify job no longer asks for macOS.
 
 ---
 
