@@ -7,7 +7,9 @@ Usage: python scripts/benchmark_corpora.py DEST   (prints one NAME=FOLDER line f
 
 from __future__ import annotations
 
+import os
 import shutil
+import stat
 import subprocess
 import sys
 import tarfile
@@ -51,6 +53,22 @@ def run(cmd: List[str], cwd: Path) -> None:
     subprocess.run(cmd, cwd=cwd, check=True, stdout=subprocess.DEVNULL)
 
 
+def remove_tree(folder: Path) -> None:
+    """Delete a folder, also its read-only files (git's pack files are, on Windows); None is fine."""
+    if not folder.exists():
+        return
+
+    def writable(function: Callable[[str], object], path: str, *_: object) -> None:
+        for target in (path, os.path.dirname(path)):  # a read-only file, or its folder
+            os.chmod(target, stat.S_IRWXU)
+        function(path)
+
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(folder, onexc=writable)
+    else:
+        shutil.rmtree(folder, onerror=writable)
+
+
 class CorpusBuilder:
     """Builds each corpus under one destination folder, skipping the ones already there."""
 
@@ -68,9 +86,7 @@ class CorpusBuilder:
                 getattr(self, "_" + corpus.name.replace("-", "_"))(folder)
                 self.run(["git", "init", "-q"], folder)
             except BaseException:
-                shutil.rmtree(
-                    folder, ignore_errors=True
-                )  # never leave a half-built corpus
+                remove_tree(folder)  # never leave a half-built corpus
                 raise
         return folder
 
@@ -129,7 +145,7 @@ class CorpusBuilder:
             ],
             self.dest,
         )
-        shutil.rmtree(folder / ".git")  # the benchmark's own repository replaces it
+        remove_tree(folder / ".git")  # the benchmark's own repository replaces it
 
 
 def count_files(folder: Path) -> Tuple[int, int]:

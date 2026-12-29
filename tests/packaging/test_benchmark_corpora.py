@@ -92,3 +92,16 @@ def test_source_files_are_counted_apart_from_all_files(tmp_path: Path) -> None:
     (tmp_path / ".git").mkdir()
     (tmp_path / ".git" / "d.py").write_text("")
     assert mod.count_files(tmp_path) == (2, 3)
+
+
+def test_a_folder_with_read_only_files_is_removed(tmp_path: Path) -> None:
+    mod = script()
+    folder = tmp_path / "repo" / ".git" / "objects"
+    folder.mkdir(parents=True)
+    pack = folder / "pack-1.idx"
+    pack.write_text("x")
+    pack.chmod(0o444)
+    folder.chmod(0o555)  # a read-only folder stops the delete on every system
+    mod.remove_tree(tmp_path / "repo")
+    assert not (tmp_path / "repo").exists()
+    mod.remove_tree(tmp_path / "repo")  # already gone: nothing to do
