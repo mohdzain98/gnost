@@ -14,12 +14,12 @@ use crate::{ecmascript, java};
 #[pyclass(get_all)]
 #[derive(Clone, Debug)]
 pub struct RawSource {
-    path: String,
-    has_error: bool, // unreadable or not parsed: Python reads the file itself
-    imports: Vec<(String, bool)>,
-    entry_reasons: Vec<String>,
-    generated: bool,
-    style: Option<Groups>, // JS and TS only, when asked
+    pub path: String,
+    pub has_error: bool, // unreadable or not parsed: Python reads the file itself
+    pub imports: Vec<(String, bool)>,
+    pub entry_reasons: Vec<String>,
+    pub generated: bool,
+    pub style: Option<Groups>, // JS and TS only, when asked
 }
 
 #[derive(Clone, Copy)]

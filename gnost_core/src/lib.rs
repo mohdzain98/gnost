@@ -1,13 +1,13 @@
 //! GNOST's Rust core, the module `gnost._core`. `extract` reads many files in parallel and returns
 //! plain tuples that `gnost/facts/native.py` turns into facts. The Python readers stay as the oracle.
 
-mod common;
+pub mod common;
 mod ecmascript;
 mod java;
-mod python;
+pub mod python;
 mod rules;
-mod source;
-mod ui;
+pub mod source;
+pub mod ui;
 
 use pyo3::prelude::*;
 use rayon::prelude::*;
@@ -21,12 +21,7 @@ const CONTRACT: u32 = 9;
 /// The facts of each path, in order, read in parallel with the GIL released.
 #[pyfunction]
 fn extract(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<RawFacts> {
-    py.detach(|| {
-        paths
-            .par_iter()
-            .map(|path| python::read_python(path, want_style))
-            .collect()
-    })
+    py.detach(|| python::read_many(&paths, want_style))
 }
 
 /// The imports and entry reasons of JavaScript, TypeScript and Java files, in order of the paths.

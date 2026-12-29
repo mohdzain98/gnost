@@ -23,10 +23,10 @@ const MAX_FILE_BYTES: u64 = 1_000_000; // bigger files are bundles or data
 #[pyclass(get_all)]
 #[derive(Clone, Debug)]
 pub struct RawUi {
-    path: String,
-    has_error: bool,
-    generated: bool,
-    counts: Groups,
+    pub path: String,
+    pub has_error: bool,
+    pub generated: bool,
+    pub counts: Groups,
 }
 
 enum Kind {

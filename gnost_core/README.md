@@ -62,8 +62,10 @@ One folder per language; a new language is a new folder, and nothing else moves.
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test   # in gnost_core/
 make core                                  # maturin develop --release: builds gnost/_core into .venv
 pytest tests/facts                         # the golden tests (tests/fixtures/facts/golden.json)
-python scripts/benchmark_core.py --gnost "$(which gnost)" --corpus NAME=DIR --baseline FILE.json   # real code
+python scripts/bench/core.py --gnost "$(which gnost)" --corpus NAME=DIR --baseline FILE.json   # real code
 ```
+
+Unit tests sit in the modules. `gnost_core/tests/` holds integration tests that call the public readers from outside the crate: facts, UI counts, and files that are not valid (bad bytes, deep nesting, missing).
 
 The golden test requires the saved facts of every edge-case snippet; they were frozen from the Python readers
 that 0.11.0 removed. `GNOST_UPDATE_GOLDEN=1 pytest tests/facts/test_golden_facts.py` rewrites them: review the diff.

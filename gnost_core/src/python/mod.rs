@@ -5,8 +5,11 @@
 
 use std::collections::HashMap;
 use std::fs;
+use std::sync::OnceLock;
 
 use pyo3::prelude::*;
+use rayon::prelude::*;
+use rayon::{ThreadPool, ThreadPoolBuilder};
 
 use crate::common::{text, Groups};
 
@@ -29,19 +32,19 @@ type ImportRow = (String, Vec<String>, u32, bool);
 #[pyclass(get_all)]
 #[derive(Clone, Debug)]
 pub struct RawFacts {
-    path: String,
-    has_error: bool,
-    loc: usize,
-    generated: bool,
-    complexity: f64,
-    imports: Vec<ImportRow>,
-    entry_reasons: Vec<String>,
-    imported: Option<Vec<String>>,
-    called: Option<Vec<String>>,
-    symbols: Option<RawSymbols>,
-    routes: Option<RawRoutes>,
-    measures: Option<(f64, usize)>, // highest complexity, silent except blocks
-    style: Option<HashMap<String, HashMap<String, u64>>>,
+    pub path: String,
+    pub has_error: bool,
+    pub loc: usize,
+    pub generated: bool,
+    pub complexity: f64,
+    pub imports: Vec<ImportRow>,
+    pub entry_reasons: Vec<String>,
+    pub imported: Option<Vec<String>>,
+    pub called: Option<Vec<String>>,
+    pub symbols: Option<RawSymbols>,
+    pub routes: Option<RawRoutes>,
+    pub measures: Option<(f64, usize)>, // highest complexity, silent except blocks
+    pub style: Option<HashMap<String, HashMap<String, u64>>>,
 }
 
 fn rows(found: Vec<Import>) -> Vec<ImportRow> {
@@ -69,6 +72,47 @@ fn unreadable(path: &str) -> RawFacts {
     }
 }
 
+/// CPython refuses more than 200 nested brackets, so code deeper than that is not valid Python.
+const MAX_NESTING: usize = 200;
+/// The parser recurses on nesting and on long chains (`a + b + ...`); this stack outlasts them.
+const STACK_BYTES: usize = 64 * 1024 * 1024;
+
+/// The deepest bracket nesting of the text, counted without looking at strings or comments.
+fn nesting(content: &str) -> usize {
+    let (mut depth, mut deepest) = (0usize, 0usize);
+    for byte in content.bytes() {
+        match byte {
+            b'(' | b'[' | b'{' => {
+                depth += 1;
+                deepest = deepest.max(depth);
+            }
+            b')' | b']' | b'}' => depth = depth.saturating_sub(1),
+            _ => {}
+        }
+    }
+    deepest
+}
+
+fn pool() -> &'static ThreadPool {
+    static POOL: OnceLock<ThreadPool> = OnceLock::new();
+    POOL.get_or_init(|| {
+        ThreadPoolBuilder::new()
+            .stack_size(STACK_BYTES)
+            .build()
+            .expect("a thread pool can be built")
+    })
+}
+
+/// The facts of each path, in order, read in parallel on threads with a large stack.
+pub fn read_many(paths: &[String], want_style: bool) -> Vec<RawFacts> {
+    pool().install(|| {
+        paths
+            .par_iter()
+            .map(|path| read_python(path, want_style))
+            .collect()
+    })
+}
+
 /// Read one file; `want_style` also counts the style choices (`gnost learn`).
 pub fn read_python(path: &str, want_style: bool) -> RawFacts {
     let Ok(bytes) = fs::read(path) else {
@@ -81,8 +125,8 @@ pub fn read_python(path: &str, want_style: bool) -> RawFacts {
         complexity: text::estimated_complexity(&content),
         ..unreadable(path)
     };
-    let parsed = if content.contains('\0') {
-        None // Python refuses null bytes
+    let parsed = if content.contains('\0') || nesting(&content) > MAX_NESTING {
+        None // Python refuses null bytes and brackets nested too deep
     } else {
         ruff_python_parser::parse_module(&content).ok()
     };
@@ -114,6 +158,17 @@ mod tests {
         let path = std::env::temp_dir().join(name);
         fs::write(&path, text).unwrap();
         path.to_str().unwrap().to_string()
+    }
+
+    #[test]
+    fn nesting_counts_the_deepest_level_of_brackets() {
+        assert_eq!(nesting("f(a[1], {2: (3)})"), 3);
+        assert_eq!(
+            nesting(")))((("),
+            3,
+            "a close bracket never goes below zero"
+        );
+        assert_eq!(nesting("x = 1"), 0);
     }
 
     #[test]
