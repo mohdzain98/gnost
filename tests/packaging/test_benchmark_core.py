@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -36,7 +37,9 @@ def test_measure_reads_the_output_and_exit_code_of_a_process() -> None:
     mod = script()
     done = mod.measure([sys.executable, "-c", "print('hi'); raise SystemExit(3)"], {})
     assert (done.stdout.strip(), done.code) == ("hi", 3)
-    assert done.wall > 0 and done.rss_mib > 0
+    assert done.wall > 0
+    if hasattr(os, "wait4"):  # Windows has no wait4: wall time only
+        assert done.rss_mib > 0
 
 
 def test_a_run_sets_the_thread_count_and_turns_update_checks_off(
