@@ -33,8 +33,11 @@ permissions:
 
 jobs:
   macos:
-    runs-on: macos-15
+    # Set the repository variable MACOS_RUNNER to change the runner; no file needs editing.
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-15' }}
     timeout-minutes: 90  # queue time is not counted; this limits the run itself
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"  # the oldest macOS we support, whatever the runner
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -91,7 +94,13 @@ jobs:
       - name: Smoke test the archive with a scrubbed environment
         run: bash scripts/smoke_archive.sh dist-binary darwin-arm64
 
-      # 5. Uploads, under the names release.yml already reads
+      # 5. Nothing may need a newer macOS than the one we support (a newer runner must not raise it)
+      - name: Check the minimum macOS of the wheels and the binary
+        run: |
+          ls dist
+          python scripts/check_macos_minos.py 11.0 dist dist-binary/bundle
+
+      # 6. Uploads, under the names release.yml already reads
       - uses: actions/upload-artifact@v4
         with:
           name: dist-macos

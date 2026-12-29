@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- macOS builds target macOS 11 (Big Sur) or newer whatever runner builds them, and a release build fails if a wheel or the binary needs more. The macOS runner is the repository variable `MACOS_RUNNER` (default `macos-15`).
+
 ---
 
 ## [0.10.0] — 2026-12-28

@@ -51,7 +51,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.macos == 'false' && '["ubuntu-24.04","windows-2022"]' || '["ubuntu-24.04","macos-15","windows-2022"]') }}
+        os: ${{ fromJSON(inputs.macos == 'false' && '["ubuntu-24.04","windows-2022"]' || format('["ubuntu-24.04","{0}","windows-2022"]', vars.MACOS_RUNNER || 'macos-15')) }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:

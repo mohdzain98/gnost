@@ -45,7 +45,7 @@ Pick the channel you already use. The same version is published to all of them.
 
 | Channel | Command | Needs |
 |---|---|---|
-| pip | `pip install gnost` | Python 3.9+ |
+| pip | `pip install gnost` | Python 3.9+ (macOS 11+) |
 | uv / pipx | `uvx gnost onboard .` or `pipx run gnost onboard .` | Python 3.9+ |
 | npm | `npx gnost-cli onboard .` | Node 18+ (no Python) |
 | Docker | `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo ghcr.io/mohdzain98/gnost onboard /repo` | Docker (no Python) |
