@@ -33,6 +33,8 @@ from gnost.learn import (
     closest_to_typical,
     derive_rules,
     merge_profiles,
+    core_reads_es,
+    es_files,
     read_parts,
     read_score,
     read_sent_file,
@@ -65,6 +67,7 @@ class LearnOptions:
         False  # with an agent: show the files that would be sent, send nothing
     )
     no_agent: bool = False  # ignore `[learn] agent = true` for this run
+    blend: bool = False  # keep it as a repository you follow: merged into your style
 
 
 def run(path: str = ".", options: LearnOptions | None = None) -> int:
@@ -137,17 +140,28 @@ def _learn(
             return int(ExitCode.USAGE)
         exclude, output_dir = config.exclude, config.output_dir
     files, _ = Analysis().collect_code_files(
-        str(root), exclude=exclude, languages=AnalysisLanguages(["python"])
+        str(root),
+        exclude=exclude,
+        languages=AnalysisLanguages(["python", "javascript", "typescript"]),
     )
+    if es_files(files) and not core_reads_es():
+        print(
+            "gnost: JavaScript and TypeScript need the Rust core, which is not in use here; "
+            "learning from Python files only",
+            file=sys.stderr,
+        )
     parts = read_parts(files, root)
     if not parts:
-        print("gnost: no Python files to learn from", file=sys.stderr)
+        print(
+            "gnost: no Python, JavaScript or TypeScript files to learn from",
+            file=sys.stderr,
+        )
         return int(ExitCode.USAGE)
     counts = merge_counts(part for _, part in parts)
     reference = remote or options.name is not None
     profile = StyleProfile(
         name=options.name or (options.slug if remote and options.slug else root.name),
-        role="reference" if reference else "me",
+        role="blend" if options.blend else "reference" if reference else "me",
         repo_id=repo_id(options.source or repository_address(root)),
         files=len(parts),
         score=None if remote else read_score(root, output_dir),
@@ -258,7 +272,7 @@ def _report(profile: StyleProfile) -> None:
         else "not analyzed"
     )
     print(
-        f"Learned {profile.files} Python files as '{profile.name}' ({profile.role}; {score})."
+        f"Learned {profile.files} files as '{profile.name}' ({profile.role}; {score})."
     )
     if profile.score is None:
         print("  Run `gnost analyze . -o` first to weight this profile by its score.")

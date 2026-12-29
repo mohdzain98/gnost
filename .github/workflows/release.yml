@@ -4,6 +4,9 @@ name: Release
 # v0.5.0rc1  -> TestPyPI, GHCR (rc tag), npm (next), GitHub pre-release
 # The Maven plugin is smoke-tested on every tag and uploaded to Central (validated, not
 # published) on final tags only; the repository variable SKIP_MAVEN=true skips both.
+# macOS runners can queue for hours, so a release candidate skips the macOS wheels, binary and
+# checks (and the macOS npm package); set the repository variable RC_MACOS=true to include them.
+# A final release always builds and requires macOS.
 on:
   push:
     tags:
@@ -20,9 +23,12 @@ jobs:
       npm: ${{ steps.v.outputs.npm }}
       maven: ${{ steps.v.outputs.maven }}
       is_rc: ${{ steps.v.outputs.is_rc }}
+      macos: ${{ steps.v.outputs.macos }}
     steps:
       - uses: actions/checkout@v4
       - id: v
+        env:
+          RC_MACOS: ${{ vars.RC_MACOS }}
         run: |
           VERSION="$(python3 scripts/channel_versions.py pypi)"
           TAG="${GITHUB_REF_NAME#v}"
@@ -32,7 +38,10 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "npm=$(python3 scripts/channel_versions.py npm)" >> "$GITHUB_OUTPUT"
           echo "maven=$(python3 scripts/channel_versions.py maven)" >> "$GITHUB_OUTPUT"
-          if echo "$VERSION" | grep -Eq '(a|b|rc)[0-9]+$'; then echo "is_rc=true" >> "$GITHUB_OUTPUT"; else echo "is_rc=false" >> "$GITHUB_OUTPUT"; fi
+          if echo "$VERSION" | grep -Eq '(a|b|rc)[0-9]+$'; then IS_RC=true; else IS_RC=false; fi
+          echo "is_rc=$IS_RC" >> "$GITHUB_OUTPUT"
+          if [ "$IS_RC" = "true" ] && [ "$RC_MACOS" != "true" ]; then MACOS=false; else MACOS=true; fi
+          echo "macos=$MACOS" >> "$GITHUB_OUTPUT"
 
   windows-tests:
     # Windows has had real bugs. A release candidate may go out without it passing
@@ -46,6 +55,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Allow long paths (cargo checks out the Ruff repository, which has some)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          git config --global core.longpaths true
+          echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"  # git, not libgit2, honours it
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gnost_core
       - run: pip install -e ".[test]"
       - id: t
         shell: bash
@@ -65,27 +83,70 @@ jobs:
           fi
           [ "$WINDOWS" = "true" ] || echo "::warning::Windows tests failed; the Windows npm package is skipped for this release candidate."
 
-  dist:
+  wheels:
+    # One abi3 wheel (Python 3.9 and later) per platform, each with the Rust core inside. A
+    # platform without one builds the sdist, which needs Rust; npm and Docker need neither.
     needs: meta
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, target: x86_64, linux: auto }
+          - { os: ubuntu-24.04-arm, target: aarch64, linux: auto }
+          - { os: ubuntu-24.04, target: x86_64, linux: musllinux_1_2 }
+          - { os: ubuntu-24.04-arm, target: aarch64, linux: musllinux_1_2 }
+          - { os: windows-2022, target: x64, linux: "off" }
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install --upgrade pip build
-      - run: python -m build
+      - name: Allow long paths (cargo checks out the Ruff repository, which has some)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          git config --global core.longpaths true
+          echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"  # git, not libgit2, honours it
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: build
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.linux }}
+          args: --release --out dist
       - uses: actions/upload-artifact@v4
         with:
-          name: dist
-          path: dist/*
+          name: dist-${{ matrix.os }}-${{ matrix.target }}-${{ matrix.linux }}
+          path: dist/*.whl
+
+  macos:
+    # One job on one macOS runner: tests, both wheels, the binary and its smoke test (see macos.yml).
+    needs: meta
+    if: needs.meta.outputs.macos == 'true'
+    uses: ./.github/workflows/macos.yml
+
+  sdist:
+    needs: meta
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-sdist
+          path: dist/*.tar.gz
 
   binaries:
     needs: meta
     uses: ./.github/workflows/build-binaries.yml
 
   github-release:
-    needs: [meta, gate, dist, binaries]
+    # The macOS jobs may be skipped (release candidates); a failure anywhere still stops it.
+    if: ${{ !cancelled() && !failure() }}
+    needs: [meta, gate, wheels, macos, sdist, binaries]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -110,7 +171,8 @@ jobs:
           fi
 
   publish-pypi:
-    needs: [meta, gate, dist, binaries]
+    if: ${{ !cancelled() && !failure() }}
+    needs: [meta, gate, wheels, macos, sdist, binaries]
     runs-on: ubuntu-24.04
     environment: ${{ needs.meta.outputs.is_rc == 'true' && 'testpypi' || 'pypi' }}
     permissions:
@@ -118,14 +180,17 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: dist
+          pattern: dist-*
           path: dist
+          merge-multiple: true
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip-existing: true
           repository-url: ${{ needs.meta.outputs.is_rc == 'true' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
 
   publish-docker:
+    # `!failure()`: a skipped macOS job upstream (release candidates) must not skip the image.
+    if: ${{ !cancelled() && !failure() }}
     needs: [meta, publish-pypi]
     runs-on: ubuntu-24.04
     permissions:
@@ -177,7 +242,8 @@ jobs:
             PIP_EXTRA=${{ steps.tags.outputs.pip_extra }}
 
   publish-npm:
-    needs: [meta, gate, windows-tests, binaries, publish-pypi]
+    if: ${{ !cancelled() && !failure() }}
+    needs: [meta, gate, windows-tests, binaries, macos, publish-pypi]
     runs-on: ubuntu-24.04
     environment: npm
     permissions:
@@ -198,12 +264,15 @@ jobs:
         with:
           path: artifacts
           pattern: gnost-*
-      - name: Assemble packages (skip Windows if its tests failed)
+      - name: Assemble packages (skip Windows if its tests failed, and macOS if it was not built)
         env:
           WINDOWS: ${{ needs.windows-tests.outputs.passed }}
+          MACOS: ${{ needs.meta.outputs.macos }}
         run: |
-          if [ "$WINDOWS" != "true" ]; then export GNOST_NPM_EXCLUDE=win32-x64; fi
-          python scripts/build_npm.py artifacts npm-out
+          EXCLUDE=""
+          if [ "$WINDOWS" != "true" ]; then EXCLUDE="win32-x64"; fi
+          if [ "$MACOS" != "true" ]; then EXCLUDE="$EXCLUDE,darwin-arm64"; fi
+          GNOST_NPM_EXCLUDE="$EXCLUDE" python scripts/build_npm.py artifacts npm-out
       - name: Publish (platform packages first, then gnost-cli)
         env:
           IS_RC: ${{ needs.meta.outputs.is_rc }}
@@ -235,8 +304,8 @@ jobs:
     # Release (so the download path is tested). It has no secrets and uploads nothing,
     # so a release candidate never reaches Maven Central.
     # Set the repository variable SKIP_MAVEN to "true" to skip it (and publish-maven).
-    if: ${{ vars.SKIP_MAVEN != 'true' }}
-    needs: [meta, gate, windows-tests, binaries, github-release, publish-npm, publish-docker]
+    if: ${{ !cancelled() && !failure() && vars.SKIP_MAVEN != 'true' }}
+    needs: [meta, gate, windows-tests, binaries, macos, github-release, publish-npm, publish-docker]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -349,9 +418,11 @@ jobs:
           echo "Publish ${{ needs.meta.outputs.maven }} at https://central.sonatype.com/publishing/deployments" >> "$GITHUB_STEP_SUMMARY"
 
   verify:
+    if: ${{ !cancelled() && !failure() }}
     needs: [meta, publish-pypi, publish-docker, publish-npm]
     uses: ./.github/workflows/verify-install.yml
     with:
+      macos: ${{ needs.meta.outputs.macos }}
       version: ${{ needs.meta.outputs.version }}
       npm_version: ${{ needs.meta.outputs.npm }}
       is_rc: ${{ needs.meta.outputs.is_rc == 'true' }}

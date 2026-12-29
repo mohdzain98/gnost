@@ -20,6 +20,87 @@ SIZES = {
     "function.lines": "Functions are usually about {p50} lines long; 90% are under {p90}.",
     "function.params": "Functions usually take {p50} parameter(s); 90% take {p90} or fewer.",
     "file.lines": "Files are usually about {p50} lines; 90% are under {p90}.",
+    "es.function.lines": "JavaScript and TypeScript functions are usually about {p50} lines long; 90% are under {p90}.",
+    "es.function.params": "JavaScript and TypeScript functions usually take {p50} parameter(s); 90% take {p90} or fewer.",
+    "es.file.lines": "JavaScript and TypeScript files are usually about {p50} lines; 90% are under {p90}.",
+}
+JS = "In JavaScript and TypeScript"
+TS = "In TypeScript"
+ES_TEXT = {
+    ("es.naming.function", "camel"): f"{JS}, name functions and methods in camelCase.",
+    ("es.naming.function", "snake"): f"{JS}, name functions and methods in snake_case.",
+    ("es.naming.class", "pascal"): f"{JS}, name classes in PascalCase.",
+    ("es.naming.constant", "upper"): f"{JS}, write constants in UPPER_SNAKE_CASE.",
+    ("es.naming.constant", "camel"): f"{JS}, write constants in camelCase.",
+    ("es.naming.file", "kebab"): f"{JS}, name files in kebab-case.",
+    ("es.naming.file", "camel"): f"{JS}, name files in camelCase.",
+    ("es.naming.file", "pascal"): f"{JS}, name files in PascalCase.",
+    ("es.naming.file", "snake"): f"{JS}, name files in snake_case.",
+    (
+        "es.imports.module",
+        "esm",
+    ): f"{JS}, import with ES modules (`import`), not `require`.",
+    (
+        "es.imports.module",
+        "require",
+    ): f"{JS}, load modules with `require`, not `import`.",
+    (
+        "es.imports.type_only",
+        "statement",
+    ): f"{TS}, import types with `import type {{ X }}`.",
+    (
+        "es.imports.type_only",
+        "inline",
+    ): f"{TS}, mark type imports inline: `import {{ type X }}`.",
+    ("es.exports", "named"): f"{JS}, prefer named exports to default exports.",
+    ("es.exports", "default"): f"{JS}, prefer default exports.",
+    (
+        "es.types.declaration",
+        "interface",
+    ): f"{TS}, declare object types with `interface`.",
+    ("es.types.declaration", "type"): f"{TS}, declare object types with `type`.",
+    ("es.types.any", "unknown"): f"{TS}, use `unknown` instead of `any`.",
+    (
+        "es.types.params",
+        "annotated",
+    ): f"{TS}, annotate every parameter of a named function.",
+    (
+        "es.types.returns",
+        "annotated",
+    ): f"{TS}, annotate the return type of named functions.",
+    ("es.errors.catch", "typed"): f"{TS}, type caught errors (`catch (e: unknown)`).",
+    ("es.errors.throw", "error_class"): f"{JS}, throw `Error` objects, never strings.",
+    ("es.output.channel", "logger"): f"{JS}, report through a logger, not `console`.",
+    ("es.strings.format", "template"): f"{JS}, build strings with template literals.",
+    ("es.strings.format", "concat"): f"{JS}, build strings with `+`.",
+    ("es.tests.framework", "jest"): f"{JS}, write tests with Jest.",
+    ("es.tests.framework", "vitest"): f"{JS}, write tests with Vitest.",
+    ("es.tests.framework", "mocha"): f"{JS}, write tests with Mocha.",
+    ("es.tests.framework", "node_test"): f"{JS}, write tests with `node:test`.",
+    ("es.tests.framework", "ava"): f"{JS}, write tests with AVA.",
+}
+ES_CONFLICTS = {
+    (
+        "es.types.any",
+        "any",
+    ): "You often write `any`; GNOST flags it. Use `unknown` or a real type.",
+    (
+        "es.types.params",
+        "bare",
+    ): "You often leave TypeScript parameters untyped; GNOST flags that. Annotate them.",
+    (
+        "es.types.returns",
+        "bare",
+    ): "You often leave TypeScript return types out. Annotate them.",
+    (
+        "es.errors.catch",
+        "empty",
+    ): "You often leave `catch` blocks empty; GNOST flags swallowed errors. Handle or rethrow.",
+    ("es.errors.throw", "string"): "You often throw strings; throw an `Error` instead.",
+    (
+        "es.output.channel",
+        "console",
+    ): "You often use `console`; GNOST's observability rules want a logger.",
 }
 
 TEXT = {
@@ -108,6 +189,9 @@ CONFLICTS = {  # a dominant habit GNOST flags: what it flags, and what to do
     ): "You often use `print`; GNOST's observability rules want logging. Use logging.",
 }
 
+TEXT.update(ES_TEXT)
+CONFLICTS.update(ES_CONFLICTS)
+
 
 @dataclass(frozen=True)
 class StyleRule:
@@ -129,6 +213,8 @@ class StyleRules:
     left_out: int  # groups with enough cases but no clearly dominant choice
     profiles: int = 0  # how many repositories it was learned from
     patterns: tuple[AgentPattern, ...] = ()  # found by the user's agent, with evidence
+    languages: tuple[str, ...] = ()  # what the counts cover: python, javascript
+    followed: int = 0  # how many of `profiles` are repositories you chose to follow
 
 
 def derive_rules(merged: MergedStyle) -> StyleRules:
@@ -158,12 +244,29 @@ def derive_rules(merged: MergedStyle) -> StyleRules:
         left_out,
         merged.profiles,
         merged.patterns,
+        _languages(merged.options),
+        merged.followed,
     )
+
+
+def is_library(group: str) -> bool:
+    """True for a library-choice group (`libs.http`, `es.libs.http`)."""
+    return group.startswith(("libs.", "es.libs."))
 
 
 def _minimum(group: str) -> int:
     """How many cases a group needs before it can give a rule."""
-    return MIN_CASES_LIBRARY if group.startswith("libs.") else MIN_CASES
+    return MIN_CASES_LIBRARY if is_library(group) else MIN_CASES
+
+
+def _languages(options: Mapping[str, Mapping[str, float]]) -> tuple[str, ...]:
+    """The languages the counts come from, by their group prefix."""
+    found = []
+    if any(not group.startswith("es.") for group in options):
+        found.append("python")
+    if any(group.startswith("es.") for group in options):
+        found.append("javascript")
+    return tuple(found)
 
 
 def _dominant(weighted: Mapping[str, float]) -> tuple[str, float]:
@@ -177,6 +280,8 @@ def _rule_text(group: str, option: str) -> str:
     """The rule for a dominant option, or empty when there is none to write."""
     if group.startswith("libs."):
         return f"For {group.removeprefix('libs.')}, use {option}."
+    if group.startswith("es.libs."):
+        return f"{JS}, for {group.removeprefix('es.libs.')}, use {option}."
     return TEXT.get((group, option), "")
 
 
@@ -210,4 +315,22 @@ def _tooling(tooling: Mapping[str, str]) -> tuple[str, ...]:
         lines.append(f"Keep lines to {tooling['line_length']} characters ({tool}).")
     if "mypy_strict" in tooling:
         lines.append("mypy runs in strict mode here: type everything.")
+    if "prettier_width" in tooling:
+        lines.append(
+            f"Prettier formats JavaScript and TypeScript: keep lines to {tooling['prettier_width']} characters."
+        )
+    if "prettier_semi" in tooling:
+        lines.append(
+            "End statements with semicolons."
+            if tooling["prettier_semi"] == "true"
+            else "Write no semicolons (Prettier)."
+        )
+    if "prettier_quote" in tooling:
+        lines.append(
+            f"Use {tooling['prettier_quote']} quotes in JavaScript and TypeScript."
+        )
+    if "ts_strict" in tooling:
+        lines.append("TypeScript runs in strict mode here: type everything.")
+    if tooling.get("es_module") == "module":
+        lines.append('This package is an ES module (`"type": "module"`): use `import`.')
     return tuple(lines)

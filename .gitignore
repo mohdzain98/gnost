@@ -25,3 +25,11 @@ dist-binary/
 
 # Local scratch: screenshots, test pages and tools from development sessions
 .cache/
+
+# the compiled Rust core
+gnost/_core*.so
+gnost/_core*.pyd
+gnost_core/target/
+
+# unpacked binary bundle of scripts/smoke_archive.sh
+unpacked/

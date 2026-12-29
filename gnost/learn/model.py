@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from gnost.facts import StyleCounts
 
 SCHEMA_VERSION = 1
-ROLES = ("me", "reference")
+ROLES = ("me", "blend", "reference")
 ID_LENGTH = 12
 
 
@@ -67,7 +67,7 @@ class AgentPattern:
 
 @dataclass(frozen=True)
 class StyleProfile:
-    """One learned repository: `role` is "me" (your own code) or "reference" (someone else's)."""
+    """One learned repository: `role` is "me" (your code), "blend" (one you follow) or "reference"."""
 
     name: str
     role: str

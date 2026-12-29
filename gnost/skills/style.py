@@ -58,19 +58,19 @@ class StyleSkill:
             name=self.name,
             title="Your coding style",
             description=(
-                "The developer's own Python conventions, learned from their repositories. "
-                "Use when writing or editing Python code."
+                f"The developer's own {_names(found.languages)} conventions, learned from "
+                f"their repositories. Use when writing or editing {_names(found.languages)} code."
             ),
             refresh="gnost skill --kind style",
             body=tuple(body[:-1] if body and body[-1] == "" else body),
             reference=tuple(_reference(more)),
-            paths=("**/*.py",),
+            paths=_paths(found.languages),
         )
 
     def _intro(self) -> list[str]:
         found = self.rules
         return [
-            f"Your habits, learned by `gnost learn` from {found.profiles} {'repository' if found.profiles == 1 else 'repositories'}. A "
+            f"Your habits, learned by `gnost learn` from {_sources(found)}. A "
             "convention appears only when at least 80% of its cases agree over at least 20 cases"
             + (
                 f"; {found.left_out} less clear ones are left out."
@@ -101,3 +101,33 @@ def _pattern(pattern: AgentPattern) -> str:
 
 def _section(title: str, lines: list[str]) -> list[str]:
     return [f"## {title}", *lines, ""] if lines else []
+
+
+LANGUAGE_NAMES = {"python": "Python", "javascript": "JavaScript and TypeScript"}
+LANGUAGE_PATHS = {
+    "python": ("**/*.py",),
+    "javascript": ("**/*.js", "**/*.jsx", "**/*.mjs", "**/*.ts", "**/*.tsx"),
+}
+
+
+def _names(languages: tuple[str, ...]) -> str:
+    """The languages in words; Python when the rules do not say."""
+    return " and ".join(LANGUAGE_NAMES[x] for x in (languages or ("python",)))
+
+
+def _paths(languages: tuple[str, ...]) -> tuple[str, ...]:
+    """The files the skill applies to."""
+    return tuple(p for x in (languages or ("python",)) for p in LANGUAGE_PATHS[x])
+
+
+def _sources(found: StyleRules) -> str:
+    """How many repositories the style comes from, and how many of them you follow."""
+    noun = "repository" if found.profiles == 1 else "repositories"
+    if not found.followed:
+        return f"{found.profiles} {noun}"
+    own = found.profiles - found.followed
+    return (
+        f"{own} of your repositories and {found.followed} you chose to follow"
+        if own
+        else f"{found.followed} {'repository' if found.followed == 1 else 'repositories'} you chose to follow"
+    )

@@ -7,10 +7,10 @@ from dataclasses import replace
 
 from gnost.learn.merge import MergedStyle, merge_profiles
 from gnost.learn.model import StyleProfile
-from gnost.learn.rules import StyleRules, derive_rules
+from gnost.learn.rules import StyleRules, derive_rules, is_library
 from gnost.learn.store import ProfileStore
 
-LIBRARY_PREFIX = "libs."
+MERGED_ROLES = ("me", "blend")  # the roles that make your style
 
 
 def learned_rules(
@@ -18,7 +18,7 @@ def learned_rules(
     project: str | None = None,
     tooling: Mapping[str, str] | None = None,
 ) -> StyleRules | None:
-    """The rules of the profiles marked "me", or None when nothing of theirs was learned.
+    """The rules of the profiles marked "me" or "blend", or None when nothing of theirs was learned.
 
     `project` is the id of the repository the skill is written for: only its own agent patterns
     are used, and a library choice only if that repository uses that kind of library. When that
@@ -29,7 +29,7 @@ def learned_rules(
     own = next((p for p in profiles if project and p.repo_id == project), None)
     if own is not None and own.role != "me":
         return derive_rules(_for_project(merge_profiles([own]), own, tooling))
-    mine = [p for p in profiles if p.role == "me"]
+    mine = [p for p in profiles if p.role in MERGED_ROLES]
     if not mine:
         return None
     return derive_rules(_for_project(merge_profiles(mine), own, tooling))
@@ -48,7 +48,7 @@ def _for_project(
     unused = [
         group
         for group in merged.options
-        if group.startswith(LIBRARY_PREFIX) and not own.counts.groups.get(group)
+        if is_library(group) and not own.counts.groups.get(group)
     ]
     return replace(
         merged,

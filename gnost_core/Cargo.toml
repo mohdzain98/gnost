@@ -1,12 +1,12 @@
 [package]
 name = "gnost_core"
-version = "0.0.0"
+version = "0.10.0"
 edition = "2021"
 publish = false
-description = "GNOST's Rust core. Not shipped in 0.9.0: built and tested in CI only."
+description = "GNOST's Rust core: reads source files in parallel for gnost."
 
 [lib]
-name = "gnost_core"
+name = "_core"
 crate-type = ["cdylib", "rlib"]
 
 [features]
@@ -17,6 +17,11 @@ extension-module = ["pyo3/extension-module"]
 pyo3 = { version = "0.30", features = ["abi3-py39"] }
 rayon = "1"
 regex = "1"
+# The grammars, at the versions the Python side pins (tree-sitter 0.23 line): other versions give other trees.
+tree-sitter = "=0.23.2"
+tree-sitter-javascript = "=0.23.1"
+tree-sitter-typescript = "=0.23.2"
+tree-sitter-java = "=0.23.5"
 # The parser of Ruff, pinned: it is not on crates.io and its API changes without notice.
 ruff_python_ast = { git = "https://github.com/astral-sh/ruff", rev = "4372a5d3a0ed18e093119c4a67662abadf736b6a" }
 ruff_python_parser = { git = "https://github.com/astral-sh/ruff", rev = "4372a5d3a0ed18e093119c4a67662abadf736b6a" }

@@ -1,12 +1,22 @@
 Learn Your Coding Style
 =======================
 
-``gnost learn`` reads your Python repositories and keeps what it finds as **counts**: how often you
+``gnost learn`` reads your Python, JavaScript and TypeScript repositories and keeps what it finds as **counts**: how often you
 name things in snake_case, write ``X | None`` or ``Optional[X]``, use f-strings, and so on. No code
 and no names are stored. ``gnost skill --kind style`` then turns the counts into a short skill, so a
 coding agent writes the way you do in every project.
 
-It works for Python only. Files are parsed, never run.
+Files are parsed, never run. JavaScript and TypeScript (``.js``, ``.jsx``, ``.mjs``, ``.cjs``, ``.ts``, ``.tsx``;
+declaration files are skipped) are read by GNOST's Rust core only: on a platform where the core is not in use,
+``gnost learn`` says so and learns from the Python files alone.
+
+For JavaScript and TypeScript it counts names (functions, classes, constants, file names), ES modules against
+``require``, ``import type``, named against default exports, ``interface`` against ``type``, ``any`` against
+``unknown``, typed parameters and return types, how ``catch`` blocks and ``throw`` are written, ``console`` against
+a logger, template literals, the test framework, the libraries you choose for HTTP, validation, web, ORM and
+state, and the sizes of functions and files. Their counts are kept under ``es.`` groups next to the Python ones,
+and the rules say "In JavaScript and TypeScript" or "In TypeScript". The Tooling section also reads Prettier
+(``printWidth``, ``semi``, ``singleQuote``), ``tsconfig.json`` ``strict`` and ``"type": "module"`` from the project.
 
 Learn
 -----
@@ -15,6 +25,7 @@ Learn
 
    gnost learn .                 # a repository of yours (your own style, named by its folder)
    gnost learn . --as work       # keep it as a reference under this name
+   gnost learn https://github.com/pallets/flask --blend   # a repository you follow: merged into your style
    gnost learn https://github.com/pallets/flask     # someone else's: a reference, named flask
    gnost learn --list            # what has been learned
    gnost learn --forget work     # remove a profile
@@ -25,6 +36,13 @@ To use the agent every time, set ``agent = true`` under ``[learn]`` in ``.gnost.
 name: the agent is the one you chose with ``gnost agent use`` (so you have already agreed to it), and GNOST says
 "using claude (from .gnost.toml)" before it runs. With no agent chosen it says so and learns without one.
 ``--no-agent`` turns it off for one run. A remote address ignores the file and still needs ``--agent NAME``.
+
+A profile has one of three roles. ``me`` is your own code (a folder learned without ``--as``). ``blend`` is a
+repository you chose to follow with ``--blend``: its counts are merged with yours, weighted by its score like any other,
+and the skill says how many of each it learned from ("from 2 of your repositories and 1 you chose to follow").
+``reference`` (an address, or ``--as NAME``) is kept for comparison and never merged. A project that you learned as
+``blend`` or ``reference`` gets a style skill from its own profile alone. To change a role, learn the repository again
+with or without ``--blend``.
 
 Learning the same repository again replaces its profile. Files that ``.gitignore`` covers and
 generated files are left out. If you ran ``gnost analyze -o`` in the repository first, the profile is

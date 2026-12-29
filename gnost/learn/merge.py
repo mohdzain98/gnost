@@ -25,6 +25,7 @@ class MergedStyle:
     tooling: Mapping[str, str]
     profiles: int
     patterns: tuple[AgentPattern, ...] = ()
+    followed: int = 0  # how many of the profiles are ones you chose to follow (blend)
 
 
 def weight(profile: StyleProfile) -> float:
@@ -51,6 +52,7 @@ def merge_profiles(profiles: Iterable[StyleProfile]) -> MergedStyle:
         _agreed(p.tooling for p in chosen),
         len(chosen),
         _patterns(chosen),
+        sum(1 for p in chosen if p.role == "blend"),
     )
 
 

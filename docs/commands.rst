@@ -438,6 +438,9 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
    * - ``gnost.as``
      - ``--as``
      - Keep it as a reference under this name.
+   * - ``gnost.blend``
+     - ``--blend``
+     - Keep it as a repository you follow: its style is merged into your own.
    * - ``gnost.ref``
      - ``--ref``
      - For a repository address: the branch or tag to clone.

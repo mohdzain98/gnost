@@ -938,6 +938,11 @@ def main():
         dest="name",
         help="Keep it as a reference profile with this name (default: your own, named by its folder)",
     )
+    learn_cmd.add_argument(
+        "--blend",
+        action="store_true",
+        help="Keep it as a repository you follow: its style is merged into your own",
+    )
     learn_cmd.add_argument("--ref", help="For an address: the branch or tag to clone")
     learn_cmd.add_argument(
         "--list", action="store_true", help="List what has been learned"
@@ -1095,6 +1100,7 @@ def _dispatch(args: argparse.Namespace) -> int:
                 max_files=args.max_files,
                 dry_run=args.dry_run,
                 no_agent=args.no_agent,
+                blend=args.blend,
             ),
         )
 

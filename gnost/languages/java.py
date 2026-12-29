@@ -3,6 +3,7 @@
 import re
 from typing import List, Optional
 
+from gnost.facts.native import NativeSources
 from gnost.languages.base import LanguageAdapter, EntryPoint, ImportEdge
 from gnost.languages.manifests import find_manifests, read_text
 from gnost.parsing import ParserFactory, default_factory
@@ -16,6 +17,11 @@ class JavaAdapter(LanguageAdapter):
     def __init__(self, parser_factory: Optional[ParserFactory] = None) -> None:
         self.parsers = parser_factory or default_factory()
         self.queries = JavaQueries()
+        self.native = NativeSources()
+
+    def prefetch(self, files: List[str]) -> None:
+        if self.parsers.enabled:
+            self.native.prefetch(files)
 
     # -------------------------
     # Entry Points
@@ -25,6 +31,13 @@ class JavaAdapter(LanguageAdapter):
         entry_points: List[EntryPoint] = []
 
         for file in files:
+            read = self.native.get(file)
+            if read is not None:
+                entry_points.extend(
+                    EntryPoint(file=file, reason=r) for r in read.entry_reasons
+                )
+                continue
+
             try:
                 with open(file, "r", encoding="utf-8", errors="ignore") as f:
                     content = f.read()
@@ -63,6 +76,9 @@ class JavaAdapter(LanguageAdapter):
         names the file uses (`package.Name` candidates; the resolver keeps the ones that are
         real files). The text-based reader below is the fallback without a grammar.
         """
+        read = self.native.get(file_path)
+        if read is not None:
+            return [ImportEdge(source=file_path, target=t) for t, _ in read.imports]
         tree = self.parsers.parse("java", content.encode("utf-8", "replace"))
         if tree is None:
             return self._regex_imports(file_path, content)

@@ -139,6 +139,7 @@ class TestFactsInAScan:
     def test_a_scan_parses_each_python_file_once_for_every_consumer(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
+        monkeypatch.setenv("GNOST_CORE", "python")
         root = _project(
             tmp_path,
             {
@@ -168,6 +169,41 @@ class TestFactsInAScan:
         assert len(files) == 5
         # one parse per file, however many consumers read it (the broken file is attempted once too)
         assert len(parses) == len(files)
+        assert scan.facts is not None
+
+    def test_with_the_core_python_parses_only_the_files_the_core_could_not(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        pytest.importorskip("gnost._core")
+        monkeypatch.delenv("GNOST_CORE", raising=False)
+        root = _project(
+            tmp_path,
+            {
+                "pkg/__init__.py": "",
+                "pkg/app.py": APP,
+                "pkg/helpers.py": "def pong():\n    return {'ok': True}\n",
+                "pkg/models.py": "class Model:\n    pass\n",
+                "pkg/broken.py": "def broken(:\n",
+            },
+        )
+        parses: List[str] = []
+        real = ast.parse
+        monkeypatch.setattr(
+            ast, "parse", lambda *a, **k: parses.append("p") or real(*a, **k)
+        )
+
+        scan = ScannerEngine([PythonAdapter()]).scan(
+            str(root)
+        )  # entry points, framework, imports
+        scan.routes = find_routes(scan)  # route finder
+        resolver = ImportResolver(str(root), scan.files)
+        build_call_graph(scan, resolver)  # call graph
+        graph = DependencyGraph()
+        collect_metrics(scan, graph, [])  # caution scorer
+
+        files = [f for f in scan.files if f.language == "python"]
+        assert len(files) == 5
+        assert len(parses) == 1  # only the broken file; the core read the rest
         assert scan.facts is not None
 
     def test_consumers_give_the_same_answers_from_facts(self, tmp_path: Path) -> None:

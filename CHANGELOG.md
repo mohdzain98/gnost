@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- macOS builds target macOS 11 (Big Sur) or newer whatever runner builds them, and a release build fails if a wheel or the binary needs more. The macOS runner is the repository variable `MACOS_RUNNER` (default `macos-15`).
+
+---
+
+## [0.10.0] — 2026-12-28
+
+### Added
+
+- **A Rust core inside the package.** `onboard` and `gnost learn` read Python files in Rust, in parallel (imports, call graph, routes, complexity and style counts), with the same results as before; `onboard` on GNOST itself runs about 2x faster; `GNOST_CORE=python` turns it off. The wheels are now built per platform (Linux glibc and musl on x86_64 and aarch64, macOS arm64 and x86_64, Windows x64), still one `gnost` package on PyPI. Other platforms build it from the sdist, which needs Rust; npm and Docker need neither.
+- **JavaScript, TypeScript and Java files are read by the Rust core too** (imports, same-package references, entry points), in parallel; the results are the same as the Python readers, which stay as the fallback.
+- **`gnost learn` reads JavaScript and TypeScript.** It counts naming, imports and exports, types (`interface` or `type`, `any`, annotations), errors, `console` or a logger, strings, tests, libraries and sizes, in the Rust core, and writes rules such as "In TypeScript, use `unknown` instead of `any`". The style skill covers the languages you learned, and the Tooling section reads Prettier, `tsconfig.json` and `package.json`. Without the core it learns Python only and says so.
+- **`gnost learn --blend`** keeps a repository as one you follow: its style is merged into your own, and the style skill says how many of each it learned from. Maven: `gnost.blend`.
+- **Calls on one line are listed in the order they are written** in the call flows (they followed the order of Python's syntax tree, so `a(b()) + c()` listed `a`, `c`, `b`).
+
+---
+
 ## [0.9.1] — 2026-12-28
 
 ### Added

@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
 
 [project]
 name = "gnost"
@@ -37,7 +37,6 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
 ]
 
 [project.optional-dependencies]
@@ -54,14 +53,13 @@ Changelog = "https://github.com/mohdzain98/gnost/blob/main/CHANGELOG.md"
 [project.scripts]
 gnost = "gnost.cli:main"
 
-[tool.setuptools.dynamic]
-version = { attr = "gnost.__version__" }
-
-[tool.setuptools.packages.find]
-include = ["gnost*"]
-
-[tool.setuptools.package-data]
-gnost = ["reporters/templates/*", "reporters/vendor/*", "analysis/config/*.ini", "schemas/*.json"]
+# The Rust core (gnost_core/) is built into gnost/_core. The version comes from gnost_core/Cargo.toml, which a
+# test keeps equal to gnost/__init__.py.
+[tool.maturin]
+manifest-path = "gnost_core/Cargo.toml"
+module-name = "gnost._core"
+python-source = "."
+features = ["extension-module"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

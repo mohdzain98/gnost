@@ -9,6 +9,11 @@ on:
     - cron: "0 6 * * 1"
   workflow_dispatch:
 
+# A newer push to the same pull request replaces the running checks. Scheduled and manual runs are not cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   lint:
     # Style problems are found once and fast, before the long matrix below.
@@ -40,12 +45,32 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gnost_core
       - run: python -m pip install --upgrade pip
-      - run: pip install -e ".[test]"
+      - run: pip install -e ".[test]"  # builds the Rust core
+      - run: python -c "from gnost import _core; print('core contract', _core.CONTRACT)"
       - run: pytest -q
 
+  python-readers:
+    # The same suite without the core: GNOST_CORE=python is the fallback every user without a wheel gets.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gnost_core
+      - run: pip install -e ".[test]"
+      - run: pytest -q
+        env:
+          GNOST_CORE: python
+
   rust:
-    # The Rust core is built and tested here only; it is not part of any release.
+    # Format, lint and cargo tests of the Rust core; the parity test needs the built extension.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -53,44 +78,47 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the pinned Rust toolchain
-        working-directory: rust
         run: rustup show active-toolchain || rustup toolchain install
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust
+          workspaces: gnost_core
       - name: Format, lint and test
-        working-directory: rust
+        working-directory: gnost_core
         run: |
           cargo fmt --check
           cargo clippy --all-targets -- -D warnings
           cargo test
       - name: Build the extension and check parity with Python
         run: |
-          python -m venv .venv
-          . .venv/bin/activate
-          pip install -e ".[test]" maturin
-          maturin develop --release -m rust/Cargo.toml
-          pytest tests/learn/test_rust_parity.py -q
+          pip install -e ".[test]"
+          pytest tests/learn/test_rust_parity.py tests/facts -q
 
   installed-package:
-    # Builds the wheel, installs it non-editable outside the repo, and runs the CLI.
+    # Builds the wheel and the sdist, installs each non-editable outside the repo, and runs the CLI.
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        artifact: [wheel, sdist]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gnost_core
       - run: python -m pip install --upgrade pip build
-      - run: python -m build --wheel
+      - run: python -m build --${{ matrix.artifact }}
       - name: Install and smoke-test outside the repo
         run: |
-          WHEEL="$PWD/$(ls dist/*.whl | head -n1)"
+          PACKAGE="$PWD/$(ls dist/* | head -n1)"
           FIXTURE="$PWD/tests/fixtures/python_app"
           WORK="$(mktemp -d)"
           cd "$WORK"
           python -m venv venv
           . venv/bin/activate
-          pip install "$WHEEL"
+          pip install "$PACKAGE"
+          python -c "from gnost import _core; print('core contract', _core.CONTRACT)"
           cp -r "$FIXTURE" app
           cd app
           gnost version
@@ -99,18 +127,28 @@ jobs:
           gnost open flow --no-open
 
   other-os:
-    # Windows and macOS are green; keep them required (branch protection on main).
+    # Windows has found real bugs; keep it required (branch protection on main).
     strategy:
       matrix:
-        os: [windows-2022, macos-15]
+        os: [windows-2022]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Allow long paths (cargo checks out the Ruff repository, which has some)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          git config --global core.longpaths true
+          echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"  # git, not libgit2, honours it
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gnost_core
       - run: python -m pip install --upgrade pip
       - run: pip install -e ".[test]"
+      - run: python -c "from gnost import _core; print('core contract', _core.CONTRACT)"
       - run: pytest -q
 
   npm-launcher:

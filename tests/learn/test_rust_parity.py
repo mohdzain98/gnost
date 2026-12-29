@@ -1,17 +1,18 @@
-"""The Rust style counts (`gnost_core`, built from rust/) must equal the Python ones.
+"""The Rust style counts (`gnost._core`, built from gnost_core/) must equal the Python ones.
 
 Skipped when the extension is not installed; CI builds it with maturin and runs this file.
 """
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pytest
 
 from gnost.facts import PythonFactsExtractor
 
-gnost_core = pytest.importorskip("gnost_core")
+gnost_core = pytest.importorskip("gnost._core")
 
 SNIPPETS = {
     "naming": "MAX_SIZE = 3\n_hidden = (1, 2)\nclass Cart:\n    def total_price(self): pass\n    def toCamel(self): pass\nclass lower_class: pass\n",
@@ -39,14 +40,18 @@ def python_counts(path: Path) -> tuple[bool, dict[str, dict[str, int]]]:
 
 
 def rust_counts(path: Path) -> tuple[bool, dict[str, dict[str, int]]]:
-    (result,) = gnost_core.style_stats([str(path)])
-    return result.has_error, {
-        g: dict(sorted(o.items())) for g, o in sorted(result.groups.items())
+    (raw,) = gnost_core.extract([str(path)], True)
+    return raw.has_error, {
+        g: dict(sorted(o.items())) for g, o in sorted((raw.style or {}).items())
     }
 
 
 @pytest.mark.parametrize("name", sorted(SNIPPETS))
 def test_a_snippet_gives_the_same_counts(tmp_path: Path, name: str) -> None:
+    if name == "match" and sys.version_info < (3, 10):
+        pytest.skip("Python 3.9 cannot parse a match statement")
+    if name == "match" and sys.version_info < (3, 10):
+        pytest.skip("Python 3.9 cannot parse a match statement")
     path = tmp_path / "snippet.py"
     path.write_bytes(SNIPPETS[name].encode())
     assert rust_counts(path) == python_counts(path)
@@ -66,8 +71,15 @@ def test_unreadable_or_broken_files_agree(tmp_path: Path, raw: bytes) -> None:
 
 
 def test_a_missing_file_asks_for_the_python_fallback(tmp_path: Path) -> None:
-    (result,) = gnost_core.style_stats([str(tmp_path / "nope.py")])
-    assert result.has_error
+    (raw,) = gnost_core.extract([str(tmp_path / "nope.py")], True)
+    assert raw.has_error
+
+
+def test_the_line_count_agrees(tmp_path: Path) -> None:
+    path = tmp_path / "lines.py"
+    path.write_bytes(SNIPPETS["crlf"].encode())
+    (raw,) = gnost_core.extract([str(path)], False)
+    assert raw.loc == PythonFactsExtractor().extract(str(path), SNIPPETS["crlf"]).loc
 
 
 def test_results_keep_the_order_of_the_paths(tmp_path: Path) -> None:
@@ -76,7 +88,7 @@ def test_results_keep_the_order_of_the_paths(tmp_path: Path) -> None:
         path = tmp_path / f"m{index}.py"
         path.write_text("x = 1\n" * index, encoding="utf-8")
         paths.append(str(path))
-    assert [r.path for r in gnost_core.style_stats(paths)] == paths
+    assert [raw.path for raw in gnost_core.extract(paths, True)] == paths
 
 
 def test_gnost_itself_gives_the_same_counts() -> None:

@@ -113,7 +113,7 @@ class TestLearnCommand:
         assert learn_command.run(str(repo(tmp_path / "a"))) == 0
         (found,) = profiles()
         assert (found.name, found.role, found.files) == ("a", "me", 25)
-        assert "Learned 25 Python files as 'a'" in capsys.readouterr().out
+        assert "Learned 25 files as 'a'" in capsys.readouterr().out
 
     def test_as_makes_it_a_reference(self, tmp_path: Path) -> None:
         learn_command.run(str(repo(tmp_path / "a")), LearnOptions(name="flask"))
@@ -164,7 +164,7 @@ class TestLearnCommand:
         empty = tmp_path / "empty"
         empty.mkdir()
         assert learn_command.run(str(empty)) == 2
-        assert "no Python files" in capsys.readouterr().err
+        assert "no Python, JavaScript or TypeScript files" in capsys.readouterr().err
 
     def test_a_missing_folder_is_a_usage_error(self, tmp_path: Path) -> None:
         assert learn_command.run(str(tmp_path / "nope")) == 2

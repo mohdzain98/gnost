@@ -48,6 +48,10 @@ class ScannerEngine:
             and not is_excluded(f, root, self.exclude)
         ]
 
+        facts.prefetch(files)  # the Rust core reads every Python file in parallel
+        for adapter in self.adapters:  # and the JS, TS and Java ones
+            adapter.prefetch([f for f in files if self._matches_language(f, adapter)])
+
         detected_files: List[FileInfo] = []
         entry_points = []
         languages_count: Dict[str, int] = {}

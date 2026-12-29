@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - "scripts/build_binary.py"
+      - "gnost_core/**"
+      - "rust-toolchain.toml"
       - "scripts/smoke_binary.sh"
       - "scripts/check_binary_size.py"
       - "packaging/binary-size-baseline.json"
@@ -13,17 +15,23 @@ on:
       - "requirements.txt"
       - "packaging/entry.py"
       - ".github/workflows/build-binaries.yml"
+      - ".github/workflows/release.yml"
+
+# A newer push to the same pull request replaces the running check. Releases are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # The Linux binary is built on ubuntu-22.04 (glibc 2.35) on purpose: a binary
 # built on a newer system will not start on older ones such as Debian 12.
+# macOS has its own workflow (macos.yml: one job, so its queue is paid once). Linux and Windows are
+# smoke-tested on a fresh runner by the `smoke` job.
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
-            tag: darwin-arm64
           - os: ubuntu-22.04
             tag: linux-x64
           - os: windows-2022
@@ -35,7 +43,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip
-      - run: pip install ".[media]" pyinstaller  # media: Pillow, for the mind-map GIF
+      - name: Allow long paths (cargo checks out the Ruff repository, which has some)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          git config --global core.longpaths true
+          echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"  # git, not libgit2, honours it
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gnost_core
+      - run: pip install ".[media]" pyinstaller  # media: Pillow, for the mind-map GIF; builds the Rust core
       - run: python scripts/build_binary.py
       - name: Size budget (the archive may grow at most 15 MiB over the 0.6.1 size)
         run: python scripts/check_binary_size.py dist-binary
@@ -54,8 +71,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
-            tag: darwin-arm64
           - os: ubuntu-22.04
             tag: linux-x64
           - os: windows-2022
@@ -71,22 +86,7 @@ jobs:
           name: gnost-${{ matrix.tag }}
           path: artifact
       - name: Unpack, verify checksum, smoke test
-        run: |
-          VERSION="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' gnost/__init__.py)"
-          mkdir unpacked
-          cd artifact
-          if [ -f "gnost-$VERSION-${{ matrix.tag }}.zip" ]; then
-            7z x -y "gnost-$VERSION-${{ matrix.tag }}.zip" -o../unpacked
-          else
-            shasum -a 256 -c "gnost-$VERSION-${{ matrix.tag }}.tar.gz.sha256"
-            tar xzf "gnost-$VERSION-${{ matrix.tag }}.tar.gz" -C ../unpacked
-          fi
-          cd ..
-          if [ "$RUNNER_OS" = "Windows" ]; then
-            bash scripts/smoke_binary.sh unpacked/gnost "$VERSION"
-          else
-            env -i HOME="$HOME" PATH="/usr/bin:/bin" bash scripts/smoke_binary.sh unpacked/gnost "$VERSION"
-          fi
+        run: bash scripts/smoke_archive.sh artifact ${{ matrix.tag }}
       - name: Linux binary on Debian 12 (older glibc than the runner)
         if: matrix.tag == 'linux-x64'
         run: |

@@ -13,6 +13,10 @@ on:
       is_rc:
         type: boolean
         default: false
+      macos:
+        # 'false' leaves the macOS checks out (a release candidate built without macOS)
+        type: string
+        default: "true"
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -47,7 +51,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2022]
+        os: ${{ fromJSON(inputs.macos == 'false' && '["ubuntu-24.04","windows-2022"]' || format('["ubuntu-24.04","{0}","windows-2022"]', vars.MACOS_RUNNER || 'macos-15')) }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -67,6 +71,7 @@ jobs:
           EXTRA=""; [ "$IS_RC" = "true" ] && EXTRA="--pre --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/"
           for i in 1 2 3 4 5 6; do $PY -m pip install $EXTRA "gnost==$VERSION" && break; sleep 20; done
           [ "$($BIN version)" = "gnost $VERSION" ]
+          $PY -c "from gnost import _core; print('core contract', _core.CONTRACT)"
       - name: uvx
         run: |
           EXTRA=""; [ "$IS_RC" = "true" ] && EXTRA="--index-url https://test.pypi.org/simple/ --index-strategy unsafe-best-match --extra-index-url https://pypi.org/simple/ --prerelease allow"
@@ -77,16 +82,45 @@ jobs:
             sleep 20
           done
           [ "$OUT" = "gnost $VERSION" ]
+      - uses: actions/setup-node@v4
+        if: runner.os != 'Linux'
+        with:
+          node-version: "22"
+      - name: npx with Python hidden from PATH (macOS and Windows; Linux has its own job)
+        if: runner.os != 'Linux'
+        env:
+          NPM_VERSION: ${{ needs.resolve.outputs.npm_version }}
+          VERSION: ${{ needs.resolve.outputs.version }}
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then PLATFORM_PKG=@gnost-cli/darwin-arm64; else PLATFORM_PKG=@gnost-cli/windows-x64; fi
+          for pkg in gnost-cli "$PLATFORM_PKG"; do
+            for i in $(seq 1 30); do
+              npm view "$pkg@$NPM_VERSION" version >/dev/null 2>&1 && break
+              sleep 10
+            done
+          done
+          CLEAN="$(echo "$PATH" | tr ':' '\n' | grep -vi python | paste -sd: -)"
+          # Keep trying for about ten minutes: new platform packages can take a while.
+          for i in $(seq 1 30); do
+            # A fresh npm cache for each try: a half-installed copy must not be reused.
+            OUT="$(PATH="$CLEAN" npm_config_cache="$RUNNER_TEMP/npm-$i" npx -y "gnost-cli@$NPM_VERSION" version)" && break
+            sleep 20
+          done
+          echo "$OUT"
+          [ "$OUT" = "gnost $VERSION" ]
 
   npm-node-only:
     needs: resolve
     runs-on: ubuntu-24.04
     env:
       NPM_VERSION: ${{ needs.resolve.outputs.npm_version }}
+      MACOS: ${{ inputs.macos }}
     steps:
       - name: Wait until every npm package is visible
         run: |
-          for pkg in gnost-cli @gnost-cli/linux-x64 @gnost-cli/darwin-arm64 @gnost-cli/windows-x64; do
+          PKGS="gnost-cli @gnost-cli/linux-x64 @gnost-cli/windows-x64"
+          [ "$MACOS" = "false" ] || PKGS="$PKGS @gnost-cli/darwin-arm64"
+          for pkg in $PKGS; do
             for i in $(seq 1 30); do
               npm view "$pkg@$NPM_VERSION" version >/dev/null 2>&1 && break
               sleep 10
@@ -103,41 +137,6 @@ jobs:
           done
           echo "$OUT"
           VERSION="${{ needs.resolve.outputs.version }}"
-          [ "$OUT" = "gnost $VERSION" ]
-
-  npm-macos-windows:
-    needs: resolve
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-15, windows-2022]
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: npx with Python hidden from PATH
-        env:
-          NPM_VERSION: ${{ needs.resolve.outputs.npm_version }}
-          VERSION: ${{ needs.resolve.outputs.version }}
-        run: |
-          for pkg in gnost-cli @gnost-cli/darwin-arm64 @gnost-cli/windows-x64; do
-            for i in $(seq 1 30); do
-              npm view "$pkg@$NPM_VERSION" version >/dev/null 2>&1 && break
-              sleep 10
-            done
-          done
-          CLEAN="$(echo "$PATH" | tr ':' '\n' | grep -vi python | paste -sd: -)"
-          # Keep trying for about ten minutes: new platform packages can take a while.
-          for i in $(seq 1 30); do
-            # A fresh npm cache for each try: a half-installed copy must not be reused.
-            OUT="$(PATH="$CLEAN" npm_config_cache="$RUNNER_TEMP/npm-$i" npx -y "gnost-cli@$NPM_VERSION" version)" && break
-            sleep 20
-          done
-          echo "$OUT"
           [ "$OUT" = "gnost $VERSION" ]
 
   docker:
