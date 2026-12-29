@@ -49,7 +49,7 @@ GNOST is split by what a part does, not by taste. Do not write code in a languag
 - **Other languages** (JavaScript for npm, Java for Maven, Go if it ever gets a launcher): only packaging for their own
   ecosystem. The launcher starts the `gnost` binary; it holds no analysis logic.
 - Adding a language: a Rust reader and rule checks, a thin Python adapter, rule definitions as data, fixtures and
-  tests. See `gnost_core/src/go/README.md`.
+  tests. See `project-docs/GO_PLAN.md`.
 - If a change does not fit this split, ask before writing it.
 
 ## Rules
