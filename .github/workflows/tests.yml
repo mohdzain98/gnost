@@ -72,10 +72,10 @@ jobs:
           cargo fmt --check
           cargo clippy --all-targets -- -D warnings
           cargo test
-      - name: Build the extension and check parity with Python
+      - name: Build the extension and check it against the golden files
         run: |
           pip install -e ".[test]"
-          pytest tests/learn/test_rust_parity.py tests/facts -q
+          pytest tests/facts tests/analysis/test_golden_rules.py tests/ui -q
 
   installed-package:
     # Builds the wheel and the sdist, installs each non-editable outside the repo, and runs the CLI.
