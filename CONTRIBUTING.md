@@ -22,7 +22,7 @@ If you’re unsure where to start, open a discussion or issue first.
 Reading and checking files is Rust (`gnost_core/`); the graph, scoring, reports, CLI, skills and the rule texts are
 Python; npm and Maven only start the `gnost` binary. Please do not write code in a language it does not need: a new
 file reader or fact goes in Rust, new policy goes in Python. The full split is in `CLAUDE.md`, and the plan for a new
-language is in `gnost_core/src/go/README.md`.
+language is in `project-docs/GO_PLAN.md`.
 
 ## Setup
 You need Python 3.9 or newer, git and `make` (on Windows use Git Bash or WSL). [Rust](https://rustup.rs) is

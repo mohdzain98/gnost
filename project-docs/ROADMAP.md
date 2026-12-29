@@ -26,12 +26,13 @@ Details for every release are in the [CHANGELOG](../CHANGELOG.md).
 
 | Version | Theme |
 |---|---|
-| **0.12.0** | **One new language** for the flow, the dependency graph and `analyze`: Go. |
-| **0.13.0** | **Security checks in `analyze`.** Likely injection (SQL, shell commands, code evaluation, unsafe HTML), hard-coded secrets, weak cryptography and unsafe deserialization, for Python, JavaScript, TypeScript and Java. Every finding shows its CWE and OWASP category, appears in code scanning (SARIF) and carries a confidence level. |
-| **0.14.0** | **Two more languages** for the flow, graph and `analyze`: Kotlin and C#. |
-| **0.15.0** | **Performance checks in `analyze`.** Database, HTTP or file calls inside loops, nested loops over the same collection, a regex built inside a loop, blocking calls in async code, and strings built piece by piece in a loop. |
-| **0.16.0** | **Compliance and supply chain.** Dependency licenses checked against a policy in `.gnost.toml`, an SBOM export (CycloneDX), known-vulnerable dependencies, and checks of your GitHub workflows and Dockerfiles (unpinned actions, broad permissions, running as root). |
-| **0.17.0** | **Rust and PHP** for the flow, graph and `analyze`. |
+| **0.12.0** | **One new language** for the flow, the dependency graph and `analyze`: Go, with a small Go launcher, so `go install github.com/mohdzain98/gnost/go/cmd/gnost@latest` gives a `gnost` command (Go has no registry: a git tag is the release). |
+| **0.13.0** | **Skills for any project, with nothing to write.** GNOST detects your framework (Django, FastAPI, Spring, Express, Next.js, React and others) and writes the matching skill. It also writes short task playbooks from your own project ("add a route", "add a test", "run and check") that point at a real example file to follow, one skill per service or module in a monorepo, and `gnost skill --check` to flag skills that are out of date. |
+| **0.14.0** | **Security checks in `analyze`.** Likely injection (SQL, shell commands, code evaluation, unsafe HTML), hard-coded secrets, weak cryptography and unsafe deserialization, for Python, JavaScript, TypeScript and Java. Every finding shows its CWE and OWASP category, appears in code scanning (SARIF) and carries a confidence level. |
+| **0.15.0** | **Two more languages** for the flow, graph and `analyze`: Kotlin and C#. |
+| **0.16.0** | **Performance checks in `analyze`.** Database, HTTP or file calls inside loops, nested loops over the same collection, a regex built inside a loop, blocking calls in async code, and strings built piece by piece in a loop. |
+| **0.17.0** | **Compliance and supply chain.** Dependency licenses checked against a policy in `.gnost.toml`, an SBOM export (CycloneDX), known-vulnerable dependencies, and checks of your GitHub workflows and Dockerfiles (unpinned actions, broad permissions, running as root). |
+| **0.18.0** | **Rust and PHP** for the flow, graph and `analyze`. |
 
 ## Later
 
@@ -54,6 +55,9 @@ Details for every release are in the [CHANGELOG](../CHANGELOG.md).
 - Security checks are pattern-based, not full data-flow tracking across files. They are reported as likely issues with
   a confidence level, from a small rule set kept good rather than a large one.
 - GNOST gives checks and evidence (CWE and OWASP mapping, a license policy, an SBOM), not a claim of compliance.
+- Skills are built from facts, since GNOST has no model inside: accurate, but less rich than one written by hand.
+  "Bring your own agent" can polish them, and its answers are checked. Generated skills keep the `gnost-` prefix, so a
+  skill you wrote yourself is never overwritten. Task playbooks hold paths and names only, never source text.
 - Each language has a tier: full (flow, graph, `analyze`, `learn`), flow and graph only, or counts only.
 
 ## Want to help?
