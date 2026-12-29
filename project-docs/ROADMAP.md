@@ -18,6 +18,7 @@ Ideas and votes go in [discussion #27](https://github.com/mohdzain98/gnost/discu
 | 0.9.1 | Configurable limits for `gnost analyze`, choice of skill folders, Jupyter notebooks, HTML and CSS counted, a smaller project map |
 | 0.10.0 | Learn your style in JavaScript and TypeScript, a faster and more stable core, and a "blend" profile role |
 | 0.10.1 | Release fix: a cancelled job can no longer let a release publish; macOS builds target macOS 11 or newer |
+| 0.11.0 | One engine: the older, slower code paths are removed; the JavaScript, TypeScript and Java rules of `analyze` run in the core (6 to 7 times faster); `onboard` is much faster on large folders; the `gnost-ui` skill for Tailwind and CSS |
 
 Details for every release are in the [CHANGELOG](../CHANGELOG.md).
 
@@ -25,7 +26,6 @@ Details for every release are in the [CHANGELOG](../CHANGELOG.md).
 
 | Version | Theme |
 |---|---|
-| **0.11.0** (release candidates) | **One engine, and a skill for Tailwind and CSS.** The older, slower code paths are removed, the JavaScript, TypeScript and Java rules of `analyze` run in the core (6 to 7 times faster), `onboard` is much faster on large folders, and the `gnost-ui` skill for Tailwind and CSS arrives. |
 | **0.12.0** | **One new language** for the flow, the dependency graph and `analyze`: Go. |
 | **0.13.0** | **Security checks in `analyze`.** Likely injection (SQL, shell commands, code evaluation, unsafe HTML), hard-coded secrets, weak cryptography and unsafe deserialization, for Python, JavaScript, TypeScript and Java. Every finding shows its CWE and OWASP category, appears in code scanning (SARIF) and carries a confidence level. |
 | **0.14.0** | **Two more languages** for the flow, graph and `analyze`: Kotlin and C#. |

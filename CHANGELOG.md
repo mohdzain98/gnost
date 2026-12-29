@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+---
+
+## [0.11.0] — 2026-12-29
+
 ### Removed
 
 - **The Python readers are gone; the Rust core is the only reader of files.** The Python file reader (`PythonFactsExtractor` and the import, symbol, route, measure and style readers), the tree-sitter import queries for JavaScript, TypeScript and Java, and their text-based fallbacks are removed. `GNOST_CORE=python` and the install without Rust no longer exist. A GNOST without its core (or with a core of another version) stops with one line saying how to get it. The output of `onboard` and `learn` is unchanged. Python files that the Python reader could not read (one sympy file nested deeper than its recursion limit) are now read.
