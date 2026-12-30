@@ -5,6 +5,7 @@
 [![Maven](https://img.shields.io/maven-central/v/io.github.mohdzain98/gnost-maven-plugin?label=Maven)](https://central.sonatype.com/artifact/io.github.mohdzain98/gnost-maven-plugin)
 [![Tests](https://github.com/mohdzain98/gnost/actions/workflows/tests.yml/badge.svg)](https://github.com/mohdzain98/gnost/actions/workflows/tests.yml)
 [![GitHub Action](https://img.shields.io/badge/GitHub_Action-GNOST-2088FF?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/gnost-codebase-onboarding-and-quality-gate)
+[![Website](https://img.shields.io/badge/website-GitHub_Pages-222222?logo=github&logoColor=white)](https://mohdzain98.github.io/gnost/)
 [![License](https://img.shields.io/github/license/mohdzain98/gnost)](./LICENSE)
 
 GNOST explains a codebase, scores its quality, shows what a change touches, and gives your coding agent the facts and rules, for Python, JavaScript, TypeScript and Java.<br>
