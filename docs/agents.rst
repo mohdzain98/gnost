@@ -69,6 +69,12 @@ Set it up
 
    With an up-to-date ``gnost`` on the PATH it is ``claude mcp add gnost -- gnost mcp .``.
 
+   Claude Code saves the entry in one of three scopes, set with ``-s``. ``local`` (the default) is private to you and
+   this project. ``project`` writes a shared ``.mcp.json`` that you can commit. ``user`` applies to all your
+   projects. With ``-s local`` the server starts in the project folder, so ``.`` is enough for the path::
+
+      claude mcp add gnost -s local -- /full/path/to/uvx gnost@0.11.0 mcp .
+
 Tools
 -----
 
