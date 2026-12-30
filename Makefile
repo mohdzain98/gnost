@@ -4,6 +4,11 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 PATH_ARG ?= .
 
+# GNOST starts ruff, mypy, bandit and radon by name, so they must be on PATH without activating .venv.
+ifneq ($(wildcard .venv/bin/python),)
+export PATH := $(CURDIR)/.venv/bin:$(PATH)
+endif
+
 .DEFAULT_GOAL := help
 
 .PHONY: help setup install core test snapshots lint format hooks pre-commit format-check check \

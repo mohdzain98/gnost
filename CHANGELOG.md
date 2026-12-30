@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **GitHub Copilot writer:** `gnost skill --writer copilot` writes skills to `.github/copilot-instructions.md`, with one marked section per skill; running it again reuses the markers and keeps user text. `copilot` also works in `.gnost.toml` via `writers = ["claude", "copilot"]`.
 
+### Fixed
+
+- **`make check`, `make test` and `make analyze` work without activating `.venv`**, as CONTRIBUTING.md says. The Makefile used the Python of `.venv` but did not put its tools (ruff, mypy, bandit, radon) on `PATH`, so 11 tests failed.
+
 ---
 
 ## [0.11.0] — 2026-12-29
