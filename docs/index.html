@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNOST overview</title>
+<meta name="description" content="GNOST explains a codebase, scores its quality, reports what a change touches and serves facts to coding agents. Commands, languages, outputs, GitHub Action, MCP and skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: one reading column with compact cards and tables; tokens below drive everything */
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --ink: #1b2420;
+  --muted: #5d6b64;
+  --line: #dfe4de;
+  --accent: #0b6b57;
+  --rust: #a8470f;
+  --py: #20569a;
+  --note-bg: #e9f3ef;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --surface: #18201d; --ink: #e6ece8; --muted: #9aa9a1; --line: #2a3631;
+    --accent: #4fc3a6; --rust: #f09a63; --py: #7fb0ec; --note-bg: #17302a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --surface: #18201d; --ink: #e6ece8; --muted: #9aa9a1; --line: #2a3631;
+  --accent: #4fc3a6; --rust: #f09a63; --py: #7fb0ec; --note-bg: #17302a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-body); }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+header { margin-bottom: 28px; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+h3 { font-size: 1rem; margin: 22px 0 8px; }
+h2 { font-size: 1.2rem; margin: 36px 0 12px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lead { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
+code, pre { font-family: var(--font-mono); font-size: 0.86em; }
+code { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+pre { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-x: auto; margin: 0 0 12px; line-height: 1.5; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+a { color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.card h3 { margin: 0 0 6px; font-size: 0.98rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.tag { display: inline-block; font: 600 0.72rem var(--font-mono); letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; margin-bottom: 8px; }
+.rust { color: var(--rust); } .py { color: var(--py); } .other { color: var(--muted); }
+.table-wrap { overflow-x: auto; margin-bottom: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; background: var(--surface); border: 1px solid var(--line); }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+ul { margin: 0 0 12px; padding-left: 20px; max-width: 68ch; }
+li { margin-bottom: 5px; }
+.note { background: var(--note-bg); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 4px; max-width: 68ch; margin-bottom: 12px; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 12px; }
+.flow div { flex: 1 1 140px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+.flow strong { display: block; font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 0.9rem; }
+footer { margin-top: 40px; color: var(--muted); font-size: 0.9rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { padding: 10px 14px; font-size: 0.9rem; color: var(--muted); }
+figcaption strong { color: var(--ink); }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>GNOST overview</h1>
+  <p class="lead">GNOST explains a codebase, scores its quality, reports what a change touches, and serves all of that to coding agents. It reads the code without running it, and works with no account, API key or model. Version 0.11.0.</p>
+  <nav>
+    <a href="#commands">Commands</a><a href="#flow">The flow</a><a href="#analysis">The analysis</a><a href="#languages">Languages</a><a href="#built">How it is built</a><a href="#ci">GitHub Action and pre-commit</a><a href="#install">Install</a><a href="#agents">For coding agents</a><a href="#next">What next</a><a href="#links">Links</a>
+  </nav>
+</header>
+
+<h2 id="commands">What it does</h2>
+<div class="grid">
+  <div class="card"><h3><code>gnost onboard</code></h3><p>Explains a project: entry points, layers, the import graph, flow diagrams, a mind map and a 3D view, and how to get it running.</p></div>
+  <div class="card"><h3><code>gnost analyze</code></h3><p>Scores quality from 0 to 10. Findings with fix text, a gate for CI, SARIF for code scanning, a baseline for old debt, a README badge.</p></div>
+  <div class="card"><h3><code>gnost changes</code></h3><p>Shows the blast radius and risk of a change. Posts as a pull request comment, also for forks.</p></div>
+  <div class="card"><h3><code>mcp</code> and <code>skill</code></h3><p>A read-only MCP server, and skills that Claude Code, Codex, Cursor and Copilot read: your style, GNOST's quality rules, the project, and Tailwind and CSS (<code>gnost-ui</code>).</p></div>
+  <div class="card"><h3><code>gnost learn</code></h3><p>Measures how you write code (naming, docstrings, function size, error handling) and keeps statistics only, never code, in <code>~/.gnost/</code>.</p></div>
+  <div class="card"><h3><code>gnost agent</code></h3><p>Asks a coding agent you already use, with read-only access, to find patterns statistics cannot. GNOST checks what it returns.</p></div>
+</div>
+
+<h2 id="flow">The flow it draws</h2>
+<p><code>gnost onboard</code> turns the import graph into pictures you can open, share and put in a README. Everything is written to <code>.gnost/</code>, safe to commit.</p>
+<div class="shots">
+  <figure><img src="https://raw.githubusercontent.com/mohdzain98/gnost/main/assets/viewer_folders.png" alt="The 2D flow explorer showing folders of a project"><figcaption><strong>2D explorer.</strong> Folders and files as a graph, entry points marked. Click a file to see what it imports and what imports it; circular imports are marked. Open it with <code>gnost open flow</code>.</figcaption></figure>
+  <figure><img src="https://raw.githubusercontent.com/mohdzain98/gnost/main/assets/viewer_mindmap.png" alt="The mind map of a project with one file selected"><figcaption><strong>Mind map.</strong> The project in the middle, folders as branches, files on the outer ring. Entry points are green and the most imported files amber.</figcaption></figure>
+  <figure><img src="https://raw.githubusercontent.com/mohdzain98/gnost/main/assets/viewer_3d.png" alt="The 3D view of a project"><figcaption><strong>3D view.</strong> Every folder is a cluster you can rotate and fly through. Written with <code>gnost onboard . --3d</code>; needs WebGL.</figcaption></figure>
+</div>
+<ul>
+  <li><strong>Mermaid diagrams:</strong> <code>FLOW-full.md</code> (grouped by folder, with drill-down) and <code>flow-complete.mmd</code> (every file and import, for tools and AI). GitHub draws them.</li>
+  <li><strong>A map for your README:</strong> <code>--inject-mindmap</code> writes an SVG, a rotating GIF or a Mermaid block and adds it to the README.</li>
+  <li><strong>On the web:</strong> <code>--pages</code> copies the explorer where GitHub Pages serves it, so anyone can open it from a link.</li>
+  <li><strong>Also in the guide:</strong> <code>ONBOARD.md</code> says how to run and test the project, its layers, hotspots and risky files; <code>insights.json</code> is the same as data.</li>
+</ul>
+
+<h2 id="analysis">The analysis</h2>
+<p><code>gnost analyze</code> runs four analyzers, <strong>robustness</strong>, <strong>maintainability</strong>, <strong>observability</strong> and <strong>readability</strong>, and gives each a score from 0 to 10, plus a final score for the project. The score depends on how many findings there are for the size of the code, so a large clean project scores well.</p>
+<div class="shots">
+  <figure><img src="https://raw.githubusercontent.com/mohdzain98/gnost/main/assets/report_example.png" alt="The analysis report in the browser"><figcaption><strong>The HTML report.</strong> Scores per analyzer, findings by severity with the file, line and a fix text. Written with <code>-o</code> to <code>.gnost/analysis/analysis.html</code>, with <code>analysis.json</code> beside it.</figcaption></figure>
+</div>
+<ul>
+  <li><strong>Python</strong> is checked with mypy, bandit, radon and ruff. <strong>JavaScript, TypeScript and Java</strong> use GNOST's own rules, which run in the core.</li>
+  <li><strong>The gate:</strong> <code>--fail-under 7.5</code> exits with code 3 below that score.</li>
+  <li><strong>Baseline:</strong> <code>--baseline</code> saves today's findings, so only new ones are reported (<code>--fail-on-new</code>). Old debt does not block you.</li>
+  <li><strong>SARIF</strong> uploads the findings to GitHub code scanning; <code>--badge</code> writes a score badge for the README.</li>
+  <li><strong>Limits</strong> such as function length and complexity are yours to change in <code>[analyze.limits]</code>.</li>
+</ul>
+
+<h2 id="languages">Languages and where it runs</h2>
+<div class="table-wrap"><table>
+<tr><th>Language</th><th>onboard</th><th>analyze</th><th>learn</th></tr>
+<tr><td>Python</td><td>full</td><td>mypy, bandit, radon, ruff</td><td>yes</td></tr>
+<tr><td>JavaScript, TypeScript</td><td>full</td><td>GNOST's own rules</td><td>yes</td></tr>
+<tr><td>Java</td><td>full</td><td>GNOST's own rules</td><td>no</td></tr>
+<tr><td>Go</td><td colspan="3">planned for 0.12.0, then Kotlin, C# and Rust</td></tr>
+</table></div>
+<p>It ships on <strong>PyPI</strong> (<code>pipx</code>, <code>uvx</code>), <strong>npm</strong> (<code>gnost-cli</code>, a standalone binary), <strong>Docker</strong>, <strong>Maven Central</strong> (a plugin, no Python needed) and as a <strong>GitHub Action</strong>.</p>
+
+<h2 id="built">How it is built</h2>
+<div class="flow">
+  <div><strong>1 Scan</strong>Walks the files and picks one adapter per language.</div>
+  <div><strong>2 Read</strong>A Rust core parses every file once, in parallel, into facts.</div>
+  <div><strong>3 Connect</strong>Python builds the import graph, cycles, flow, call graph and risk.</div>
+  <div><strong>4 Report</strong>Markdown, Mermaid, HTML pages, JSON, SARIF, skills, MCP.</div>
+</div>
+<div class="grid">
+  <div class="card"><span class="tag rust">RUST</span><p>Reads source text file by file: parsing, facts, style and UI counts, rule checks. It is where parallel speed matters.</p></div>
+  <div class="card"><span class="tag py">PYTHON</span><p>Everything across files or about policy: graph, scoring, reports, CLI, skills, MCP, config, rule definitions.</p></div>
+  <div class="card"><span class="tag other">PACKAGING</span><p>The npm launcher and the Maven plugin only start the <code>gnost</code> binary. No analysis logic.</p></div>
+</div>
+<p>Output is reproducible: the same project gives the same files. On public folders of 2,700 Python and 3,200 Java files, <code>onboard</code> takes about 5 s. Remote repositories are cloned read-only and nothing from the analyzed project is ever run.</p>
+
+<h2 id="ci">GitHub Action and pre-commit</h2>
+<p><strong>GitHub Action.</strong> <code>gnost init --github-action</code> writes the workflow. It runs on pull requests, checks the score, comments what the change touches, and uploads findings to code scanning. It runs GNOST's Docker image, so there is nothing to install; pinning <code>@v0.11.0</code> also pins the GNOST version.</p>
+<pre><code>permissions:
+  contents: read
+  security-events: write       # findings in code scanning
+steps:
+  - uses: actions/checkout@v4
+    with: { fetch-depth: 0 }   # full history, for the change report
+  - uses: mohdzain98/gnost@v0.11.0
+    with:
+      fail-under: "7.5"
+      baseline: .gnost/baseline.json
+      fail-on-new: "true"</code></pre>
+<p>Inputs also cover <code>sarif-min-level</code>, <code>limits</code> and <code>onboard</code> (upload the guide as an artifact). Pull requests from forks get the report in the job summary, since GitHub gives them a read-only token. The action is listed on the GitHub Marketplace.</p>
+<p><strong>Pre-commit.</strong> Catch new findings before they are committed. Write the baseline once (<code>gnost analyze --write-baseline</code>), commit it, then add a local hook. It blocks the commit only if the commit adds a finding that is not in the baseline, with the same check as the CI gate.</p>
+<pre><code>repos:
+  - repo: local
+    hooks:
+      - id: gnost
+        name: "GNOST: no new findings"
+        entry: gnost analyze . --baseline --fail-on-new --quiet --no-progress
+        language: system
+        pass_filenames: false
+        types_or: [python, javascript, ts, java]</code></pre>
+
+<h2 id="install">Install and first run</h2>
+<pre><code>pipx install gnost            # or: uvx gnost onboard .
+npx gnost-cli onboard .       # standalone binary, no Python
+docker run --rm -v "$PWD":/repo ghcr.io/mohdzain98/gnost onboard /repo
+
+gnost onboard .               # guide, diagrams and insights in .gnost/
+gnost analyze . --fail-under 7
+gnost changes origin/main     # what this branch touches
+gnost skill --kind all        # skills for your coding agent</code></pre>
+<div class="note">Configure it in <code>.gnost.toml</code>: excluded folders, architecture rules, analyze limits, skill folders. GNOST never uploads code; the style profile keeps counts only.</div>
+
+<h2 id="agents">For coding agents</h2>
+<p>GNOST gives an agent three things: <strong>facts</strong> over MCP, <strong>skills</strong> that say the rules before it writes code, and, if you choose, <strong>your own agent</strong> to find patterns the numbers cannot show. No model or API key is inside GNOST; everything also works without an agent.</p>
+
+<h3>MCP server</h3>
+<p><code>gnost mcp</code> starts a Model Context Protocol server, so Claude Code, Codex, Cursor, VS Code, Windsurf and others can ask about the project instead of reading hundreds of files. It is <strong>read-only</strong>: it reads <code>.gnost/insights.json</code>, your git history and the one file an agent asks to check. It never writes, never runs project code and never uses the network.</p>
+<pre><code>gnost onboard .                          # create the facts once
+claude mcp add gnost -- gnost mcp .      # Claude Code, run inside the project
+# other clients: { "mcpServers": { "gnost": { "command": "gnost", "args": ["mcp", "/path/to/project"] } } }
+# without a global install: "command": "uvx", "args": ["gnost", "mcp", "."]</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>What the agent gets</th></tr>
+<tr><td><code>gnost_overview</code></td><td>Languages, framework, size, how to install, run and test, architecture rule status</td></tr>
+<tr><td><code>gnost_entry_points</code></td><td>Where the program starts, and HTTP routes</td></tr>
+<tr><td><code>gnost_hotspots</code></td><td>The files everything depends on: read these first</td></tr>
+<tr><td><code>gnost_risk</code></td><td>Fragile files that change often, and caution areas</td></tr>
+<tr><td><code>gnost_file</code></td><td>One file: what it imports, who imports it, its layer</td></tr>
+<tr><td><code>gnost_changes</code></td><td>Impact of a change (<code>main</code> or <code>main..HEAD</code>): changed files with risk, dependents, routes, cycles</td></tr>
+<tr><td><code>gnost_check</code></td><td>Findings for one file, worst first, with the fix for each. Quick by default (about 0.2 s for a Python file); <code>full=true</code> adds mypy</td></tr>
+<tr><td><code>gnost_rules</code></td><td>What GNOST checks per language, with ids, severity and fixes, so code can be written to pass <code>gnost_check</code></td></tr>
+</table></div>
+<p><strong>The check loop:</strong> when a task is done, the agent calls <code>gnost_check</code> on each file it changed and fixes new findings before it finishes.</p>
+
+<h3>Skills</h3>
+<p>Skills are short instruction files that agents read on their own. <code>gnost skill</code> writes them from facts about your project, so the agent avoids the findings <code>gnost analyze</code> would report. Every file says it is generated and which command refreshes it, and running again is safe.</p>
+<div class="table-wrap"><table>
+<tr><th>Skill</th><th>It tells the agent</th></tr>
+<tr><td><code>gnost-quality</code></td><td>How the score works, the limits (function length, complexity, nesting), the rules that cost most in each language, and the check loop</td></tr>
+<tr><td><code>gnost-project</code></td><td>The map of the codebase: the project's own agent files, install, run and test commands, entry points, the files that matter and those that need care</td></tr>
+<tr><td><code>gnost-style</code></td><td>How you write code, measured by <code>gnost learn</code> across your repositories (counts, never code)</td></tr>
+<tr><td><code>gnost-ui</code></td><td>How the project writes Tailwind and CSS: conventions only when 80% of at least 20 cases agree</td></tr>
+</table></div>
+<pre><code>gnost skill .                  # .claude/skills/ and .agents/skills/ (Claude Code, Codex, Gemini CLI)
+gnost skill . --writer all     # also Cursor rules, claude-rules and an AGENTS.md section
+gnost skill . --kind ui        # one skill; --dry-run shows what would be written</code></pre>
+<p>Writers: <code>claude-skills</code>, <code>agents-skills</code>, <code>claude-rules</code>, <code>cursor</code> and <code>agents-md</code>. Choose them once in <code>.gnost.toml</code> under <code>[skill] writers</code>. Generated files keep the <code>gnost-</code> prefix, so your own skills are never overwritten.</p>
+
+<h3>Your own agent</h3>
+<p>With your consent, GNOST can call an agent CLI you already use (Claude Code, Codex or Gemini CLI) for two jobs the numbers cannot do: finding design patterns for <code>gnost learn</code>, and rewording a skill so it reads better. It is off until you turn it on.</p>
+<pre><code>gnost agent list            # which CLIs are found and the exact headless command
+gnost agent use claude      # shows what the agent may do; saved only after "y"
+gnost learn . --agent       # patterns from your code; add --dry-run to list the files first
+gnost agent off             # forget the choice</code></pre>
+<ul>
+  <li><strong>It gets only a prompt:</strong> counts and a few representative files, or the text of a skill. Its tools are off and it runs in an empty folder, so it cannot read other files, edit or run anything.</li>
+  <li><strong>The code you send goes to that agent's provider,</strong> under your own account. Files that look like secrets are never sent, and secret values are masked. A remote repository is sent only when you pass <code>--agent NAME</code> every time.</li>
+  <li><strong>GNOST writes every file itself, and checks every answer.</strong> A pattern is kept only if it is one plain sentence, in an allowed area, says nothing GNOST measures itself (naming, type hints, docstrings), and cites one to three real <code>file:line</code> places. At most 8 are kept, and each dropped one is shown with its reason.</li>
+</ul>
+
+<h2 id="next">What comes next</h2>
+<div class="table-wrap"><table>
+<tr><th>Version</th><th>Theme</th></tr>
+<tr><td>0.12.0</td><td>Go, with a small Go launcher</td></tr>
+<tr><td>0.13.0</td><td>Skills for any project: framework detection, task playbooks, <code>gnost skill --check</code></td></tr>
+<tr><td>0.14.0</td><td>Security checks in <code>analyze</code> (likely issues with a confidence level, CWE and OWASP)</td></tr>
+<tr><td>0.15.0 to 0.18.0</td><td>Kotlin and C#, performance checks, compliance and supply chain, Rust and PHP</td></tr>
+</table></div>
+
+<h2 id="links">Links</h2>
+<ul>
+  <li><a href="https://gnost.readthedocs.io">Documentation</a> and its <a href="https://gnost.readthedocs.io/en/latest/performance.html">performance page</a></li>
+  <li><a href="https://github.com/mohdzain98/gnost">Source</a>, <a href="https://github.com/mohdzain98/gnost/blob/main/CHANGELOG.md">changelog</a>, <a href="https://github.com/mohdzain98/gnost/blob/main/project-docs/ROADMAP.md">roadmap</a></li>
+  <li><a href="https://github.com/mohdzain98/gnost/discussions/27">Ideas and votes</a>, <a href="https://github.com/mohdzain98/gnost/issues">issues</a></li>
+</ul>
+<footer>GNOST is MIT licensed. The full documentation is on <a href="https://gnost.readthedocs.io">Read the Docs</a>. Maintainer: Zain, @mohdzain98.</footer>
+</main>
+</body>
+</html>
