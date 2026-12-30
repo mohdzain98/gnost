@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The macOS and binary builds of a release no longer wait for each other.** Both are called from `release.yml`, where `github.workflow` is "Release", so their concurrency groups were the same and one queued behind the other. Each group now has its own name.
+
 ### Added
 
 - **GitHub Copilot writer:** `gnost skill --writer copilot` writes skills to `.github/copilot-instructions.md`, with one marked section per skill; running it again reuses the markers and keeps user text. `copilot` also works in `.gnost.toml` via `writers = ["claude", "copilot"]`.

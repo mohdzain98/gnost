@@ -59,3 +59,12 @@ def test_a_docs_only_pull_request_skips_every_test_job_but_lint() -> None:
 
 def test_the_job_the_ruleset_requires_keeps_its_name_when_it_is_skipped() -> None:
     assert _test_jobs()["other-os"]["name"] == "other-os (windows-2022)"
+
+
+def test_the_macos_and_binary_builds_do_not_share_a_concurrency_group() -> None:
+    groups = {}
+    for name in ("macos", "build-binaries"):
+        text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text()
+        groups[name] = yaml.safe_load(text)["concurrency"]["group"]
+    assert "github.workflow" not in "".join(groups.values())
+    assert groups["macos"] != groups["build-binaries"]
