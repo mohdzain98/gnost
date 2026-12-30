@@ -94,7 +94,7 @@ Complete CLI usage::
         path                    Project folder (default: .)
         --kind KIND             all (default), quality, project, style or ui
         --writer NAME           Where to write it, repeatable (default: claude-skills and agents-skills;
-                                all = claude-skills, claude-rules, cursor, agents-skills, agents-md)
+                                all = claude-skills, claude-rules, cursor, agents-skills, agents-md, copilot)
         --language NAME         Languages to cover, repeatable (default: those found in the project)
         --dry-run               Show what would be written
         --agent [NAME]          Reword the skills with your agent (NAME, or the one set by `gnost agent use`)

@@ -480,6 +480,25 @@ class TestAgentsMdWriter:
         )
 
 
+class TestCopilotWriter:
+    def test_keeps_the_users_text_around_the_block(self, tmp_path: Path) -> None:
+        target = tmp_path / ".github" / "copilot-instructions.md"
+        target.parent.mkdir(parents=True)
+        target.write_text("# Mine\n\nRun the tests first.\n", encoding="utf-8")
+        publish([SAMPLE], ["copilot"], tmp_path)
+        text = target.read_text(encoding="utf-8")
+        assert (
+            text.startswith("# Mine\n\nRun the tests first.\n") and "- a rule" in text
+        )
+        target.write_text(text + "\n## After\n\nMy notes.\n", encoding="utf-8")
+        changed = SkillDocument(**{**SAMPLE.__dict__, "body": ("New text.",)})
+        publish([changed], ["copilot"], tmp_path)
+        text = target.read_text(encoding="utf-8")
+        assert text.count(section_markers(SAMPLE)[0]) == 1
+        assert "- a rule" not in text and "New text." in text
+        assert text.endswith("My notes.\n")
+
+
 class TestRefreshInstalled:
     def test_rewrites_only_where_the_skill_already_is(self, tmp_path: Path) -> None:
         publish([SAMPLE], ["cursor", "agents-md"], tmp_path)

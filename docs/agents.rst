@@ -154,6 +154,9 @@ or CSS, and leaves it out without a note when it has none; ``--kind ui`` on a pr
    * - ``agents-md``
      - One section per skill in ``AGENTS.md``, between ``<!-- GNOST:SKILL:<name>:START -->`` and ``...:END -->``
        markers; the rest of the file is yours
+   * - ``copilot``
+     - ``.github/copilot-instructions.md``, one section per skill between ``<!-- GNOST:SKILL:<name>:START -->`` and ``...:END -->``
+       markers; the rest of the file is yours
 
 To write to the same places every time, list them in ``.gnost.toml``. A name is an agent (``claude``,
 ``codex``, ``gemini``, ``cursor``) or a writer from the table (``all`` too)::
