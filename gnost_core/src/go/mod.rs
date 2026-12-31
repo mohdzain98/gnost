@@ -20,7 +20,7 @@ static BUILD_IGNORE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?m)^//(?:go:build|\s*\+build)\s+ignore\s*$").unwrap());
 // The marker Go itself defines (https://go.dev/s/generatedcode).
 static GENERATED: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?m)^// Code generated .* DO NOT EDIT\.$").unwrap());
+    LazyLock::new(|| Regex::new(r"(?m)^// Code generated .* DO NOT EDIT\.\r?$").unwrap());
 
 /// The facts of one Go file; the target forms are described in `imports.rs`.
 #[derive(Debug, Default)]
@@ -45,7 +45,7 @@ pub fn read(syntax: &Syntax) -> GoFacts {
         imports: imports::targets(syntax, &items, &names),
         declares: names.declares.iter().map(|n| n.to_string()).collect(),
         entry_reasons,
-        generated: GENERATED.is_match(head),
+        generated: marks_generated(head),
     }
 }
 
@@ -63,12 +63,21 @@ fn top_level<'t>(syntax: &'t Syntax) -> Vec<Node<'t>> {
     found
 }
 
-/// The comments before the package clause (before any code, when the clause is missing).
-fn head<'s>(syntax: &Syntax<'s>) -> &'s str {
-    let end = children(syntax.root())
+/// Where the comments before the package clause end (before any code, when the clause is missing).
+pub fn head_end(root: Node) -> usize {
+    children(root)
         .into_iter()
         .find(|n| n.kind() != "comment")
-        .map_or(syntax.source.len(), |n| n.start_byte());
+        .map_or(root.end_byte(), |n| n.start_byte())
+}
+
+/// True when the text before the package clause holds Go's marker of a generated file.
+pub fn marks_generated(head: &str) -> bool {
+    GENERATED.is_match(head)
+}
+
+fn head<'s>(syntax: &Syntax<'s>) -> &'s str {
+    let end = head_end(syntax.root());
     syntax.source.get(..end).unwrap_or("")
 }
 

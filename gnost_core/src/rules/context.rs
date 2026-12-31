@@ -1,6 +1,8 @@
 //! One file as the rules see it: its bytes, its tree, the numbered limits, and what a rule reports.
 
 use std::borrow::Cow;
+use std::cell::OnceCell;
+use std::collections::HashMap;
 
 use tree_sitter::Node;
 
@@ -61,6 +63,7 @@ pub struct Ctx<'a> {
     pub nodes: Vec<Node<'a>>, // parents before children, in source order
     bytes: &'a [u8],
     decoded: Cow<'a, str>,
+    parents: OnceCell<HashMap<usize, usize>>, // node id to the index of its parent, filled when asked
 }
 
 impl<'a> Ctx<'a> {
@@ -78,6 +81,7 @@ impl<'a> Ctx<'a> {
             nodes: walk(root),
             bytes,
             decoded: String::from_utf8_lossy(bytes),
+            parents: OnceCell::new(),
         }
     }
 
@@ -91,6 +95,29 @@ impl<'a> Ctx<'a> {
         String::from_utf8_lossy(&self.bytes[start..end])
     }
 
+    /// The parent of a node. `Node::parent` walks down from the root, which is slow in deep code.
+    pub fn parent(&self, node: Node) -> Option<Node<'a>> {
+        let parents = self.parents.get_or_init(|| {
+            let nodes = self.nodes.iter().enumerate();
+            nodes
+                .flat_map(|(at, parent)| children(*parent).into_iter().map(move |c| (c.id(), at)))
+                .collect()
+        });
+        parents
+            .get(&node.id())
+            .and_then(|&at| self.nodes.get(at))
+            .copied()
+    }
+
+    /// True when something else than space stands before the node on its line.
+    pub fn follows_code(&self, node: Node) -> bool {
+        self.bytes[..node.start_byte()]
+            .iter()
+            .rev()
+            .take_while(|byte| **byte != b'\n')
+            .any(|byte| !byte.is_ascii_whitespace())
+    }
+
     pub fn field_text(&self, node: Node, field: &str) -> Option<Cow<'a, str>> {
         node.child_by_field_name(field).map(|n| self.text(n))
     }
@@ -98,6 +125,11 @@ impl<'a> Ctx<'a> {
     /// The 1-based line a node starts on.
     pub fn line(&self, node: Node) -> usize {
         node.start_position().row + 1
+    }
+
+    /// The whole source, decoded as `text` decodes a node.
+    pub fn source(&self) -> &str {
+        &self.decoded
     }
 
     /// The source split like Python's `splitlines`.

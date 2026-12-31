@@ -35,11 +35,12 @@ Its import targets say which names are used, so Python can find the file of a pa
 
 `import "C"` is left out. A `#Name` is a candidate, not a fact: the resolver drops the ones no file declares.
 
-`check_rules(jobs, limits) -> list[RawRules]` runs the JavaScript, TypeScript and Java rules of `gnost analyze`. A job is
+`check_rules(jobs, limits) -> list[RawRules]` runs the JavaScript, TypeScript, Java and Go rules of `gnost analyze`. A job is
 a path and the rule ids to run on it (Python picks them from `gnost/analysis/rules/catalog.py` and leaves out the rules
 that stay quiet in test files); `limits` holds the seven `RuleSettings` values. Each `RawRules` has `path`, `error`
 (`file too large`, `cannot be read`, `cannot parse`, else None) and `hits`: `(rule id, line, message, function, severity)`.
-Python folds aggregated rules into one finding and builds the `UnifiedFinding`s.
+Python folds aggregated rules into one finding and builds the `UnifiedFinding`s. A generated Go file has no hits and no
+`error`, whatever its size.
 
 `extract_ui(paths) -> list[RawUi]` counts how CSS, SCSS, HTML-like files (HTML, Vue, Svelte, Astro) and JavaScript or
 TypeScript files write their UI, for the `gnost-ui` skill: `path`, `has_error`, `generated` and `counts`, groups named
@@ -65,7 +66,8 @@ One folder per language; a new language is a new folder, and nothing else moves.
 - `src/rules/`: the `analyze` rules. `mod.rs` reads and parses each file and runs the requested rules in parallel.
   `context.rs`: the file as the rules see it (`Ctx`) and `Hit`. `lang.rs`: the `Lang` trait, what differs between
   languages. `shared.rs`: the rules that mean the same everywhere. `ecmascript.rs` and `java.rs`: a language's node
-  names, its own rules and its rule table.
+  names, its own rules and its rule table. `go/`: the same for Go (`mod.rs`), with error checks (`errors.rs`), `defer`,
+  `panic`, shells and prints (`calls.rs`), MixedCaps (`naming.rs`) and the reads and writes of each name (`names.rs`).
 - Parser: [`ruff_python_parser`](https://github.com/astral-sh/ruff), pinned to one revision in `Cargo.toml`.
   It is not on crates.io and its API changes, so update the revision on purpose, then run the parity test.
 - The Rust version is pinned in `rust-toolchain.toml` at the repository root.
