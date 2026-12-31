@@ -46,7 +46,7 @@ Details for every release are in the [CHANGELOG](../CHANGELOG.md).
 - Incremental analysis with a file-hash cache, for large repositories and CI.
 - Ruby, Swift, C and C++, Dart, and SQL, dbt and Terraform files.
 - Counts-only support (lines and folders) for any other language, by file extension.
-- Install with Homebrew (`brew install`) and Scoop, from a formula or bucket that points at the release binaries. winget and apt come only if people ask.
+- Install with Homebrew (macOS and Linux) and Scoop (Windows), from a formula or bucket that points at the release binaries. winget (built into Windows 10 and 11; every release is a pull request to Microsoft's `winget-pkgs`) and apt come only if people ask.
 - More CI examples (CircleCI and others) and more coding-agent integrations, as people ask.
 
 ## How the order is chosen
