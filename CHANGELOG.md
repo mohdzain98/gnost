@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **`make check`, `make test` and `make analyze` work without activating `.venv`**, as CONTRIBUTING.md says. The Makefile used the Python of `.venv` but did not put its tools (ruff, mypy, bandit, radon) on `PATH`, so 11 tests failed.
 
+### Documentation
+
+- **Claude Code setup:** the agents page shows `claude mcp add gnost -s local -- /full/path/to/uvx gnost@VERSION mcp .` and explains the `local`, `project` and `user` scopes.
+
 ---
 
 ## [0.11.0] — 2026-12-29

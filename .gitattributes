@@ -1,2 +1,5 @@
 # The skills benchmark is a test tool, not part of GNOST: keep it out of GitHub's language statistics.
 benchmarks/** linguist-vendored
+
+# The GitHub Pages home page is documentation: keep it out of the language statistics.
+docs/index.html linguist-documentation

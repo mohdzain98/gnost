@@ -27,12 +27,14 @@ Details for every release are in the [CHANGELOG](../CHANGELOG.md).
 | Version | Theme |
 |---|---|
 | **0.12.0** | **One new language** for the flow, the dependency graph and `analyze`: Go, with a small Go launcher, so `go install github.com/mohdzain98/gnost/go/cmd/gnost@latest` gives a `gnost` command (Go has no registry: a git tag is the release). |
-| **0.13.0** | **Skills for any project, with nothing to write.** GNOST detects your framework (Django, FastAPI, Spring, Express, Next.js, React and others) and writes the matching skill. It also writes short task playbooks from your own project ("add a route", "add a test", "run and check") that point at a real example file to follow, one skill per service or module in a monorepo, and `gnost skill --check` to flag skills that are out of date. |
-| **0.14.0** | **Security checks in `analyze`.** Likely injection (SQL, shell commands, code evaluation, unsafe HTML), hard-coded secrets, weak cryptography and unsafe deserialization, for Python, JavaScript, TypeScript and Java. Every finding shows its CWE and OWASP category, appears in code scanning (SARIF) and carries a confidence level. |
-| **0.15.0** | **Two more languages** for the flow, graph and `analyze`: Kotlin and C#. |
-| **0.16.0** | **Performance checks in `analyze`.** Database, HTTP or file calls inside loops, nested loops over the same collection, a regex built inside a loop, blocking calls in async code, and strings built piece by piece in a loop. |
-| **0.17.0** | **Compliance and supply chain.** Dependency licenses checked against a policy in `.gnost.toml`, an SBOM export (CycloneDX), known-vulnerable dependencies, and checks of your GitHub workflows and Dockerfiles (unpinned actions, broad permissions, running as root). |
-| **0.18.0** | **Rust and PHP** for the flow, graph and `analyze`. |
+| **0.13.0** | **`gnost ask`: tell GNOST what to do in plain words.** `gnost ask "analyze this project and add a badge"` turns a sentence into one GNOST command, shows it and runs it only after you answer `y`. It needs no model and no account: a built-in grammar maps the words to the commands and flags GNOST really has. If the grammar cannot map a sentence, your own agent (Claude Code, Codex or Gemini CLI, the one you chose with `gnost agent use`) can pick the command; that is opt-in and sends only the sentence. Only `summary`, `stats`, `folders`, `files`, `onboard`, `analyze`, `changes` and `skill` can run. |
+| **0.14.0** | **`gnost voice`: say it instead of typing it.** The same flow as `gnost ask`, from a WAV file or push-to-talk (Enter starts, Enter stops). The microphone and speech code is a separate, optional package, `gnost-voice`, so the main install gains no new dependency. GNOST never downloads it by itself, audio stays in memory, and you confirm every command with the keyboard. Later: a listen loop. 0.14.0 ships when the `gnost-voice` helper is ready; if it is not, this release moves to the next one and everything below it moves up. |
+| **0.15.0** | **Skills for any project.** GNOST detects your framework (Django, FastAPI, Spring, Express, Next.js, React and others) and writes the matching skill. It also writes short task playbooks from your own project ("add a route", "add a test", "run and check") that point at a real example file to follow, one skill per service or module in a monorepo, and `gnost skill --check` to flag skills that are out of date. |
+| **0.16.0** | **Security checks in `analyze`.** Likely injection (SQL, shell commands, code evaluation, unsafe HTML), hard-coded secrets, weak cryptography and unsafe deserialization, for Python, JavaScript, TypeScript and Java. Every finding shows its CWE and OWASP category, appears in code scanning (SARIF) and carries a confidence level. |
+| **0.17.0** | **Two more languages.** Kotlin and C# for the flow, graph and `analyze`. |
+| **0.18.0** | **Performance checks in `analyze`.** Database, HTTP or file calls inside loops, nested loops over the same collection, a regex built inside a loop, blocking calls in async code, and strings built piece by piece in a loop. |
+| **0.19.0** | **Compliance and supply chain.** Dependency licenses checked against a policy in `.gnost.toml`, an SBOM export (CycloneDX), known-vulnerable dependencies, and checks of your GitHub workflows and Dockerfiles (unpinned actions, broad permissions, running as root). |
+| **0.20.0** | **Rust and PHP.** For the flow, graph and `analyze`. |
 
 ## Later
 
@@ -44,14 +46,21 @@ Details for every release are in the [CHANGELOG](../CHANGELOG.md).
 - Incremental analysis with a file-hash cache, for large repositories and CI.
 - Ruby, Swift, C and C++, Dart, and SQL, dbt and Terraform files.
 - Counts-only support (lines and folders) for any other language, by file extension.
+- Install with Homebrew (macOS and Linux) and Scoop (Windows), from a formula or bucket that points at the release binaries. winget (built into Windows 10 and 11; every release is a pull request to Microsoft's `winget-pkgs`) and apt come only if people ask.
 - More CI examples (CircleCI and others) and more coding-agent integrations, as people ask.
 
 ## How the order is chosen
 
-- Languages and analyzers alternate, so each release has one clear headline and a weak language release does not block
-  an analyzer one.
-- Security comes first because it is the most asked-for kind of check. Performance checks follow: they are harder to
-  make precise, so they start from a short list of known database and HTTP calls.
+- `gnost ask` and `gnost voice` come first because they change how people use every command, and they need no new
+  analysis. `gnost voice` follows `gnost ask`, since it reuses its grammar and checks.
+- After that, languages and analyzers alternate, so each release has one clear headline and a weak language release
+  does not block an analyzer one.
+- Security comes first among the analyzers because it is the most asked-for kind of check. Performance checks follow:
+  they are harder to make precise, so they start from a short list of known database and HTTP calls.
+- `gnost voice` depends on the separate `gnost-voice` helper. If the helper is not ready, 0.14.0 moves to the next
+  release and the versions below it move up by one.
+- `gnost ask` and `gnost voice` never run a command without your `y`. Typed or spoken text is treated as untrusted and
+  checked against GNOST's own list of commands. The voice helper is optional and is found on your `PATH` only.
 - Security checks are pattern-based, not full data-flow tracking across files. They are reported as likely issues with
   a confidence level, from a small rule set kept good rather than a large one.
 - GNOST gives checks and evidence (CWE and OWASP mapping, a license policy, an SBOM), not a claim of compliance.
