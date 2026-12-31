@@ -75,7 +75,7 @@ func link(dest string, links map[string]string) error {
 		if err != nil {
 			return err
 		}
-		if filepath.IsAbs(to) || !filepath.IsLocal(filepath.Join(folder, to)) {
+		if rooted(to) || !filepath.IsLocal(filepath.Join(folder, to)) {
 			return fmt.Errorf("unsafe link in the archive: %s", to)
 		}
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
@@ -86,6 +86,12 @@ func link(dest string, links map[string]string) error {
 		}
 	}
 	return nil
+}
+
+// rooted reports whether a link starts at the root of a disk. On Windows, IsAbs is false for "/etc"
+// and "C:etc", which still leave the folder.
+func rooted(to string) bool {
+	return filepath.VolumeName(to) != "" || strings.HasPrefix(filepath.ToSlash(to), "/")
 }
 
 func unzip(archive, dest string) error {
