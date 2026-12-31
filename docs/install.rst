@@ -99,9 +99,33 @@ Pick the channel you already use.
       ``npm install --global gnost-cli``). A company mirror of the release files can be
       used with ``-Dgnost.downloadUrl=https://mirror.example.com/gnost/0.5.3``.
 
+   .. tab-item:: Go
+
+      Needs Go 1.21 or newer, and GNOST 0.12.0 or newer. **No Python or Node needed.** This installs a small launcher
+      named ``gnost``:
+
+      .. code-block:: bash
+
+         go install github.com/mohdzain98/gnost/go/cmd/gnost@latest
+         gnost onboard .
+
+      Or pin it in a project, with Go 1.24 or newer:
+
+      .. code-block:: bash
+
+         go get -tool github.com/mohdzain98/gnost/go/cmd/gnost@latest
+         go tool gnost onboard .
+
+      The launcher uses a ``gnost`` on your ``PATH`` of the same version, or a copy in ``~/.gnost``. The first time, it
+      downloads the standalone binary for your machine (macOS Apple silicon, Linux x86_64, Windows x86_64) from the
+      GitHub Release of its version and checks it against the ``SHA256SUMS`` of that release. Set ``GNOST_VERBOSE=1`` to see
+      which program it uses.
+
+      For a one-off run, ``npx gnost-cli onboard .`` or ``uvx gnost onboard .`` is shorter.
+
 Gradle is planned for later. Use Docker, ``uvx`` or ``npx`` in Gradle projects meanwhile.
 
-The standalone binaries (npm, and the one the Maven plugin downloads) need a Linux with glibc 2.35 or newer
+The standalone binaries (npm, and the one the Maven plugin and the Go launcher download) need a Linux with glibc 2.35 or newer
 (Ubuntu 22.04, Debian 12 or newer). On older systems use Docker, or ``pip`` / ``uvx``.
 
 Which channel should I use?
@@ -110,6 +134,7 @@ Which channel should I use?
 * You have Python: ``pip install gnost`` or ``uvx gnost``.
 * You work in JavaScript or TypeScript: ``npx gnost-cli``.
 * You work in Java: ``mvn gnost:onboard`` (the Maven plugin).
+* You work in Go: ``go install github.com/mohdzain98/gnost/go/cmd/gnost@latest``.
 * You want nothing installed, or a CI job: the Docker image.
 
 First run

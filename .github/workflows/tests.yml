@@ -19,9 +19,11 @@ concurrency:
 jobs:
   changes:
     # `code` is false only for a pull request whose files are all docs, project-docs or assets.
+    # `go` is false for a pull request that changes neither the Go launcher nor this file.
     runs-on: ubuntu-24.04
     outputs:
       code: ${{ steps.files.outputs.code }}
+      go: ${{ steps.files.outputs.go }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,10 +31,13 @@ jobs:
       - id: files
         run: |
           CODE=true
+          GO=true
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             if ! git diff --name-only HEAD^1 HEAD | grep -Evq '^(docs|project-docs|assets)/'; then CODE=false; fi
+            if ! git diff --name-only HEAD^1 HEAD | grep -Eq '^(go/|\.github/workflows/tests\.yml$)'; then GO=false; fi
           fi
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
 
   lint:
     # Style problems are found once and fast, before the long matrix below.
@@ -171,6 +176,31 @@ jobs:
           node-version: "20"
       - run: npm test
         working-directory: packaging/npm/gnost-cli
+
+  go-launcher:
+    # The oldest Go that go.mod allows, and the current one. The tests use a fake release server.
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+        go: ["1.21", "stable"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false  # the module has no dependencies
+      - name: Format
+        if: runner.os == 'Linux'
+        run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test ./...
 
   maven-plugin:
     # The plugin targets Java 8 and Maven 3.6.3 (the wrapper pins that Maven).

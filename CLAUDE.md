@@ -14,6 +14,7 @@ package, a Maven plugin, a Docker image and a GitHub Action.
 - Golden snapshots of `onboard`: `make snapshots`, then review the git diff
 - Docs: `make docs`. GNOST on itself: `make onboard`, `make analyze`
 - Maven plugin tests: `cd packaging/maven && ./mvnw -q -pl gnost-maven-plugin test`
+- Go launcher tests: `cd go && go vet ./... && go test ./...`
 - Some tests skip without `node` or `git`; the page-script and language-bar tests need them
 
 ## Structure
@@ -27,7 +28,7 @@ package, a Maven plugin, a Docker image and a GitHub Action.
 - `gnost/ci/` scorecard, baseline, SARIF. `gnost/changes/` change reports. `gnost/mcp/` read-only MCP server
 - `gnost/reporters/`: Markdown, Mermaid, HTML pages (their scripts are `templates/*.js`), mind map, 3D view
 - `gnost/vcs/` git and the GitHub language bar. `gnost/config/` reads `.gnost.toml`
-- `packaging/` npm, Maven plugin, binary build. `docs/` Sphinx
+- `packaging/` npm, Maven plugin, binary build. `go/` the Go launcher (its own module). `docs/` Sphinx
 - `scripts/` by job: `build/` (binary, npm, Maven), `check/` (size, macOS version), `smoke/`, `bench/`, `dev/` (setup,
   vendored JS), `release/`, `gallery.py`. A new script goes in the folder for its job.
 - `tests/`: one folder per domain (`cli`, `scan`, `core`, `analysis`, `ci`, `changes`, `vcs`, `mcp`, `agents`, `learn`, `skills`, `reporters`, `onboard`, `packaging`, `config`, `benchmarks`), plus `fixtures/` and `snapshots/`; see `.claude/rules/tests.md`. `project-docs/`: `DOCUMENTATION.md` (architecture),
