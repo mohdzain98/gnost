@@ -19,6 +19,7 @@ TRY_COMMANDS: Dict[str, str] = {
     "java": "mvn io.github.mohdzain98:gnost-maven-plugin:onboard",
     "javascript": "npx gnost-cli onboard .",
     "typescript": "npx gnost-cli onboard .",
+    "go": "npx gnost-cli onboard .",  # needs no Python; Go has no short run command
 }
 
 

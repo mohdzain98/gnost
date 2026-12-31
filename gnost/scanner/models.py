@@ -15,6 +15,10 @@ class FileInfo:
     path: str
     language: str
     imports: List[ImportEdge]
+    # Package-level names the file declares; only Go needs them (see gnost.core.go_packages).
+    declares: List[str] = field(default_factory=list)
+    # The core saw a "generated" marker; set for Go only, others are checked by gnost.core.caution.
+    generated: bool = False
 
 
 @dataclass

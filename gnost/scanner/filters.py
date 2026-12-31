@@ -50,6 +50,9 @@ IGNORE_DIRS = {
     ".gnost",
 }
 
+# Build output elsewhere, but ordinary package names in Go (its own source has cmd/dist).
+GO_PACKAGE_DIRS = {"build", "out", "dist", "target", "env"}
+
 IGNORE_FILES = {
     ".DS_Store",
 }
@@ -141,14 +144,20 @@ def is_gitignored(path: str, root: str, patterns: list[str]) -> bool:
 
 
 def should_ignore(path: str, root: Optional[str] = None) -> bool:
-    """True for ignored folders and files; with root, only the part below it counts."""
+    """True for ignored folders and files; with root, only the part below it counts.
+
+    A `.go` file in one of GO_PACKAGE_DIRS is kept, unless a folder of its path is hidden.
+    """
     if is_virtualenv_dir(path):
         return True
 
     check = os.path.relpath(path, root) if root else path
-    for part in check.replace("\\", "/").split("/"):
-        if part in IGNORE_DIRS:
-            return True
+    parts = check.replace("\\", "/").split("/")
+    ignored = IGNORE_DIRS
+    if path.endswith(".go") and not any(p.startswith(".") for p in parts):
+        ignored = IGNORE_DIRS - GO_PACKAGE_DIRS
+    if any(part in ignored for part in parts):
+        return True
 
     for name in IGNORE_FILES:
         if path.endswith(name):
@@ -163,6 +172,7 @@ def should_ignore(path: str, root: Optional[str] = None) -> bool:
 
 NOISE_DIRS = {"vendor", "vendors", "third_party", "site-packages", "bower_components"}
 JS_SUFFIXES = (".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx")
+GO_NOISE_DIRS = {"vendor", "testdata"}  # the go command skips testdata too
 NOISE_SUFFIXES = (".min.js", ".min.mjs", ".bundle.js", ".d.ts")
 TEST_DIRS = {"tests", "test", "__tests__", "e2e"}
 
@@ -179,6 +189,8 @@ def is_noise_file(path: str, root: str) -> bool:
     # project package, so only the file-name rules apply there.
     if name.endswith(JS_SUFFIXES) and set(parts[:-1]) & NOISE_DIRS:
         return True
+    if name.endswith(".go") and set(parts[:-1]) & GO_NOISE_DIRS:
+        return True
     return name.endswith(NOISE_SUFFIXES)
 
 
@@ -188,6 +200,8 @@ def is_test_file(path: str, root: str) -> bool:
     if set(parts[:-1]) & TEST_DIRS:
         return True
     name = parts[-1].lower()
+    if name.endswith(".go"):  # the go command knows no other test file name
+        return name.endswith("_test.go")
     stem = name.rsplit(".", 1)[0]
     return (
         name == "conftest.py"

@@ -2,8 +2,8 @@ GNOST — Codebase Knowledge
 =======================================
 
 GNOST explains a codebase, scores its quality, shows what a change touches, and gives your
-coding agent the facts and rules, for Python, JavaScript, TypeScript and Java. It identifies entry
-points, execution flow and core logic automatically.
+coding agent the facts and rules, for Python, JavaScript, TypeScript, Java and Go (Go in ``onboard`` and
+``changes``, not yet in ``analyze``). It identifies entry points, execution flow and core logic automatically.
 
 It works on a folder **or straight from a repository address**
 (``gnost onboard https://github.com/owner/repo``): the repository is cloned read only into a temporary
@@ -460,6 +460,7 @@ Supported Languages
 - JavaScript
 - TypeScript
 - Java
+- Go (``onboard`` and ``changes``; ``analyze`` does not cover it yet)
 
 Jupyter notebooks (``.ipynb``), HTML and CSS are only counted, in ``gnost stats``, ``summary``, ``folders``,
 ``files`` and ``ONBOARD.md``: they get no graph, no flow and no ``analyze`` findings. Notebooks count code cells as

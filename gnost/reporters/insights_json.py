@@ -38,6 +38,7 @@ PARSERS = {
     "javascript": "tree-sitter",
     "typescript": "tree-sitter",
     "java": "tree-sitter",
+    "go": "tree-sitter",
 }
 
 

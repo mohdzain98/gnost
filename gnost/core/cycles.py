@@ -129,7 +129,8 @@ def find_cycles(graph: DependencyGraph) -> List[Cycle]:
     that imports itself. The eager subgraph gives the import-time groups;
     the full component is also reported as deferred if it needs deferred
     imports to connect its files. Groups are sorted by kind, then size
-    (largest first), then name.
+    (largest first), then name. Groups of Go files are left out (see
+    `DependencyGraph.cycle_free`).
     """
     nodes = list(graph.all_nodes())
     cycles: List[Cycle] = []
@@ -139,6 +140,8 @@ def find_cycles(graph: DependencyGraph) -> List[Cycle]:
             continue
 
         members = set(component)
+        if members <= graph.cycle_free:
+            continue
 
         def eager(node: str, members: Set[str] = members) -> Set[str]:
             return graph.eager_dependencies_of(node) & members

@@ -437,3 +437,26 @@ def test_a_short_report_has_no_more_line() -> None:
         "main", "HEAD", "a", "b", [ChangedFile("a.py", "added")], [], 3
     )
     assert "… and" not in MarkdownRenderer().render(short)
+
+
+@needs_git
+def test_a_changed_go_file_reaches_its_importers_without_new_cycles(
+    tmp_path: Path,
+) -> None:
+    base = {
+        "go.mod": "module example.com/shop\n",
+        "main.go": 'package main\n\nimport "example.com/shop/store"\n\n'
+        "func main() { store.Open() }\n",
+        "store/open.go": "package store\n\nfunc Open() {}\n",
+        "store/limit.go": "package store\n\nconst limit = 1\n",
+    }
+    change = {
+        "store/open.go": "package store\n\nvar opened = 0\n\nfunc Open() { opened = limit }\n",
+        "store/limit.go": "package store\n\nconst limit = 2\n\nvar last = opened\n",
+    }
+    root = make_repo(tmp_path / "r", [("Ada", base, D1), ("Ada", change, D2)])
+    report = analyze(root)
+    assert report.languages == {"go": 3}
+    assert [(a.path, a.depth) for a in report.affected] == [("main.go", 1)]
+    assert report.cycles_compared
+    assert report.new_cycles == [] and report.fixed_cycles == []
