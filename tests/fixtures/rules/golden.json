@@ -102,6 +102,15 @@ null,
 [
 "robustness",
 "ROB-EMPTY-CATCH",
+"bad_bytes.go",
+3,
+null,
+"medium",
+"The error check has an empty block"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
 "bad_bytes.java",
 2,
 null,
@@ -134,6 +143,33 @@ null,
 null,
 "low",
 "A value is typed as `any`"
+],
+[
+"robustness",
+"ROB-DEFER-IN-LOOP",
+"busy.go",
+15,
+null,
+"low",
+"`defer` in a loop runs only when the function returns"
+],
+[
+"robustness",
+"ROB-PANIC",
+"busy.go",
+25,
+null,
+"low",
+"`panic` in library code stops the caller's program"
+],
+[
+"robustness",
+"ROB-UNSAFE-EXEC",
+"busy.go",
+24,
+null,
+"high",
+"A shell command is built from a value that is not a literal"
 ],
 [
 "robustness",
@@ -380,6 +416,15 @@ null,
 ],
 [
 "robustness",
+"ROB-EMPTY-CATCH",
+"errors.go",
+5,
+null,
+"medium",
+"The error check has an empty block"
+],
+[
+"robustness",
 "ROB-UNTYPED-ANY",
 "file.ts",
 2,
@@ -395,6 +440,24 @@ null,
 null,
 "low",
 "`@ts-ignore` hides type errors (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-DEFER-IN-LOOP",
+"main.go",
+15,
+null,
+"low",
+"`defer` in a loop runs only when the function returns"
+],
+[
+"robustness",
+"ROB-UNSAFE-EXEC",
+"main.go",
+24,
+null,
+"high",
+"A shell command is built from a value that is not a literal"
 ],
 [
 "robustness",
@@ -588,6 +651,15 @@ null,
 [
 "maintainability",
 "MNT-DEEP-NESTING",
+"busy.go",
+8,
+"busy_func",
+"low",
+"`busy_func` nests blocks 5 levels deep (limit 4)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
 "busy.js",
 4,
 "busy_function",
@@ -623,12 +695,30 @@ null,
 ],
 [
 "maintainability",
+"MNT-DEEP-NESTING",
+"busy_test.go",
+8,
+"busy_func",
+"low",
+"`busy_func` nests blocks 5 levels deep (limit 4)"
+],
+[
+"maintainability",
 "MNT-COMPLEXITY",
 "catches.js",
 2,
 "f",
 "low",
 "`f` has a cyclomatic complexity of 13 (limit 10)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"main.go",
+8,
+"busy_func",
+"low",
+"`busy_func` nests blocks 5 levels deep (limit 4)"
 ],
 [
 "maintainability",
@@ -683,6 +773,15 @@ null,
 null,
 "low",
 "`printStackTrace()` is called"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
+"busy.go",
+23,
+null,
+"info",
+"`fmt.Println` is used for output (3 in this file, the first is shown)"
 ],
 [
 "observability",
@@ -746,6 +845,33 @@ null,
 null,
 "low",
 "The error is caught but not logged, rethrown or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"errors.go",
+7,
+null,
+"low",
+"The error is checked but not returned, logged or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"errors.go",
+9,
+null,
+"low",
+"The error is checked but not returned, logged or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"errors.go",
+13,
+null,
+"low",
+"The error is checked but not returned, logged or used"
 ],
 [
 "readability",
@@ -813,6 +939,15 @@ null,
 [
 "readability",
 "RDB-TODO",
+"bad_bytes.go",
+2,
+null,
+"info",
+"A `FIXME` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
 "bad_bytes.java",
 1,
 null,
@@ -867,6 +1002,15 @@ null,
 [
 "readability",
 "RDB-TODO",
+"broken.go",
+3,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
 "broken.java",
 2,
 null,
@@ -885,6 +1029,33 @@ null,
 [
 "readability",
 "RDB-NAMING",
+"busy.go",
+8,
+null,
+"info",
+"`busy_func` has an underscore; Go uses MixedCaps (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"busy.go",
+27,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"busy.go",
+7,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-NAMING",
 "busy.js",
 4,
 null,
@@ -938,12 +1109,48 @@ null,
 ],
 [
 "readability",
+"RDB-COMMENTED-CODE",
+"busy_test.go",
+27,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"busy_test.go",
+7,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
 "RDB-LONG-LINE",
 "cr_only.js",
 3,
 null,
 "info",
 "The line is 143 characters (limit 120)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"crlf.go",
+3,
+null,
+"info",
+"The line is 133 characters (limit 120)"
+],
+[
+"readability",
+"RDB-TODO",
+"crlf.go",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code"
 ],
 [
 "readability",
@@ -977,6 +1184,33 @@ null,
 "RDB-TODO",
 "crlf.js",
 1,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-NAMING",
+"main.go",
+8,
+null,
+"info",
+"`busy_func` has an underscore; Go uses MixedCaps (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"main.go",
+27,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"main.go",
+7,
 null,
 "info",
 "A `TODO` comment is left in the code"
@@ -1139,6 +1373,15 @@ null,
 [
 "robustness",
 "ROB-EMPTY-CATCH",
+"bad_bytes.go",
+3,
+null,
+"medium",
+"The error check has an empty block"
+],
+[
+"robustness",
+"ROB-EMPTY-CATCH",
 "bad_bytes.java",
 2,
 null,
@@ -1171,6 +1414,33 @@ null,
 null,
 "low",
 "A value is typed as `any`"
+],
+[
+"robustness",
+"ROB-DEFER-IN-LOOP",
+"busy.go",
+15,
+null,
+"low",
+"`defer` in a loop runs only when the function returns"
+],
+[
+"robustness",
+"ROB-PANIC",
+"busy.go",
+25,
+null,
+"low",
+"`panic` in library code stops the caller's program"
+],
+[
+"robustness",
+"ROB-UNSAFE-EXEC",
+"busy.go",
+24,
+null,
+"high",
+"A shell command is built from a value that is not a literal"
 ],
 [
 "robustness",
@@ -1417,6 +1687,15 @@ null,
 ],
 [
 "robustness",
+"ROB-EMPTY-CATCH",
+"errors.go",
+5,
+null,
+"medium",
+"The error check has an empty block"
+],
+[
+"robustness",
 "ROB-UNTYPED-ANY",
 "file.ts",
 2,
@@ -1432,6 +1711,24 @@ null,
 null,
 "low",
 "`@ts-ignore` hides type errors (2 in this file, the first is shown)"
+],
+[
+"robustness",
+"ROB-DEFER-IN-LOOP",
+"main.go",
+15,
+null,
+"low",
+"`defer` in a loop runs only when the function returns"
+],
+[
+"robustness",
+"ROB-UNSAFE-EXEC",
+"main.go",
+24,
+null,
+"high",
+"A shell command is built from a value that is not a literal"
 ],
 [
 "robustness",
@@ -1760,6 +2057,69 @@ null,
 [
 "maintainability",
 "MNT-COMPLEXITY",
+"busy.go",
+8,
+"busy_func",
+"high",
+"`busy_func` has a cyclomatic complexity of 9 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"busy.go",
+25,
+"handler",
+"low",
+"`handler` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"busy.go",
+8,
+"busy_func",
+"medium",
+"`busy_func` is 23 lines long (limit 8)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy.go",
+8,
+"busy_func",
+"low",
+"`busy_func` nests blocks 5 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy.go",
+25,
+"handler",
+"low",
+"`handler` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"busy.go",
+8,
+"busy_func",
+"low",
+"`busy_func` takes 5 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"busy.go",
+25,
+"handler",
+"low",
+"`handler` takes 3 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
 "busy.js",
 4,
 "busy_function",
@@ -1864,6 +2224,60 @@ null,
 "busy_function",
 "low",
 "`busy_function` takes 6 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"busy_test.go",
+8,
+"busy_func",
+"high",
+"`busy_func` has a cyclomatic complexity of 9 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"busy_test.go",
+25,
+"handler",
+"low",
+"`handler` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy_test.go",
+8,
+"busy_func",
+"low",
+"`busy_func` nests blocks 5 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"busy_test.go",
+25,
+"handler",
+"low",
+"`handler` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"busy_test.go",
+8,
+"busy_func",
+"low",
+"`busy_func` takes 5 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"busy_test.go",
+25,
+"handler",
+"low",
+"`handler` takes 3 parameters (limit 2)"
 ],
 [
 "maintainability",
@@ -1903,6 +2317,24 @@ null,
 ],
 [
 "maintainability",
+"MNT-COMPLEXITY",
+"errors.go",
+3,
+"f",
+"high",
+"`f` has a cyclomatic complexity of 10 (limit 3)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"errors.go",
+3,
+"f",
+"low",
+"`f` is 13 lines long (limit 8)"
+],
+[
+"maintainability",
 "MNT-MANY-PARAMS",
 "file.ts",
 2,
@@ -1918,6 +2350,69 @@ null,
 "arrow",
 "low",
 "`arrow` takes 3 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"main.go",
+8,
+"busy_func",
+"high",
+"`busy_func` has a cyclomatic complexity of 9 (limit 3)"
+],
+[
+"maintainability",
+"MNT-COMPLEXITY",
+"main.go",
+25,
+"handler",
+"low",
+"`handler` has a cyclomatic complexity of 4 (limit 3)"
+],
+[
+"maintainability",
+"MNT-LONG-FUNCTION",
+"main.go",
+8,
+"busy_func",
+"medium",
+"`busy_func` is 23 lines long (limit 8)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"main.go",
+8,
+"busy_func",
+"low",
+"`busy_func` nests blocks 5 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-DEEP-NESTING",
+"main.go",
+25,
+"handler",
+"low",
+"`handler` nests blocks 3 levels deep (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"main.go",
+8,
+"busy_func",
+"low",
+"`busy_func` takes 5 parameters (limit 2)"
+],
+[
+"maintainability",
+"MNT-MANY-PARAMS",
+"main.go",
+25,
+"handler",
+"low",
+"`handler` takes 3 parameters (limit 2)"
 ],
 [
 "maintainability",
@@ -2075,6 +2570,15 @@ null,
 [
 "observability",
 "OBS-PRINT-LOGGING",
+"busy.go",
+23,
+null,
+"info",
+"`fmt.Println` is used for output (3 in this file, the first is shown)"
+],
+[
+"observability",
+"OBS-PRINT-LOGGING",
 "busy.js",
 23,
 null,
@@ -2134,6 +2638,33 @@ null,
 null,
 "low",
 "The error is caught but not logged, rethrown or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"errors.go",
+7,
+null,
+"low",
+"The error is checked but not returned, logged or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"errors.go",
+9,
+null,
+"low",
+"The error is checked but not returned, logged or used"
+],
+[
+"observability",
+"OBS-SWALLOWED-ERROR",
+"errors.go",
+13,
+null,
+"low",
+"The error is checked but not returned, logged or used"
 ],
 [
 "readability",
@@ -2228,6 +2759,15 @@ null,
 [
 "readability",
 "RDB-TODO",
+"bad_bytes.go",
+2,
+null,
+"info",
+"A `FIXME` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
 "bad_bytes.java",
 1,
 null,
@@ -2282,6 +2822,15 @@ null,
 [
 "readability",
 "RDB-TODO",
+"broken.go",
+3,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-TODO",
 "broken.java",
 2,
 null,
@@ -2300,6 +2849,42 @@ null,
 [
 "readability",
 "RDB-NAMING",
+"busy.go",
+8,
+null,
+"info",
+"`busy_func` has an underscore; Go uses MixedCaps (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"busy.go",
+24,
+null,
+"info",
+"The line is 84 characters (limit 60) (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"busy.go",
+27,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"busy.go",
+7,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-NAMING",
 "busy.js",
 4,
 null,
@@ -2372,6 +2957,33 @@ null,
 [
 "readability",
 "RDB-LONG-LINE",
+"busy_test.go",
+24,
+null,
+"info",
+"The line is 84 characters (limit 60) (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"busy_test.go",
+27,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"busy_test.go",
+7,
+null,
+"info",
+"A `TODO` comment is left in the code"
+],
+[
+"readability",
+"RDB-LONG-LINE",
 "catches.java",
 8,
 null,
@@ -2386,6 +2998,24 @@ null,
 null,
 "info",
 "The line is 143 characters (limit 60)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"crlf.go",
+3,
+null,
+"info",
+"The line is 133 characters (limit 60)"
+],
+[
+"readability",
+"RDB-TODO",
+"crlf.go",
+2,
+null,
+"info",
+"A `TODO` comment is left in the code"
 ],
 [
 "readability",
@@ -2426,11 +3056,56 @@ null,
 [
 "readability",
 "RDB-LONG-LINE",
+"errors.go",
+16,
+null,
+"info",
+"The line is 64 characters (limit 60)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
 "file.ts",
 2,
 null,
 "info",
 "The line is 90 characters (limit 60) (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-NAMING",
+"main.go",
+8,
+null,
+"info",
+"`busy_func` has an underscore; Go uses MixedCaps (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-LONG-LINE",
+"main.go",
+24,
+null,
+"info",
+"The line is 84 characters (limit 60) (2 in this file, the first is shown)"
+],
+[
+"readability",
+"RDB-COMMENTED-CODE",
+"main.go",
+27,
+null,
+"info",
+"A comment contains code"
+],
+[
+"readability",
+"RDB-TODO",
+"main.go",
+7,
+null,
+"info",
+"A `TODO` comment is left in the code"
 ],
 [
 "readability",

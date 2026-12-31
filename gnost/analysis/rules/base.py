@@ -20,7 +20,7 @@ from gnost.analysis.core.models import (
 )
 
 TEST_PATH = re.compile(
-    r"(^|/)(tests?|__tests__|__mocks__|e2e|cypress|spec)(/|$)|\.(test|spec|stories)\.[a-z]+$|(Tests?|IT)\.java$",
+    r"(^|/)(tests?|__tests__|__mocks__|e2e|cypress|spec)(/|$)|\.(test|spec|stories)\.[a-z]+$|(Tests?|IT)\.java$|_test\.go$",
     re.IGNORECASE,
 )
 
@@ -31,7 +31,7 @@ class LimitError(ValueError):
 
 @dataclass(frozen=True)
 class RuleSettings:
-    """The thresholds the JavaScript, TypeScript and Java rules use.
+    """The thresholds the JavaScript, TypeScript, Java and Go rules use.
 
     The defaults are GNOST's own; `.gnost.toml` (`[analyze.limits]`), `--limit` and the
     GitHub Action's `limits` input change them through `from_mapping`.

@@ -20,7 +20,7 @@ public class ChangesMojo extends RepositoryMojo {
     @Parameter(property = "gnost.format")
     String format;
 
-    /** Also run the analyzers on the changed Python files. */
+    /** Also run the analyzers on the changed Python and Go files. */
     @Parameter(property = "gnost.findings", defaultValue = "false")
     boolean findings;
 

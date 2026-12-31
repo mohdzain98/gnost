@@ -30,7 +30,7 @@ What you get
 * **Circular dependencies** that the change creates or fixes, found by scanning both versions.
   Use ``--no-cycles`` to skip the base scan (faster on very large repositories).
 * **Findings in changed files** with ``--findings``: the :doc:`analyze` analyzers run on the changed
-  Python files only.
+  Python and Go files only.
 
 Output
 ------

@@ -76,7 +76,7 @@ A complete example
 
    [analyze]
    analyzers = ["maintainability", "readability"]
-   languages = ["python", "typescript"]   # default: python, javascript, typescript and java
+   languages = ["python", "typescript"]   # default: python, javascript, typescript, java and go
    fail_under = 7.5     # CI: exit code 3 when the final score (0-10) is lower
    baseline = ".gnost/baseline.json"   # report only findings not in this file
    badge = true         # write .gnost/badge.svg with the final score for the README (or a path)
@@ -85,7 +85,7 @@ A complete example
    max_findings = 500
    parallel = true
 
-   [analyze.limits]     # the JavaScript, TypeScript and Java rules (see the analyze page)
+   [analyze.limits]     # the JavaScript, TypeScript, Java and Go rules (see the analyze page)
    max_function_lines = 100
    max_complexity = 15
 

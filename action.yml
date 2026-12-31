@@ -34,7 +34,7 @@ inputs:
     description: "Put only findings at this level or above in code scanning: `note` (all, the default), `warning` (medium and above) or `error` (high and critical). Alerts below it are left out, and existing ones close on the next scan. Needs GNOST 0.9.1 or later. Empty uses `sarif_min_level` from .gnost.toml."
     default: ""
   limits:
-    description: "Change the limits of the JavaScript, TypeScript and Java rules, one `name=value` per line, for example `max_function_lines=100`. The same as [analyze.limits] in .gnost.toml (names: max_complexity, max_function_lines, max_file_lines, max_nesting, max_parameters, max_class_methods, max_line_length). Needs GNOST 0.9.1 or later."
+    description: "Change the limits of the JavaScript, TypeScript, Java and Go rules, one `name=value` per line, for example `max_function_lines=100`. The same as [analyze.limits] in .gnost.toml (names: max_complexity, max_function_lines, max_file_lines, max_nesting, max_parameters, max_class_methods, max_line_length). Needs GNOST 0.9.1 or later."
     default: ""
   version:
     description: "GNOST version (Docker image tag). Defaults to the version of this action, or latest."

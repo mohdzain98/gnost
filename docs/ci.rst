@@ -7,7 +7,7 @@ run the Docker image, and there is a ready-made GitHub Action.
 
 .. note::
 
-   ``gnost analyze`` supports **Python, JavaScript, TypeScript and Java** (JS/TS/Java since 0.7.0), so the
+   ``gnost analyze`` supports **Python, JavaScript, TypeScript, Java and Go** (JS/TS/Java since 0.7.0, Go since 0.12.0), so the
    quality gate works for all of them. Architecture rules (``gnost changes --fail-on-violations``) work for
    every language ``gnost onboard`` reads.
 
@@ -97,7 +97,7 @@ hook. Write the baseline once and commit it, then add a ``local`` hook to ``.pre
            entry: gnost analyze . --baseline --fail-on-new --quiet --no-progress
            language: system
            pass_filenames: false
-           types_or: [python, javascript, ts, java]
+           types_or: [python, javascript, ts, java, go]
 
 The hook runs when a commit includes a source file, and blocks it (exit code 3) only when the commit adds a
 finding that is not in the baseline. Run the same command by hand to see what it found (add ``-o`` for the
@@ -226,7 +226,7 @@ so that branch needs scans of its own. Workflows written by an older ``gnost ini
        critical). Needs GNOST 0.9.1 or later (``@v0.9.1``).
    * - ``limits``
      - none
-     - Change the limits of the JavaScript, TypeScript and Java rules, one ``name=value`` per line (see
+     - Change the limits of the JavaScript, TypeScript, Java and Go rules, one ``name=value`` per line (see
        :doc:`analyze`). The same as ``[analyze.limits]`` in ``.gnost.toml``, which the action also reads. Needs
        GNOST 0.9.1 or later.
    * - ``onboard``

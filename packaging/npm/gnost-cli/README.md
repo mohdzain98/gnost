@@ -13,11 +13,11 @@ GNOST is a static analysis CLI that turns an unfamiliar codebase into an onboard
 - **What matters most:** hotspot files and caution areas (risky files to read carefully).
 - **Circular imports**, listed and drawn.
 - **`ONBOARD.md`**: a written guide to the repository, and the same facts as JSON for tools and AI, all saved in a `.gnost/` folder.
-- **Quality report** (`gnost analyze`) for maintainability, robustness, observability and readability, for Python, JavaScript, TypeScript and Java. Nothing else to install: no Node tools, no JDK.
+- **Quality report** (`gnost analyze`) for maintainability, robustness, observability and readability, for Python, JavaScript, TypeScript, Java and Go. Nothing else to install: no Node tools, no JDK.
 - **A map of the project:** a mind map and a 3D view in the explorer, and a 512 × 512 picture of it (SVG or turning GIF) for your README (`--inject-mindmap`).
 - **For coding agents:** an MCP server, skills and your own style (see below).
 - **Any repository by address:** `npx gnost-cli onboard https://github.com/owner/repo` clones it read only, writes the results to `.gnost/<repo-name>/` in your current folder and deletes the clone.
-- **Languages:** Python, JavaScript, TypeScript and Java. Notebooks, HTML and CSS are counted in the line tables.
+- **Languages:** Python, JavaScript, TypeScript, Java and Go. Notebooks, HTML and CSS are counted in the line tables.
 
 ## Explore the flow in your browser
 

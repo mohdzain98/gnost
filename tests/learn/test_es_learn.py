@@ -100,6 +100,19 @@ class TestEsCounts:
         text = "".join(p.read_text() for p in home.rglob("*.json"))
         assert "totalPrice" not in text and "bad " not in text
 
+    def test_go_files_are_left_out(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        root = repo(tmp_path / "repo")
+        (root / "main.go").write_text("package main\n\nfunc main() {}\n")
+        assert learn_command.run(str(root)) == 0
+        assert ProfileStore().load().profiles[0].files == 25
+        only_go = tmp_path / "only_go"
+        only_go.mkdir()
+        (only_go / "main.go").write_text("package main\n\nfunc main() {}\n")
+        assert learn_command.run(str(only_go)) != 0
+        assert "no Python, JavaScript or TypeScript files" in capsys.readouterr().err
+
 
 class TestEsRules:
     def test_a_dominant_choice_becomes_a_rule_with_the_language_named(self) -> None:

@@ -18,6 +18,11 @@ of functions: complexity 10, function length 60 lines, file length 500 lines, ne
 false positive found became a test fixture and a fix. Twelve shared rules have the same id, analyzer and
 severity in every language, enforced by a test.
 
+**Go is not calibrated.** The Go rules (0.12.0) use the thresholds chosen for the other languages; they were not
+checked against the worst 3 % of Go functions, and no Go project is in the tables below. Each
+``if err != nil`` counts as a branch, so the same limit may be stricter for Go. Compare a Go project with itself
+over time, and raise ``max_complexity`` or ``max_function_lines`` if they do not fit your code (see :doc:`analyze`).
+
 **The score curve** ``10 − 2 × ln(1 + density)`` was chosen from these runs. It is the gentlest log curve that
 puts clearly cleaner projects ahead with a useful gap (express 9.62 against jquery 8.50), while well-regarded
 Python projects stay around 6 to 7 and do not fall to 0. A steeper curve (2.5 instead of 2) pushed requests

@@ -116,7 +116,7 @@ figcaption strong { color: var(--ink); }
   <figure><img src="https://raw.githubusercontent.com/mohdzain98/gnost/main/assets/report_example.png" alt="The analysis report in the browser"><figcaption><strong>The HTML report.</strong> Scores per analyzer, findings by severity with the file, line and a fix text. Written with <code>-o</code> to <code>.gnost/analysis/analysis.html</code>, with <code>analysis.json</code> beside it.</figcaption></figure>
 </div>
 <ul>
-  <li><strong>Python</strong> is checked with mypy, bandit, radon and ruff. <strong>JavaScript, TypeScript and Java</strong> use GNOST's own rules, which run in the core.</li>
+  <li><strong>Python</strong> is checked with mypy, bandit, radon and ruff. <strong>JavaScript, TypeScript, Java and Go</strong> use GNOST's own rules, which run in the core.</li>
   <li><strong>The gate:</strong> <code>--fail-under 7.5</code> exits with code 3 below that score.</li>
   <li><strong>Baseline:</strong> <code>--baseline</code> saves today's findings, so only new ones are reported (<code>--fail-on-new</code>). Old debt does not block you.</li>
   <li><strong>SARIF</strong> uploads the findings to GitHub code scanning; <code>--badge</code> writes a score badge for the README.</li>
@@ -129,7 +129,7 @@ figcaption strong { color: var(--ink); }
 <tr><td>Python</td><td>full</td><td>mypy, bandit, radon, ruff</td><td>yes</td></tr>
 <tr><td>JavaScript, TypeScript</td><td>full</td><td>GNOST's own rules</td><td>yes</td></tr>
 <tr><td>Java</td><td>full</td><td>GNOST's own rules</td><td>no</td></tr>
-<tr><td>Go</td><td>graph, flow and entry points; no run commands yet</td><td>not yet</td><td>no</td></tr>
+<tr><td>Go</td><td>graph, flow and entry points; no run commands yet</td><td>GNOST's own rules</td><td>no</td></tr>
 <tr><td>Kotlin, C#, Rust</td><td colspan="3">planned</td></tr>
 </table></div>
 <p>It ships on <strong>PyPI</strong> (<code>pipx</code>, <code>uvx</code>), <strong>npm</strong> (<code>gnost-cli</code>, a standalone binary), <strong>Docker</strong>, <strong>Maven Central</strong> (a plugin, no Python needed) and as a <strong>GitHub Action</strong>.</p>
@@ -171,7 +171,7 @@ steps:
         entry: gnost analyze . --baseline --fail-on-new --quiet --no-progress
         language: system
         pass_filenames: false
-        types_or: [python, javascript, ts, java]</code></pre>
+        types_or: [python, javascript, ts, java, go]</code></pre>
 
 <h2 id="install">Install and first run</h2>
 <pre><code>pipx install gnost            # or: uvx gnost onboard .

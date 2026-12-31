@@ -17,6 +17,7 @@ from gnost.analysis.core.models import AnalysisConfiguration, AnalysisMetrics
 from gnost.analysis.languages import AnalysisLanguages
 from gnost.analysis.rules.base import RuleSettings
 from gnost.analysis.rules.runner import RuleRun, RuleRunner
+from gnost.scanner.filters import is_noise_file
 
 
 class PolyglotAnalyzer(BaseAnalyzer):
@@ -121,4 +122,7 @@ class PolyglotAnalyzer(BaseAnalyzer):
                 for n in names
                 if self.languages.language_of(n) is not None
             )
-        return sorted(found)
+        # vendor/ and testdata/ are not project code in Go; other languages keep their files here
+        return sorted(
+            f for f in found if not (f.endswith(".go") and is_noise_file(f, target))
+        )

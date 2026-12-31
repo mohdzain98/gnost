@@ -7,7 +7,7 @@ plugin runs all except ``mcp`` (a long-running process).
 
 The commands do not change with the language you analyze. ``gnost onboard`` and
 ``gnost summary`` work the same on Python, JavaScript, TypeScript, Java and Go projects.
-``gnost analyze`` supports Python, JavaScript, TypeScript and Java; other languages, Go included, are skipped.
+``gnost analyze`` supports the same five languages; files of other languages are skipped.
 
 What runs where
 ---------------
@@ -268,7 +268,7 @@ Options for every goal:
      - Run only this analyzer.
    * - ``gnost.language``
      - ``--language``
-     - Comma-separated languages to analyze: ``python``, ``javascript``, ``typescript``, ``java`` (default: all).
+     - Comma-separated languages to analyze: ``python``, ``javascript``, ``typescript``, ``java``, ``go`` (default: all).
    * - ``gnost.listAnalyzers``
      - ``--list-analyzers``
      - List the analyzers and stop.
@@ -310,7 +310,7 @@ Options for every goal:
      - Only findings at this level or above go in the SARIF file: ``note`` (all), ``warning`` or ``error``.
    * - ``gnost.limit``
      - ``--limit``
-     - Limits of the JavaScript, TypeScript and Java rules, for example ``max_function_lines=100,max_complexity=15``.
+     - Limits of the JavaScript, TypeScript, Java and Go rules, for example ``max_function_lines=100,max_complexity=15``.
    * - ``gnost.badge``
      - ``--badge [FILE]``
      - Write a README badge with the final score (``true`` = ``.gnost/badge.svg``).
@@ -384,7 +384,7 @@ These take the same ``gnost.include``, ``gnost.exclude`` and ``gnost.progress`` 
      - Print ``text``, ``markdown`` or ``json``.
    * - ``gnost.findings``
      - ``--findings``
-     - Also run the analyzers on the changed Python files.
+     - Also run the analyzers on the changed Python and Go files.
    * - ``gnost.noCycles``
      - ``--no-cycles``
      - Skip scanning the base commit.

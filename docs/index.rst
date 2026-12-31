@@ -2,8 +2,8 @@ GNOST — Codebase Knowledge
 =======================================
 
 GNOST explains a codebase, scores its quality, shows what a change touches, and gives your
-coding agent the facts and rules, for Python, JavaScript, TypeScript, Java and Go (Go in ``onboard`` and
-``changes``, not yet in ``analyze``). It identifies entry points, execution flow and core logic automatically.
+coding agent the facts and rules, for Python, JavaScript, TypeScript, Java and Go.
+It identifies entry points, execution flow and core logic automatically.
 
 It works on a folder **or straight from a repository address**
 (``gnost onboard https://github.com/owner/repo``): the repository is cloned read only into a temporary
@@ -125,7 +125,7 @@ Complete CLI usage::
     analyze:
         path                    File or directory to analyze (default: .)
         -a, --analyzer          Enable only specific analyzers
-        --language NAME         Only python, javascript, typescript or java (default: all)
+        --language NAME         Only python, javascript, typescript, java or go (default: all)
         --parallel              Run analyzers in parallel
         -o, --out               Write JSON and HTML report to .gnost/analysis/analysis.json|html
         -v, --verbose           Show traceback on failures
@@ -141,7 +141,7 @@ Complete CLI usage::
         --fail-on-new           With a baseline, exit with code 3 on new findings
         --sarif [FILE]          Write the findings as SARIF (for GitHub code scanning)
         --sarif-min-level L     Only findings at this level or above go in the SARIF file (note, warning, error)
-        --limit NAME=VALUE      Change a limit of the JavaScript, TypeScript and Java rules (repeatable)
+        --limit NAME=VALUE      Change a limit of the JavaScript, TypeScript, Java and Go rules (repeatable)
         --badge [FILE]          Write a README badge with the final score (.gnost/badge.svg)
 
     files:
@@ -199,7 +199,7 @@ Key Commands
     Generate onboarding summary and execution flow outputs.
 
 ``analyze``
-    Analyze code quality (Python, JavaScript, TypeScript, Java) and generate JSON/HTML findings report.
+    Analyze code quality (Python, JavaScript, TypeScript, Java, Go) and generate JSON/HTML findings report.
 
 ``changes``
     Show what a change touches: changed files, blast radius, risky files, routes, new cycles.
@@ -460,7 +460,7 @@ Supported Languages
 - JavaScript
 - TypeScript
 - Java
-- Go (``onboard`` and ``changes``; ``analyze`` does not cover it yet)
+- Go
 
 Jupyter notebooks (``.ipynb``), HTML and CSS are only counted, in ``gnost stats``, ``summary``, ``folders``,
 ``files`` and ``ONBOARD.md``: they get no graph, no flow and no ``analyze`` findings. Notebooks count code cells as

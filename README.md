@@ -8,7 +8,7 @@
 [![Website](https://img.shields.io/badge/website-GitHub_Pages-222222?logo=github&logoColor=white)](https://mohdzain98.github.io/gnost/)
 [![License](https://img.shields.io/github/license/mohdzain98/gnost)](./LICENSE)
 
-GNOST explains a codebase, scores its quality, shows what a change touches, and gives your coding agent the facts and rules, for Python, JavaScript, TypeScript, Java and Go (Go in `onboard` and `changes`, not yet in `analyze`).<br>
+GNOST explains a codebase, scores its quality, shows what a change touches, and gives your coding agent the facts and rules, for Python, JavaScript, TypeScript, Java and Go.<br>
 It detects entry points, maps execution flow, identifies critical files, and generates onboarding documentation and Mermaid diagrams.  
 
 It also performs quality analysis (`gnost analyze`) for maintainability, robustness, observability, and readability to provide a fast quality score and prioritized findings.
@@ -167,7 +167,7 @@ See [Use GNOST in CI](https://gnost.readthedocs.io/en/latest/ci.html), or run `g
 
 ### Analysis scope
 
-- `gnost analyze` checks **Python, JavaScript, TypeScript and Java** (since 0.7.0). Python uses mypy, bandit, radon and ruff; the other languages use GNOST's own rules, so nothing else needs to be installed (no Node, no JDK). **Go is not analyzed yet:** `gnost onboard` and `gnost changes` read it, `gnost analyze` skips it.
+- `gnost analyze` checks **Python, JavaScript, TypeScript, Java and Go** (Go since 0.12.0, the others since 0.7.0). Python uses mypy, bandit, radon and ruff; the other languages use GNOST's own rules, so nothing else needs to be installed (no Node, no JDK, no Go toolchain).
 
 ## For coding agents (since 0.9.0)
 
@@ -188,7 +188,7 @@ Setup and details: [Use GNOST with coding agents](https://gnost.readthedocs.io/e
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 
-GNOST reads Python with `ast` and JavaScript, TypeScript, Java and Go with tree-sitter, so imports in comments and strings are never counted and the same-package references of Java and Go show up in the graph. Go works in `onboard` and `changes`; `analyze` does not cover it yet. Jupyter notebooks, HTML and CSS are counted in the line tables only.
+GNOST reads Python with `ast` and JavaScript, TypeScript, Java and Go with tree-sitter, so imports in comments and strings are never counted and the same-package references of Java and Go show up in the graph. Jupyter notebooks, HTML and CSS are counted in the line tables only.
 
 ## Does it help coding agents? (benchmark)
 

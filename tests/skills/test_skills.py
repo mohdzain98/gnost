@@ -215,13 +215,14 @@ class TestQualitySkill:
 
     def test_every_language_has_a_section(self) -> None:
         text = "\n".join(build().body)
-        for name in ("Python", "JavaScript", "TypeScript", "Java"):
+        for name in ("Python", "JavaScript", "TypeScript", "Java", "Go"):
             assert f"## {name}: what costs the most" in text
         assert set(AnalysisLanguages.names()) == {
             "python",
             "javascript",
             "typescript",
             "java",
+            "go",
         }
 
 
