@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 from typing import Any, Dict, List, Set
 
+from gnost.core.cycles import DEFERRED, IMPORT_TIME
 from gnost.reporters.diagram_viewer import (
     TEMPLATES_DIR,
     _fill,
@@ -56,7 +57,13 @@ class Flow3dData:
                 "inn": len(ins[f]),
                 "out": len(outs[f]),
                 "entry": f in entry,
-                "cyc": cycle_of.get(f, {}).get("kind", ""),
+                "cyc": (
+                    IMPORT_TIME
+                    if IMPORT_TIME in cycle_of.get(f, {})
+                    else DEFERRED
+                    if DEFERRED in cycle_of.get(f, {})
+                    else ""
+                ),
             }
             for f in files
         ]
@@ -66,7 +73,9 @@ class Flow3dData:
                 "target": e["target"],
                 "cross": self._folder(e["source"]) != self._folder(e["target"]),
                 "deferred": bool(e.get("deferred")),
-                "cycle": self._shared_cycle(cycle_of, e["source"], e["target"]),
+                "cycle": self._shared_cycle(
+                    cycle_of, e["source"], e["target"], bool(e.get("deferred"))
+                ),
             }
             for e in edges
         ]
@@ -81,22 +90,24 @@ class Flow3dData:
     def _folder(path: str) -> str:
         return path.rsplit("/", 1)[0] if "/" in path else ""
 
-    def _cycle_kinds(self) -> Dict[str, Dict[str, Any]]:
-        """For each file in a cycle: that cycle's index and kind (import_time wins)."""
-        found: Dict[str, Dict[str, Any]] = {}
+    def _cycle_kinds(self) -> Dict[str, Dict[str, int]]:
+        """Each file's group index for each kind, including overlapping groups."""
+        found: Dict[str, Dict[str, int]] = {}
         for index, cycle in enumerate(self.payload.get("cycles") or []):
             for path in cycle.get("files") or []:
-                current = found.get(path)
-                if current is None or current["kind"] != "import_time":
-                    found[path] = {"index": index, "kind": cycle.get("kind", "")}
+                found.setdefault(path, {})[cycle.get("kind", "")] = index
         return found
 
     @staticmethod
-    def _shared_cycle(cycle_of: Dict[str, Dict[str, Any]], a: str, b: str) -> str:
-        """The kind of the cycle a link closes, or "" when its files are in different cycles."""
-        first, second = cycle_of.get(a), cycle_of.get(b)
-        if first and second and first["index"] == second["index"]:
-            return str(first["kind"])
+    def _shared_cycle(
+        cycle_of: Dict[str, Dict[str, int]], a: str, b: str, deferred: bool
+    ) -> str:
+        """The kind of the cycle a link closes, or "" when its files share none."""
+        first, second = cycle_of.get(a, {}), cycle_of.get(b, {})
+        if IMPORT_TIME in first and first[IMPORT_TIME] == second.get(IMPORT_TIME):
+            return DEFERRED if deferred else IMPORT_TIME
+        if DEFERRED in first and first[DEFERRED] == second.get(DEFERRED):
+            return DEFERRED
         return ""
 
 

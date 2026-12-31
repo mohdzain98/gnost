@@ -92,7 +92,7 @@
   var FAINT = function () { return theme === "dark" ? "rgba(160,180,235,0.3)" : "rgba(80,100,150,0.3)"; };
   var ends = function (l) { return [typeof l.source === "object" ? l.source.id : l.source, typeof l.target === "object" ? l.target.id : l.target]; };
   var dir = function (l) { if (!sel) return ""; var e = ends(l); return e[0] === sel.id ? "o" : e[1] === sel.id ? "i" : ""; };
-  var cycColor = function (l) { return l.cycle === "import_time" ? RED : ORANGE; };
+  var cycColor = function (l) { return l.cycle === "import-time" ? RED : ORANGE; };
 
   var Graph = ForceGraph3D({ controlType: "orbit", rendererConfig: { antialias: true, alpha: true } })($("graph"))
     .backgroundColor("#00000000").showNavInfo(false).nodeId("id")
@@ -212,7 +212,7 @@
     box.appendChild(chips("Imports", Object.keys(outs[sel.id]), "o"));
     box.appendChild(chips("Imported by", Object.keys(ins[sel.id]), "i"));
     DATA.cycles.filter(function (c) { return c.files.indexOf(sel.id) !== -1; }).forEach(function (c) {
-      box.appendChild(el("div", "warn", (c.kind === "import_time" ? "Circular import at load time: " : "Circular import (closes via a deferred import): ") +
+      box.appendChild(el("div", "warn", (c.kind === "import-time" ? "Circular import at load time: " : "Circular import (closes via a deferred import): ") +
         c.files.map(function (f) { return f.split("/").pop(); }).join(" → ")));
     });
   }

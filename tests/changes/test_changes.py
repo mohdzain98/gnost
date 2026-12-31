@@ -137,6 +137,31 @@ def test_new_circular_dependency_is_found_against_the_base(tmp_path: Path) -> No
 
 
 @needs_git
+def test_adding_deferred_cycle_does_not_replace_existing_import_time_cycle(
+    tmp_path: Path,
+) -> None:
+    root = make_repo(
+        tmp_path / "r",
+        [
+            ("Ada", {"a.py": "import b\n", "b.py": "import a\n", "c.py": ""}, D1),
+            (
+                "Ada",
+                {
+                    "b.py": "import a\n\ndef run():\n    import c\n",
+                    "c.py": "def run():\n    import b\n",
+                },
+                D2,
+            ),
+        ],
+    )
+    report = analyze(root)
+    assert [(c.kind, c.files) for c in report.new_cycles] == [
+        ("deferred", ["a.py", "b.py", "c.py"])
+    ]
+    assert report.fixed_cycles == []
+
+
+@needs_git
 def test_a_fixed_cycle_is_reported(tmp_path: Path) -> None:
     root = make_repo(
         tmp_path / "r",

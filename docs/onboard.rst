@@ -250,11 +250,14 @@ for each (``a.py -> b.py -> a.py``). Every cycle is classified:
 
 - **import-time**: the files import each other while the modules load, so the loop can
   fail at startup.
-- **deferred**: every loop goes through an import inside a function, an import under
+- **deferred**: connecting the full group needs an import inside a function, an import under
   ``TYPE_CHECKING``, a dynamic ``import()`` or a type-only import. These are usually
   deliberate ways of avoiding an import-time cycle.
 
-Only import-time cycles appear under "Caution Areas".
+A group connected through deferred imports can contain smaller import-time groups.
+GNOST reports each import-time group separately and gives the larger deferred group
+an example that crosses a deferred import. A file is flagged for an import-time
+circular dependency only when it belongs to one of the import-time groups.
 
 Moved in 0.6.0
 --------------
