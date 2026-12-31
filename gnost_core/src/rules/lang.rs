@@ -1,6 +1,8 @@
 //! What differs between languages for the rules that mean the same everywhere: the node names of the
 //! grammar, a few small readers, the patterns and the language's own rule table.
 
+use std::collections::HashSet;
+
 use regex::Regex;
 use tree_sitter::Node;
 
@@ -26,6 +28,10 @@ pub trait Lang: Sync {
     fn counts_as_decision(&self, _node: Node) -> bool {
         true
     }
+    /// A nesting node that continues its parent on the same level (Go's `else if`).
+    fn continues(&self, _parent: Node, _node: Node) -> bool {
+        false
+    }
     /// A call target that names a logger or reporter.
     fn logger_names(&self) -> &'static Regex;
     /// Lines that are never reported as too long.
@@ -36,6 +42,18 @@ pub trait Lang: Sync {
     /// Language-specific forms of an empty handler (JavaScript's `.catch(() => {})`).
     fn extra_empty_catch(&self, _ctx: &Ctx, _node: Node) -> Option<Hit> {
         None
+    }
+    /// The 0-based rows that a documentation comment may end above: such a comment can hold code.
+    fn documented_rows(&self, _ctx: &Ctx) -> HashSet<usize> {
+        HashSet::new()
+    }
+    /// A comment that explains the code it stands beside, so what looks like code in it is not a leftover.
+    fn explains(&self, _ctx: &Ctx, _comment: Node) -> bool {
+        false
+    }
+    /// A generated file gets no hits. The other languages leave those files out in Python, if at all.
+    fn is_generated(&self, _ctx: &Ctx) -> bool {
+        false
     }
     /// The rules of the language by id, in the order Python lists them.
     fn rules(&self) -> &'static [(&'static str, Check)];

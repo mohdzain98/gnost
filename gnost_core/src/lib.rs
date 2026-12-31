@@ -38,7 +38,7 @@ fn extract_source(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<R
     })
 }
 
-/// The hits of the JavaScript, TypeScript and Java rules; each job is a path and the rule ids to run on it.
+/// The hits of the JavaScript, TypeScript, Java and Go rules; each job is a path and the rule ids to run on it.
 #[pyfunction]
 fn check_rules(
     py: Python<'_>,
