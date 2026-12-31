@@ -19,6 +19,7 @@ PROJECTS = [
     "js_app",
     "ts_app",
     "java_app",
+    "go_app",
     "cyclic_py",
     "package_app",
     "react_app",

@@ -14,6 +14,7 @@ from gnost.languages.python import PythonAdapter
 from gnost.languages.javascript import JavaScriptAdapter
 from gnost.languages.typescript import TypeScriptAdapter
 from gnost.languages.java import JavaAdapter
+from gnost.languages.go import GoAdapter
 from gnost.routes import find_routes
 from gnost.scanner.engine import ScannerEngine
 from gnost.scanner.loc import scan as loc_scan
@@ -351,6 +352,7 @@ def run(
             JavaScriptAdapter(),
             TypeScriptAdapter(),
             JavaAdapter(),
+            GoAdapter(),
         ]
 
         # -------------------------

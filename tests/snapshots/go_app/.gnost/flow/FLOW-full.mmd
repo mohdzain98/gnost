@@ -1,0 +1,21 @@
+flowchart TD
+  cmd_server_main_go["cmd/server/main.go"]
+  cmd_server_options_go["cmd/server/options.go"]
+  internal_api_handlers_go["internal/api/handlers.go"]
+  internal_api_router_go["internal/api/router.go"]
+  internal_plugins_names_go["internal/plugins/names.go"]
+  internal_plugins_register_go["internal/plugins/register.go"]
+  internal_store_memory_go["internal/store/memory.go"]
+  internal_store_store_go["internal/store/store.go"]
+  tools_cmd_seed_main_go["tools/cmd/seed/main.go"]
+  cmd_server_main_go --> cmd_server_options_go
+  cmd_server_main_go --> internal_api_router_go
+  cmd_server_main_go --> internal_plugins_register_go
+  cmd_server_main_go --> internal_store_memory_go
+  internal_api_handlers_go --> internal_api_router_go
+  internal_api_handlers_go --> internal_store_store_go
+  internal_api_router_go --> internal_api_handlers_go
+  internal_api_router_go --> internal_store_store_go
+  internal_plugins_register_go --> internal_plugins_names_go
+  internal_store_memory_go --> internal_store_store_go
+  tools_cmd_seed_main_go --> internal_store_memory_go

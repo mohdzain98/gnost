@@ -102,6 +102,14 @@ class LanguageAdapter(ABC):
         """
         return None
 
+    def declared_names(self, file_path: str) -> List[str]:
+        """Package-level names a file declares, for languages whose imports name a folder (Go)."""
+        return []
+
+    def is_generated(self, file_path: str) -> bool:
+        """Whether the core flagged a file as generated; only Go answers (see FileInfo)."""
+        return False
+
     def detect_calls(self, content: str) -> List[str]:
         """
         Detect function / method calls.

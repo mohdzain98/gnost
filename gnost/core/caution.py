@@ -201,7 +201,8 @@ def collect_metrics(
             fallback = facts.estimated_complexity
         else:
             content = _read(info.path)
-            loc, generated = count_lines(content), is_generated(info.path, content)
+            loc = count_lines(content)
+            generated = info.generated or is_generated(info.path, content)
             complexity, silent = None, None
             fallback = estimated_complexity(content)
         estimated = False

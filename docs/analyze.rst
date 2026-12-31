@@ -10,6 +10,7 @@ Current implementation target
 - **JavaScript and TypeScript** (``.js .jsx .mjs .cjs .ts .tsx .mts .cts``), checked with GNOST's own rules
   (since 0.7.0). Nothing else has to be installed: no Node, no ESLint, no JDK.
 - **Java** (``.java``), checked with the same kind of rules (since 0.7.0).
+- **Go** is not checked yet: ``gnost onboard`` and ``gnost changes`` read it, ``gnost analyze`` skips it.
 
 A project can mix languages. The same four analyzers (robustness, maintainability, observability, readability)
 and the same score cover all of them. ``node_modules``, build output (``dist``, ``build``, ``.next``, ``coverage``),

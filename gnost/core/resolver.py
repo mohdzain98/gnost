@@ -7,6 +7,7 @@ import os
 import re
 from typing import Dict, List, Optional, Set, Tuple
 
+from gnost.core.go_packages import GoPackages
 from gnost.languages.base import ImportEdge
 from gnost.scanner.models import FileInfo
 
@@ -20,8 +21,9 @@ class ImportResolver:
 
     Python imports are matched by exact dotted module name (packages resolve to
     their ``__init__.py``), relative imports by directory, JS/TS imports by
-    relative path and Java imports by package path. Anything not found in the
-    project (standard library, third-party) resolves to nothing.
+    relative path, Java imports by package path and Go imports by module path and
+    declared names. Anything not found in the project (standard library,
+    third-party) resolves to nothing.
     """
 
     def __init__(self, root: str, files: List[FileInfo]):
@@ -29,6 +31,7 @@ class ImportResolver:
         self.paths: Set[str] = {f.path for f in files}
         self.python_modules = self._index_python(files)
         self.java_classes = self._index_java(files)
+        self.go_packages = GoPackages(root, files)
         self.js_aliases, self.js_base_urls = self._load_js_config()
 
     # -------------------------
@@ -42,6 +45,8 @@ class ImportResolver:
             found = self._resolve_js(edge)
         elif language == "java":
             found = self._resolve_java(edge)
+        elif language == "go":
+            found = self.go_packages.resolve(edge)
         else:
             found = []
 

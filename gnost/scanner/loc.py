@@ -9,6 +9,7 @@ from gnost.scanner.filters import (
     is_noise_file,
     is_virtualenv_dir,
     load_gitignore,
+    should_ignore,
     should_skip,
 )
 from gnost.utils.progress import progress_bar
@@ -35,7 +36,8 @@ def _count(ext, text):
 
 def scan(path=".", include=None, exclude=None, progress=False):
     include = set(include or [])
-    exclude = DEFAULT_EXCLUDES | set(exclude or [])
+    own_exclude = set(exclude or [])
+    exclude = DEFAULT_EXCLUDES | own_exclude
     gitignore = load_gitignore(path)
 
     files = []
@@ -52,10 +54,10 @@ def scan(path=".", include=None, exclude=None, progress=False):
             ]
             rel_root = os.path.relpath(root, path)
 
-            if should_skip(rel_root, include, exclude) or is_gitignored(
-                root, path, gitignore
-            ):
+            if is_gitignored(root, path, gitignore):
                 continue
+            skipped = should_skip(rel_root, include, exclude)
+            go_skipped = should_skip(rel_root, include, own_exclude)
 
             for name in filenames:
                 ext = name.split(".")[-1].lower()
@@ -63,6 +65,11 @@ def scan(path=".", include=None, exclude=None, progress=False):
                     continue
 
                 full_path = os.path.join(root, name)
+                if ext == "go":  # may be in a folder called build: the scan's own rule
+                    if go_skipped or should_ignore(full_path, path):
+                        continue
+                elif skipped:
+                    continue
 
                 if is_gitignored(full_path, path, gitignore):
                     continue

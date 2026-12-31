@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Go in `onboard`, `changes` and the line counts:** entry points, the import graph (by `go.mod` module and by the names each file declares, also inside a package), the framework from `go.mod`, and no cycle reports, because Go forbids them. `vendor/`, `testdata/` and `_test.go` files are left out. A Go package in a folder named `build`, `dist`, `out`, `target` or `env` is read unless it is gitignored; other languages still skip those folders. `gnost analyze` does not cover Go yet.
 - **GitHub Copilot writer:** `gnost skill --writer copilot` writes skills to `.github/copilot-instructions.md`, with one marked section per skill; running it again reuses the markers and keeps user text. `copilot` also works in `.gnost.toml` via `writers = ["claude", "copilot"]`.
 
 ### Fixed

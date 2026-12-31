@@ -6,8 +6,8 @@ the Python package, the npm package and the Docker image run **every** command; 
 plugin runs all except ``mcp`` (a long-running process).
 
 The commands do not change with the language you analyze. ``gnost onboard`` and
-``gnost summary`` work the same on Python, JavaScript, TypeScript and Java projects.
-``gnost analyze`` supports Python, JavaScript, TypeScript and Java; other languages are skipped.
+``gnost summary`` work the same on Python, JavaScript, TypeScript, Java and Go projects.
+``gnost analyze`` supports Python, JavaScript, TypeScript and Java; other languages, Go included, are skipped.
 
 What runs where
 ---------------

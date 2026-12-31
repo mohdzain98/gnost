@@ -30,6 +30,8 @@ def fixture_repo(tmp_path: Path) -> Callable[[str], Path]:
                     ".ts",
                     ".tsx",
                     ".java",
+                    ".go",
+                    ".mod",
                     ".json",
                     ".toml",
                     ".jsx",

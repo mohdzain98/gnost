@@ -288,6 +288,7 @@ def test_document_adds_folder_drilldown_only_when_grouped():
         "js_app",
         "ts_app",
         "java_app",
+        "go_app",
         "cyclic_py",
         "package_app",
         "react_app",

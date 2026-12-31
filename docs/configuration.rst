@@ -145,7 +145,7 @@ observability  ``except`` blocks that neither log nor re-raise (Python)  0.4
 
 Signals combine like independent risks: one strong signal is enough to flag a file and
 several moderate ones add up. Signals that cannot be measured for a language (complexity
-estimates for JS/TS/Java, observability outside Python) are left out and the score is
+estimates for JS/TS/Java/Go, observability outside Python) are left out and the score is
 marked *partial*. Generated files (in a ``generated`` folder or with a "generated" header)
 are never listed.
 
