@@ -71,14 +71,15 @@ fn run_rules(
     limits: &Limits,
     parser: &mut Parser,
 ) -> Result<Vec<Hit>, &'static str> {
+    let lang: &dyn Lang = match grammar {
+        Grammar::Java => &java::Java,
+        Grammar::JavaScript | Grammar::TypeScript | Grammar::Tsx => &ecmascript::EcmaScript,
+        Grammar::Go => return Err("no rules for this language"),
+    };
     parser
         .set_language(&grammar.language())
         .map_err(|_| "cannot parse")?;
     let tree = parser.parse(bytes, None).ok_or("cannot parse")?;
-    let lang: &dyn Lang = match grammar {
-        Grammar::Java => &java::Java,
-        _ => &ecmascript::EcmaScript,
-    };
     let ctx = Ctx::new(path, lang, limits, bytes, tree.root_node());
     let mut found: Vec<Hit> = Vec::new();
     for id in ids {

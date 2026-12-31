@@ -412,3 +412,14 @@ fn java_names_are_checked() {
         ]
     );
 }
+
+#[test]
+fn a_go_file_is_skipped_because_go_has_no_rules_yet() {
+    let ids = vec!["ROB-EMPTY-CATCH".to_string()];
+    let path = std::env::temp_dir().join(format!("gnost_rules_{}.go", std::process::id()));
+    std::fs::write(&path, "package a\nfunc f() {}\n").unwrap();
+    let raw = super::check_file(&path.to_string_lossy(), &ids, &limits(), &mut Parser::new());
+    std::fs::remove_file(&path).unwrap();
+    assert_eq!(raw.error.as_deref(), Some("no rules for this language"));
+    assert!(raw.hits.is_empty());
+}

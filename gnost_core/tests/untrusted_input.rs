@@ -24,6 +24,7 @@ fn bytes_that_are_not_text_do_not_panic_any_reader() {
         ("bad.py", 0),
         ("bad.ts", 1),
         ("Bad.java", 1),
+        ("bad.go", 1),
         ("bad.css", 2),
     ] {
         let path = common::write("untrusted", name, BAD_BYTES);
@@ -81,6 +82,37 @@ fn deeply_nested_java_does_not_overflow_the_stack() {
 }
 
 #[test]
+fn deeply_nested_go_does_not_overflow_the_stack() {
+    let depth = 20_000;
+    let nested = |open: &str, middle: &str, close: &str| {
+        format!("{}{middle}{}", open.repeat(depth), close.repeat(depth))
+    };
+    let src = format!(
+        "package a\nvar x = {}\ntype T {}\nfunc f() {}\nfunc (r {}) g() {{}}\n",
+        nested("(", "1", ")"),
+        nested("[]", "int", ""),
+        nested("{", "", "}"),
+        nested("*", "R[K]", ""),
+    );
+    let path = common::write("untrusted", "deep.go", src.as_bytes());
+    on_small_stack(move || drop(read_source(&path, &mut Parser::new(), true)));
+}
+
+#[test]
+fn a_go_file_cut_at_any_byte_is_read_without_a_panic() {
+    let src =
+        "package a\nimport (\n\tu \"net/url\"\n\t_ \"b\"\n)\nfunc (s *S[T]) F(a int) error {\n\
+               \tif x, err := u.Parse(`é`); err != nil { return G{K: x} }\n\
+               \tfor i := range a { switch v := i.(type) { case int: _ = v } }\n\
+               \tselect { case m := <-c: _ = m }\n}\nconst A, B = iota, `z`\n";
+    let mut parser = Parser::new();
+    for end in 0..=src.len() {
+        let path = common::write("untrusted", "cut.go", &src.as_bytes()[..end]);
+        assert!(!read_source(&path, &mut parser, false).has_error);
+    }
+}
+
+#[test]
 fn deeply_nested_markup_does_not_overflow_the_stack() {
     let depth = 20_000;
     let src = format!("{}x{}", "<div>".repeat(depth), "</div>".repeat(depth));
@@ -110,4 +142,10 @@ fn a_missing_file_is_flagged_by_every_reader() {
     assert!(read_python("/no/such/a.py", false).has_error);
     assert!(read_source("/no/such/a.ts", &mut Parser::new(), false).has_error);
     assert!(read_ui("/no/such/a.css", &mut Parser::new()).has_error);
+}
+
+#[test]
+fn a_go_file_has_no_ui_to_count() {
+    let path = common::write("untrusted", "ui.go", b"package a\n");
+    assert!(read_ui(&path, &mut Parser::new()).has_error);
 }

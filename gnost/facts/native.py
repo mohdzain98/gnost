@@ -1,7 +1,7 @@
 """The bridge to the Rust core (`gnost._core`): many files read at once, as plain facts.
 
-The core is the only reader of Python, JavaScript, TypeScript and Java files. A file it could
-not parse comes back flagged `has_error`, with the facts it can still read from the text.
+The core is the only reader of Python, JavaScript, TypeScript, Java and Go files. A file it
+could not parse comes back flagged `has_error`, with the facts it can still read from the text.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from gnost.facts.style import StyleCounts
 from gnost.facts.symbols import CallRef, FileSymbols, FuncInfo
 from gnost.languages.base import ImportEdge
 
-CONTRACT = 9  # must equal CONTRACT in gnost_core/src/lib.rs
+CONTRACT = 10  # must equal CONTRACT in gnost_core/src/lib.rs
 READ_CHUNK = (
     512  # files per call to the core; its raw results are freed after each chunk
 )
@@ -146,16 +146,17 @@ def read_native(
 
 @dataclass(frozen=True)
 class SourceFacts:
-    """What the core read from one JavaScript, TypeScript or Java file."""
+    """What the core read from one JavaScript, TypeScript, Java or Go file."""
 
     imports: tuple[tuple[str, bool], ...]  # (target, deferred), in source order
     entry_reasons: tuple[str, ...]
     generated: bool = False
     style: StyleCounts | None = None  # JS and TS, when asked
+    declares: tuple[str, ...] = ()  # Go only: its package-level names, sorted
 
 
 class NativeSources:
-    """The core's reading of the JS, TS and Java files of a scan, by path.
+    """The core's reading of the JS, TS, Java and Go files of a scan, by path.
 
     A file the core could not read is left out, so `get` returns None for it.
     """
@@ -173,6 +174,7 @@ class NativeSources:
                     tuple(raw.entry_reasons),
                     raw.generated,
                     StyleCounts(raw.style) if raw.style is not None else None,
+                    tuple(raw.declares),
                 )
 
     def get(self, path: str) -> SourceFacts | None:
