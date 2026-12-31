@@ -131,7 +131,7 @@ CORE_IDS = {
 }
 
 
-@pytest.mark.parametrize("language", ["javascript", "typescript", "java"])
+@pytest.mark.parametrize("language", ["javascript", "typescript", "java", "go"])
 def test_every_supported_language_has_every_core_rule(language: str) -> None:
     ids = set(REGISTRY.ids_by_language()[language])
     assert CORE_IDS <= ids, f"{language} is missing {sorted(CORE_IDS - ids)}"
@@ -142,7 +142,7 @@ def test_core_rules_use_the_same_severity_and_analyzer_in_every_language() -> No
     for rule_id in sorted(CORE_IDS):
         seen = {
             (r.analyzer, r.severity, r.category)
-            for language in ("javascript", "typescript", "java")
+            for language in ("javascript", "typescript", "java", "go")
             for r in REGISTRY.rules_for(language)
             if r.id == rule_id
         }

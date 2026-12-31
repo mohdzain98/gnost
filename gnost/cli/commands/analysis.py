@@ -10,7 +10,13 @@ from gnost.analysis.core.interfaces import AnalyzerRegistry
 from gnost.analysis.rules.analyzer import PolyglotAnalyzer
 from gnost.analysis.utils.extract import Extract
 from gnost.analysis.languages import AnalysisLanguages
-from gnost.scanner.filters import is_excluded, is_noise_file
+from gnost.scanner.filters import (
+    GO_PACKAGE_DIRS,
+    is_excluded,
+    is_gitignored,
+    is_noise_file,
+    load_gitignore,
+)
 from gnost.analysis.core.models import AnalysisConfiguration
 from gnost.analysis.core.engine import (
     UnifiedAnalysisEngine as Engine,
@@ -24,6 +30,16 @@ from gnost.analysis.analyzers import (
 from gnost.utils.logger import AppLogger
 
 logger = AppLogger.get_logger(__name__)
+
+
+def _is_ignored_go_output(path: str, root: str, gitignore: list[str]) -> bool:
+    """A Go file in a folder such as `build` that .gitignore lists: output, not a package."""
+    if not path.endswith(".go"):
+        return False
+    folders = os.path.relpath(path, root).split(os.sep)[:-1]
+    return bool(GO_PACKAGE_DIRS.intersection(folders)) and is_gitignored(
+        path, root, gitignore
+    )
 
 
 class TqdmProgress:
@@ -74,7 +90,7 @@ class Analysis:
     def initialize_analyzers(self) -> None:
         """Register all analyzers in the global registry."""
         if not self.analyzer_registry.list_analyzer_names():
-            # Each analyzer keeps its Python tools and also covers JavaScript and TypeScript.
+            # Each analyzer keeps its Python tools and also covers the rule-engine languages.
             for analyzer in (
                 RobustnessAnalyzer(),
                 MaintainabilityAnalyzer(),
@@ -162,31 +178,15 @@ class Analysis:
         project_root = Extract.find_best_project_root(root, exts)
         count = Extract.count_code_files(project_root, exts)
 
-        files: list[str] = []
-        # Manual stack walk so we can prune hidden/excluded dirs eagerly
-        stack: list[Path] = [project_root]
-        while stack:
-            d = stack.pop()
-            try:
-                for entry in d.iterdir():
-                    if entry.is_dir():
-                        if not Extract.is_hidden_dir(entry):
-                            stack.append(entry)
-                    else:
-                        if (
-                            Extract.is_code_file(entry, exts)
-                            and not is_excluded(
-                                str(entry), str(project_root), exclude or []
-                            )
-                            and not languages.is_generated(
-                                str(entry), str(project_root)
-                            )
-                            and not is_noise_file(str(entry), str(project_root))
-                        ):
-                            files.append(str(entry))
-            except PermissionError:
-                # ignore unreadable dirs
-                continue
+        base, gitignore = str(root), load_gitignore(str(root))
+        files = [
+            path
+            for path in map(str, Extract.walk_code_files(project_root, exts))
+            if not is_excluded(path, str(project_root), exclude or [])
+            and not languages.is_generated(path, str(project_root))
+            and not is_noise_file(path, str(project_root))
+            and not _is_ignored_go_output(path, base, gitignore)
+        ]
         return files, count
 
     def set_quiet_logging(self):

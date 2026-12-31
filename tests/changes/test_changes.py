@@ -460,3 +460,17 @@ def test_a_changed_go_file_reaches_its_importers_without_new_cycles(
     assert [(a.path, a.depth) for a in report.affected] == [("main.go", 1)]
     assert report.cycles_compared
     assert report.new_cycles == [] and report.fixed_cycles == []
+
+
+GO_PROBLEM = "package a\n\nfunc Run() {\n\tif err := work(); err != nil {\n\t}\n}\n"
+
+
+@needs_git
+def test_findings_cover_changed_go_files_but_not_vendored_ones(tmp_path: Path) -> None:
+    base = {"go.mod": "module m\n", "old/old.go": GO_PROBLEM}
+    change = {"a/run.go": GO_PROBLEM, "vendor/x.org/b/b.go": GO_PROBLEM}
+    root = make_repo(tmp_path / "r", [("Ada", base, D1), ("Ada", change, D2)])
+    report = analyze(root, findings=True)
+    assert [(f.file, f.line, f.analyzer) for f in report.findings or []] == [
+        ("a/run.go", 4, "robustness")
+    ]

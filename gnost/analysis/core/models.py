@@ -463,7 +463,7 @@ class AnalysisConfiguration:
     exclude_patterns: List[str] = field(default_factory=list)
     files: Optional[List] = None
 
-    # Limits for the rule-engine languages (JavaScript, TypeScript, Java), by name, e.g.
+    # Limits for the rule-engine languages (JavaScript, TypeScript, Java, Go), by name, e.g.
     # {"max_function_lines": 100}; see gnost.analysis.rules.base.RuleSettings
     rule_limits: Dict[str, int] = field(default_factory=dict)
 

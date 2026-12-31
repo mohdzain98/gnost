@@ -28,6 +28,7 @@ class AnalysisLanguages:
         AnalysisLanguage("javascript", (".js", ".jsx", ".mjs", ".cjs")),
         AnalysisLanguage("typescript", (".ts", ".tsx", ".mts", ".cts")),
         AnalysisLanguage("java", (".java",)),
+        AnalysisLanguage("go", (".go",)),
     )
 
     def __init__(self, enabled: Optional[Iterable[str]] = None) -> None:
@@ -67,8 +68,11 @@ class AnalysisLanguages:
     )
 
     def is_generated(self, path: str, root: str) -> bool:
-        """True for a non-Python file inside a build-output folder (below `root`)."""
-        if self.language_of(path) in (None, "python"):
+        """True for a file inside a build-output folder (below `root`).
+
+        Never for Python, nor for Go, where such a folder is an ordinary package (GO_PACKAGE_DIRS).
+        """
+        if self.language_of(path) in (None, "python", "go"):
             return False
         parts = os.path.relpath(path, root).replace(os.sep, "/").split("/")[:-1]
         return any(part in self.GENERATED_DIRS for part in parts)

@@ -98,7 +98,7 @@ Tools
      - Impact of a change (``main`` or ``main..HEAD``): changed files with risk, dependents, routes, cycles. Each list is cut
        at 15 (60 for changed files) and says how many it left out
    * - ``gnost_check``
-     - Findings for one Python, JavaScript, TypeScript or Java file, worst first, with the fix for each. Quick
+     - Findings for one Python, JavaScript, TypeScript, Java or Go file, worst first, with the fix for each. Quick
        by default (about 0.2 s for a Python file: ruff, bandit, radon and GNOST's rules); ``full=true`` adds the
        slower mypy type check. Folder-wide findings such as logging coverage are left out, because for one file they
        would be measured over that file alone. Needs no ``onboard``, and an unchanged file is answered from a cache

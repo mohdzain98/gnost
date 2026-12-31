@@ -254,7 +254,7 @@ class CheckTool(Tool):
 
     name = "gnost_check"
     description = (
-        "Check one file (Python, JavaScript, TypeScript or Java) and list its findings, worst "
+        "Check one file (Python, JavaScript, TypeScript, Java or Go) and list its findings, worst "
         "first, with the fix to apply. Quick by default; `full` adds the slower mypy type check."
     )
     properties = {
@@ -305,7 +305,7 @@ class RulesTool(Tool):
     properties = {
         "language": {
             "type": "string",
-            "description": "python, javascript, typescript or java (default: all)",
+            "description": "python, javascript, typescript, java or go (default: all)",
         },
         "analyzer": {
             "type": "string",

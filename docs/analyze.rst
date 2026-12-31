@@ -10,12 +10,16 @@ Current implementation target
 - **JavaScript and TypeScript** (``.js .jsx .mjs .cjs .ts .tsx .mts .cts``), checked with GNOST's own rules
   (since 0.7.0). Nothing else has to be installed: no Node, no ESLint, no JDK.
 - **Java** (``.java``), checked with the same kind of rules (since 0.7.0).
-- **Go** is not checked yet: ``gnost onboard`` and ``gnost changes`` read it, ``gnost analyze`` skips it.
+- **Go** (``.go``), checked with the same kind of rules (since 0.12.0). No Go toolchain is needed.
 
 A project can mix languages. The same four analyzers (robustness, maintainability, observability, readability)
 and the same score cover all of them. ``node_modules``, build output (``dist``, ``build``, ``.next``, ``coverage``),
 minified files, ``.d.ts`` files and Maven or Gradle output (``target``, ``.gradle``) are skipped, and test files are exempt from the rules that do not apply to
 tests (for example ``console.log`` and long functions).
+
+In Go, a folder named ``build``, ``dist``, ``out``, ``target`` or ``env`` is an ordinary package, so its ``.go`` files are
+analyzed unless ``.gitignore`` lists them. ``vendor/`` and ``testdata/`` are skipped, ``_test.go`` files count as test
+files, and generated files (``// Code generated ... DO NOT EDIT.``) give no findings.
 
 JavaScript and TypeScript rules
 -------------------------------
@@ -105,7 +109,7 @@ Change the limits
 -----------------
 
 The numbers in the rules above ("longer than 60 lines", "over 120 characters"...) are defaults, and you can
-change them for your project. They apply to **JavaScript, TypeScript and Java**; Python is checked by mypy,
+change them for your project. They apply to **JavaScript, TypeScript, Java and Go**; Python is checked by mypy,
 bandit, radon and ruff, which have their own scales.
 
 .. list-table::
@@ -198,7 +202,91 @@ severity, and these of its own:
 ``OBS-PRINT-LOGGING`` means ``System.out`` and ``System.err`` in Java. Classes named ``*Test``, ``*Tests`` or ``*IT``
 and anything under a ``test`` folder count as test files.
 
-The thresholds are fixed in 0.7.0. Limit the languages with ``--language`` (repeatable) or ``languages = [...]`` in
+Go rules
+--------
+
+Go has the same twelve core rules, with the same analyzer and severity, and three more. This is what they mean in Go:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 16 12 46
+
+   * - Rule
+     - Analyzer
+     - Severity
+     - What it flags
+   * - ``ROB-EMPTY-CATCH``
+     - robustness
+     - medium
+     - ``if err != nil { }`` with nothing in it (a comment counts as a reason). Not in test files
+   * - ``ROB-DEFER-IN-LOOP``
+     - robustness
+     - low
+     - ``defer`` directly in a ``for``: it runs when the function returns, not after each pass. Not when the loop is left
+       right after it (``return``, ``break``), or in test files
+   * - ``ROB-PANIC``
+     - robustness
+     - low
+     - ``panic`` in library code. Not in ``package main``, ``init``, ``Must...`` functions, functions that call
+       ``recover``, for "unreachable" code, or in test files
+   * - ``ROB-UNSAFE-EXEC``
+     - robustness
+     - high
+     - ``exec.Command`` with a shell and ``-c`` (or ``/c``, ``-Command``) whose command text is not a constant. Values
+       passed after the text of ``sh -c`` are fine. Not in test files
+   * - ``MNT-COMPLEXITY``
+     - maintainability
+     - low to high
+     - Cyclomatic complexity above 10: ``if``, ``for``, each ``case``, ``&&`` and ``||``
+   * - ``MNT-LONG-FUNCTION``
+     - maintainability
+     - low, medium
+     - A function longer than 60 lines (120 medium). Not in test files
+   * - ``MNT-LONG-FILE``
+     - maintainability
+     - low, medium
+     - A file longer than 500 lines (1000 medium). Not in test files
+   * - ``MNT-DEEP-NESTING``
+     - maintainability
+     - low
+     - ``if``, ``for``, ``switch`` and ``select`` nested more than 4 levels deep; ``else if`` adds no level
+   * - ``MNT-MANY-PARAMS``
+     - maintainability
+     - low
+     - More than 5 parameters (``a, b int`` is two; the receiver is not counted)
+   * - ``OBS-SWALLOWED-ERROR``
+     - observability
+     - low
+     - An ``if err != nil`` that does not return, log, report or use the error, there or later. ``continue`` alone does
+       not count as handling. Not in test files
+   * - ``OBS-PRINT-LOGGING``
+     - observability
+     - info
+     - ``fmt.Print``, ``fmt.Printf``, ``fmt.Println``, ``print`` and ``println``. Per file, not in ``package main`` or
+       test files
+   * - ``RDB-NAMING``
+     - readability
+     - info
+     - An underscore inside the name of a function, type, constant or variable. Per file, not in cgo or test files
+   * - ``RDB-LONG-LINE``
+     - readability
+     - info
+     - Lines over 120 characters (links, imports, ``//go:`` lines and struct tags are exempt). Per file
+   * - ``RDB-COMMENTED-CODE``
+     - readability
+     - info
+     - Comments that are mostly code; doc comments with examples are fine. Per file
+   * - ``RDB-TODO``
+     - readability
+     - info
+     - ``TODO``, ``FIXME``, ``XXX`` and ``HACK`` comments. Per file
+
+The thresholds were chosen on other languages and are not calibrated on Go projects (see :doc:`calibration`).
+
+Limit the languages
+-------------------
+
+Limit the languages with ``--language`` (repeatable) or ``languages = [...]`` in
 the ``[analyze]`` section of ``.gnost.toml``.
 
 Command reference
@@ -214,7 +302,7 @@ Key options
 - ``-a`` / ``--analyzer``
   Run only selected analyzers (repeatable).
 - ``--language``
-  Analyze only these languages (repeatable): ``python``, ``javascript``, ``typescript``, ``java``.
+  Analyze only these languages (repeatable): ``python``, ``javascript``, ``typescript``, ``java``, ``go``.
 - ``--parallel``
   Run analyzers in parallel.
 - ``-o`` / ``--out``
@@ -224,7 +312,7 @@ Key options
   - ``.gnost/analysis/analysis.html``
 
 - ``--limit NAME=VALUE``
-  Change a limit of the JavaScript, TypeScript and Java rules (repeatable); see `Change the limits`_.
+  Change a limit of the JavaScript, TypeScript, Java and Go rules (repeatable); see `Change the limits`_.
 - ``--max-findings N``
   Limit the findings listed per analyzer (default 1000). The score still counts the ones left out
   (see :doc:`scoring`).

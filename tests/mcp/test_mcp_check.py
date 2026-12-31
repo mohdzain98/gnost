@@ -18,6 +18,7 @@ from gnost.mcp.tools import CheckTool, RulesTool
 
 UNTYPED = "def f(x):\n    return x\n"
 TYPE_ERROR = 'count: int = "three"\n'
+EMPTY_GO_CHECK = "package a\n\nfunc run() {\n\tif err := work(); err != nil {\n\t}\n}\n"
 EMPTY_CATCH = "function run() {\n  try {\n    go();\n  } catch (e) {}\n}\n"
 
 
@@ -56,6 +57,13 @@ class TestFileChecker:
         result = checker.check(write(tmp_path, "a.js", EMPTY_CATCH))
         hit = next(f for f in result.findings if f.rule == "ROB-EMPTY-CATCH")
         assert hit.line == 4 and hit.fix
+
+    def test_the_rule_engine_checks_go(
+        self, tmp_path: Path, checker: FileChecker
+    ) -> None:
+        result = checker.check(write(tmp_path, "a.go", EMPTY_GO_CHECK))
+        (hit,) = result.findings
+        assert (hit.rule, hit.line) == ("ROB-EMPTY-CATCH", 4) and hit.fix
 
     def test_types_are_checked_only_when_asked(
         self, tmp_path: Path, checker: FileChecker
@@ -162,6 +170,10 @@ class TestRulesTool:
         )
         assert "ROB-EMPTY-CATCH [medium, robustness]" in text and "Fix:" in text
         assert "max_function_lines=60" in text
+
+    def test_lists_the_go_rules(self, tmp_path: Path) -> None:
+        text = RulesTool().run(ProjectData(str(tmp_path)), {"language": "go"})
+        assert text.startswith("go: 15 rules") and "ROB-DEFER-IN-LOOP [low" in text
 
     def test_answers_without_a_previous_onboard(self, tmp_path: Path) -> None:
         assert "python:" in RulesTool().run(ProjectData(str(tmp_path)), {})

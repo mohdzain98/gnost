@@ -1,6 +1,6 @@
 """What `gnost_rules` tells an agent: the checks GNOST applies to each language.
 
-JS, TS and Java rules come from the rule registry (id, severity, fix); Python is checked by
+JS, TS, Java and Go rules come from the rule registry (id, severity, fix); Python is checked by
 external tools, so its entry comes from the analyzer guides the HTML report also shows.
 """
 
