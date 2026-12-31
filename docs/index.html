@@ -82,7 +82,7 @@ figcaption strong { color: var(--ink); }
   <h1>GNOST overview</h1>
   <p class="lead">GNOST explains a codebase, scores its quality, reports what a change touches, and serves all of that to coding agents. It reads the code without running it, and works with no account, API key or model. Version 0.11.0.</p>
   <nav>
-    <a href="#commands">Commands</a><a href="#flow">The flow</a><a href="#analysis">The analysis</a><a href="#languages">Languages</a><a href="#built">How it is built</a><a href="#ci">GitHub Action and pre-commit</a><a href="#install">Install</a><a href="#agents">For coding agents</a><a href="#next">What next</a><a href="#links">Links</a>
+    <a href="#commands">Commands</a><a href="#flow">The flow</a><a href="#analysis">The analysis</a><a href="#languages">Languages</a><a href="#built">How it is built</a><a href="#ci">GitHub Action and pre-commit</a><a href="#install">Install</a><a href="#agents">For coding agents</a><a href="#ask">Ask and voice</a><a href="#next">What next</a><a href="#links">Links</a>
   </nav>
 </header>
 
@@ -231,13 +231,26 @@ gnost agent off             # forget the choice</code></pre>
   <li><strong>GNOST writes every file itself, and checks every answer.</strong> A pattern is kept only if it is one plain sentence, in an allowed area, says nothing GNOST measures itself (naming, type hints, docstrings), and cites one to three real <code>file:line</code> places. At most 8 are kept, and each dropped one is shown with its reason.</li>
 </ul>
 
+<h2 id="ask">Ask and voice (planned)</h2>
+<p>Planned for 0.13.0 and 0.14.0: tell GNOST what to do in plain words, typed or spoken. Every request ends in one GNOST command that is shown first and runs only after you answer <code>y</code>.</p>
+<div class="table-wrap"><table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>gnost ask "TEXT"</code> (0.13.0)</td><td>Turns a sentence such as "analyze this project and add a badge" into <code>gnost analyze . --badge</code>. No model and no account: a built-in grammar maps the words to commands and flags GNOST really has. Your own agent can be an opt-in fallback for sentences the grammar cannot map.</td></tr>
+<tr><td><code>gnost voice</code> (0.14.0)</td><td>The same from a WAV file or push-to-talk (Enter starts, Enter stops). The microphone and speech code is a separate, optional package, <code>gnost-voice</code>, so the main install gains nothing. If the helper is not ready, 0.14.0 moves to the next release.</td></tr>
+</table></div>
+<ul>
+  <li><strong>Only a short list of commands can run:</strong> <code>summary</code>, <code>stats</code>, <code>folders</code>, <code>files</code>, <code>onboard</code>, <code>analyze</code>, <code>changes</code> and <code>skill</code>.</li>
+  <li><strong>You always confirm,</strong> with the keyboard. Saying "yes" out loud runs nothing.</li>
+  <li><strong>Typed or spoken text is untrusted</strong> and is checked against GNOST's own list of commands. Audio stays in memory and is never written to disk.</li>
+</ul>
+
 <h2 id="next">What comes next</h2>
 <div class="table-wrap"><table>
 <tr><th>Version</th><th>Theme</th></tr>
 <tr><td>0.12.0</td><td>Go, with a small Go launcher</td></tr>
-<tr><td>0.13.0</td><td>Skills for any project: framework detection, task playbooks, <code>gnost skill --check</code></td></tr>
-<tr><td>0.14.0</td><td>Security checks in <code>analyze</code> (likely issues with a confidence level, CWE and OWASP)</td></tr>
-<tr><td>0.15.0 to 0.18.0</td><td>Kotlin and C#, performance checks, compliance and supply chain, Rust and PHP</td></tr>
+<tr><td>0.13.0</td><td><code>gnost ask</code>: tell GNOST what to do in plain words; it shows the command and runs it only after you say yes</td></tr>
+<tr><td>0.14.0</td><td><code>gnost voice</code>: the same by voice, with the optional separate package <code>gnost-voice</code></td></tr>
+<tr><td>0.15.0 to 0.20.0</td><td>Skills for any project, security checks, Kotlin and C#, performance checks, compliance and supply chain, Rust and PHP</td></tr>
 </table></div>
 
 <h2 id="links">Links</h2>
