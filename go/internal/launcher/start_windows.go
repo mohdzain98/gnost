@@ -7,7 +7,8 @@ import (
 	"os/signal"
 )
 
-// start runs gnost with the same streams and returns its exit code.
+// start runs gnost with the same streams and returns its exit code. If the launcher itself is killed,
+// gnost can outlive it; `gnost mcp` still ends then, because its stdin closes.
 func start(exe string, args []string) (int, error) {
 	// Ctrl+C reaches gnost too; the launcher waits for it to end.
 	signal.Notify(make(chan os.Signal, 1), os.Interrupt)
