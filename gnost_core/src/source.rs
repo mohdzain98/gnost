@@ -1,4 +1,5 @@
-//! The facts of one JavaScript, TypeScript or Java file: its imports and the entry reasons of its text.
+//! The facts of one JavaScript, TypeScript, Java or Go file: its imports, its entry reasons and, for Go, the
+//! names its package gets from it.
 
 use std::fs;
 use std::path::Path;
@@ -8,7 +9,7 @@ use tree_sitter::{Language, Parser};
 
 use crate::common::syntax::Syntax;
 use crate::common::{text, Groups};
-use crate::{ecmascript, java};
+use crate::{ecmascript, go, java};
 
 /// The imports of a file as (target, deferred) and the reasons it may be an entry point.
 #[pyclass(get_all)]
@@ -17,6 +18,7 @@ pub struct RawSource {
     pub path: String,
     pub has_error: bool, // unreadable or not parsed: Python reads the file itself
     pub imports: Vec<(String, bool)>,
+    pub declares: Vec<String>, // Go only: the package-level names, sorted
     pub entry_reasons: Vec<String>,
     pub generated: bool,
     pub style: Option<Groups>, // JS and TS only, when asked
@@ -28,6 +30,7 @@ pub enum Grammar {
     TypeScript,
     Tsx,
     Java,
+    Go,
 }
 
 impl Grammar {
@@ -39,6 +42,7 @@ impl Grammar {
             "ts" | "mts" | "cts" => Some(Grammar::TypeScript),
             "tsx" => Some(Grammar::Tsx),
             "java" => Some(Grammar::Java),
+            "go" => Some(Grammar::Go),
             _ => None,
         }
     }
@@ -49,6 +53,7 @@ impl Grammar {
             Grammar::TypeScript => tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into(),
             Grammar::Tsx => tree_sitter_typescript::LANGUAGE_TSX.into(),
             Grammar::Java => tree_sitter_java::LANGUAGE.into(),
+            Grammar::Go => tree_sitter_go::LANGUAGE.into(),
         }
     }
 }
@@ -58,10 +63,16 @@ fn failed(path: &str) -> RawSource {
         path: path.to_string(),
         has_error: true,
         imports: Vec::new(),
+        declares: Vec::new(),
         entry_reasons: Vec::new(),
         generated: false,
         style: None,
     }
+}
+
+/// Targets of a language without deferred imports.
+fn eager(targets: Vec<String>) -> Vec<(String, bool)> {
+    targets.into_iter().map(|t| (t, false)).collect()
 }
 
 /// Read one file with the parser of the thread.
@@ -73,29 +84,35 @@ pub fn read_source(path: &str, parser: &mut Parser, want_style: bool) -> RawSour
     let Some(syntax) = Syntax::parse(parser, &grammar.language(), &content) else {
         return failed(path);
     };
-    let (imports, entry_reasons) = match grammar {
-        Grammar::Java => (
-            java::imports(&syntax)
-                .into_iter()
-                .map(|t| (t, false))
-                .collect(),
-            java::entry_reasons(&content),
-        ),
-        _ => (
-            ecmascript::imports(&syntax),
-            ecmascript::entry_reasons(&content),
-        ),
-    };
-    let style = (want_style && !matches!(grammar, Grammar::Java)).then(|| {
-        let typescript = matches!(grammar, Grammar::TypeScript | Grammar::Tsx);
-        ecmascript::style::style_of(&syntax, path, &content, typescript)
-    });
-    RawSource {
+    let mut facts = RawSource {
         path: path.to_string(),
         has_error: false,
-        imports,
-        entry_reasons,
+        imports: Vec::new(),
+        declares: Vec::new(),
+        entry_reasons: Vec::new(),
         generated: text::is_generated(path, &content),
-        style,
+        style: None,
+    };
+    match grammar {
+        Grammar::Java => {
+            facts.imports = eager(java::imports(&syntax));
+            facts.entry_reasons = java::entry_reasons(&content);
+        }
+        Grammar::Go => {
+            let read = go::read(&syntax);
+            facts.imports = eager(read.imports);
+            facts.declares = read.declares;
+            facts.entry_reasons = read.entry_reasons;
+            facts.generated |= read.generated;
+        }
+        Grammar::JavaScript | Grammar::TypeScript | Grammar::Tsx => {
+            facts.imports = ecmascript::imports(&syntax);
+            facts.entry_reasons = ecmascript::entry_reasons(&content);
+            facts.style = want_style.then(|| {
+                let typescript = !matches!(grammar, Grammar::JavaScript);
+                ecmascript::style::style_of(&syntax, path, &content, typescript)
+            });
+        }
     }
+    facts
 }
