@@ -139,20 +139,33 @@ func (l *launcher) install(key, dir string) error {
 	return l.place(unpacked, dir)
 }
 
+// placeAttempts and placePause bound how long place waits for a launcher that is working on the same folder.
+const (
+	placeAttempts = 20
+	placePause    = 10 * time.Millisecond
+)
+
 // place moves the unpacked folder to its name, over a damaged copy if there is one. Another launcher
-// may have been faster; its copy is as good.
+// may be doing the same at this moment: its removal of the folder can make ours fail, and its copy is as
+// good as ours. So a failure is not an answer until the folder has been looked at again.
 func (l *launcher) place(unpacked, dir string) error {
 	exe := filepath.Join(dir, "gnost", programName(l.goos))
+	var err error
+	for attempt := 0; attempt < placeAttempts; attempt++ {
+		if intact(dir, exe) {
+			return nil
+		}
+		if err = os.RemoveAll(dir); err == nil {
+			if err = os.Rename(unpacked, dir); err == nil {
+				return nil
+			}
+		}
+		time.Sleep(placePause)
+	}
 	if intact(dir, exe) {
 		return nil
 	}
-	if err := os.RemoveAll(dir); err != nil {
-		return err
-	}
-	if err := os.Rename(unpacked, dir); err != nil && !intact(dir, exe) {
-		return err
-	}
-	return nil
+	return err
 }
 
 // download saves a URL to a file. A lost connection is tried again, an answer like 404 is not.
