@@ -18,8 +18,10 @@ on:
       - ".github/workflows/release.yml"
 
 # A newer push to the same pull request replaces the running check. Releases are never cancelled.
+# The group name is written out: in a called workflow `github.workflow` is the caller's name, and the
+# macOS and binary builds of one release would wait for each other.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  group: binaries-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # The Linux binary is built on ubuntu-22.04 (glibc 2.35) on purpose: a binary

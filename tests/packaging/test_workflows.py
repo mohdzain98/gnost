@@ -68,6 +68,15 @@ def test_the_job_the_ruleset_requires_keeps_its_name_when_it_is_skipped() -> Non
     assert _test_jobs()["other-os"]["name"] == "other-os (windows-2022)"
 
 
+def test_the_macos_and_binary_builds_do_not_share_a_concurrency_group() -> None:
+    groups = {}
+    for name in ("macos", "build-binaries"):
+        text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text()
+        groups[name] = yaml.safe_load(text)["concurrency"]["group"]
+    assert "github.workflow" not in "".join(groups.values())
+    assert groups["macos"] != groups["build-binaries"]
+
+
 def test_a_final_tag_also_tags_the_go_launcher_after_the_release_exists() -> None:
     text = (ROOT / ".github" / "workflows" / "release.yml").read_text()
     job = yaml.safe_load(text)["jobs"]["tag-go"]
