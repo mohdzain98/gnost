@@ -24,7 +24,7 @@ from gnost.models.insights import OnboardingInsights
 from gnost.quickstart import Quickstart
 from gnost.scanner.models import ScanResult
 
-SCHEMA_VERSION = "1.6"
+SCHEMA_VERSION = "1.7"
 SCHEMA_PATH = os.path.join(
     os.path.dirname(os.path.dirname(__file__)), "schemas", "insights.schema.json"
 )
@@ -248,8 +248,10 @@ def _change_history(changes: Any) -> Dict[str, Any]:
                 "commits": h.change.commits,
                 "authors": h.change.author_count,
                 "recent_commits": h.change.recent_commits,
-                "lines_added": h.change.added,
-                "lines_removed": h.change.removed,
+                "lines_added": h.change.added if changes.history.line_counts else None,
+                "lines_removed": (
+                    h.change.removed if changes.history.line_counts else None
+                ),
                 "last_changed": _date(h.change.last_changed),
             }
             for h in changes.hotspots[:CHANGE_HISTORY_LIMIT]

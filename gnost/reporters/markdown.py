@@ -406,14 +406,28 @@ class MarkdownReporter:
             f"| File | Commits | Authors | Last {recent} days | Lines changed | Last change |",
             "|---|---:|---:|---:|---|---|",
         ]
+        if not history.line_counts:
+            lines[-2:] = [
+                f"| File | Commits | Authors | Last {recent} days | Last change |",
+                "|---|---:|---:|---:|---|",
+            ]
         from gnost.reporters.insights_json import _date
 
         for h in changes.hotspots[: changes.settings.top]:
             c = h.change
-            lines.append(
+            cells = (
                 f"| `{c.path}` | {c.commits} | {c.author_count} | {c.recent_commits} "
-                f"| +{c.added} / -{c.removed} | {_date(c.last_changed)} |"
             )
+            if history.line_counts:
+                cells += f"| +{c.added} / -{c.removed} "
+            lines.append(f"{cells}| {_date(c.last_changed)} |")
+        if not history.line_counts:
+            lines += [
+                "",
+                "_Lines changed are not shown: this copy of the repository has no file contents "
+                "(a partial clone), so added and removed lines cannot be counted, and a renamed "
+                "file counts as a new file._",
+            ]
         return "\n".join(lines)
 
     def _risk_md(self) -> str:

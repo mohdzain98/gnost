@@ -129,6 +129,19 @@ class GitRepository:
         except GitError:
             return False
 
+    def is_partial_clone(self) -> bool:
+        """True for a partial clone (`--filter=blob:none`): commits and folders, no file contents.
+
+        Reading a file's contents there asks the server for each one, which is slow and can fail.
+        """
+        try:
+            out = self.run(
+                ["config", "--get-regexp", r"^remote\..*\.promisor$"], timeout=20
+            )
+        except GitError:
+            return False  # git exits with 1 when no such key is set
+        return any(line.split()[-1:] == ["true"] for line in out.splitlines())
+
     def commit_count(self) -> int:
         """Commits reachable from HEAD; 0 for an empty repository."""
         try:

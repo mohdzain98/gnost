@@ -550,11 +550,12 @@
                 "minimum": 0
               },
               "lines_added": {
-                "type": "integer",
-                "minimum": 0
+                "type": ["integer", "null"],
+                "minimum": 0,
+                "description": "null when the repository has no file contents (a partial clone), so lines cannot be counted."
               },
               "lines_removed": {
-                "type": "integer",
+                "type": ["integer", "null"],
                 "minimum": 0
               },
               "last_changed": {
