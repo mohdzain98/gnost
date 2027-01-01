@@ -66,3 +66,12 @@ def test_the_go_launcher_job_runs_only_when_the_launcher_changes() -> None:
 
 def test_the_job_the_ruleset_requires_keeps_its_name_when_it_is_skipped() -> None:
     assert _test_jobs()["other-os"]["name"] == "other-os (windows-2022)"
+
+
+def test_a_final_tag_also_tags_the_go_launcher_after_the_release_exists() -> None:
+    text = (ROOT / ".github" / "workflows" / "release.yml").read_text()
+    job = yaml.safe_load(text)["jobs"]["tag-go"]
+    assert "needs.meta.outputs.is_rc == 'false'" in job["if"]
+    assert job["needs"] == ["meta", "github-release"]
+    assert job["permissions"] == {"contents": "write"}
+    assert "TAG: go/v${{ needs.meta.outputs.version }}" in text
