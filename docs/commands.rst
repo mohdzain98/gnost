@@ -2,7 +2,7 @@ Commands by Channel
 ===================
 
 GNOST has one set of commands. Which ones you can run depends on how you installed it:
-the Python package, the npm package and the Docker image run **every** command; the Maven
+the Python package, the npm package, the Docker image and the Go launcher run **every** command; the Maven
 plugin runs all except ``mcp`` (a long-running process).
 
 The commands do not change with the language you analyze. ``gnost onboard`` and
@@ -14,14 +14,16 @@ What runs where
 
 .. list-table::
    :header-rows: 1
-   :widths: 22 16 16 16 30
+   :widths: 20 13 10 14 10 33
 
    * - Command
      - pip / uvx
      - npm
      - Docker
+     - Go launcher
      - Maven plugin
    * - ``onboard``
+     - yes
      - yes
      - yes
      - yes
@@ -30,8 +32,10 @@ What runs where
      - yes
      - yes
      - yes
+     - yes
      - yes (``gnost:analyze``)
    * - ``summary``
+     - yes
      - yes
      - yes
      - yes
@@ -40,8 +44,10 @@ What runs where
      - yes
      - yes
      - yes
+     - yes
      - yes (``gnost:changes``)
    * - ``init``
+     - yes
      - yes
      - yes
      - yes
@@ -50,8 +56,10 @@ What runs where
      - yes
      - yes
      - yes
+     - yes
      - yes (``gnost:skill``)
    * - ``learn`` (:doc:`learn`)
+     - yes
      - yes
      - yes
      - yes
@@ -60,8 +68,10 @@ What runs where
      - yes
      - yes
      - yes
+     - yes
      - yes (``gnost:agent``)
    * - ``stats``, ``folders``, ``files``
+     - yes
      - yes
      - yes
      - yes
@@ -70,13 +80,16 @@ What runs where
      - yes
      - yes
      - yes, with ``--no-open``
+     - yes
      - yes (``gnost:open``; ``-Dgnost.open=false`` for CI)
    * - ``mcp`` (:doc:`agents`)
      - yes
      - yes
      - yes, with ``docker run -i``
+     - yes
      - no (long-running process)
    * - ``version``
+     - yes
      - yes
      - yes
      - yes
@@ -144,6 +157,16 @@ Running a command
 
       A container cannot open your browser. Use ``open flow --no-open -o /repo/flow.html``
       and open the file yourself.
+
+   .. tab-item:: Go
+
+      .. code-block:: bash
+
+         gnost <command> [options]            # after go install github.com/mohdzain98/gnost/go/cmd/gnost@latest
+         go tool gnost <command> [options]    # when pinned with go get -tool (Go 1.24+)
+
+      The launcher starts the standalone ``gnost`` binary with the same arguments and streams, so every
+      command works, including ``mcp``. See :doc:`install` for how it finds or downloads the binary.
 
    .. tab-item:: Maven
 

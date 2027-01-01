@@ -17,7 +17,7 @@ Perfect for first-day onboarding, audits, and codebase exploration.
 
 ![GNOST flow explorer: folder overview, open a folder, open a file, hover for details](https://raw.githubusercontent.com/mohdzain98/gnost/main/assets/viewer_demo.gif)
 
-**See real output before you install anything:** the [gallery](https://gnost.readthedocs.io/en/latest/gallery.html) has guides for flask, fastapi, express and spring-petclinic.
+**See real output before you install anything:** the [gallery](https://gnost.readthedocs.io/en/latest/gallery.html) has guides for flask, fastapi, express, spring-petclinic and gin (Go).
 
 ## 🚀 Why GNOST?
 - Quickly build a mental model of a new codebase, **even from a repository address** (`gnost onboard https://github.com/owner/repo`)

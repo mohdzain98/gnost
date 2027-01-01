@@ -27,6 +27,7 @@ PROJECTS: Dict[str, str] = {
     "express": "https://github.com/expressjs/express",
     "django": "https://github.com/django/django",
     "nextjs": "https://github.com/vercel/next.js",
+    "gin": "https://github.com/gin-gonic/gin",
 }
 
 

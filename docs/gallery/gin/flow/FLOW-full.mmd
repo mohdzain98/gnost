@@ -1,0 +1,22 @@
+flowchart TD
+  dir__root_["(root)<br/>17 files"]
+  dir_binding["binding<br/>17 files"]
+  dir_codec_json["codec/json<br/>5 files"]
+  dir_ginS["ginS<br/>1 file"]
+  dir_internal_bytesconv["internal/bytesconv<br/>1 file"]
+  dir_internal_fs["internal/fs<br/>1 file"]
+  dir_internal_querybody["internal/querybody<br/>1 file"]
+  dir_render["render<br/>14 files"]
+  dir__root_ -->|7| dir_binding
+  dir__root_ --> dir_codec_json
+  dir__root_ -->|4| dir_internal_bytesconv
+  dir__root_ --> dir_internal_fs
+  dir__root_ --> dir_internal_querybody
+  dir__root_ -->|14| dir_render
+  dir_binding -->|2| dir_codec_json
+  dir_binding -->|2| dir_internal_bytesconv
+  dir_binding --> dir_internal_querybody
+  dir_ginS -->|2| dir__root_
+  dir_render --> dir_codec_json
+  dir_render -->|2| dir_internal_bytesconv
+  dir_render --> dir_internal_fs

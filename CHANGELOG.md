@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **Claude Code setup:** the agents page shows `claude mcp add gnost -s local -- /full/path/to/uvx gnost@VERSION mcp .` and explains the `local`, `project` and `user` scopes.
 
+- **Go in the docs:** the commands page has a Go launcher column and tab, the gallery has a Go project (gin), and the links list the Go package page.
+
 ---
 
 ## [0.11.0] — 2026-12-29

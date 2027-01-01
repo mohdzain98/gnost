@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-702.6 -585.2 1187.4 1187.4" width="512" height="512" role="img" aria-labelledby="t">
+<title id="t">Project map of gin: 59 files</title>
+<style>
+  .b { stroke:#4f7cff; stroke-opacity:.35; fill:none }
+  .l { stroke:#2da44e; stroke-opacity:.45; fill:none; stroke-width:1.2 }
+  .d { fill:#4f7cff } .c { fill:#4f7cff; fill-opacity:.35; stroke:#4f7cff; stroke-width:1.5 }
+  .f { fill:#8b949e } .t { fill:#d29922 } .e { fill:#2da44e; stroke:#2da44e; stroke-width:2 }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+         dominant-baseline:central; paint-order:stroke; stroke:#ffffff; stroke-width:4.6px;
+         stroke-linejoin:round; fill:#1f2328 }
+  text.fl { font-size:15.1px; fill:#656d76; stroke-width:0 }
+  text.tl { font-size:18.5px; font-weight:600; fill:#9a6700; stroke-width:0 }
+  text.el { font-size:19.7px; font-weight:700; fill:#1a7f37; stroke-width:0 }
+  text.dl { font-size:19.7px; font-weight:700 }
+  text.rl { font-size:23.2px; font-weight:700; text-anchor:middle }
+  @media (prefers-color-scheme: dark) {
+    text { stroke:#0d1117; fill:#e6edf3 }
+    text.fl { fill:#8b949e } text.tl { fill:#d29922 } text.el { fill:#3fb950 }
+  }
+</style>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-92.6" y2="-118.0"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-449.4" y2="-23.9"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-444.3" y2="-71.6"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-434.1" y2="-118.4"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-419.1" y2="-163.9"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-399.3" y2="-207.5"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-375.0" y2="-248.8"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-346.4" y2="-287.2"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-313.9" y2="-322.4"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-277.9" y2="-353.9"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-238.7" y2="-381.5"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-196.8" y2="-404.7"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-152.7" y2="-423.3"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-106.8" y2="-437.1"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-59.7" y2="-446.0"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="-12.0" y2="-449.8"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="35.9" y2="-448.6"/>
+<line class="b" stroke-width="1.5" x1="-92.6" y1="-118.0" x2="83.4" y2="-442.2"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="72.7" y2="-131.2"/>
+<line class="b" stroke-width="1.5" x1="72.7" y1="-131.2" x2="145.4" y2="-262.4"/>
+<line class="b" stroke-width="1.5" x1="145.4" y1="-262.4" x2="129.9" y2="-430.8"/>
+<line class="b" stroke-width="1.5" x1="145.4" y1="-262.4" x2="175.0" y2="-414.6"/>
+<line class="b" stroke-width="1.5" x1="145.4" y1="-262.4" x2="218.0" y2="-393.6"/>
+<line class="b" stroke-width="1.5" x1="145.4" y1="-262.4" x2="258.7" y2="-368.2"/>
+<line class="b" stroke-width="1.5" x1="145.4" y1="-262.4" x2="296.3" y2="-338.7"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="110.2" y2="-101.7"/>
+<line class="b" stroke-width="1.5" x1="110.2" y1="-101.7" x2="330.6" y2="-305.2"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="129.2" y2="-76.1"/>
+<line class="b" stroke-width="1.5" x1="129.2" y1="-76.1" x2="240.8" y2="-178.9"/>
+<line class="b" stroke-width="1.5" x1="240.8" y1="-178.9" x2="361.2" y2="-268.4"/>
+<line class="b" stroke-width="1.5" x1="129.2" y1="-76.1" x2="258.5" y2="-152.3"/>
+<line class="b" stroke-width="1.5" x1="258.5" y1="-152.3" x2="387.7" y2="-228.4"/>
+<line class="b" stroke-width="1.5" x1="129.2" y1="-76.1" x2="273.2" y2="-124.0"/>
+<line class="b" stroke-width="1.5" x1="273.2" y1="-124.0" x2="409.8" y2="-185.9"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="139.7" y2="54.6"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="427.2" y2="-141.3"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="439.8" y2="-95.1"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="447.5" y2="-47.8"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="450.0" y2="-0.0"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="447.5" y2="47.8"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="439.8" y2="95.1"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="427.2" y2="141.3"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="409.8" y2="185.9"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="387.7" y2="228.4"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="361.2" y2="268.4"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="330.6" y2="305.2"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="296.3" y2="338.7"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="258.7" y2="368.2"/>
+<line class="b" stroke-width="1.5" x1="139.7" y1="54.6" x2="218.0" y2="393.6"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="175.0" y2="414.6"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="129.9" y2="430.8"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="83.4" y2="442.2"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="35.9" y2="448.6"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-12.0" y2="449.8"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-59.7" y2="446.0"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-106.8" y2="437.1"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-152.7" y2="423.3"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-196.8" y2="404.7"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-238.7" y2="381.5"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-277.9" y2="353.9"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-313.9" y2="322.4"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-346.4" y2="287.2"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-375.0" y2="248.8"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-399.3" y2="207.5"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-419.1" y2="163.9"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-434.1" y2="118.4"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-444.3" y2="71.6"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-449.4" y2="23.9"/>
+<circle class="d" cx="0.0" cy="0.0" r="23.0"/>
+<circle class="d" cx="-92.6" cy="-118.0" r="10.1"/>
+<circle class="t" cx="-449.4" cy="-23.9" r="8.9"/>
+<circle class="t" cx="-444.3" cy="-71.6" r="8.9"/>
+<circle class="f" cx="-434.1" cy="-118.4" r="5.4"/>
+<circle class="f" cx="-419.1" cy="-163.9" r="5.4"/>
+<circle class="f" cx="-399.3" cy="-207.5" r="5.4"/>
+<circle class="f" cx="-375.0" cy="-248.8" r="6.9"/>
+<circle class="f" cx="-346.4" cy="-287.2" r="5.4"/>
+<circle class="t" cx="-313.9" cy="-322.4" r="8.2"/>
+<circle class="f" cx="-277.9" cy="-353.9" r="4.5"/>
+<circle class="f" cx="-238.7" cy="-381.5" r="4.5"/>
+<circle class="f" cx="-196.8" cy="-404.7" r="5.4"/>
+<circle class="f" cx="-152.7" cy="-423.3" r="5.4"/>
+<circle class="f" cx="-106.8" cy="-437.1" r="5.4"/>
+<circle class="f" cx="-59.7" cy="-446.0" r="5.4"/>
+<circle class="f" cx="-12.0" cy="-449.8" r="5.4"/>
+<circle class="f" cx="35.9" cy="-448.6" r="5.4"/>
+<circle class="f" cx="83.4" cy="-442.2" r="5.4"/>
+<circle class="d" cx="72.7" cy="-131.2" r="8.2"/>
+<circle class="d" cx="145.4" cy="-262.4" r="8.2"/>
+<circle class="f" cx="129.9" cy="-430.8" r="7.8"/>
+<circle class="f" cx="175.0" cy="-414.6" r="3.0"/>
+<circle class="f" cx="218.0" cy="-393.6" r="3.0"/>
+<circle class="f" cx="258.7" cy="-368.2" r="4.5"/>
+<circle class="f" cx="296.3" cy="-338.7" r="4.5"/>
+<circle class="d" cx="110.2" cy="-101.7" r="7.0"/>
+<circle class="f" cx="330.6" cy="-305.2" r="3.0"/>
+<circle class="d" cx="129.2" cy="-76.1" r="7.7"/>
+<circle class="d" cx="240.8" cy="-178.9" r="7.0"/>
+<circle class="f" cx="361.2" cy="-268.4" r="7.8"/>
+<circle class="d" cx="258.5" cy="-152.3" r="7.0"/>
+<circle class="f" cx="387.7" cy="-228.4" r="5.4"/>
+<circle class="d" cx="273.2" cy="-124.0" r="7.0"/>
+<circle class="f" cx="409.8" cy="-185.9" r="5.4"/>
+<circle class="d" cx="139.7" cy="54.6" r="9.7"/>
+<circle class="f" cx="427.2" cy="-141.3" r="4.5"/>
+<circle class="f" cx="439.8" cy="-95.1" r="5.4"/>
+<circle class="f" cx="447.5" cy="-47.8" r="6.0"/>
+<circle class="f" cx="450.0" cy="-0.0" r="5.4"/>
+<circle class="f" cx="447.5" cy="47.8" r="3.0"/>
+<circle class="f" cx="439.8" cy="95.1" r="5.4"/>
+<circle class="f" cx="427.2" cy="141.3" r="5.4"/>
+<circle class="f" cx="409.8" cy="185.9" r="5.4"/>
+<circle class="f" cx="387.7" cy="228.4" r="5.4"/>
+<circle class="t" cx="361.2" cy="268.4" r="8.7"/>
+<circle class="f" cx="330.6" cy="305.2" r="5.4"/>
+<circle class="f" cx="296.3" cy="338.7" r="5.4"/>
+<circle class="f" cx="258.7" cy="368.2" r="5.4"/>
+<circle class="f" cx="218.0" cy="393.6" r="5.4"/>
+<circle class="f" cx="175.0" cy="414.6" r="3.0"/>
+<circle class="f" cx="129.9" cy="430.8" r="7.8"/>
+<circle class="f" cx="83.4" cy="442.2" r="3.0"/>
+<circle class="f" cx="35.9" cy="448.6" r="6.9"/>
+<circle class="f" cx="-12.0" cy="449.8" r="3.0"/>
+<circle class="f" cx="-59.7" cy="446.0" r="3.0"/>
+<circle class="f" cx="-106.8" cy="437.1" r="5.4"/>
+<circle class="f" cx="-152.7" cy="423.3" r="4.5"/>
+<circle class="t" cx="-196.8" cy="404.7" r="8.4"/>
+<circle class="f" cx="-238.7" cy="381.5" r="5.4"/>
+<circle class="f" cx="-277.9" cy="353.9" r="6.0"/>
+<circle class="f" cx="-313.9" cy="322.4" r="4.5"/>
+<circle class="f" cx="-346.4" cy="287.2" r="4.5"/>
+<circle class="f" cx="-375.0" cy="248.8" r="4.5"/>
+<circle class="f" cx="-399.3" cy="207.5" r="5.4"/>
+<circle class="f" cx="-419.1" cy="163.9" r="3.0"/>
+<circle class="f" cx="-434.1" cy="118.4" r="5.4"/>
+<circle class="f" cx="-444.3" cy="71.6" r="7.5"/>
+<circle class="f" cx="-449.4" cy="23.9" r="3.0"/>
+<text class="rl"><tspan x="0" y="0.0">gin</tspan></text>
+<text class="dl" text-anchor="end" x="-108.8" y="-118.0" transform="rotate(51.86 -92.6 -118.0)">binding</text>
+<text class="tl" text-anchor="end" x="-464.2" y="-23.9" transform="rotate(3.05 -449.4 -23.9)">binding.go</text>
+<text class="tl" text-anchor="end" x="-459.1" y="-71.6" transform="rotate(9.15 -444.3 -71.6)">binding_nomsgpack.go</text>
+<text class="tl" text-anchor="end" x="-328.1" y="-322.4" transform="rotate(45.76 -313.9 -322.4)">json.go</text>
+<text class="dl" text-anchor="start" x="86.9" y="-131.2" transform="rotate(-61.02 72.7 -131.2)">codec</text>
+<text class="dl" text-anchor="start" x="159.6" y="-262.4" transform="rotate(-61.02 145.4 -262.4)">json</text>
+<text class="dl" text-anchor="start" x="123.2" y="-101.7" transform="rotate(-42.71 110.2 -101.7)">ginS</text>
+<text class="dl" text-anchor="start" x="143.0" y="-76.1" transform="rotate(-30.51 129.2 -76.1)">internal</text>
+<text class="dl" text-anchor="start" x="253.8" y="-178.9" transform="rotate(-36.61 240.8 -178.9)">bytesconv</text>
+<text class="dl" text-anchor="start" x="271.5" y="-152.3" transform="rotate(-30.51 258.5 -152.3)">fs</text>
+<text class="dl" text-anchor="start" x="286.2" y="-124.0" transform="rotate(-24.41 273.2 -124.0)">querybody</text>
+<text class="dl" text-anchor="start" x="155.4" y="54.6" transform="rotate(21.36 139.7 54.6)">render</text>
+<text class="tl" text-anchor="start" x="375.9" y="268.4" transform="rotate(36.61 361.2 268.4)">render.go</text>
+<text class="tl" text-anchor="end" x="-211.2" y="404.7" transform="rotate(295.93 -196.8 404.7)">gin.go</text>
+</svg>

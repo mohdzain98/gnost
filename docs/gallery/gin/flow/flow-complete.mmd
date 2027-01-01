@@ -1,0 +1,230 @@
+flowchart TD
+  auth_go["auth.go"]
+  binding_binding_go["binding/binding.go"]
+  binding_binding_nomsgpack_go["binding/binding_nomsgpack.go"]
+  binding_bson_go["binding/bson.go"]
+  binding_default_validator_go["binding/default_validator.go"]
+  binding_form_go["binding/form.go"]
+  binding_form_mapping_go["binding/form_mapping.go"]
+  binding_header_go["binding/header.go"]
+  binding_json_go["binding/json.go"]
+  binding_msgpack_go["binding/msgpack.go"]
+  binding_multipart_form_mapping_go["binding/multipart_form_mapping.go"]
+  binding_plain_go["binding/plain.go"]
+  binding_protobuf_go["binding/protobuf.go"]
+  binding_query_go["binding/query.go"]
+  binding_toml_go["binding/toml.go"]
+  binding_uri_go["binding/uri.go"]
+  binding_xml_go["binding/xml.go"]
+  binding_yaml_go["binding/yaml.go"]
+  codec_json_api_go["codec/json/api.go"]
+  codec_json_go_json_go["codec/json/go_json.go"]
+  codec_json_json_go["codec/json/json.go"]
+  codec_json_jsoniter_go["codec/json/jsoniter.go"]
+  codec_json_sonic_go["codec/json/sonic.go"]
+  context_go["context.go"]
+  context_appengine_go["context_appengine.go"]
+  debug_go["debug.go"]
+  deprecated_go["deprecated.go"]
+  errors_go["errors.go"]
+  fs_go["fs.go"]
+  gin_go["gin.go"]
+  ginS_gins_go["ginS/gins.go"]
+  internal_bytesconv_bytesconv_go["internal/bytesconv/bytesconv.go"]
+  internal_fs_fs_go["internal/fs/fs.go"]
+  internal_querybody_querybody_go["internal/querybody/querybody.go"]
+  logger_go["logger.go"]
+  mode_go["mode.go"]
+  path_go["path.go"]
+  recovery_go["recovery.go"]
+  render_bson_go["render/bson.go"]
+  render_data_go["render/data.go"]
+  render_html_go["render/html.go"]
+  render_json_go["render/json.go"]
+  render_msgpack_go["render/msgpack.go"]
+  render_pdf_go["render/pdf.go"]
+  render_protobuf_go["render/protobuf.go"]
+  render_reader_go["render/reader.go"]
+  render_redirect_go["render/redirect.go"]
+  render_render_go["render/render.go"]
+  render_text_go["render/text.go"]
+  render_toml_go["render/toml.go"]
+  render_xml_go["render/xml.go"]
+  render_yaml_go["render/yaml.go"]
+  response_writer_go["response_writer.go"]
+  routergroup_go["routergroup.go"]
+  test_helpers_go["test_helpers.go"]
+  tree_go["tree.go"]
+  utils_go["utils.go"]
+  auth_go --> context_go
+  auth_go --> gin_go
+  auth_go --> internal_bytesconv_bytesconv_go
+  auth_go --> utils_go
+  binding_binding_go --> binding_bson_go
+  binding_binding_go --> binding_default_validator_go
+  binding_binding_go --> binding_form_go
+  binding_binding_go --> binding_header_go
+  binding_binding_go --> binding_json_go
+  binding_binding_go --> binding_msgpack_go
+  binding_binding_go --> binding_plain_go
+  binding_binding_go --> binding_protobuf_go
+  binding_binding_go --> binding_query_go
+  binding_binding_go --> binding_toml_go
+  binding_binding_go --> binding_uri_go
+  binding_binding_go --> binding_xml_go
+  binding_binding_go --> binding_yaml_go
+  binding_binding_nomsgpack_go --> binding_bson_go
+  binding_binding_nomsgpack_go --> binding_default_validator_go
+  binding_binding_nomsgpack_go --> binding_form_go
+  binding_binding_nomsgpack_go --> binding_header_go
+  binding_binding_nomsgpack_go --> binding_json_go
+  binding_binding_nomsgpack_go --> binding_plain_go
+  binding_binding_nomsgpack_go --> binding_protobuf_go
+  binding_binding_nomsgpack_go --> binding_query_go
+  binding_binding_nomsgpack_go --> binding_toml_go
+  binding_binding_nomsgpack_go --> binding_uri_go
+  binding_binding_nomsgpack_go --> binding_xml_go
+  binding_binding_nomsgpack_go --> binding_yaml_go
+  binding_bson_go --> binding_binding_go
+  binding_bson_go --> binding_binding_nomsgpack_go
+  binding_bson_go --> binding_json_go
+  binding_default_validator_go --> binding_binding_go
+  binding_default_validator_go --> binding_binding_nomsgpack_go
+  binding_form_go --> binding_binding_go
+  binding_form_go --> binding_binding_nomsgpack_go
+  binding_form_go --> binding_form_mapping_go
+  binding_form_go --> binding_multipart_form_mapping_go
+  binding_form_go --> internal_querybody_querybody_go
+  binding_form_mapping_go --> codec_json_api_go
+  binding_form_mapping_go --> internal_bytesconv_bytesconv_go
+  binding_header_go --> binding_binding_go
+  binding_header_go --> binding_binding_nomsgpack_go
+  binding_header_go --> binding_form_mapping_go
+  binding_json_go --> binding_binding_go
+  binding_json_go --> binding_binding_nomsgpack_go
+  binding_json_go --> codec_json_api_go
+  binding_msgpack_go --> binding_binding_go
+  binding_msgpack_go --> binding_binding_nomsgpack_go
+  binding_msgpack_go --> binding_json_go
+  binding_multipart_form_mapping_go --> binding_form_mapping_go
+  binding_plain_go --> binding_json_go
+  binding_plain_go --> internal_bytesconv_bytesconv_go
+  binding_protobuf_go --> binding_json_go
+  binding_query_go --> binding_binding_go
+  binding_query_go --> binding_binding_nomsgpack_go
+  binding_query_go --> binding_form_mapping_go
+  binding_toml_go --> binding_binding_go
+  binding_toml_go --> binding_binding_nomsgpack_go
+  binding_toml_go --> binding_json_go
+  binding_uri_go --> binding_binding_go
+  binding_uri_go --> binding_binding_nomsgpack_go
+  binding_uri_go --> binding_form_mapping_go
+  binding_xml_go --> binding_binding_go
+  binding_xml_go --> binding_binding_nomsgpack_go
+  binding_xml_go --> binding_json_go
+  binding_yaml_go --> binding_binding_go
+  binding_yaml_go --> binding_binding_nomsgpack_go
+  binding_yaml_go --> binding_json_go
+  codec_json_go_json_go --> codec_json_api_go
+  codec_json_go_json_go --> codec_json_jsoniter_go
+  codec_json_go_json_go --> codec_json_sonic_go
+  codec_json_json_go --> codec_json_api_go
+  codec_json_jsoniter_go --> codec_json_api_go
+  codec_json_sonic_go --> codec_json_api_go
+  context_go --> binding_binding_go
+  context_go --> binding_binding_nomsgpack_go
+  context_go --> debug_go
+  context_go --> errors_go
+  context_go --> gin_go
+  context_go --> internal_querybody_querybody_go
+  context_go --> render_bson_go
+  context_go --> render_data_go
+  context_go --> render_html_go
+  context_go --> render_json_go
+  context_go --> render_pdf_go
+  context_go --> render_protobuf_go
+  context_go --> render_reader_go
+  context_go --> render_redirect_go
+  context_go --> render_render_go
+  context_go --> render_text_go
+  context_go --> render_toml_go
+  context_go --> render_xml_go
+  context_go --> render_yaml_go
+  context_go --> response_writer_go
+  context_go --> tree_go
+  context_go --> utils_go
+  context_appengine_go --> gin_go
+  debug_go --> gin_go
+  debug_go --> mode_go
+  debug_go --> utils_go
+  deprecated_go --> binding_binding_go
+  deprecated_go --> binding_binding_nomsgpack_go
+  deprecated_go --> context_go
+  errors_go --> codec_json_api_go
+  errors_go --> utils_go
+  gin_go --> context_go
+  gin_go --> debug_go
+  gin_go --> internal_bytesconv_bytesconv_go
+  gin_go --> internal_fs_fs_go
+  gin_go --> logger_go
+  gin_go --> path_go
+  gin_go --> recovery_go
+  gin_go --> render_html_go
+  gin_go --> routergroup_go
+  gin_go --> tree_go
+  gin_go --> utils_go
+  ginS_gins_go --> gin_go
+  ginS_gins_go --> routergroup_go
+  logger_go --> context_go
+  logger_go --> errors_go
+  logger_go --> gin_go
+  logger_go --> mode_go
+  mode_go --> binding_binding_go
+  mode_go --> binding_binding_nomsgpack_go
+  mode_go --> binding_json_go
+  recovery_go --> context_go
+  recovery_go --> debug_go
+  recovery_go --> gin_go
+  recovery_go --> internal_bytesconv_bytesconv_go
+  recovery_go --> logger_go
+  recovery_go --> mode_go
+  render_bson_go --> render_render_go
+  render_data_go --> render_render_go
+  render_html_go --> internal_fs_fs_go
+  render_html_go --> render_render_go
+  render_json_go --> codec_json_api_go
+  render_json_go --> internal_bytesconv_bytesconv_go
+  render_json_go --> render_render_go
+  render_msgpack_go --> render_render_go
+  render_pdf_go --> render_render_go
+  render_protobuf_go --> render_render_go
+  render_reader_go --> render_render_go
+  render_render_go --> render_data_go
+  render_render_go --> render_html_go
+  render_render_go --> render_json_go
+  render_render_go --> render_pdf_go
+  render_render_go --> render_protobuf_go
+  render_render_go --> render_reader_go
+  render_render_go --> render_redirect_go
+  render_render_go --> render_text_go
+  render_render_go --> render_toml_go
+  render_render_go --> render_xml_go
+  render_render_go --> render_yaml_go
+  render_text_go --> internal_bytesconv_bytesconv_go
+  render_text_go --> render_render_go
+  render_toml_go --> render_render_go
+  render_xml_go --> render_render_go
+  render_yaml_go --> render_render_go
+  response_writer_go --> debug_go
+  routergroup_go --> context_go
+  routergroup_go --> fs_go
+  routergroup_go --> gin_go
+  routergroup_go --> utils_go
+  test_helpers_go --> context_go
+  test_helpers_go --> gin_go
+  tree_go --> gin_go
+  tree_go --> internal_bytesconv_bytesconv_go
+  tree_go --> utils_go
+  utils_go --> context_go
+  utils_go --> debug_go
+  utils_go --> gin_go
