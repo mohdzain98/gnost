@@ -135,24 +135,28 @@ func TestAnUnsupportedPlatformNamesOtherChannelsWithoutADownload(t *testing.T) {
 }
 
 func TestLaunchersThatStartTogetherAllGetTheProgram(t *testing.T) {
-	first, _ := launcherFor(t, linuxRelease(t))
-	var wait sync.WaitGroup
-	errs := make([]error, 5)
-	for i := range errs {
-		l := *first
-		l.verbose, l.stderr = false, &strings.Builder{}
-		wait.Add(1)
-		go func(i int) {
-			defer wait.Done()
-			_, errs[i] = l.find()
-		}(i)
-	}
-	wait.Wait()
-	for _, err := range errs {
-		must(t, err)
-	}
-	if got := leftovers(first); !reflect.DeepEqual(got, []string{"linux-x64"}) {
-		t.Fatalf("left in the cache: %v", got)
+	server := linuxRelease(t)
+	// The race is rare (about one round in twenty before it was fixed), so each round starts from an empty cache.
+	for round := 0; round < 100; round++ {
+		first, _ := launcherFor(t, server)
+		var wait sync.WaitGroup
+		errs := make([]error, 5)
+		for i := range errs {
+			l := *first
+			l.verbose, l.stderr = false, &strings.Builder{}
+			wait.Add(1)
+			go func(i int) {
+				defer wait.Done()
+				_, errs[i] = l.find()
+			}(i)
+		}
+		wait.Wait()
+		for _, err := range errs {
+			must(t, err)
+		}
+		if got := leftovers(first); !reflect.DeepEqual(got, []string{"linux-x64"}) {
+			t.Fatalf("round %d: left in the cache: %v", round, got)
+		}
 	}
 }
 
