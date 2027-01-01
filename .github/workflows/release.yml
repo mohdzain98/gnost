@@ -4,6 +4,7 @@ name: Release
 # v0.5.0rc1  -> TestPyPI, GHCR (rc tag), npm (next), GitHub pre-release
 # The Maven plugin is smoke-tested on every tag and uploaded to Central (validated, not
 # published) on final tags only; the repository variable SKIP_MAVEN=true skips both.
+# A final tag also gets a Go module tag (v0.12.0 -> go/v0.12.0) once the GitHub Release exists.
 # macOS runners can queue for hours, so a release candidate skips the macOS wheels, binary and
 # checks (and the macOS npm package); set the repository variable RC_MACOS=true to include them.
 # A final release always builds and requires macOS.
@@ -415,6 +416,31 @@ jobs:
           echo "::notice::Validated on the Central Portal. Press Publish at https://central.sonatype.com/publishing/deployments"
           echo "### Maven Central: validated, not published" >> "$GITHUB_STEP_SUMMARY"
           echo "Publish ${{ needs.meta.outputs.maven }} at https://central.sonatype.com/publishing/deployments" >> "$GITHUB_STEP_SUMMARY"
+
+  tag-go:
+    # Final tags only. A Go module in a folder is released by a tag that starts with the folder's
+    # name, so v0.12.0 also gets go/v0.12.0. The launcher downloads the gnost binary from the
+    # GitHub Release of the same version, so the Release must exist first.
+    if: ${{ needs.meta.outputs.is_rc == 'false' && !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') }}
+    needs: [meta, github-release]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag the Go launcher
+        env:
+          TAG: go/v${{ needs.meta.outputs.version }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "$TAG already exists"; exit 0
+          fi
+          git tag "$TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$TAG"
+      - name: Ask the Go proxy for it
+        env:
+          VERSION: v${{ needs.meta.outputs.version }}
+        run: curl -fsS "https://proxy.golang.org/github.com/mohdzain98/gnost/go/@v/$VERSION.info"
 
   verify:
     if: ${{ !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') }}

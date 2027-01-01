@@ -5,9 +5,10 @@
 [![Maven](https://img.shields.io/maven-central/v/io.github.mohdzain98/gnost-maven-plugin?label=Maven)](https://central.sonatype.com/artifact/io.github.mohdzain98/gnost-maven-plugin)
 [![Tests](https://github.com/mohdzain98/gnost/actions/workflows/tests.yml/badge.svg)](https://github.com/mohdzain98/gnost/actions/workflows/tests.yml)
 [![GitHub Action](https://img.shields.io/badge/GitHub_Action-GNOST-2088FF?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/gnost-codebase-onboarding-and-quality-gate)
+[![Website](https://img.shields.io/badge/website-GitHub_Pages-222222?logo=github&logoColor=white)](https://mohdzain98.github.io/gnost/)
 [![License](https://img.shields.io/github/license/mohdzain98/gnost)](./LICENSE)
 
-GNOST explains a codebase, scores its quality, shows what a change touches, and gives your coding agent the facts and rules, for Python, JavaScript, TypeScript and Java.<br>
+GNOST explains a codebase, scores its quality, shows what a change touches, and gives your coding agent the facts and rules, for Python, JavaScript, TypeScript, Java and Go.<br>
 It detects entry points, maps execution flow, identifies critical files, and generates onboarding documentation and Mermaid diagrams.  
 
 It also performs quality analysis (`gnost analyze`) for maintainability, robustness, observability, and readability to provide a fast quality score and prioritized findings.
@@ -50,10 +51,12 @@ Pick the channel you already use. The same version is published to all of them.
 | npm | `npx gnost-cli onboard .` | Node 18+ (no Python) |
 | Docker | `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo ghcr.io/mohdzain98/gnost onboard /repo` | Docker (no Python) |
 | Maven | `mvn io.github.mohdzain98:gnost-maven-plugin:0.11.0:onboard` | Java 8+, Maven 3.6.3+ (no Python) |
+| Go | `go install github.com/mohdzain98/gnost/go/cmd/gnost@latest`, then `gnost onboard .` | Go 1.21+ (no Python), from 0.12.0 |
 
 The npm package carries a standalone binary for macOS (Apple silicon), Linux (x86_64) and Windows (x86_64).
 The Maven plugin is small: it uses a matching `gnost` found on your `PATH`, or downloads the same binary once from the
-GitHub Release (checked against a SHA-256 built into the plugin) and keeps it in `~/.gnost`.
+GitHub Release (checked against a SHA-256 built into the plugin) and keeps it in `~/.gnost`. The Go launcher does the same,
+and checks the download against the `SHA256SUMS` of the release.
 
 The Maven goals run the same commands as the CLI:
 
@@ -166,7 +169,7 @@ See [Use GNOST in CI](https://gnost.readthedocs.io/en/latest/ci.html), or run `g
 
 ### Analysis scope
 
-- `gnost analyze` checks **Python, JavaScript, TypeScript and Java** (since 0.7.0). Python uses mypy, bandit, radon and ruff; the other languages use GNOST's own rules, so nothing else needs to be installed (no Node, no JDK).
+- `gnost analyze` checks **Python, JavaScript, TypeScript, Java and Go** (Go since 0.12.0, the others since 0.7.0). Python uses mypy, bandit, radon and ruff; the other languages use GNOST's own rules, so nothing else needs to be installed (no Node, no JDK, no Go toolchain).
 
 ## For coding agents (since 0.9.0)
 
@@ -185,8 +188,9 @@ Setup and details: [Use GNOST with coding agents](https://gnost.readthedocs.io/e
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 
-GNOST reads Python with `ast` and JavaScript, TypeScript and Java with tree-sitter, so imports in comments and strings are never counted and Java's same-package references show up in the graph. Jupyter notebooks, HTML and CSS are counted in the line tables only.
+GNOST reads Python with `ast` and JavaScript, TypeScript, Java and Go with tree-sitter, so imports in comments and strings are never counted and the same-package references of Java and Go show up in the graph. Jupyter notebooks, HTML and CSS are counted in the line tables only.
 
 ## Does it help coding agents? (benchmark)
 

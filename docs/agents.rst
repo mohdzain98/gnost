@@ -69,6 +69,12 @@ Set it up
 
    With an up-to-date ``gnost`` on the PATH it is ``claude mcp add gnost -- gnost mcp .``.
 
+   Claude Code saves the entry in one of three scopes, set with ``-s``. ``local`` (the default) is private to you and
+   this project. ``project`` writes a shared ``.mcp.json`` that you can commit. ``user`` applies to all your
+   projects. With ``-s local`` the server starts in the project folder, so ``.`` is enough for the path::
+
+      claude mcp add gnost -s local -- /full/path/to/uvx gnost@0.11.0 mcp .
+
 Tools
 -----
 
@@ -92,7 +98,7 @@ Tools
      - Impact of a change (``main`` or ``main..HEAD``): changed files with risk, dependents, routes, cycles. Each list is cut
        at 15 (60 for changed files) and says how many it left out
    * - ``gnost_check``
-     - Findings for one Python, JavaScript, TypeScript or Java file, worst first, with the fix for each. Quick
+     - Findings for one Python, JavaScript, TypeScript, Java or Go file, worst first, with the fix for each. Quick
        by default (about 0.2 s for a Python file: ruff, bandit, radon and GNOST's rules); ``full=true`` adds the
        slower mypy type check. Folder-wide findings such as logging coverage are left out, because for one file they
        would be measured over that file alone. Needs no ``onboard``, and an unchanged file is answered from a cache

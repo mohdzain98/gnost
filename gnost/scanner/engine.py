@@ -49,7 +49,7 @@ class ScannerEngine:
         ]
 
         facts.prefetch(files)  # the Rust core reads every Python file in parallel
-        for adapter in self.adapters:  # and the JS, TS and Java ones
+        for adapter in self.adapters:  # and the JS, TS, Java and Go ones
             adapter.prefetch([f for f in files if self._matches_language(f, adapter)])
 
         detected_files: List[FileInfo] = []
@@ -94,6 +94,8 @@ class ScannerEngine:
                         path=file_path,
                         language=adapter.name,
                         imports=imports,
+                        declares=adapter.declared_names(file_path),
+                        generated=adapter.is_generated(file_path),
                     )
                 )
 
@@ -122,10 +124,13 @@ class ScannerEngine:
                 if not is_virtualenv_dir(os.path.join(dirpath, d))
                 and not is_gitignored(os.path.join(dirpath, d), root, gitignore)
             ]
-            if should_ignore(dirpath, root) or is_gitignored(dirpath, root, gitignore):
+            if is_virtualenv_dir(dirpath) or is_gitignored(dirpath, root, gitignore):
                 continue
+            ignored = should_ignore(dirpath, root)
 
             for file in filenames:
+                if ignored and not file.endswith(".go"):  # see GO_PACKAGE_DIRS
+                    continue
                 full_path = os.path.join(dirpath, file)
                 if should_ignore(full_path, root) or is_gitignored(
                     full_path, root, gitignore

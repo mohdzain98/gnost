@@ -21,7 +21,8 @@ autosectionlabel_prefix_document = True
 autosectionlabel_maxdepth = 1
 
 templates_path = ["_templates"]
-exclude_patterns = []
+# docs/index.html is the GitHub Pages home page, not a Sphinx page: Read the Docs builds index.rst.
+exclude_patterns = ["index.html", ".nojekyll"]
 
 html_theme = "sphinx_rtd_theme"
 html_static_path = ["_static"]

@@ -4,7 +4,7 @@ import java.util.List;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 
-/** Runs the quality analysis (gnost analyze): Python, JavaScript, TypeScript and Java. */
+/** Runs the quality analysis (gnost analyze): Python, JavaScript, TypeScript, Java and Go. */
 @Mojo(name = "analyze", requiresProject = false, aggregator = true, threadSafe = true)
 public class AnalyzeMojo extends RepositoryMojo {
 
@@ -20,7 +20,7 @@ public class AnalyzeMojo extends RepositoryMojo {
     @Parameter(property = "gnost.analyzer")
     String analyzer;
 
-    /** Comma-separated languages to analyze: python, javascript, typescript, java (default: all). */
+    /** Comma-separated languages to analyze: python, javascript, typescript, java, go (default: all). */
     @Parameter(property = "gnost.language")
     String language;
 
@@ -76,7 +76,7 @@ public class AnalyzeMojo extends RepositoryMojo {
     @Parameter(property = "gnost.sarifMinLevel")
     String sarifMinLevel;
 
-    /** Limits of the JavaScript, TypeScript and Java rules, e.g. "max_function_lines=100,max_complexity=15". */
+    /** Limits of the JavaScript, TypeScript, Java and Go rules, e.g. "max_function_lines=100,max_complexity=15". */
     @Parameter(property = "gnost.limit")
     String limit;
 

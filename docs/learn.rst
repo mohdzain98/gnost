@@ -6,6 +6,9 @@ name things in snake_case, write ``X | None`` or ``Optional[X]``, use f-strings,
 and no names are stored. ``gnost skill --kind style`` then turns the counts into a short skill, so a
 coding agent writes the way you do in every project.
 
+For now, ``gnost learn`` and the style skill cover only Python, JavaScript and TypeScript, not Java or Go.
+``gnost onboard``, ``changes``, ``analyze`` and the quality and project skills do read Java and Go.
+
 Files are parsed, never run. JavaScript and TypeScript (``.js``, ``.jsx``, ``.mjs``, ``.cjs``, ``.ts``, ``.tsx``;
 declaration files are skipped) are read by GNOST's Rust core only: on a platform where the core is not in use,
 ``gnost learn`` says so and learns from the Python files alone.

@@ -1,6 +1,6 @@
 """The quality skill: what GNOST flags, in the words an agent needs to avoid it.
 
-Rules for JS, TS and Java come from the rule registry, so they cannot drift from `analyze`.
+Rules for JS, TS, Java and Go come from the rule registry, so they cannot drift from `analyze`.
 Python is checked by external tools, so its few lines are written here and pinned by a test.
 """
 
@@ -18,7 +18,7 @@ from gnost.skills.model import SkillDocument
 
 LABELS = {"javascript": "JavaScript", "typescript": "TypeScript"}
 RULES_PER_PROJECT = 5
-RULES_PER_LANGUAGE = 6  # keeps the body under its line cap with all four languages
+RULES_PER_LANGUAGE = 6  # keeps the body under its line cap with all five languages
 STYLE_LINE = (
     "- Docstrings and style (ruff): missing docstrings, long lines, unused imports. "
     "Low, but they add up."

@@ -7,6 +7,7 @@ LANGUAGES = {
     "ts": {"name": "TypeScript", "comment": "//"},
     "tsx": {"name": "TypeScript", "comment": "//"},
     "java": {"name": "Java", "comment": "//"},
+    "go": {"name": "Go", "comment": "//"},
     "c": {"name": "C", "comment": "//"},
     "cpp": {"name": "C++", "comment": "//"},
 }

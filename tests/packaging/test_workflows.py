@@ -53,8 +53,15 @@ def test_a_docs_only_pull_request_skips_every_test_job_but_lint() -> None:
     jobs = _test_jobs()
     gate = "needs.changes.outputs.code == 'true'"
     gated = {name for name, job in jobs.items() if job.get("if") == gate}
-    assert gated == set(jobs) - {"changes", "lint"}
+    assert gated == set(jobs) - {"changes", "lint", "go-launcher"}
     assert all(jobs[name]["needs"] == "changes" for name in gated)
+
+
+def test_the_go_launcher_job_runs_only_when_the_launcher_changes() -> None:
+    jobs = _test_jobs()
+    assert jobs["go-launcher"]["if"] == "needs.changes.outputs.go == 'true'"
+    assert jobs["go-launcher"]["needs"] == "changes"
+    assert "^(go/|" in jobs["changes"]["steps"][-1]["run"]
 
 
 def test_the_job_the_ruleset_requires_keeps_its_name_when_it_is_skipped() -> None:
@@ -68,3 +75,12 @@ def test_the_macos_and_binary_builds_do_not_share_a_concurrency_group() -> None:
         groups[name] = yaml.safe_load(text)["concurrency"]["group"]
     assert "github.workflow" not in "".join(groups.values())
     assert groups["macos"] != groups["build-binaries"]
+
+
+def test_a_final_tag_also_tags_the_go_launcher_after_the_release_exists() -> None:
+    text = (ROOT / ".github" / "workflows" / "release.yml").read_text()
+    job = yaml.safe_load(text)["jobs"]["tag-go"]
+    assert "needs.meta.outputs.is_rc == 'false'" in job["if"]
+    assert job["needs"] == ["meta", "github-release"]
+    assert job["permissions"] == {"contents": "write"}
+    assert "TAG: go/v${{ needs.meta.outputs.version }}" in text

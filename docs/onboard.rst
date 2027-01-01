@@ -46,7 +46,8 @@ How files are read
 ------------------
 
 GNOST builds the import graph from the syntax of each file, not from text patterns: Python with the ``ast``
-module, and JavaScript, TypeScript (including TSX and JSX) and Java with `tree-sitter <https://tree-sitter.github.io>`_.
+module, and JavaScript, TypeScript (including TSX and JSX), Java and Go with
+`tree-sitter <https://tree-sitter.github.io>`_.
 That means an ``import`` inside a comment or a string is never counted, ``require('x')`` and dynamic ``import('x')``
 are read exactly, ``import type`` (and imports where every name is a ``type``) is marked deferred, and a syntax
 error in one place does not hide the rest of the file.
@@ -57,8 +58,19 @@ imports are attributed to their class, wildcard imports (which name only a packa
 of a nested class points to the file of its outer class. This is why the diagram of a Spring Boot application is
 no longer nearly empty.
 
+A Go import names a folder, so GNOST looks at the names a file uses: ``store.Open`` points to the files of that
+package that declare ``Open``, and a name from another file of the same package points to that file. A blank
+import (``import _ "path"``) points to the files with an ``init`` function. If no file declares what is used, or
+the import is a dot import, all files of the package count. Import paths are matched with the ``module`` line of
+every ``go.mod`` in the scanned folder (several modules are fine); the standard library and third-party modules
+are left out, and so are ``_test.go`` files and everything under ``vendor/`` and ``testdata/``. A Go package in a
+folder named ``build``, ``dist``, ``out``, ``target`` or ``env`` is read (other languages skip these folders),
+unless ``.gitignore`` lists it. Entry points are the ``func main`` of each ``package main``, and the framework
+comes from the direct ``require`` lines. Go forbids import cycles between packages, so files of one package that
+use each other are never reported as a cycle.
+
 The Rust core reads the files of every language. ``insights.json`` also says under ``project.parsers`` how each
-language is read: ``ast`` for Python, ``tree-sitter`` for JavaScript, TypeScript and Java.
+language is read: ``ast`` for Python, ``tree-sitter`` for JavaScript, TypeScript, Java and Go.
 
 Architecture rules
 ------------------
@@ -250,11 +262,14 @@ for each (``a.py -> b.py -> a.py``). Every cycle is classified:
 
 - **import-time**: the files import each other while the modules load, so the loop can
   fail at startup.
-- **deferred**: every loop goes through an import inside a function, an import under
+- **deferred**: connecting the full group needs an import inside a function, an import under
   ``TYPE_CHECKING``, a dynamic ``import()`` or a type-only import. These are usually
   deliberate ways of avoiding an import-time cycle.
 
-Only import-time cycles appear under "Caution Areas".
+A group connected through deferred imports can contain smaller import-time groups.
+GNOST reports each import-time group separately and gives the larger deferred group
+an example that crosses a deferred import. A file is flagged for an import-time
+circular dependency only when it belongs to one of the import-time groups.
 
 Moved in 0.6.0
 --------------

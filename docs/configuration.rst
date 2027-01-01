@@ -76,7 +76,7 @@ A complete example
 
    [analyze]
    analyzers = ["maintainability", "readability"]
-   languages = ["python", "typescript"]   # default: python, javascript, typescript and java
+   languages = ["python", "typescript"]   # default: python, javascript, typescript, java and go
    fail_under = 7.5     # CI: exit code 3 when the final score (0-10) is lower
    baseline = ".gnost/baseline.json"   # report only findings not in this file
    badge = true         # write .gnost/badge.svg with the final score for the README (or a path)
@@ -85,7 +85,7 @@ A complete example
    max_findings = 500
    parallel = true
 
-   [analyze.limits]     # the JavaScript, TypeScript and Java rules (see the analyze page)
+   [analyze.limits]     # the JavaScript, TypeScript, Java and Go rules (see the analyze page)
    max_function_lines = 100
    max_complexity = 15
 
@@ -145,7 +145,7 @@ observability  ``except`` blocks that neither log nor re-raise (Python)  0.4
 
 Signals combine like independent risks: one strong signal is enough to flag a file and
 several moderate ones add up. Signals that cannot be measured for a language (complexity
-estimates for JS/TS/Java, observability outside Python) are left out and the score is
+estimates for JS/TS/Java/Go, observability outside Python) are left out and the score is
 marked *partial*. Generated files (in a ``generated`` folder or with a "generated" header)
 are never listed.
 

@@ -410,7 +410,7 @@ def main():
             "  analyze:\n"
             "    path                 File or directory to analyze (default: .)\n"
             "    -a, --analyzer       Enable only specific analyzers\n"
-            "    --language NAME      Only python, javascript, typescript or java (default: all)\n"
+            "    --language NAME      Only python, javascript, typescript, java or go (default: all)\n"
             "    --parallel           Run analyzers in parallel\n"
             "    -o, --out            Write the report to .gnost/analysis/analysis.json and analysis.html\n"
             "    -v, --verbose        Show traceback on failures\n"
@@ -444,7 +444,7 @@ def main():
             "    refs                 BASE or BASE..HEAD, compared like a pull request\n"
             "    --depth N            How far to follow importers (default 3)\n"
             "    --format FORMAT      text, markdown or json: what to print (files go to .gnost/changes/)\n"
-            "    --findings           Also run the analyzers on the changed Python files\n"
+            "    --findings           Also run the analyzers on the changed Python and Go files\n"
             "    --no-cycles          Skip scanning the base commit\n"
             "    --no-write           Do not write .gnost/changes/\n"
             "    --fail-on-violations Exit with code 3 when the change breaks an [architecture] rule\n\n"
@@ -652,7 +652,7 @@ def main():
         "--language",
         action="append",
         default=[],
-        help="Analyze only these languages (repeatable): python, javascript, typescript, java.",
+        help="Analyze only these languages (repeatable): python, javascript, typescript, java, go.",
     )
     analyze.add_argument(
         "--parallel",
@@ -743,7 +743,7 @@ def main():
         "--limit",
         action="append",
         metavar="NAME=VALUE",
-        help="Change a limit of the JavaScript, TypeScript and Java rules, e.g. "
+        help="Change a limit of the JavaScript, TypeScript, Java and Go rules, e.g. "
         "--limit max_function_lines=100 (repeatable; also [analyze.limits] in .gnost.toml)",
     )
     analyze.add_argument(
@@ -817,7 +817,7 @@ def main():
     changes_cmd.add_argument(
         "--findings",
         action="store_true",
-        help="Also run the analyzers on the changed Python files (slower)",
+        help="Also run the analyzers on the changed Python and Go files (slower)",
     )
     changes_cmd.add_argument(
         "--no-cycles",

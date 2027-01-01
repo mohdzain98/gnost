@@ -80,15 +80,66 @@ def test_deferred_only_cycle_is_classified_deferred():
     assert cycle.example == ["a", "b", "a"]
 
 
-def test_eager_loop_inside_a_larger_deferred_group_is_import_time():
+def test_eager_loop_inside_a_larger_deferred_group_is_reported_separately():
     g = _graph(
         [("a", "b"), ("b", "a"), ("b", "c"), ("c", "b")],
         deferred={("b", "c"), ("c", "b")},
     )
+    eager, deferred = find_cycles(g)
+    assert (eager.kind, eager.files, eager.example) == (
+        IMPORT_TIME,
+        ["a", "b"],
+        ["a", "b", "a"],
+    )
+    assert (deferred.kind, deferred.files) == (DEFERRED, ["a", "b", "c"])
+    assert deferred.example == ["b", "c", "b"]
+
+
+def test_mixed_group_reports_each_eager_component_separately():
+    edges = [
+        ("a", "b"),
+        ("b", "a"),
+        ("c", "d"),
+        ("d", "c"),
+        ("b", "c"),
+        ("d", "a"),
+    ]
+    lazy_edges = {("d", "a")}
+    expected = [
+        (IMPORT_TIME, ["a", "b"], ["a", "b", "a"]),
+        (IMPORT_TIME, ["c", "d"], ["c", "d", "c"]),
+        (DEFERRED, ["a", "b", "c", "d"], ["d", "a", "b", "c", "d"]),
+    ]
+    for ordered in (edges, list(reversed(edges))):
+        cycles = find_cycles(_graph(ordered, deferred=lazy_edges))
+        assert [(c.kind, c.files, c.example) for c in cycles] == expected
+
+
+def test_mixed_group_with_eager_self_loop_has_two_real_examples():
+    g = _graph(
+        [("a", "b"), ("b", "b"), ("b", "a")],
+        deferred={("b", "a")},
+    )
+    eager, deferred = find_cycles(g)
+    assert (eager.kind, eager.files, eager.example) == (IMPORT_TIME, ["b"], ["b", "b"])
+    assert (deferred.kind, deferred.files, deferred.example) == (
+        DEFERRED,
+        ["a", "b"],
+        ["b", "a", "b"],
+    )
+
+
+def test_single_eager_component_with_extra_deferred_edge_stays_import_time():
+    g = _graph(
+        [("a", "b"), ("b", "c"), ("c", "a"), ("a", "c")],
+        deferred={("a", "c")},
+    )
     (cycle,) = find_cycles(g)
-    assert cycle.kind == IMPORT_TIME and cycle.files == ["a", "b", "c"]
-    # the example uses eager edges only
-    assert set(cycle.example) == {"a", "b"}
+    assert (cycle.kind, cycle.files, cycle.example) == (
+        IMPORT_TIME,
+        ["a", "b", "c"],
+        ["a", "b", "c", "a"],
+    )
 
 
 def test_import_time_cycles_sort_before_deferred():
@@ -191,6 +242,7 @@ PROJECTS = [
     "js_app",
     "ts_app",
     "java_app",
+    "go_app",
     "cyclic_py",
     "package_app",
     "react_app",
@@ -240,6 +292,46 @@ def test_insights_json_reports_cycles(fixture_repo):
         (e["source"], e["target"]): e["deferred"] for e in deferred["graph"]["edges"]
     }
     assert flagged[("svc/b.py", "svc/a.py")] is True
+
+
+def test_onboard_reports_deferred_member_without_import_time_caution(tmp_path):
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "__init__.py").write_text("", encoding="utf-8")
+    (app / "a_pipeline.py").write_text(
+        "def run():\n    from app import b_task\n", encoding="utf-8"
+    )
+    (app / "b_task.py").write_text("from app import c_celery\n", encoding="utf-8")
+    (app / "c_celery.py").write_text(
+        "from app import b_task\n\ndef warm_up():\n    from app import a_pipeline\n",
+        encoding="utf-8",
+    )
+    payload = _payload(tmp_path)
+    assert payload["stats"]["cycles_import_time"] == 1
+    assert payload["stats"]["cycles_deferred"] == 1
+    assert payload["cycles"] == [
+        {
+            "kind": "import-time",
+            "files": ["app/b_task.py", "app/c_celery.py"],
+            "example": ["app/b_task.py", "app/c_celery.py", "app/b_task.py"],
+        },
+        {
+            "kind": "deferred",
+            "files": ["app/a_pipeline.py", "app/b_task.py", "app/c_celery.py"],
+            "example": [
+                "app/a_pipeline.py",
+                "app/b_task.py",
+                "app/c_celery.py",
+                "app/a_pipeline.py",
+            ],
+        },
+    ]
+    import_time_cautions = {
+        area["path"]: area["score"]
+        for area in payload["caution_areas"]
+        if area["category"] == "circular_dependency"
+    }
+    assert import_time_cautions == {"app/b_task.py": 90, "app/c_celery.py": 90}
 
 
 # ---- CLI behaviour ----

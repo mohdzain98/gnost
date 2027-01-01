@@ -12,7 +12,8 @@ use tree_sitter::Node;
 use super::context::{operator_of, Ctx, Hit};
 use crate::common::text::{py_strip, split_lines};
 
-static HANDLING_WORDS: LazyLock<Regex> = LazyLock::new(|| {
+/// Words that say an error is handled, when they are in the block that handles it.
+pub static HANDLING_WORDS: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)error|fail|toast|notify|alert|report|capture|warn|log").unwrap()
 });
 static TODO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b(TODO|FIXME|XXX|HACK)\b").unwrap());
@@ -47,12 +48,12 @@ fn decision_points(ctx: &Ctx, function: Node) -> usize {
 fn max_nesting(ctx: &Ctx, function: Node) -> usize {
     let lang = ctx.lang;
     let mut deepest = 0;
-    let mut stack: Vec<(Node, usize)> = crate::common::syntax::children(function)
+    let mut stack: Vec<(Node, usize, bool)> = crate::common::syntax::children(function)
         .into_iter()
-        .map(|c| (c, 0))
+        .map(|c| (c, 0, false))
         .collect();
-    while let Some((node, mut level)) = stack.pop() {
-        if lang.nesting().contains(&node.kind()) {
+    while let Some((node, mut level, continues)) = stack.pop() {
+        if lang.nesting().contains(&node.kind()) && !continues {
             level += 1;
             deepest = deepest.max(level);
         }
@@ -62,7 +63,7 @@ fn max_nesting(ctx: &Ctx, function: Node) -> usize {
         stack.extend(
             crate::common::syntax::children(node)
                 .into_iter()
-                .map(|c| (c, level)),
+                .map(|c| (c, level, lang.continues(node, c))),
         );
     }
     deepest
@@ -161,7 +162,7 @@ pub fn empty_catch(ctx: &Ctx, hits: &mut Vec<Hit>) {
     }
 }
 
-fn named_children(node: Node) -> Vec<Node> {
+pub fn named_children(node: Node) -> Vec<Node> {
     let mut cursor = node.walk();
     node.named_children(&mut cursor).collect()
 }
@@ -253,7 +254,7 @@ pub fn long_line(ctx: &Ctx, hits: &mut Vec<Hit>) {
 fn comment_groups<'a>(ctx: &Ctx<'a>) -> Vec<Vec<Node<'a>>> {
     let mut groups: Vec<Vec<Node>> = Vec::new();
     for &node in &ctx.nodes {
-        if !ctx.lang.comments().contains(&node.kind()) {
+        if !ctx.lang.comments().contains(&node.kind()) || ctx.lang.explains(ctx, node) {
             continue;
         }
         let joins = groups
@@ -275,9 +276,16 @@ fn comment_groups<'a>(ctx: &Ctx<'a>) -> Vec<Vec<Node<'a>>> {
 
 pub fn commented_code(ctx: &Ctx, hits: &mut Vec<Hit>) {
     let code = ctx.lang.code_line();
+    let documented = ctx.lang.documented_rows(ctx);
     for group in comment_groups(ctx) {
         if ctx.text(group[0]).starts_with("/**") {
             continue; // documentation comments are full of `{@code ...}` and `;`
+        }
+        if group
+            .last()
+            .is_some_and(|last| documented.contains(&(last.end_position().row + 1)))
+        {
+            continue;
         }
         let text = group
             .iter()

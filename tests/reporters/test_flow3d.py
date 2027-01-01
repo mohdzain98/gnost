@@ -58,9 +58,31 @@ def test_the_data_has_folders_counts_entry_points_and_cycles() -> None:
 
 def test_an_import_time_cycle_wins_over_a_deferred_one() -> None:
     payload = _payload()
-    payload["cycles"].append({"kind": "import_time", "files": ["app/a.py", "x.py"]})
-    nodes = {n["id"]: n for n in Flow3dData(payload).build()["nodes"]}
-    assert nodes["app/a.py"]["cyc"] == "import_time"
+    payload["graph"]["nodes"].append("x.py")
+    payload["graph"]["edges"] += [
+        {"source": "app/a.py", "target": "x.py", "deferred": False},
+        {"source": "x.py", "target": "app/a.py", "deferred": False},
+        {"source": "x.py", "target": "app/b.py", "deferred": True},
+    ]
+    payload["cycles"] = [
+        {"kind": "import-time", "files": ["app/a.py", "x.py"]},
+        {"kind": "deferred", "files": ["app/a.py", "app/b.py", "x.py"]},
+    ]
+    for cycles in (payload["cycles"], list(reversed(payload["cycles"]))):
+        payload["cycles"] = cycles
+        data = Flow3dData(payload).build()
+        nodes = {n["id"]: n for n in data["nodes"]}
+        assert nodes["app/a.py"]["cyc"] == "import-time"
+        assert nodes["x.py"]["cyc"] == "import-time"
+        assert nodes["app/b.py"]["cyc"] == "deferred"
+        links = {
+            (link["source"], link["target"]): link["cycle"] for link in data["links"]
+        }
+        assert links["app/a.py", "x.py"] == "import-time"
+        assert links["x.py", "app/a.py"] == "import-time"
+        assert links["app/a.py", "app/b.py"] == "deferred"
+        assert links["app/b.py", "app/a.py"] == "deferred"
+        assert links["x.py", "app/b.py"] == "deferred"
 
 
 def test_the_page_inlines_the_library_and_escapes_names() -> None:

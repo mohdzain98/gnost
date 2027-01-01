@@ -3,7 +3,7 @@ Analyzer Guide
 
 This section documents how each analyzer works and what its findings mean.
 
-The four analyzers cover **Python, JavaScript, TypeScript and Java**. Python is checked by external tools
+The four analyzers cover **Python, JavaScript, TypeScript, Java and Go**. Python is checked by external tools
 (listed at the end); the other languages are checked by GNOST's own rules, which read the syntax tree
 (tree-sitter) and need nothing else installed. Twelve core rules have the same id, analyzer and severity in
 every language, so a score, a baseline or a SARIF file means the same everywhere. The rules per language are
@@ -44,7 +44,7 @@ What it reports
 ~~~~~~~~~~~~~~~
 
 - Type mismatch and contract-safety patterns
-- Exception handling and runtime risk patterns (empty or too broad ``catch`` / ``except``, ``eval``, string ``==`` in Java)
+- Exception handling and runtime risk patterns (empty or too broad ``catch`` / ``except``, ``eval``, string ``==`` in Java, ``panic`` in Go)
 - Critical correctness blind spots
 
 Severity meaning
@@ -111,9 +111,10 @@ mypy runs in strict mode with the project's own packages: it uses the virtual en
 mypy cannot see third-party packages; those imports are reported as ``info`` (``import-not-found``,
 ``import-untyped``) and barely move the score. Create or activate the environment to get full type checks.
 
-**JavaScript, TypeScript and Java** use GNOST's own rules for all four analyzers. Test files are exempt from the
+**JavaScript, TypeScript, Java and Go** use GNOST's own rules for all four analyzers. Test files are exempt from the
 rules that do not apply to them, and generated folders (``node_modules``, ``dist``, ``build``, ``target`` and
-others) are skipped. Duplicate-code detection is not available for these languages yet.
+others) are skipped. Go has its own list, because ``build`` or ``dist`` can be a Go package (see :doc:`analyze`).
+Duplicate-code detection is not available for these languages yet.
 
 Each analyzer's score comes from the density of its findings: their severity weights per 1,000 analyzed lines,
 on a log curve from 10 down to 0. More findings or more severe ones lower it, and a bigger project carries the

@@ -7,6 +7,11 @@ from gnost.core.resolver import ImportResolver
 from gnost.scanner.models import ScanResult
 
 
+# Go forbids import cycles between packages and compiles the files of one package together,
+# so files that use each other are normal there and never a cycle to report.
+CYCLE_FREE_LANGUAGES = {"go"}
+
+
 class DependencyGraph:
     """
     Directed dependency graph of files.
@@ -19,6 +24,8 @@ class DependencyGraph:
         self.reverse_adjacency: Dict[str, Set[str]] = defaultdict(set)
         # Edges created only by imports that do not run at load time.
         self.deferred_edges: Set[Tuple[str, str]] = set()
+        # Files of a language in CYCLE_FREE_LANGUAGES; `find_cycles` skips them.
+        self.cycle_free: Set[str] = set()
 
     # -------------------------
     # Build Graph
@@ -32,6 +39,8 @@ class DependencyGraph:
         for file_info in sorted(scan.files, key=lambda f: f.path):
             source = file_info.path
             graph._ensure_node(source)
+            if file_info.language in CYCLE_FREE_LANGUAGES:
+                graph.cycle_free.add(source)
 
             eager: Set[str] = set()
             lazy: Set[str] = set()

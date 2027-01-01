@@ -1,6 +1,6 @@
 """Checks one file on request for the `gnost_check` tool, fast by default.
 
-`FileChecker` runs GNOST's analyzers on a single file: the rule engine for JS, TS and Java and
+`FileChecker` runs GNOST's analyzers on a single file: the rule engine for JS, TS, Java and Go, and
 ruff, bandit, radon for Python. mypy is the slow part, so it runs only when asked (`full`).
 Results are cached by file content, so checking an unchanged file again is free.
 """
@@ -119,7 +119,7 @@ def _summarize(finding: UnifiedFinding) -> CheckFinding:
 
 
 def _build_registry() -> AnalyzerRegistry:
-    """The four analyzers, each wrapped to also cover JS, TS and Java."""
+    """The four analyzers, each wrapped to also cover JS, TS, Java and Go."""
     registry = AnalyzerRegistry()
     for analyzer in (
         RobustnessAnalyzer(),

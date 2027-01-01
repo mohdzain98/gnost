@@ -3,6 +3,7 @@
 
 pub mod common;
 mod ecmascript;
+mod go;
 mod java;
 pub mod python;
 mod rules;
@@ -15,8 +16,8 @@ use rayon::prelude::*;
 use python::RawFacts;
 use source::RawSource;
 
-/// Bumped when the shape of `RawFacts` changes; Python refuses a core with another number.
-const CONTRACT: u32 = 9;
+/// Bumped when the shape of `RawFacts` or `RawSource` changes; Python refuses a core with another number.
+const CONTRACT: u32 = 10;
 
 /// The facts of each path, in order, read in parallel with the GIL released.
 #[pyfunction]
@@ -24,7 +25,7 @@ fn extract(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<RawFacts
     py.detach(|| python::read_many(&paths, want_style))
 }
 
-/// The imports and entry reasons of JavaScript, TypeScript and Java files, in order of the paths.
+/// The imports and entry reasons of JavaScript, TypeScript, Java and Go files, in order of the paths.
 #[pyfunction]
 fn extract_source(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<RawSource> {
     py.detach(|| {
@@ -37,7 +38,7 @@ fn extract_source(py: Python<'_>, paths: Vec<String>, want_style: bool) -> Vec<R
     })
 }
 
-/// The hits of the JavaScript, TypeScript and Java rules; each job is a path and the rule ids to run on it.
+/// The hits of the JavaScript, TypeScript, Java and Go rules; each job is a path and the rule ids to run on it.
 #[pyfunction]
 fn check_rules(
     py: Python<'_>,

@@ -6,7 +6,7 @@ use super::context::Limits;
 use super::run_rules;
 use crate::source::Grammar;
 
-fn limits() -> Limits {
+pub fn limits() -> Limits {
     Limits {
         max_complexity: 10,
         max_function_lines: 60,
@@ -18,7 +18,7 @@ fn limits() -> Limits {
     }
 }
 
-fn tight() -> Limits {
+pub fn tight() -> Limits {
     Limits {
         max_complexity: 2,
         max_function_lines: 4,
@@ -31,7 +31,7 @@ fn tight() -> Limits {
 }
 
 /// (line, message) of every hit of one rule on a source, in the order the rule reports them.
-fn found(path: &str, source: &str, rule: &str, limits: &Limits) -> Vec<(usize, String)> {
+pub fn found(path: &str, source: &str, rule: &str, limits: &Limits) -> Vec<(usize, String)> {
     let grammar = Grammar::of(path).unwrap();
     let ids = vec![rule.to_string()];
     let mut parser = Parser::new();
@@ -48,7 +48,7 @@ fn java(source: &str, rule: &str) -> Vec<(usize, String)> {
     found("A.java", source, rule, &limits())
 }
 
-fn lines(hits: &[(usize, String)]) -> Vec<usize> {
+pub fn lines(hits: &[(usize, String)]) -> Vec<usize> {
     hits.iter().map(|(line, _)| *line).collect()
 }
 

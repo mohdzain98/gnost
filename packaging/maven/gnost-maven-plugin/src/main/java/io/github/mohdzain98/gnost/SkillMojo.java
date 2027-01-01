@@ -16,7 +16,7 @@ public class SkillMojo extends AbstractGnostMojo {
     @Parameter(property = "gnost.writer")
     String writer;
 
-    /** Comma-separated languages to cover: python, javascript, typescript, java (default: those found). */
+    /** Comma-separated languages to cover: python, javascript, typescript, java, go (default: those found). */
     @Parameter(property = "gnost.language")
     String language;
 

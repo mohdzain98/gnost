@@ -167,7 +167,7 @@ class GnostConfig:
         return self.get(section, key, default)
 
     def rule_limits(self) -> Dict[str, int]:
-        """The `[analyze.limits]` table: limits for the JavaScript, TypeScript and Java rules."""
+        """The `[analyze.limits]` table: limits for the JavaScript, TypeScript, Java and Go rules."""
         return dict(self.values.get("analyze", {}).get("limits", {}))
 
     @property

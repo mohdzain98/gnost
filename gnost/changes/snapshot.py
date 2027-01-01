@@ -17,6 +17,7 @@ from gnost.core.cycles import Cycle
 from gnost.core.flow import FlowBuilder, FlowResult
 from gnost.core.graph import DependencyGraph
 from gnost.languages.base import LanguageAdapter
+from gnost.languages.go import GoAdapter
 from gnost.languages.java import JavaAdapter
 from gnost.languages.javascript import JavaScriptAdapter
 from gnost.languages.python import PythonAdapter
@@ -30,7 +31,13 @@ from gnost.vcs.git import GitRepository
 
 def default_adapters() -> List[LanguageAdapter]:
     """The language adapters every GNOST scan uses."""
-    return [PythonAdapter(), JavaScriptAdapter(), TypeScriptAdapter(), JavaAdapter()]
+    return [
+        PythonAdapter(),
+        JavaScriptAdapter(),
+        TypeScriptAdapter(),
+        JavaAdapter(),
+        GoAdapter(),
+    ]
 
 
 @dataclass
