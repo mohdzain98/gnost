@@ -12,13 +12,13 @@ _Generated automatically by <a href='https://gnost.readthedocs.io'>GNOST</a>._
 
 | Language | Files | LOC |
 |---|---:|---:|
-| Go | 104 | 27065 |
+| Go | 104 | 27080 |
 
 ## Stats Table
 
 | Language | Files | Code | Comments | Blanks | LOC |
 |---|---:|---:|---:|---:|---:|
-| Go | 104 | 20946 | 2237 | 3882 | 27065 |
+| Go | 104 | 20958 | 2237 | 3885 | 27080 |
 
 ## Get it running
 
@@ -159,7 +159,38 @@ flowchart TD
 
 ## Change Hotspots
 
-_Not available: git log failed: fatal: could not fetch 2584ec2f9579a87773cab6dacb5c276428b559be from promisor remote_
+Files that changed most in the last 365 days (110 commits). A file that changes often and is touched by many people is where merge conflicts and regressions tend to start.
+
+| File | Commits | Authors | Last 90 days | Last change |
+|---|---:|---:|---:|---|
+| `context.go` | 24 | 22 | 12 | 2027-01-01 |
+| `gin.go` | 8 | 7 | 7 | 2026-12-27 |
+| `binding/form_mapping.go` | 8 | 7 | 6 | 2026-12-26 |
+| `routergroup.go` | 7 | 7 | 3 | 2026-12-26 |
+| `recovery.go` | 5 | 4 | 3 | 2026-12-26 |
+| `tree.go` | 6 | 5 | 2 | 2026-12-24 |
+| `utils.go` | 5 | 4 | 2 | 2026-12-24 |
+| `binding/plain.go` | 3 | 3 | 3 | 2026-12-26 |
+| `binding/bson.go` | 3 | 3 | 2 | 2026-12-26 |
+| `logger.go` | 3 | 3 | 2 | 2026-12-24 |
+| `test_helpers.go` | 3 | 3 | 2 | 2026-12-26 |
+| `debug.go` | 3 | 1 | 2 | 2026-12-24 |
+| `binding/default_validator.go` | 3 | 2 | 1 | 2026-12-13 |
+| `auth.go` | 2 | 2 | 2 | 2026-12-27 |
+| `binding/form.go` | 2 | 2 | 2 | 2026-12-26 |
+
+_Lines changed are not shown: this copy of the repository has no file contents (a partial clone), so added and removed lines cannot be counted, and a renamed file counts as a new file._
+
+## Risky and Changing
+
+Files that are fragile to change (high caution score) and also change often. Start here when adding tests or reviewing changes. Risk = caution score scaled by how much the file changes.
+
+| File | Risk | Caution | Change activity | Why fragile | Commits | Authors |
+|---|---:|---:|---:|---|---:|---:|
+| `context.go` | 93.3 | 93.3 | 100 | large file, complex code | 24 | 22 |
+| `gin.go` | 71.7 | 76.5 | 93.7 | large file, complex code | 8 | 7 |
+| `tree.go` | 61.5 | 83.7 | 73.5 | complex code, large file | 6 | 5 |
+| `binding/form_mapping.go` | 46.7 | 50.5 | 92.4 | large file, complex code | 8 | 7 |
 
 ## 🔁 Circular Dependencies
 

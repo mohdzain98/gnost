@@ -15,7 +15,7 @@ _Generated automatically by <a href='https://gnost.readthedocs.io'>GNOST</a>._
 | CSS | 43 | 5699 |
 | HTML | 371 | 5599 |
 | JavaScript | 45 | 5946 |
-| Python | 2943 | 533935 |
+| Python | 2943 | 533911 |
 
 ## Stats Table
 
@@ -24,7 +24,7 @@ _Generated automatically by <a href='https://gnost.readthedocs.io'>GNOST</a>._
 | CSS | 43 | 4605 | 126 | 968 | 5699 |
 | HTML | 371 | 5044 | 13 | 542 | 5599 |
 | JavaScript | 45 | 5250 | 311 | 385 | 5946 |
-| Python | 2943 | 437710 | 25361 | 70864 | 533935 |
+| Python | 2943 | 437686 | 25361 | 70864 | 533911 |
 
 ## Get it running
 
@@ -306,11 +306,6 @@ flowchart TD
 - **Severity:** 5
 - **Caution score:** 99.8/100
 - Part of an import-time circular dependency; 2,595 lines of code; imported by 23 files
-### `django/core/management/base.py`
-- **Type:** circular_dependency
-- **Severity:** 5
-- **Caution score:** 99.7/100
-- Part of an import-time circular dependency; imported by 33 files; a function with complexity 31
 ### `django/db/models/base.py`
 - **Type:** circular_dependency
 - **Severity:** 5
@@ -336,46 +331,93 @@ flowchart TD
 - **Severity:** 5
 - **Caution score:** 99.6/100
 - Part of an import-time circular dependency; a function with complexity 44; 2,787 lines of code
-### `django/forms/models.py`
+### `django/db/models/__init__.py`
 - **Type:** circular_dependency
 - **Severity:** 5
-- **Caution score:** 99.6/100
-- Part of an import-time circular dependency; a function with complexity 37; 1,527 lines of code
-### `django/utils/regex_helper.py`
+- **Caution score:** 98.8/100
+- Part of an import-time circular dependency; imported by 115 files; imports 21 project files
+### `django/db/models/options.py`
 - **Type:** circular_dependency
 - **Severity:** 5
-- **Caution score:** 99.6/100
-- Part of an import-time circular dependency; imported by 44 files; a function with complexity 30
+- **Caution score:** 98.8/100
+- Part of an import-time circular dependency; 948 lines of code; 6 except blocks that neither log nor re-raise
+### `django/db/models/constraints.py`
+- **Type:** circular_dependency
+- **Severity:** 5
+- **Caution score:** 98.6/100
+- Part of an import-time circular dependency; a function with complexity 33; 654 lines of code
 
 ## Change Hotspots
 
-_Not available: git log took longer than 120 seconds_
+Files that changed most in the last 365 days (1013 commits). A file that changes often and is touched by many people is where merge conflicts and regressions tend to start.
+
+| File | Commits | Authors | Last 90 days | Last change |
+|---|---:|---:|---:|---|
+| `django/db/models/sql/query.py` | 20 | 13 | 6 | 2026-12-08 |
+| `django/db/models/query.py` | 24 | 17 | 4 | 2026-11-16 |
+| `django/template/base.py` | 11 | 10 | 3 | 2026-11-23 |
+| `django/contrib/admin/options.py` | 30 | 18 | 2 | 2026-11-11 |
+| `django/http/request.py` | 9 | 9 | 4 | 2026-12-09 |
+| `django/http/response.py` | 12 | 11 | 2 | 2026-11-01 |
+| `django/db/backends/postgresql/features.py` | 9 | 7 | 3 | 2026-12-28 |
+| `django/contrib/admin/utils.py` | 10 | 9 | 2 | 2026-11-04 |
+| `django/db/models/expressions.py` | 10 | 8 | 2 | 2026-12-02 |
+| `django/db/backends/oracle/features.py` | 9 | 5 | 4 | 2026-12-14 |
+| `django/db/backends/base/features.py` | 10 | 6 | 2 | 2026-12-28 |
+| `scripts/pr_quality/check_pr.py` | 9 | 5 | 3 | 2026-10-19 |
+| `django/db/models/query_utils.py` | 7 | 7 | 3 | 2026-10-22 |
+| `django/db/models/lookups.py` | 7 | 6 | 3 | 2026-11-18 |
+| `django/contrib/admin/views/main.py` | 8 | 7 | 2 | 2026-12-01 |
+
+_Lines changed are not shown: this copy of the repository has no file contents (a partial clone), so added and removed lines cannot be counted, and a renamed file counts as a new file._
+
+## Risky and Changing
+
+Files that are fragile to change (high caution score) and also change often. Start here when adding tests or reviewing changes. Risk = caution score scaled by how much the file changes.
+
+| File | Risk | Caution | Change activity | Why fragile | Commits | Authors |
+|---|---:|---:|---:|---|---:|---:|
+| `django/db/models/sql/query.py` | 98.9 | 99.6 | 99.3 | circular import, complex code | 20 | 13 |
+| `django/db/models/query.py` | 98.8 | 99.7 | 99.1 | circular import, complex code | 24 | 17 |
+| `django/contrib/admin/options.py` | 95.4 | 99.8 | 95.6 | circular import, complex code | 30 | 18 |
+| `django/db/models/expressions.py` | 92.1 | 99.7 | 92.4 | circular import, many files depend on it | 10 | 8 |
+| `django/template/base.py` | 90.9 | 94.3 | 96.4 | large file, errors swallowed silently | 11 | 10 |
+| `django/contrib/admin/utils.py` | 87.2 | 94.1 | 92.7 | complex code, imports many files | 10 | 9 |
+| `django/db/models/query_utils.py` | 86.7 | 96.6 | 89.7 | circular import, many files depend on it | 7 | 7 |
+| `django/db/models/lookups.py` | 86.2 | 96.7 | 89.1 | circular import, large file | 7 | 6 |
+| `django/db/models/fields/__init__.py` | 83.5 | 99.8 | 83.7 | circular import, large file | 9 | 8 |
+| `django/db/models/sql/compiler.py` | 83.3 | 95.9 | 86.9 | complex code, large file | 16 | 8 |
 
 ## 🔁 Circular Dependencies
 
-7 import-time, 9 deferred. Import-time cycles load as the modules start and can fail there; deferred ones go through an import inside a function, a type-only import or a dynamic `import()` and are usually intentional.
+10 import-time, 13 deferred. Import-time cycles load as the modules start and can fail there; deferred ones go through an import inside a function, a type-only import or a dynamic `import()` and are usually intentional.
 
 ### Import-time
 
-- `django/__init__.py` _(group of 182 files)_
-- `django/contrib/gis/gdal/__init__.py` _(group of 16 files)_
-- `django/contrib/admin/__init__.py` → `django/contrib/admin/options.py` → `django/contrib/admin/__init__.py` _(group of 14 files)_
+- `django/db/models/__init__.py` → `django/db/models/base.py` → `django/db/models/__init__.py` _(group of 35 files)_
+- `django/core/checks/__init__.py` → `django/core/checks/async_checks.py` → `django/core/checks/__init__.py` _(group of 15 files)_
+- `django/contrib/gis/geos/__init__.py` → `django/contrib/gis/geos/collections.py` → `django/contrib/gis/geos/__init__.py` _(group of 9 files)_
+- `django/contrib/admin/__init__.py` → `django/contrib/admin/options.py` → `django/contrib/admin/__init__.py` _(group of 6 files)_
 - `django/contrib/messages/__init__.py` → `django/contrib/messages/api.py` → `django/contrib/messages/__init__.py` _(group of 4 files)_
-- `django/db/backends/oracle/base.py` → `django/db/backends/oracle/operations.py` → `django/db/backends/oracle/base.py` _(group of 4 files)_
+- `django/db/backends/oracle/base.py` → `django/db/backends/oracle/operations.py` → `django/db/backends/oracle/base.py` _(group of 3 files)_
 - `django/db/backends/sqlite3/base.py` → `django/db/backends/sqlite3/features.py` → `django/db/backends/sqlite3/base.py` _(group of 3 files)_
+- `django/template/__init__.py` → `django/template/autoreload.py` → `django/template/__init__.py` _(group of 3 files)_
+- `django/core/mail/__init__.py` → `django/core/mail/handler.py` → `django/core/mail/__init__.py`
 - `django/db/backends/postgresql/base.py` → `django/db/backends/postgresql/introspection.py` → `django/db/backends/postgresql/base.py`
 
 ### Deferred
 
+- `django/__init__.py` → `django/apps/__init__.py` → `django/apps/config.py` → `django/conf/__init__.py` → `django/utils/warnings.py` → `django/__init__.py` _(group of 182 files)_
+- `django/contrib/gis/gdal/geometries.py` → `django/contrib/gis/geos/__init__.py` → `django/contrib/gis/geos/geometry.py` → `django/contrib/gis/gdal/__init__.py` → `django/contrib/gis/gdal/geometries.py` _(group of 16 files)_
+- `django/contrib/admin/checks.py` → `django/contrib/admin/__init__.py` → `django/contrib/admin/options.py` → `django/contrib/admin/checks.py` _(group of 14 files)_
 - `django/contrib/postgres/expressions.py` → `django/contrib/postgres/fields/__init__.py` → `django/contrib/postgres/fields/array.py` → `django/contrib/postgres/lookups.py` → `django/contrib/postgres/expressions.py` _(group of 7 files)_
+- `django/db/backends/oracle/client.py` → `django/db/backends/oracle/utils.py` → `django/db/backends/oracle/base.py` → `django/db/backends/oracle/client.py` _(group of 4 files)_
 - `django/tasks/__init__.py` → `django/tasks/base.py` → `django/tasks/__init__.py` _(group of 4 files)_
 - `django/contrib/auth/__init__.py` → `django/contrib/auth/models.py` → `django/contrib/auth/__init__.py` _(group of 3 files)_
 - `django/contrib/auth/decorators.py` → `django/contrib/auth/views.py` → `django/contrib/auth/decorators.py`
 - `django/contrib/flatpages/models.py` → `django/contrib/flatpages/views.py` → `django/contrib/flatpages/models.py`
 - `django/contrib/gis/db/models/fields.py` → `django/contrib/gis/db/models/lookups.py` → `django/contrib/gis/db/models/fields.py`
-- `django/contrib/gis/geos/libgeos.py` → `django/contrib/gis/geos/prototypes/threadsafe.py` → `django/contrib/gis/geos/libgeos.py`
-- `django/contrib/sessions/backends/db.py` → `django/contrib/sessions/models.py` → `django/contrib/sessions/backends/db.py`
-- `django/db/migrations/serializer.py` → `django/db/migrations/writer.py` → `django/db/migrations/serializer.py`
+- _...and 3 more_
 ## Key Execution Paths
 
 To understand specific scenarios, see the entry-based execution paths:
@@ -388,4 +430,4 @@ To understand specific scenarios, see the entry-based execution paths:
 
 ---
 
-<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.10.1. Try it on your own code: `uvx gnost onboard .`</sub>
+<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.12.0rc1. Try it on your own code: `uvx gnost onboard .`</sub>

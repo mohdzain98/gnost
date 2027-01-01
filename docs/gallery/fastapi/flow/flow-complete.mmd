@@ -118,6 +118,8 @@ flowchart TD
   docs_src_dependencies_tutorial008d_non_an_py["docs_src/dependencies/tutorial008d_non_an.py"]
   docs_src_dependencies_tutorial008e_py["docs_src/dependencies/tutorial008e.py"]
   docs_src_dependencies_tutorial008e_non_an_py["docs_src/dependencies/tutorial008e_non_an.py"]
+  docs_src_dependencies_tutorial010b_py["docs_src/dependencies/tutorial010b.py"]
+  docs_src_dependencies_tutorial010b_non_an_py["docs_src/dependencies/tutorial010b_non_an.py"]
   docs_src_dependencies_tutorial011_py["docs_src/dependencies/tutorial011.py"]
   docs_src_dependencies_tutorial011_non_an_py["docs_src/dependencies/tutorial011_non_an.py"]
   docs_src_dependencies_tutorial012_py["docs_src/dependencies/tutorial012.py"]
@@ -127,6 +129,8 @@ flowchart TD
   docs_src_dependency_testing_tutorial001_py["docs_src/dependency_testing/tutorial001.py"]
   docs_src_dependency_testing_tutorial001_non_an_py["docs_src/dependency_testing/tutorial001_non_an.py"]
   docs_src_encoder_tutorial001_py["docs_src/encoder/tutorial001.py"]
+  docs_src_events_github_main_py["docs_src/events/github/main.py"]
+  docs_src_events_github_main_non_an_py["docs_src/events/github/main_non_an.py"]
   docs_src_events_tutorial001_py["docs_src/events/tutorial001.py"]
   docs_src_events_tutorial002_py["docs_src/events/tutorial002.py"]
   docs_src_events_tutorial003_py["docs_src/events/tutorial003.py"]
@@ -171,6 +175,9 @@ flowchart TD
   docs_src_header_params_tutorial003_py["docs_src/header_params/tutorial003.py"]
   docs_src_header_params_tutorial003_non_an_py["docs_src/header_params/tutorial003_non_an.py"]
   docs_src_json_base64_bytes_tutorial001_py["docs_src/json_base64_bytes/tutorial001.py"]
+  docs_src_mcp__tutorial001_py["docs_src/mcp_/tutorial001.py"]
+  docs_src_mcp__tutorial002_py["docs_src/mcp_/tutorial002.py"]
+  docs_src_mcp__tutorial003_py["docs_src/mcp_/tutorial003.py"]
   docs_src_metadata_tutorial001_py["docs_src/metadata/tutorial001.py"]
   docs_src_metadata_tutorial001_1_py["docs_src/metadata/tutorial001_1.py"]
   docs_src_metadata_tutorial002_py["docs_src/metadata/tutorial002.py"]
@@ -380,6 +387,7 @@ flowchart TD
   fastapi__compat_shared_py["fastapi/_compat/shared.py"]
   fastapi__compat_v2_py["fastapi/_compat/v2.py"]
   fastapi__form_limits_py["fastapi/_form_limits.py"]
+  fastapi__mcp_py["fastapi/_mcp.py"]
   fastapi_applications_py["fastapi/applications.py"]
   fastapi_background_py["fastapi/background.py"]
   fastapi_concurrency_py["fastapi/concurrency.py"]
@@ -588,6 +596,8 @@ flowchart TD
   docs_src_dependencies_tutorial008d_non_an_py --> fastapi___init___py
   docs_src_dependencies_tutorial008e_py --> fastapi___init___py
   docs_src_dependencies_tutorial008e_non_an_py --> fastapi___init___py
+  docs_src_dependencies_tutorial010b_py --> fastapi___init___py
+  docs_src_dependencies_tutorial010b_non_an_py --> fastapi___init___py
   docs_src_dependencies_tutorial011_py --> fastapi___init___py
   docs_src_dependencies_tutorial011_non_an_py --> fastapi___init___py
   docs_src_dependencies_tutorial012_py --> fastapi___init___py
@@ -602,6 +612,10 @@ flowchart TD
   docs_src_dependency_testing_tutorial001_non_an_py --> fastapi_testclient_py
   docs_src_encoder_tutorial001_py --> fastapi___init___py
   docs_src_encoder_tutorial001_py --> fastapi_encoders_py
+  docs_src_events_github_main_py --> fastapi___init___py
+  docs_src_events_github_main_py --> fastapi_responses_py
+  docs_src_events_github_main_non_an_py --> fastapi___init___py
+  docs_src_events_github_main_non_an_py --> fastapi_responses_py
   docs_src_events_tutorial001_py --> fastapi___init___py
   docs_src_events_tutorial002_py --> fastapi___init___py
   docs_src_events_tutorial003_py --> fastapi___init___py
@@ -656,6 +670,9 @@ flowchart TD
   docs_src_header_params_tutorial003_py --> fastapi___init___py
   docs_src_header_params_tutorial003_non_an_py --> fastapi___init___py
   docs_src_json_base64_bytes_tutorial001_py --> fastapi___init___py
+  docs_src_mcp__tutorial001_py --> fastapi___init___py
+  docs_src_mcp__tutorial002_py --> fastapi___init___py
+  docs_src_mcp__tutorial003_py --> fastapi___init___py
   docs_src_metadata_tutorial001_py --> fastapi___init___py
   docs_src_metadata_tutorial001_1_py --> fastapi___init___py
   docs_src_metadata_tutorial002_py --> fastapi___init___py
@@ -923,9 +940,12 @@ flowchart TD
   fastapi__compat_v2_py --> fastapi_openapi_constants_py
   fastapi__compat_v2_py -.-> fastapi_params_py
   fastapi__compat_v2_py --> fastapi_types_py
+  fastapi__mcp_py -.-> fastapi_applications_py
+  fastapi__mcp_py --> fastapi_routing_py
   fastapi_applications_py ==> fastapi___init___py
   fastapi_applications_py ==> fastapi__body_limit_py
   fastapi_applications_py --> fastapi__form_limits_py
+  fastapi_applications_py -.-> fastapi__mcp_py
   fastapi_applications_py --> fastapi_datastructures_py
   fastapi_applications_py ==> fastapi_exception_handlers_py
   fastapi_applications_py --> fastapi_exceptions_py
@@ -1038,8 +1058,8 @@ flowchart TD
   fastapi_utils_py --> fastapi_datastructures_py
   fastapi_utils_py --> fastapi_exceptions_py
   fastapi_utils_py -.-> fastapi_routing_py
-  linkStyle 482,486,489,491,493,496,501,502,505,509,511,513,516,523,531,533,539,544,548,555,558,559,571,572,577,584,598,605,610 stroke:#d32f2f,stroke-width:3px
-  linkStyle 484,504,508,510,519,521,524,527,530,534,537,541,542,545,546,547,549,552,553,560,561,562,563,564,566,568,573,575,576,578,580,591,597,599,611,612,613 stroke:#f57c00,stroke-width:2px
-  linkStyle 495,499,518,615 stroke:#f57c00,stroke-width:2px
+  linkStyle 491,495,498,500,502,505,512,513,517,521,523,525,528,535,543,545,551,556,560,567,570,571,583,584,589,596,610,617,622 stroke:#d32f2f,stroke-width:3px
+  linkStyle 493,511,516,520,522,531,533,536,539,542,546,549,553,554,557,558,559,561,564,565,572,573,574,575,576,578,580,585,587,588,590,592,603,609,611,623,624,625 stroke:#f57c00,stroke-width:2px
+  linkStyle 504,508,510,515,530,627 stroke:#f57c00,stroke-width:2px
   classDef cycle stroke:#d32f2f,stroke-width:3px
   class fastapi___init___py,fastapi__body_limit_py,fastapi__compat___init___py,fastapi__compat_v2_py,fastapi_applications_py,fastapi_dependencies_utils_py,fastapi_exception_handlers_py,fastapi_openapi_utils_py,fastapi_param_functions_py,fastapi_routing_py,fastapi_security_oauth2_py,fastapi_telemetry__asgi_py,fastapi_utils_py cycle

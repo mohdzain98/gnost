@@ -5,7 +5,7 @@ _Generated automatically by <a href='https://gnost.readthedocs.io'>GNOST</a>._
 ## Project Overview
 
 - **Root:** `https://github.com/vercel/next.js`
-- **Languages:** python (2), javascript (2110), typescript (3675)
+- **Languages:** python (2), javascript (2110), typescript (3681), go (27)
 - **Framework:** Next.js, React
 
 ## Summary Table
@@ -13,20 +13,22 @@ _Generated automatically by <a href='https://gnost.readthedocs.io'>GNOST</a>._
 | Language | Files | LOC |
 |---|---:|---:|
 | CSS | 744 | 35201 |
+| Go | 91 | 8278 |
 | HTML | 15 | 149 |
-| JavaScript | 11844 | 1077420 |
+| JavaScript | 11847 | 1077484 |
 | Python | 2 | 369 |
-| TypeScript | 15779 | 997482 |
+| TypeScript | 15799 | 1001846 |
 
 ## Stats Table
 
 | Language | Files | Code | Comments | Blanks | LOC |
 |---|---:|---:|---:|---:|---:|
 | CSS | 744 | 27003 | 4963 | 3235 | 35201 |
+| Go | 91 | 6537 | 1188 | 553 | 8278 |
 | HTML | 15 | 147 | 1 | 1 | 149 |
-| JavaScript | 11844 | 1047732 | 8681 | 21007 | 1077420 |
+| JavaScript | 11847 | 1047809 | 8666 | 21009 | 1077484 |
 | Python | 2 | 302 | 7 | 60 | 369 |
-| TypeScript | 15779 | 845915 | 54014 | 97553 | 997482 |
+| TypeScript | 15799 | 849931 | 54089 | 97826 | 1001846 |
 
 ## Get it running
 
@@ -64,6 +66,10 @@ _Read from this project's own files. Each line names its source; nothing is gues
 - `.github/actions/pr-stack-ci-gate/src/index.ts` — Common JS entry filename
 - `.github/actions/validate-docs-links/src/index.ts` — Common JS entry filename
 - `bench/next-minimal-server/bin/minimal-server.js` — Server listen() call
+- `crates/next-api/src/templates/go_route_adapter_main.go` — func main in package main
+- `crates/next-api/src/templates/go_route_main.go` — func main in package main
+- `crates/next-api/src/templates/go_routes_adapter_main.go` — func main in package main
+- `crates/next-api/src/templates/go_routes_main.go` — func main in package main
 - `evals/evals/agent-041-optimize-ppr-shell/EVAL.ts` — Server listen() call
 - `evals/evals/agent-063-request-insights-retrospective/eval-setup.mjs` — Server listen() call
 - `examples/custom-server/server.ts` — Server listen() call
@@ -88,10 +94,12 @@ _Read from this project's own files. Each line names its source; nothing is gues
 - `packages/next/src/server/lib/worker-utils.ts` — Server listen() call
 - `packages/next/src/server/next.ts` — Server listen() call
 - `packages/next/src/server/normalizers/built/app/index.ts` — Common JS entry filename
+- `packages/next/src/server/switchyard/bootstrap/main.go` — func main in package main
 - `packages/tracing-napi/src/index.ts` — Common JS entry filename
 - `scripts/minimal-server.js` — Server listen() call
 - `turbopack/crates/turbopack-create-test-app/src/templates/vite-server.mjs` — Server listen() call
 - `turbopack/crates/turbopack-ecmascript-runtime/js/src/main.js` — Common JS entry filename
+- `turbopack/crates/turbopack-go/src/declarations.go` — func main in package main
 - `turbopack/scripts/analyze_cache_effectiveness.py` — __main__ guard
 
 ## Execution Flow (High Level)
@@ -102,7 +110,7 @@ _Read from this project's own files. Each line names its source; nothing is gues
 - `.github/actions/pr-stack-ci-gate/src/index.ts` → `.github/actions/pr-stack-ci-gate/src/gate.ts`
 - `.github/actions/validate-docs-links/src/index.ts`
 
-_(63790 additional paths omitted for clarity.)_
+_(65272 additional paths omitted for clarity.)_
 
 ## Execution Flow (Overview)
 
@@ -177,7 +185,7 @@ flowchart TD
   dir_packages_next_mcp_src["packages/next-mcp/src<br/>2 files"]
   dir_packages_next_routing_src["packages/next-routing/src<br/>4 files"]
   dir_packages_next__storybook["packages/next/.storybook<br/>4 files"]
-  dir_packages_next_src["packages/next/src<br/>866 files"]
+  dir_packages_next_src["packages/next/src<br/>876 files"]
   dir_packages_react_refresh_utils["packages/react-refresh-utils<br/>1 file"]
   dir_packages_react_refresh_utils_internal["packages/react-refresh-utils/internal<br/>1 file"]
   dir_turbopack_crates_turbopack_node["turbopack/crates/turbopack-node<br/>4 files"]
@@ -231,7 +239,7 @@ flowchart TD
 - `.github/actions/validate-docs-links/src/index.ts`
 - `.github/actions/warm-go-build-cache/needs-go.mjs`
 - `apps/bundle-analyzer/components/index.ts`
-- _...and 890 more (closest to an entry point listed first)_
+- _...and 902 more (closest to an entry point listed first)_
 
 ### Core Logic
 
@@ -250,7 +258,7 @@ flowchart TD
 - `bench/basic-app/app/ui/api-token.js`
 - `bench/basic-app/app/ui/avatar.js`
 - `bench/basic-app/app/ui/billing-meter.js`
-- _...and 1334 more (closest to an entry point listed first)_
+- _...and 1343 more (closest to an entry point listed first)_
 
 ### Supporting / Leaf Code
 
@@ -259,6 +267,8 @@ flowchart TD
 - `.github/actions/pr-auto-label/src/index.ts`
 - `.github/actions/validate-docs-links/src/index.ts`
 - `bench/next-minimal-server/bin/minimal-server.js`
+- `crates/next-api/src/templates/go_route_main.go`
+- `crates/next-api/src/templates/go_routes_main.go`
 - `evals/evals/agent-041-optimize-ppr-shell/EVAL.ts`
 - `evals/evals/agent-063-request-insights-retrospective/eval-setup.mjs`
 - `examples/custom-server/server.ts`
@@ -267,9 +277,7 @@ flowchart TD
 - `packages/next-polyfill-module/src/index.js`
 - `packages/next-polyfill-nomodule/src/index.js`
 - `packages/next/src/cli/internal/turbo-trace-server.ts`
-- `packages/next/src/compiled/edge-runtime/index.js`
-- `packages/next/src/compiled/httpxy/index.js`
-- _...and 1214 more (closest to an entry point listed first)_
+- _...and 1227 more (closest to an entry point listed first)_
 
 ## 📘 First Files to Read
 - **`packages/next/.storybook/decorators/with-shadow-portal.tsx`**
@@ -280,17 +288,17 @@ flowchart TD
   - Core logic file referenced by multiple execution paths
 - **`packages/next/src/server/config-shared.ts`**
   - Core logic file referenced by multiple execution paths
-- **`packages/next/src/lib/constants.ts`**
-  - Core logic file referenced by multiple execution paths
 - **`packages/next/src/client/index.tsx`**
+  - Core logic file referenced by multiple execution paths
+- **`packages/next/src/lib/constants.ts`**
   - Core logic file referenced by multiple execution paths
 - **`packages/next/src/client/app-index.tsx`**
   - Core logic file referenced by multiple execution paths
 - **`packages/next/src/next-devtools/dev-overlay/shared.ts`**
   - Core logic file referenced by multiple execution paths
-- **`packages/next/src/client/router.ts`**
-  - Core logic file referenced by multiple execution paths
 - **`packages/next/src/types.ts`**
+  - Core logic file referenced by multiple execution paths
+- **`packages/next/src/server/route-matches/route-match.ts`**
   - Core logic file referenced by multiple execution paths
 
 ## ⚠️ Caution Areas
@@ -299,72 +307,112 @@ flowchart TD
 - **Severity:** 5
 - **Caution score:** 99.8/100 (partial: some checks need Python)
 - Part of an import-time circular dependency; about 458 branches (estimated); 3,828 lines of code
-### `packages/next/src/server/app-render/app-render.tsx`
-- **Type:** circular_dependency
-- **Severity:** 5
-- **Caution score:** 99.8/100 (partial: some checks need Python)
-- Part of an import-time circular dependency; about 1113 branches (estimated); 10,517 lines of code
-### `packages/next/src/server/config-shared.ts`
-- **Type:** circular_dependency
-- **Severity:** 5
-- **Caution score:** 99.8/100 (partial: some checks need Python)
-- Part of an import-time circular dependency; imported by 59 files; about 606 branches (estimated)
-### `packages/next/src/server/config.ts`
-- **Type:** circular_dependency
-- **Severity:** 5
-- **Caution score:** 99.8/100 (partial: some checks need Python)
-- Part of an import-time circular dependency; about 519 branches (estimated); 2,656 lines of code
-### `packages/next/src/server/base-server.ts`
-- **Type:** circular_dependency
-- **Severity:** 5
-- **Caution score:** 99.6/100 (partial: some checks need Python)
-- Part of an import-time circular dependency; about 643 branches (estimated); 3,197 lines of code
 ### `packages/next/src/server/dev/hot-reloader-turbopack.ts`
 - **Type:** circular_dependency
 - **Severity:** 5
 - **Caution score:** 99.6/100 (partial: some checks need Python)
 - Part of an import-time circular dependency; about 414 branches (estimated); 2,625 lines of code
-### `packages/next/src/server/dev/hot-reloader-webpack.ts`
-- **Type:** circular_dependency
-- **Severity:** 5
-- **Caution score:** 99.6/100 (partial: some checks need Python)
-- Part of an import-time circular dependency; about 262 branches (estimated); 1,836 lines of code
 ### `packages/next/src/server/lib/router-server.ts`
 - **Type:** circular_dependency
 - **Severity:** 5
 - **Caution score:** 99.6/100 (partial: some checks need Python)
-- Part of an import-time circular dependency; about 325 branches (estimated); 1,430 lines of code
+- Part of an import-time circular dependency; about 408 branches (estimated); 1,596 lines of code
 ### `packages/next/src/server/lib/router-utils/setup-dev-bundler.ts`
 - **Type:** circular_dependency
 - **Severity:** 5
 - **Caution score:** 99.6/100 (partial: some checks need Python)
 - Part of an import-time circular dependency; about 283 branches (estimated); 1,647 lines of code
-### `packages/next/src/server/next-server.ts`
+### `packages/next/src/client/components/render-tree.ts`
 - **Type:** circular_dependency
 - **Severity:** 5
-- **Caution score:** 99.6/100 (partial: some checks need Python)
-- Part of an import-time circular dependency; about 355 branches (estimated); 2,198 lines of code
+- **Caution score:** 99.5/100 (partial: some checks need Python)
+- Part of an import-time circular dependency; about 300 branches (estimated); 2,250 lines of code
+### `packages/next/src/client/components/segment-cache/scheduler.ts`
+- **Type:** circular_dependency
+- **Severity:** 5
+- **Caution score:** 99.2/100 (partial: some checks need Python)
+- Part of an import-time circular dependency; about 397 branches (estimated); 2,639 lines of code
+### `packages/next/src/next-devtools/dev-overlay/container/errors.tsx`
+- **Type:** circular_dependency
+- **Severity:** 5
+- **Caution score:** 99.1/100 (partial: some checks need Python)
+- Part of an import-time circular dependency; 1,531 lines of code; about 193 branches (estimated)
+### `packages/next/src/server/config-shared.ts`
+- **Type:** high_impact
+- **Severity:** 5
+- **Caution score:** 98.9/100 (partial: some checks need Python)
+- Imported by 59 files; about 607 branches (estimated); 2,744 lines of code
+### `packages/next/src/server/config.ts`
+- **Type:** high_complexity
+- **Severity:** 5
+- **Caution score:** 98.8/100 (partial: some checks need Python)
+- About 519 branches (estimated); 2,656 lines of code; imported by 24 files
+### `packages/next/src/server/lib/start-server.ts`
+- **Type:** circular_dependency
+- **Severity:** 5
+- **Caution score:** 98.8/100 (partial: some checks need Python)
+- Part of an import-time circular dependency; 911 lines of code; imports 23 project files
 
 ## Change Hotspots
 
-_Not available: git log took longer than 120 seconds_
+Files that changed most in the last 365 days (490 commits). A file that changes often and is touched by many people is where merge conflicts and regressions tend to start.
+
+| File | Commits | Authors | Last 90 days | Lines changed | Last change |
+|---|---:|---:|---:|---|---|
+| `packages/next/src/server/config-shared.ts` | 14 | 9 | 14 | +117 / -60 | 2026-12-31 |
+| `packages/next/src/server/dev/hot-reloader-turbopack.ts` | 13 | 7 | 13 | +333 / -121 | 2026-12-22 |
+| `packages/next/src/server/lib/router-server.ts` | 13 | 5 | 13 | +1216 / -700 | 2026-12-30 |
+| `packages/next/src/server/config.ts` | 12 | 9 | 12 | +298 / -187 | 2026-12-25 |
+| `run-tests.js` | 11 | 4 | 11 | +592 / -266 | 2026-12-27 |
+| `packages/next/src/server/app-render/app-render.tsx` | 10 | 6 | 10 | +364 / -332 | 2026-12-23 |
+| `packages/next/src/server/config-schema.ts` | 8 | 7 | 8 | +99 / -4 | 2026-12-25 |
+| `packages/next/taskfile.js` | 10 | 3 | 10 | +294 / -290 | 2026-12-29 |
+| `packages/next/src/server/lib/start-server.ts` | 6 | 4 | 6 | +164 / -46 | 2026-12-30 |
+| `packages/next/src/bin/next.ts` | 5 | 4 | 5 | +20 / -10 | 2026-12-23 |
+| `packages/next/src/export/index.ts` | 5 | 4 | 5 | +258 / -89 | 2026-12-22 |
+| `packages/next/src/server/dev/hot-reloader-webpack.ts` | 5 | 4 | 5 | +88 / -10 | 2026-12-22 |
+| `packages/next/src/server/route-modules/route-module.ts` | 7 | 2 | 7 | +1423 / -752 | 2026-12-30 |
+| `packages/next/src/server/send-response.ts` | 7 | 2 | 7 | +1321 / -418 | 2026-12-30 |
+| `packages/next-codemod/bin/upgrade.ts` | 5 | 3 | 5 | +346 / -15 | 2026-12-28 |
+
+## Risky and Changing
+
+Files that are fragile to change (high caution score) and also change often. Start here when adding tests or reviewing changes. Risk = caution score scaled by how much the file changes.
+
+| File | Risk | Caution | Change activity | Why fragile | Commits | Authors |
+|---|---:|---:|---:|---|---:|---:|
+| `packages/next/src/server/config-shared.ts` | 98.8 | 98.9 | 99.9 | many files depend on it, complex code | 14 | 9 |
+| `packages/next/src/server/dev/hot-reloader-turbopack.ts` | 98.3 | 99.6 | 98.7 | circular import, complex code | 13 | 7 |
+| `packages/next/src/server/lib/router-server.ts` | 97.9 | 99.6 | 98.3 | circular import, complex code | 13 | 5 |
+| `packages/next/src/server/config.ts` | 96.9 | 98.8 | 98.1 | complex code, large file | 12 | 9 |
+| `packages/next/src/server/app-render/app-render.tsx` | 94.4 | 98.3 | 96 | complex code, large file | 10 | 6 |
+| `packages/next/src/server/lib/start-server.ts` | 91.1 | 98.8 | 92.2 | circular import, large file | 6 | 4 |
+| `run-tests.js` | 87.5 | 91 | 96.2 | complex code, large file | 11 | 4 |
+| `packages/next/src/server/dev/hot-reloader-webpack.ts` | 86.1 | 96.9 | 88.9 | complex code, large file | 5 | 4 |
+| `packages/next/src/server/route-modules/route-module.ts` | 85.2 | 97.3 | 87.6 | complex code, large file | 7 | 2 |
+| `packages/next/src/server/next-server.ts` | 84.8 | 96.9 | 87.5 | complex code, large file | 5 | 3 |
 
 ## 🔁 Circular Dependencies
 
-7 import-time, 6 deferred. Import-time cycles load as the modules start and can fail there; deferred ones go through an import inside a function, a type-only import or a dynamic `import()` and are usually intentional.
+13 import-time, 7 deferred. Import-time cycles load as the modules start and can fail there; deferred ones go through an import inside a function, a type-only import or a dynamic `import()` and are usually intentional.
 
 ### Import-time
 
-- `packages/next/src/cli/next-test.ts` _(group of 420 files)_
+- `packages/next/src/client/components/app-router-instance.ts` → `packages/next/src/client/components/prefetch.ts` → `packages/next/src/client/components/app-router-instance.ts` _(group of 28 files)_
+- `packages/next/src/next-devtools/dev-overlay-ux.ts` → `packages/next/src/next-devtools/dev-overlay/dev-overlay.tsx` → `packages/next/src/next-devtools/dev-overlay.browser.tsx` → `packages/next/src/next-devtools/dev-overlay-ux.ts` _(group of 19 files)_
+- `packages/next/src/server/dev/hot-reloader-turbopack.ts` → `packages/next/src/server/lib/router-utils/setup-dev-bundler.ts` → `packages/next/src/server/dev/hot-reloader-turbopack.ts` _(group of 6 files)_
 - `examples/cms-payload/components/Media/Image/index.tsx` → `examples/cms-payload/components/Media/index.tsx` → `examples/cms-payload/components/Media/Image/index.tsx` _(group of 3 files)_
 - `bench/vercel/bench.js` → `bench/vercel/project-utils.js` → `bench/vercel/bench.js`
 - `examples/cms-agilitycms/lib/api.ts` → `examples/cms-agilitycms/lib/preview.ts` → `examples/cms-agilitycms/lib/api.ts`
 - `examples/cms-payload/components/Header/MobileMenuModal.tsx` → `examples/cms-payload/components/Header/index.tsx` → `examples/cms-payload/components/Header/MobileMenuModal.tsx`
 - `examples/with-iron-session-cache-components/lib/auth.ts` → `examples/with-iron-session-cache-components/lib/data.ts` → `examples/with-iron-session-cache-components/lib/auth.ts`
 - `examples/with-zustand/src/lib/StoreProvider.tsx` → `examples/with-zustand/src/lib/store.ts` → `examples/with-zustand/src/lib/StoreProvider.tsx`
+- `packages/next/src/client/dev/hot-reloader/pages/hot-reloader-pages.ts` → `packages/next/src/next-devtools/userspace/pages/pages-dev-overlay-setup.tsx` → `packages/next/src/client/dev/hot-reloader/pages/hot-reloader-pages.ts`
+- _...and 3 more_
 
 ### Deferred
 
+- `packages/next/src/cli/next-test.ts` → `packages/next/src/server/config-shared.ts` → `packages/next/src/cli/next-test.ts` _(group of 420 files)_
 - `packages/next/src/export/adaptive/memory-monitor.ts` → `packages/next/src/export/adaptive/worker-session.ts` → `packages/next/src/export/adaptive/types.ts` → `packages/next/src/export/static-generation-profile.ts` → `packages/next/src/export/adaptive/memory-monitor.ts` _(group of 5 files)_
 - `packages/next/src/shared/lib/app-router-types.ts` → `packages/next/src/shared/lib/rsc-transport.ts` → `packages/next/src/shared/lib/app-router-types.ts` _(group of 4 files)_
 - `apps/bundle-analyzer/lib/layout-treemap.ts` → `apps/bundle-analyzer/lib/treemap-layout.ts` → `apps/bundle-analyzer/lib/layout-treemap.ts`
@@ -383,4 +431,4 @@ To understand specific scenarios, see the entry-based execution paths:
 
 ---
 
-<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.10.1. Try it on your own code: `npx gnost-cli onboard .`</sub>
+<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.12.0rc1. Try it on your own code: `npx gnost-cli onboard .`</sub>
