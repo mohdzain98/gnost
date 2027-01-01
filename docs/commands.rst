@@ -166,6 +166,13 @@ Running a command
          go tool gnost <command> [options]    # when pinned with go get -tool (Go 1.24+)
          go run github.com/mohdzain98/gnost/go/cmd/gnost@latest <command> [options]   # once, nothing installed
 
+      ``go run`` asks the Go proxy on every run and reports every failing exit code as 1, so use the installed ``gnost``
+      in CI. To use ``go run`` every day without typing the long name, add an alias to your shell profile:
+
+      .. code-block:: bash
+
+         alias gnost='go run github.com/mohdzain98/gnost/go/cmd/gnost@latest'
+
       The launcher starts the standalone ``gnost`` binary with the same arguments and streams, so every
       command works, including ``mcp``. See :doc:`install` for how it finds or downloads the binary.
 
