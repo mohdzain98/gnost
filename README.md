@@ -51,7 +51,7 @@ Pick the channel you already use. The same version is published to all of them.
 | npm | `npx gnost-cli onboard .` | Node 18+ (no Python) |
 | Docker | `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo ghcr.io/mohdzain98/gnost onboard /repo` | Docker (no Python) |
 | Maven | `mvn io.github.mohdzain98:gnost-maven-plugin:0.12.0:onboard` | Java 8+, Maven 3.6.3+ (no Python) |
-| Go | `go install github.com/mohdzain98/gnost/go/cmd/gnost@latest`, then `gnost onboard .` | Go 1.21+ (no Python), from 0.12.0 |
+| Go | `go install github.com/mohdzain98/gnost/go/cmd/gnost@latest`, then `gnost onboard .` (once: `go run github.com/mohdzain98/gnost/go/cmd/gnost@latest onboard .`) | Go 1.21+ (no Python), from 0.12.0 |
 
 The npm package carries a standalone binary for macOS (Apple silicon), Linux (x86_64) and Windows (x86_64).
 The Maven plugin is small: it uses a matching `gnost` found on your `PATH`, or downloads the same binary once from the

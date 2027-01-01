@@ -121,7 +121,26 @@ Pick the channel you already use.
       GitHub Release of its version and checks it against the ``SHA256SUMS`` of that release. Set ``GNOST_VERBOSE=1`` to see
       which program it uses.
 
-      For a one-off run, ``npx gnost-cli onboard .`` or ``uvx gnost onboard .`` is shorter.
+      The long name is typed only once: after ``go install`` the command is ``gnost``. Go has no shorter name for a
+      package, because the name is the address of the repository.
+
+      To run it once without installing anything (like ``uvx`` and ``npx``), use ``go run``:
+
+      .. code-block:: bash
+
+         go run github.com/mohdzain98/gnost/go/cmd/gnost@latest onboard .
+         go run github.com/mohdzain98/gnost/go/cmd/gnost@v0.12.0 onboard .     # a fixed version
+
+      Go builds the launcher once and keeps it, but it asks the Go proxy on every run (about two seconds, and it needs
+      the network, also for a fixed version). ``go run`` also reports any exit code other than 0 as 1 (with
+      ``exit status N`` on stderr), so a CI step that relies on the exit code of ``gnost analyze`` (3 when the score gate
+      fails) should use the installed ``gnost``. If you want to use ``go run`` every day, an alias hides the length:
+
+      .. code-block:: bash
+
+         alias gnost='go run github.com/mohdzain98/gnost/go/cmd/gnost@latest'
+
+      For other one-off runs, ``npx gnost-cli onboard .`` or ``uvx gnost onboard .`` is shorter.
 
 Gradle is planned for later. Use Docker, ``uvx`` or ``npx`` in Gradle projects meanwhile.
 

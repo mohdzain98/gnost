@@ -164,6 +164,7 @@ Running a command
 
          gnost <command> [options]            # after go install github.com/mohdzain98/gnost/go/cmd/gnost@latest
          go tool gnost <command> [options]    # when pinned with go get -tool (Go 1.24+)
+         go run github.com/mohdzain98/gnost/go/cmd/gnost@latest <command> [options]   # once, nothing installed
 
       The launcher starts the standalone ``gnost`` binary with the same arguments and streams, so every
       command works, including ``mcp``. See :doc:`install` for how it finds or downloads the binary.
