@@ -481,6 +481,7 @@ Links
 - PyPI: https://pypi.org/project/gnost/
 - npm: https://www.npmjs.com/package/gnost-cli
 - Maven Central: https://central.sonatype.com/artifact/io.github.mohdzain98/gnost-maven-plugin
+- Go: https://pkg.go.dev/github.com/mohdzain98/gnost/go
 - Docker: https://github.com/mohdzain98/gnost/pkgs/container/gnost
 - Changelog: https://github.com/mohdzain98/gnost/blob/main/CHANGELOG.md
 - Roadmap: https://github.com/mohdzain98/gnost/blob/main/project-docs/ROADMAP.md

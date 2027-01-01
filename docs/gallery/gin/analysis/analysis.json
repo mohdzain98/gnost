@@ -1,0 +1,4637 @@
+{
+ "id": "566834a2-dfe9-48a2-9375-468bfb97dbe5",
+ "timestamp": "2027-01-01T17:31:22.883142",
+ "target_path": "https://github.com/gin-gonic/gin",
+ "findings": [
+  {
+   "id": "37d47aab-b85c-4afb-b02c-196940f68190",
+   "title": "Function is too complex",
+   "description": "`addRoute` has a cyclomatic complexity of 22 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "high",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 135,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "addRoute",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030045",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 69.0,
+    "cross_references": [
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "d9145af4-cbd5-4784-862d-a44b6e953f86"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "299a8e95-ea26-4967-82c0-f70fd8c7771d",
+   "title": "Function is too complex",
+   "description": "`getValue` has a cyclomatic complexity of 60 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "high",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 421,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "getValue",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030064",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 69.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "ce283a74-1d3a-40b1-9180-30e778b8acc3",
+   "title": "Function is too complex",
+   "description": "`findCaseInsensitivePathRec` has a cyclomatic complexity of 61 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "high",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 718,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "findCaseInsensitivePathRec",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030069",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 69.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "67399442-77ef-494b-8f6c-1f94b686fbcc",
+   "title": "Function is too complex",
+   "description": "`cleanPath` has a cyclomatic complexity of 31 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "high",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "path.go",
+    "line_number": 23,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "cleanPath",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030172",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 69.0,
+    "file_issue_count": 3,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "ace0796f-ed71-4205-9fba-2fc483e5582e",
+   "title": "Function is too complex",
+   "description": "`handleHTTPRequest` has a cyclomatic complexity of 21 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "high",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "gin.go",
+    "line_number": 798,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "handleHTTPRequest",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030192",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 69.0,
+    "cross_references": [
+     "394e9fc9-1d36-4e83-948d-2430409a295e",
+     "e16dd21c-7b58-485a-a7a6-518936ca7ed0",
+     "59f7ad14-68b1-4da1-b493-0fd7e8e0facb"
+    ],
+    "file_issue_count": 4,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "830de9a3-2089-499f-97d8-57425b136bfd",
+   "title": "Function is too complex",
+   "description": "`setByForm` has a cyclomatic complexity of 27 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "high",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/form_mapping.go",
+    "line_number": 292,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "setByForm",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030230",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 69.0,
+    "cross_references": [
+     "e4e1620b-9741-4653-86dd-9076f0727577",
+     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
+     "54d295c9-d3f1-4358-9872-f698d7b73dfc"
+    ],
+    "file_issue_count": 9,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "9bad6a10-45d9-4b28-bf24-d925d9401f7e",
+   "title": "Function is too complex",
+   "description": "`setWithProperType` has a cyclomatic complexity of 25 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "high",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/form_mapping.go",
+    "line_number": 376,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "setWithProperType",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030234",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 69.0,
+    "cross_references": [
+     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+     "54d295c9-d3f1-4358-9872-f698d7b73dfc",
+     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
+     "e4e1620b-9741-4653-86dd-9076f0727577",
+     "830de9a3-2089-499f-97d8-57425b136bfd"
+    ],
+    "file_issue_count": 9,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "0598af21-962d-4def-b99b-0bbd390592bb",
+   "title": "Function is too long",
+   "description": "`getValue` is 260 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "medium",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 421,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "getValue",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030085",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 59.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "c299cdd9-f8bf-4ce5-ab71-229666b545dc",
+   "title": "Function is too long",
+   "description": "`findCaseInsensitivePathRec` is 253 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "medium",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 718,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "findCaseInsensitivePathRec",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030089",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 59.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "e4225675-1901-4a26-9549-3873fbd335ae",
+   "title": "File is too long",
+   "description": "The file has 1620 lines (limit 500)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "medium",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "context.go",
+    "line_number": 1,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FILE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the file by responsibility; files of one package can use each other without an import.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030147",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 59.0,
+    "cross_references": [
+     "deda214d-e879-4994-923f-52c49edff516",
+     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
+     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
+     "4a094205-fe87-485a-a3ed-817da643d93b"
+    ],
+    "file_issue_count": 6,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "a6967d78-e571-4bda-a3d8-79bf058f7e95",
+   "title": "Function is too complex",
+   "description": "`mapping` has a cyclomatic complexity of 18 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "medium",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/form_mapping.go",
+    "line_number": 100,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "mapping",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030222",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 59.0,
+    "cross_references": [
+     "e4e1620b-9741-4653-86dd-9076f0727577",
+     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+     "830de9a3-2089-499f-97d8-57425b136bfd",
+     "54d295c9-d3f1-4358-9872-f698d7b73dfc"
+    ],
+    "file_issue_count": 9,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "3a6f4d20-dda9-48d3-94da-87681b824c9c",
+   "title": "Function is too complex",
+   "description": "`TestTreeFindCaseInsensitivePath` has a cyclomatic complexity of 19 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "medium",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree_test.go",
+    "line_number": 1069,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "TestTreeFindCaseInsensitivePath",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030159",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 59.0,
+    "file_issue_count": 2,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
+   "title": "File is too long",
+   "description": "The file has 970 lines (limit 500)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 1,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FILE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the file by responsibility; files of one package can use each other without an import.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030098",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "395b25bd-7284-4660-be19-22193e964cd0"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "395b25bd-7284-4660-be19-22193e964cd0",
+   "title": "Function is too long",
+   "description": "`addRoute` is 116 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 135,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "addRoute",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030075",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "d9145af4-cbd5-4784-862d-a44b6e953f86"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 231,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946192",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "395b25bd-7284-4660-be19-22193e964cd0"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "d9145af4-cbd5-4784-862d-a44b6e953f86",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 244,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946210",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "395b25bd-7284-4660-be19-22193e964cd0"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "a6bff4d6-7e29-462c-99fc-7efd0f19f1ab",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 263,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946217",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "e12d3082-5456-4b61-91d3-84920c0f08c8",
+   "title": "Function is too complex",
+   "description": "`insertChild` has a cyclomatic complexity of 14 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 289,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "insertChild",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030059",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "a93e2ab2-da3a-415b-83fb-78925df59232",
+   "title": "Function is too long",
+   "description": "`insertChild` is 112 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 289,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "insertChild",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030080",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "295cadb4-f396-4378-b251-24f7180703ac",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 299,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946223",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "4d484ceb-b2a8-4c09-9658-ffda7a586f94",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 305,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946228",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "404c0070-7c7f-4164-a929-342cc8ce103a",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 346,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946232",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "af684c74-2d84-4a6d-8817-25f93f087356",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 356,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946239",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "b84e8062-757f-46df-9beb-70a93a4ef2df",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 366,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946244",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "e3ad03f0-6714-4b36-a7e1-43243a9b03cd",
+   "title": "Code is nested too deeply",
+   "description": "`getValue` nests blocks 8 levels deep (limit 4)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 421,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "getValue",
+    "class_name": null
+   },
+   "rule_id": "MNT-DEEP-NESTING",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return early on errors, extract the inner part into a function, or flatten the conditions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030103",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "f51437e4-749f-4911-89ee-390f5c6915a6",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 597,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946249",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "42311946-e2e9-44cd-a5ad-b5d2befb44e1",
+   "title": "Code is nested too deeply",
+   "description": "`findCaseInsensitivePathRec` nests blocks 7 levels deep (limit 4)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 718,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "findCaseInsensitivePathRec",
+    "class_name": null
+   },
+   "rule_id": "MNT-DEEP-NESTING",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return early on errors, extract the inner part into a function, or flatten the conditions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030108",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "414da827-dbf0-4979-9e38-a983aacd1394",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 954,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946253",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "c153017a-c73a-4ce9-bb71-b58e8542bca0",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "routergroup.go",
+    "line_number": 131,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946271",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "6176a57e-c942-4451-ba61-2e61c33a04fd",
+     "05aeae96-7577-4f09-a70e-4c9cc8908a7b",
+     "58b26e40-249d-407b-b071-b8e44c86eec4"
+    ],
+    "file_issue_count": 4,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "6176a57e-c942-4451-ba61-2e61c33a04fd",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "routergroup.go",
+    "line_number": 222,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946276",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "c153017a-c73a-4ce9-bb71-b58e8542bca0",
+     "05aeae96-7577-4f09-a70e-4c9cc8908a7b",
+     "58b26e40-249d-407b-b071-b8e44c86eec4"
+    ],
+    "file_issue_count": 4,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "58b26e40-249d-407b-b071-b8e44c86eec4",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "routergroup.go",
+    "line_number": 245,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946281",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "c153017a-c73a-4ce9-bb71-b58e8542bca0",
+     "6176a57e-c942-4451-ba61-2e61c33a04fd",
+     "05aeae96-7577-4f09-a70e-4c9cc8908a7b"
+    ],
+    "file_issue_count": 4,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "context.go",
+    "line_number": 264,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946292",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "e4225675-1901-4a26-9549-3873fbd335ae",
+     "deda214d-e879-4994-923f-52c49edff516",
+     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
+     "4a094205-fe87-485a-a3ed-817da643d93b"
+    ],
+    "file_issue_count": 6,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "deda214d-e879-4994-923f-52c49edff516",
+   "title": "Function is too complex",
+   "description": "`ClientIP` has a cyclomatic complexity of 11 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "context.go",
+    "line_number": 1000,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "ClientIP",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030138",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "e4225675-1901-4a26-9549-3873fbd335ae",
+     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
+     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
+     "4a094205-fe87-485a-a3ed-817da643d93b"
+    ],
+    "file_issue_count": 6,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
+   "title": "Function takes too many parameters",
+   "description": "`SetCookie` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "context.go",
+    "line_number": 1198,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "SetCookie",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030151",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "e4225675-1901-4a26-9549-3873fbd335ae",
+     "deda214d-e879-4994-923f-52c49edff516",
+     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
+     "4a094205-fe87-485a-a3ed-817da643d93b"
+    ],
+    "file_issue_count": 6,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "498eadb8-e98c-40d3-b954-f6b58b715c1d",
+   "title": "Function is too complex",
+   "description": "`NegotiateFormat` has a cyclomatic complexity of 11 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "context.go",
+    "line_number": 1531,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "NegotiateFormat",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030142",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "e4225675-1901-4a26-9549-3873fbd335ae",
+     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
+     "deda214d-e879-4994-923f-52c49edff516",
+     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
+     "4a094205-fe87-485a-a3ed-817da643d93b"
+    ],
+    "file_issue_count": 6,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "9b596d60-74b0-4db6-b545-f40fbe669047",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "utils.go",
+    "line_number": 33,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946301",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
+     "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
+     "018fb410-b94c-4357-92a2-c67a1a442401",
+     "c4d98d5d-9c99-4490-b119-0b3b329f14df"
+    ],
+    "file_issue_count": 5,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "utils.go",
+    "line_number": 88,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946306",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
+     "018fb410-b94c-4357-92a2-c67a1a442401",
+     "9b596d60-74b0-4db6-b545-f40fbe669047",
+     "c4d98d5d-9c99-4490-b119-0b3b329f14df"
+    ],
+    "file_issue_count": 5,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "c4d98d5d-9c99-4490-b119-0b3b329f14df",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "utils.go",
+    "line_number": 108,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946310",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "018fb410-b94c-4357-92a2-c67a1a442401",
+     "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
+     "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
+     "9b596d60-74b0-4db6-b545-f40fbe669047"
+    ],
+    "file_issue_count": 5,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "018fb410-b94c-4357-92a2-c67a1a442401",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "utils.go",
+    "line_number": 126,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946314",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
+     "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
+     "9b596d60-74b0-4db6-b545-f40fbe669047",
+     "c4d98d5d-9c99-4490-b119-0b3b329f14df"
+    ],
+    "file_issue_count": 5,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "utils.go",
+    "line_number": 159,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946318",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "018fb410-b94c-4357-92a2-c67a1a442401",
+     "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
+     "9b596d60-74b0-4db6-b545-f40fbe669047",
+     "c4d98d5d-9c99-4490-b119-0b3b329f14df"
+    ],
+    "file_issue_count": 5,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "7b32dd50-a165-4c0a-9b79-e30bb15aa4dd",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "mode.go",
+    "line_number": 78,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946326",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "file_issue_count": 1,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "dfe2a904-6c2b-44a2-86c6-d9b2f2e2b866",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "render/html.go",
+    "line_number": 100,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946360",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "file_issue_count": 1,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "b18ad221-8abe-4c17-b91f-bb380c3446b1",
+   "title": "panic in library code",
+   "description": "`panic` in library code stops the caller's program",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "render/redirect.go",
+    "line_number": 23,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "ROB-PANIC",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return an error and let the caller decide. Keep panic for main, init and Must... functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "robustness",
+   "timestamp": "2027-01-01T17:31:22.946367",
+   "tags": [
+    "error_handling",
+    "go",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "file_issue_count": 1,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "bf93a09d-322a-4555-89bd-5ba61742ea1e",
+   "title": "Function is too long",
+   "description": "`cleanPath` is 113 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "path.go",
+    "line_number": 23,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "cleanPath",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030176",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "file_issue_count": 3,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "92d6cdfe-ee4a-4960-b840-85e4934aebcc",
+   "title": "Code is nested too deeply",
+   "description": "`cleanPath` nests blocks 5 levels deep (limit 4)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "path.go",
+    "line_number": 23,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "cleanPath",
+    "class_name": null
+   },
+   "rule_id": "MNT-DEEP-NESTING",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return early on errors, extract the inner part into a function, or flatten the conditions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030181",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "file_issue_count": 3,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "59f7ad14-68b1-4da1-b493-0fd7e8e0facb",
+   "title": "File is too long",
+   "description": "The file has 951 lines (limit 500)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "gin.go",
+    "line_number": 1,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FILE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the file by responsibility; files of one package can use each other without an import.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030201",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "394e9fc9-1d36-4e83-948d-2430409a295e",
+     "ace0796f-ed71-4205-9fba-2fc483e5582e",
+     "e16dd21c-7b58-485a-a7a6-518936ca7ed0"
+    ],
+    "file_issue_count": 4,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "394e9fc9-1d36-4e83-948d-2430409a295e",
+   "title": "Function is too long",
+   "description": "`handleHTTPRequest` is 76 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "gin.go",
+    "line_number": 798,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "handleHTTPRequest",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030197",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "ace0796f-ed71-4205-9fba-2fc483e5582e",
+     "e16dd21c-7b58-485a-a7a6-518936ca7ed0",
+     "59f7ad14-68b1-4da1-b493-0fd7e8e0facb"
+    ],
+    "file_issue_count": 4,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "e4e1620b-9741-4653-86dd-9076f0727577",
+   "title": "File is too long",
+   "description": "The file has 610 lines (limit 500)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/form_mapping.go",
+    "line_number": 1,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FILE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the file by responsibility; files of one package can use each other without an import.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030255",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+     "830de9a3-2089-499f-97d8-57425b136bfd",
+     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
+     "54d295c9-d3f1-4358-9872-f698d7b73dfc"
+    ],
+    "file_issue_count": 9,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "54d295c9-d3f1-4358-9872-f698d7b73dfc",
+   "title": "Function is too long",
+   "description": "`mapping` is 63 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/form_mapping.go",
+    "line_number": 100,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "mapping",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030243",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "e4e1620b-9741-4653-86dd-9076f0727577",
+     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+     "830de9a3-2089-499f-97d8-57425b136bfd",
+     "a6967d78-e571-4bda-a3d8-79bf058f7e95"
+    ],
+    "file_issue_count": 9,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+   "title": "Function is too complex",
+   "description": "`tryToSetValue` has a cyclomatic complexity of 14 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/form_mapping.go",
+    "line_number": 171,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "tryToSetValue",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030226",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "e4e1620b-9741-4653-86dd-9076f0727577",
+     "830de9a3-2089-499f-97d8-57425b136bfd",
+     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
+     "54d295c9-d3f1-4358-9872-f698d7b73dfc"
+    ],
+    "file_issue_count": 9,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "4df48bce-a623-4501-b402-a67fc73b41e8",
+   "title": "Function is too long",
+   "description": "`setByForm` is 83 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/form_mapping.go",
+    "line_number": 292,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "setByForm",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030247",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+     "54d295c9-d3f1-4358-9872-f698d7b73dfc",
+     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
+     "e4e1620b-9741-4653-86dd-9076f0727577",
+     "830de9a3-2089-499f-97d8-57425b136bfd"
+    ],
+    "file_issue_count": 9,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "14a0592e-4ac3-435f-8c0e-184f13000bd6",
+   "title": "Function is too long",
+   "description": "`setWithProperType` is 70 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/form_mapping.go",
+    "line_number": 376,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "setWithProperType",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030251",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+     "54d295c9-d3f1-4358-9872-f698d7b73dfc",
+     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
+     "e4e1620b-9741-4653-86dd-9076f0727577",
+     "830de9a3-2089-499f-97d8-57425b136bfd"
+    ],
+    "file_issue_count": 9,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "7c9d5228-58da-42a9-a330-974637327fac",
+   "title": "Function is too complex",
+   "description": "`setTimeField` has a cyclomatic complexity of 12 (limit 10)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/form_mapping.go",
+    "line_number": 491,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "setTimeField",
+    "class_name": null
+   },
+   "rule_id": "MNT-COMPLEXITY",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Split the function into smaller ones, or replace long if/else and switch chains with a map.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030238",
+   "tags": [
+    "go",
+    "complexity",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+     "54d295c9-d3f1-4358-9872-f698d7b73dfc",
+     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
+     "e4e1620b-9741-4653-86dd-9076f0727577",
+     "830de9a3-2089-499f-97d8-57425b136bfd"
+    ],
+    "file_issue_count": 9,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "2f4f2d1a-0f64-40b2-8ac7-f45b91208b83",
+   "title": "Function is too long",
+   "description": "`LoggerWithConfig` is 70 lines long (limit 60)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "logger.go",
+    "line_number": 287,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "LoggerWithConfig",
+    "class_name": null
+   },
+   "rule_id": "MNT-LONG-FUNCTION",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Extract the steps into named functions.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030121",
+   "tags": [
+    "go",
+    "rule_engine",
+    "size"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "file_issue_count": 1,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "726fd0c6-51b3-4b54-85a3-ba3f12019db9",
+   "title": "Function takes too many parameters",
+   "description": "`testMsgPackBodyBinding` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_msgpack_test.go",
+    "line_number": 39,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testMsgPackBodyBinding",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030271",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "file_issue_count": 1,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingEmbeddedStruct` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1014,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingEmbeddedStruct",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030295",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBinding` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1030,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBinding",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030300",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "90e2969b-4cac-4e04-a408-c42fcd9030ba",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingDefaultValue` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1050,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingDefaultValue",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030305",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingForTime` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1111,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingForTime",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030309",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "2c3260e2-7a27-4e49-9a9b-620e1863e316",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingForTimeNotUnixFormat` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1138,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingForTimeNotUnixFormat",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030313",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "3a9060cc-af70-4462-83e1-1d450bbe1fe8",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingForTimeNotFormat` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1159,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingForTimeNotFormat",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030317",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "40f663f1-050b-4ee3-a05f-c5188b47f5dc",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingForTimeFailFormat` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1177,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingForTimeFailFormat",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030321",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "b4f9ea11-c9b5-4b0d-bf9c-aa6f6506f894",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingForTimeFailLocation` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1195,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingForTimeFailLocation",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030325",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "394fac17-f007-43c7-ae45-03dda84325e0",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingIgnoreField` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1213,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingIgnoreField",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030330",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "5c25923b-fee1-4011-85e0-ee445c18f608",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingInvalidName` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1228,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingInvalidName",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030335",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "9c496c0d-4424-4fa0-b830-bef3c2857b93",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingInvalidName2` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1247,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingInvalidName2",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030339",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "3edec0b6-ccee-46ae-9827-f9590ad0b935",
+   "title": "Function takes too many parameters",
+   "description": "`testFormBindingForType` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1265,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testFormBindingForType",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030343",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "262389c1-5ab0-4748-9a83-546bd12d2adf",
+   "title": "Function takes too many parameters",
+   "description": "`testQueryBinding` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1335,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testQueryBinding",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030347",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "ab67e538-c6f9-46d3-958a-5ea7513e18a3",
+   "title": "Function takes too many parameters",
+   "description": "`testQueryBindingFail` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1350,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testQueryBindingFail",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030351",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "b10d5f60-8436-4a0a-8da1-bbddeac375d5",
+   "title": "Function takes too many parameters",
+   "description": "`testQueryBindingBoolFail` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1363,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testQueryBindingBoolFail",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030356",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "99a31b71-9c31-4bf7-808a-5d2f02f472a1",
+   "title": "Function takes too many parameters",
+   "description": "`testBodyBinding` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1376,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testBodyBinding",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030360",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "28b2fb2c-a6d0-4a85-bac4-038e24c7cf11",
+   "title": "Function takes too many parameters",
+   "description": "`testBodyBindingSlice` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1391,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testBodyBindingSlice",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030364",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "19774ac4-1337-4d0a-beaa-52e815ecddfa",
+   "title": "Function takes too many parameters",
+   "description": "`testBodyBindingStringMap` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1405,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testBodyBindingStringMap",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030368",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "1038ee6a-bb0e-4ce2-a5d9-44e7a8ad0489",
+   "title": "Function takes too many parameters",
+   "description": "`testBodyBindingUseNumber` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1431,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testBodyBindingUseNumber",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030424",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "fcdff20b-bb80-41da-b096-17bc61c8dc49",
+   "title": "Function takes too many parameters",
+   "description": "`testBodyBindingUseNumber2` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1450,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testBodyBindingUseNumber2",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030428",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "ed8e5a16-73d3-4a78-8e36-f92228d7ef3a",
+   "title": "Function takes too many parameters",
+   "description": "`testBodyBindingDisallowUnknownFields` takes 6 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1468,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testBodyBindingDisallowUnknownFields",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030432",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "ec8813e0-2fa1-4ab8-b107-bde804760883",
+   "title": "Function takes too many parameters",
+   "description": "`testBodyBindingFail` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1491,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testBodyBindingFail",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030436",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "d2834d6e-4438-4dea-b3b9-2d9c0cde7db5",
+   "title": "Function takes too many parameters",
+   "description": "`testProtoBodyBinding` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1506,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testProtoBodyBinding",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030440",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "de850a79-a7f4-4139-91b6-68ba5c49f1e5",
+   "title": "Function takes too many parameters",
+   "description": "`testProtoBodyBindingFail` takes 7 parameters (limit 5)",
+   "details": null,
+   "clubbed": null,
+   "category": "quality",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 1569,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": "testProtoBodyBindingFail",
+    "class_name": null
+   },
+   "rule_id": "MNT-MANY-PARAMS",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Group related parameters into one struct, or use functional options.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "maintainability",
+   "timestamp": "2027-01-01T17:31:23.030444",
+   "tags": [
+    "go",
+    "rule_engine",
+    "design"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 49.0,
+    "cross_references": [
+     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 79,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "be260bcd-3ce7-4c70-91cb-ce6733e198a0",
+   "title": "Error is checked and neither returned, logged nor used",
+   "description": "The error is checked but not returned, logged or used",
+   "details": null,
+   "clubbed": null,
+   "category": "observability",
+   "severity": "low",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "recovery.go",
+    "line_number": 147,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "OBS-SWALLOWED-ERROR",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Return the error (wrapped with %w for context), log it, or pass it on.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "observability",
+   "timestamp": "2027-01-01T17:31:23.082321",
+   "tags": [
+    "error_handling",
+    "logging",
+    "rule_engine",
+    "go"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 41.0,
+    "file_issue_count": 2,
+    "category_prevalence": 1,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "85f99f0b-c0de-490c-a190-7668d4229052",
+   "title": "Line is too long",
+   "description": "The line is 143 characters (limit 120)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 603,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.153935",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "4f0fa313-ca52-4ed4-818a-9e15c29da87f",
+   "title": "TODO or FIXME comment",
+   "description": "A `XXX` comment is left in the code",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree.go",
+    "line_number": 844,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-TODO",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Finish the work, or move it to the issue tracker.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.153941",
+   "tags": [
+    "go",
+    "todo",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "cross_references": [
+     "d9145af4-cbd5-4784-862d-a44b6e953f86",
+     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+     "37d47aab-b85c-4afb-b02c-196940f68190",
+     "395b25bd-7284-4660-be19-22193e964cd0",
+     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+    ],
+    "file_issue_count": 23,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "05aeae96-7577-4f09-a70e-4c9cc8908a7b",
+   "title": "Line is too long",
+   "description": "The line is 137 characters (limit 120)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "routergroup.go",
+    "line_number": 118,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.153972",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "cross_references": [
+     "c153017a-c73a-4ce9-bb71-b58e8542bca0",
+     "6176a57e-c942-4451-ba61-2e61c33a04fd",
+     "58b26e40-249d-407b-b071-b8e44c86eec4"
+    ],
+    "file_issue_count": 4,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "4a094205-fe87-485a-a3ed-817da643d93b",
+   "title": "Line is too long",
+   "description": "The line is 121 characters (limit 120) (3 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "context.go",
+    "line_number": 626,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.153998",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "cross_references": [
+     "e4225675-1901-4a26-9549-3873fbd335ae",
+     "deda214d-e879-4994-923f-52c49edff516",
+     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
+     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892"
+    ],
+    "file_issue_count": 6,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "e16dd21c-7b58-485a-a7a6-518936ca7ed0",
+   "title": "Line is too long",
+   "description": "The line is 152 characters (limit 120)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "gin.go",
+    "line_number": 221,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.154046",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "cross_references": [
+     "ace0796f-ed71-4205-9fba-2fc483e5582e",
+     "394e9fc9-1d36-4e83-948d-2430409a295e",
+     "59f7ad14-68b1-4da1-b493-0fd7e8e0facb"
+    ],
+    "file_issue_count": 4,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "6bf31e11-2ab0-4015-8a95-d98f5e4b6ab8",
+   "title": "Line is too long",
+   "description": "The line is 184 characters (limit 120)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "tree_test.go",
+    "line_number": 1329,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.154005",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 2,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+   "title": "Line is too long",
+   "description": "The line is 144 characters (limit 120) (2 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/binding_test.go",
+    "line_number": 311,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.154084",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "cross_references": [
+     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+     "90e2969b-4cac-4e04-a408-c42fcd9030ba",
+     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+     "f62e4363-8b8b-4813-a3a8-8b876eb6def6"
+    ],
+    "file_issue_count": 25,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "66ef4c9c-b31e-44c8-9dc9-016b3ce53676",
+   "title": "Line is too long",
+   "description": "The line is 126 characters (limit 120) (2 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "recovery.go",
+    "line_number": 44,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.153914",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 2,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "dd560e41-bf08-4970-ae82-a8051d2749a8",
+   "title": "Line is too long",
+   "description": "The line is 124 characters (limit 120) (2 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "auth.go",
+    "line_number": 68,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.153951",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 1,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "a5bebc96-9d98-4d96-a486-93d61a1dc54c",
+   "title": "Commented-out code",
+   "description": "A comment contains code (3 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "gin_integration_test.go",
+    "line_number": 87,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-COMMENTED-CODE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Delete it; it is in version control if it is needed again.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.153961",
+   "tags": [
+    "go",
+    "dead_code",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 1,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "e44bfceb-8519-4e15-90fb-9476157c5875",
+   "title": "TODO or FIXME comment",
+   "description": "A `TODO` comment is left in the code (2 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "context_test.go",
+    "line_number": 45,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-TODO",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Finish the work, or move it to the issue tracker.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.153985",
+   "tags": [
+    "go",
+    "todo",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 2,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "5a9a10c6-4f15-494b-8a38-04ac5416549a",
+   "title": "Line is too long",
+   "description": "The line is 276 characters (limit 120)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "context_test.go",
+    "line_number": 1629,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.153980",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 2,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "f40f077b-6968-4e4c-b31d-e647960049af",
+   "title": "Line is too long",
+   "description": "The line is 128 characters (limit 120) (2 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "response_writer.go",
+    "line_number": 117,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.154013",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 1,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "0d6df4eb-7f9b-434d-a489-6842178ce8a6",
+   "title": "Line is too long",
+   "description": "The line is 128 characters (limit 120) (5 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "debug_test.go",
+    "line_number": 84,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.154029",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 1,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "f4babab9-0083-41e7-8746-dc5c16ea2f67",
+   "title": "Line is too long",
+   "description": "The line is 140 characters (limit 120) (3 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "logger_test.go",
+    "line_number": 293,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.154038",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 1,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "1d25b24a-dc2a-4f5c-8c54-1ff11fd1e9e5",
+   "title": "Commented-out code",
+   "description": "A comment contains code (2 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/validate_test.go",
+    "line_number": 162,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-COMMENTED-CODE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Delete it; it is in version control if it is needed again.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.154060",
+   "tags": [
+    "go",
+    "dead_code",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 1,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "03a147fc-be63-4a70-a5fc-e33490e10a1a",
+   "title": "Line is too long",
+   "description": "The line is 123 characters (limit 120) (2 in this file, the first is shown)",
+   "details": null,
+   "clubbed": null,
+   "category": "readability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "binding/json_test.go",
+    "line_number": 53,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "RDB-LONG-LINE",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Break the line after a comma, an operator or an opening bracket; gofmt does not do it.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "readability",
+   "timestamp": "2027-01-01T17:31:23.154069",
+   "tags": [
+    "go",
+    "formatting",
+    "rule_engine"
+   ],
+   "extra_data": {
+    "language": "go",
+    "priority_score": 37.0,
+    "file_issue_count": 1,
+    "category_prevalence": 17,
+    "complexity_rank": 1
+   }
+  }
+ ],
+ "analysis_metrics": [
+  {
+   "analyzer_name": "robustness",
+   "execution_time_seconds": 0.06328392028808594,
+   "files_analyzed": 104,
+   "findings_count": 22,
+   "error_count": 0,
+   "warnings_count": 0,
+   "success": true,
+   "error_message": null,
+   "capped_by_severity": {}
+  },
+  {
+   "analyzer_name": "maintainability",
+   "execution_time_seconds": 0.08406400680541992,
+   "files_analyzed": 104,
+   "findings_count": 57,
+   "error_count": 0,
+   "warnings_count": 0,
+   "success": true,
+   "error_message": null,
+   "capped_by_severity": {}
+  },
+  {
+   "analyzer_name": "observability",
+   "execution_time_seconds": 0.051841020584106445,
+   "files_analyzed": 104,
+   "findings_count": 1,
+   "error_count": 0,
+   "warnings_count": 0,
+   "success": true,
+   "error_message": null,
+   "capped_by_severity": {}
+  },
+  {
+   "analyzer_name": "readability",
+   "execution_time_seconds": 0.07170295715332031,
+   "files_analyzed": 104,
+   "findings_count": 17,
+   "error_count": 0,
+   "warnings_count": 0,
+   "success": true,
+   "error_message": null,
+   "capped_by_severity": {}
+  }
+ ],
+ "total_execution_time": 0.2734401226043701,
+ "summary": {
+  "timestamp": "2027-01-01T17:31:23.156420",
+  "target_path": "https://github.com/gin-gonic/gin",
+  "analysis_duration": 0.0,
+  "total_findings": 97,
+  "total_analyzers": 4,
+  "successful_analyzers": 4,
+  "failed_analyzers": 0,
+  "severity_breakdown": {
+   "critical": 0,
+   "high": 7,
+   "medium": 5,
+   "low": 68,
+   "info": 17
+  },
+  "category_breakdown": {
+   "security": 0,
+   "privacy": 0,
+   "quality": 79,
+   "performance": 0,
+   "testability": 0,
+   "readability": 17,
+   "observability": 1,
+   "dependency": 0,
+   "maintainability": 0,
+   "compliance": 0
+  },
+  "risk_score": 18.309278350515466,
+  "risk_level": "MINIMAL",
+  "files_with_issues": 23,
+  "top_problematic_files": [
+   {
+    "file": "binding/binding_test.go",
+    "total": 25,
+    "critical": 0,
+    "high": 0
+   },
+   {
+    "file": "tree.go",
+    "total": 23,
+    "critical": 0,
+    "high": 3
+   },
+   {
+    "file": "binding/form_mapping.go",
+    "total": 9,
+    "critical": 0,
+    "high": 2
+   },
+   {
+    "file": "context.go",
+    "total": 6,
+    "critical": 0,
+    "high": 0
+   },
+   {
+    "file": "utils.go",
+    "total": 5,
+    "critical": 0,
+    "high": 0
+   }
+  ],
+  "remediation_complexity": {
+   "trivial": 0,
+   "simple": 97,
+   "moderate": 0,
+   "complex": 0,
+   "very_complex": 0
+  },
+  "quick_wins": 0,
+  "compliance_issues": {},
+  "analyzer_performance": {
+   "total_execution_time": 0.2708919048309326,
+   "average_time_per_analyzer": 0.06772297620773315,
+   "fastest_analyzer": "observability",
+   "slowest_analyzer": "maintainability",
+   "success_rate": 1.0
+  },
+  "trend_analysis": {
+   "note": "Trend analysis requires historical data",
+   "current_timestamp": "2027-01-01T17:31:22.883142",
+   "baseline_established": true
+  },
+  "analyzed_lines": 23183,
+  "final_score": 9.09,
+  "score": {
+   "method": "density",
+   "final_score": 9.09,
+   "analyzed_lines": 23183,
+   "density": 0.576,
+   "analyzers": {
+    "maintainability": 9.27,
+    "observability": 9.99,
+    "readability": 9.93,
+    "robustness": 9.82
+   }
+  }
+ },
+ "compliance_status": [],
+ "trend_data": [],
+ "analysis_config": {
+  "target_path": "https://github.com/gin-gonic/gin",
+  "file_patterns": [
+   "*.py"
+  ],
+  "exclude_patterns": [],
+  "enabled_analyzers": [],
+  "severity_threshold": "info",
+  "parallel_execution": false,
+  "timeout_seconds": 900,
+  "include_low_confidence": false,
+  "max_findings_per_analyzer": 1000
+ },
+ "gallery_note": "Showing the 97 most severe of 97 listed findings; the score (summary.score) counts all of them."
+}
