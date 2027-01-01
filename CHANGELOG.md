@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Documentation
+
+- **`go run` for the Go launcher:** the install page shows how to run GNOST once without installing it, that `go run` asks the Go proxy each time and reports every failing exit code as 1, and an alias for people who use it daily.
+
 ---
 
 ## [0.12.0] — 2027-01-01
