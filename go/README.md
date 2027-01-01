@@ -38,4 +38,4 @@ There are binaries for macOS (Apple silicon), Linux (x86_64, glibc 2.35 or newer
 ## Work on it
 
 From this folder: `go vet ./...` and `go test ./...`. The tests use a fake release server and need no network. To try a
-local build: `go build -o /tmp/gnost ./cmd/gnost && GNOST_VERSION=0.11.0 GNOST_VERBOSE=1 /tmp/gnost version`.
+local build: `go build -o /tmp/gnost ./cmd/gnost && GNOST_VERSION=0.12.0 GNOST_VERBOSE=1 /tmp/gnost version`.

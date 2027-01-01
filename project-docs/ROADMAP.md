@@ -19,6 +19,7 @@ Ideas and votes go in [discussion #27](https://github.com/mohdzain98/gnost/discu
 | 0.10.0 | Learn your style in JavaScript and TypeScript, a faster and more stable core, and a "blend" profile role |
 | 0.10.1 | Release fix: a cancelled job can no longer let a release publish; macOS builds target macOS 11 or newer |
 | 0.11.0 | One engine: the older, slower code paths are removed; the JavaScript, TypeScript and Java rules of `analyze` run in the core (6 to 7 times faster); `onboard` is much faster on large folders; the `gnost-ui` skill for Tailwind and CSS |
+| 0.12.0 | Go: the flow, the dependency graph and `analyze` read Go, with a small Go launcher (`go install github.com/mohdzain98/gnost/go/cmd/gnost@latest`); import-time and deferred cycles are reported apart; change hotspots work for repositories given by address; a GitHub Copilot writer for skills |
 
 Details for every release are in the [CHANGELOG](../CHANGELOG.md).
 
@@ -26,7 +27,6 @@ Details for every release are in the [CHANGELOG](../CHANGELOG.md).
 
 | Version | Theme |
 |---|---|
-| **0.12.0** | **One new language** for the flow, the dependency graph and `analyze`: Go, with a small Go launcher, so `go install github.com/mohdzain98/gnost/go/cmd/gnost@latest` gives a `gnost` command (Go has no registry: a git tag is the release). |
 | **0.13.0** | **`gnost ask`: tell GNOST what to do in plain words.** `gnost ask "analyze this project and add a badge"` turns a sentence into one GNOST command, shows it and runs it only after you answer `y`. It needs no model and no account: a built-in grammar maps the words to the commands and flags GNOST really has. If the grammar cannot map a sentence, your own agent (Claude Code, Codex or Gemini CLI, the one you chose with `gnost agent use`) can pick the command; that is opt-in and sends only the sentence. Only `summary`, `stats`, `folders`, `files`, `onboard`, `analyze`, `changes` and `skill` can run. |
 | **0.14.0** | **`gnost voice`: say it instead of typing it.** The same flow as `gnost ask`, from a WAV file or push-to-talk (Enter starts, Enter stops). The microphone and speech code is a separate, optional package, `gnost-voice`, so the main install gains no new dependency. GNOST never downloads it by itself, audio stays in memory, and you confirm every command with the keyboard. Later: a listen loop. 0.14.0 ships when the `gnost-voice` helper is ready; if it is not, this release moves to the next one and everything below it moves up. |
 | **0.15.0** | **Skills for any project.** GNOST detects your framework (Django, FastAPI, Spring, Express, Next.js, React and others) and writes the matching skill. It also writes short task playbooks from your own project ("add a route", "add a test", "run and check") that point at a real example file to follow, one skill per service or module in a monorepo, and `gnost skill --check` to flag skills that are out of date. `gnost learn` and the style skill, which read only Python, JavaScript and TypeScript today, also learn Go (and Java). |
