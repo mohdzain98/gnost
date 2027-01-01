@@ -178,6 +178,24 @@ fn a_variable_that_hides_a_constant_is_not_constant() {
 }
 
 #[test]
+fn a_function_in_a_package_variable_has_its_own_names() {
+    let head = "package a\nimport \"os/exec\"\nconst dir = \"/x\"\n";
+    let run = "exec.Command(\"sh\", \"-c\", dir)";
+    let hidden = format!("{head}var f = func(v string) {{\ndir := v\n{run}\n}}\n");
+    assert_eq!(lines(&go(&hidden, "ROB-UNSAFE-EXEC")), vec![6]);
+    let after =
+        format!("{head}func g(v string) {{ dir := v; use(dir) }}\nvar f = func() {{ {run} }}\n");
+    assert!(go(&after, "ROB-UNSAFE-EXEC").is_empty());
+}
+
+#[test]
+fn a_variable_in_a_function_does_not_end_the_function() {
+    let source =
+        "dir := v\nvar err = exec.Command(\"sh\", \"-c\", dir)\nexec.Command(\"sh\", \"-c\", dir)";
+    assert_eq!(exec("\"os/exec\"", source), vec![6, 7]);
+}
+
+#[test]
 fn prints_are_found_except_in_a_command() {
     let calls = "fmt.Println(1)\nfmt.Printf(\"x\")\nfmt.Print()\nprintln(1)\nprint(1)\nfmt.Sprint(1)\nfmt.Fprintln(w, 1)\nx.print(1)";
     let hits = go(&body(calls), "OBS-PRINT-LOGGING");

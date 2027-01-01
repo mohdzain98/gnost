@@ -99,6 +99,15 @@ fn is_unreachable(ctx: &Ctx, call: Node) -> bool {
         })
 }
 
+/// A declaration that can hold calls. A `var` can, as in `var run = func() { ... }`. Inside a function
+/// it is a part of that function, so callers skip it there.
+fn is_declaration(node: Node) -> bool {
+    matches!(
+        node.kind(),
+        "function_declaration" | "method_declaration" | "var_spec"
+    )
+}
+
 /// A declaration that may panic: `init`, `MustCompile`.
 fn may_panic(ctx: &Ctx, declaration: Node) -> bool {
     ctx.field_text(declaration, "name").is_some_and(|name| {
@@ -127,11 +136,7 @@ pub fn library_panic(ctx: &Ctx, hits: &mut Vec<Hit>) {
     let mut end = 0; // of the package-level declaration the walk is in
     let mut allowed = false;
     for &node in &ctx.nodes {
-        let declares = matches!(
-            node.kind(),
-            "function_declaration" | "method_declaration" | "var_spec"
-        );
-        if declares && node.start_byte() >= end {
+        if is_declaration(node) && node.start_byte() >= end {
             end = node.end_byte();
             allowed = may_panic(ctx, node) || count_in(&recovers, node.start_byte(), end) > 0;
         }
@@ -242,9 +247,9 @@ pub fn unsafe_exec(ctx: &Ctx, hits: &mut Vec<Hit>) {
         return;
     }
     let names = Names::read(ctx);
-    let mut declaration = (0, 0); // the package-level function the walk is in
+    let mut declaration = (0, 0); // the package-level function or variable the walk is in
     for &node in &ctx.nodes {
-        if matches!(node.kind(), "function_declaration" | "method_declaration") {
+        if is_declaration(node) && node.start_byte() >= declaration.1 {
             declaration = (node.start_byte(), node.end_byte());
         }
         let (from, to) = declaration;
