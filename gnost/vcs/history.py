@@ -76,6 +76,7 @@ class ChangeHistory:
     reason_kind: Optional[str] = None
     reason: Optional[str] = None
     window_days: int = 365
+    line_counts: bool = True  # False when added and removed lines could not be counted
     commits: int = 0  # commits that were counted
     skipped_commits: int = 0  # bots and giant commits (merges are excluded by git)
     files: Dict[str, FileChange] = field(default_factory=dict)
@@ -109,18 +110,25 @@ class ChangeInsights:
 
 
 class LogParser:
-    """Turns `git log --numstat` output (newest commit first) into per-file counts."""
+    """Turns `git log --numstat` (or `--name-only`) output, newest commit first, into counts."""
 
     _BRACES = re.compile(r"^(.*)\{(.*) => (.*)\}(.*)$")
 
-    def __init__(self, settings: HistorySettings, now: float) -> None:
+    def __init__(
+        self, settings: HistorySettings, now: float, line_counts: bool = True
+    ) -> None:
         self.settings = settings
         self.now = now
+        self.line_counts = line_counts  # False: the log lists names only
         self._renamed: Dict[str, str] = {}  # old path -> the file's name today
 
     def parse(self, text: str) -> ChangeHistory:
         """Count every commit in the log text."""
-        history = ChangeHistory(available=True, window_days=self.settings.days)
+        history = ChangeHistory(
+            available=True,
+            window_days=self.settings.days,
+            line_counts=self.line_counts,
+        )
         recent_after = self.now - self.settings.recent_days * DAY
         for record in text.split(RECORD):
             commit = self._read_record(record)
@@ -154,6 +162,10 @@ class LogParser:
             return None
         changed: List[Tuple[str, int, int]] = []
         for line in body.splitlines():
+            if not self.line_counts:
+                if line.strip():
+                    changed.append((line, 0, 0))  # no renames are followed either
+                continue
             cols = line.split("\t", 2)
             if len(cols) == 3:
                 added, removed, raw = cols
@@ -357,14 +369,18 @@ class HistoryReader:
                 Reason.SHALLOW if "shallow" in problem else Reason.EMPTY, problem
             )
         now = self.clock()
+        counts = not repo.is_partial_clone()  # lines need file contents, which it lacks
         try:
-            log = repo.run(self._log_command(now), cwd=scan_root)
+            log = repo.run(self._log_command(now, counts), cwd=scan_root)
         except GitError as exc:
             return self._unavailable(Reason.ERROR, str(exc))
-        return LogParser(self.settings, now).parse(log)
+        return LogParser(self.settings, now, counts).parse(log)
 
-    def _log_command(self, now: float) -> List[str]:
-        """The one git log call: numstat, renames, mailmap, relative to the scanned folder."""
+    def _log_command(self, now: float, line_counts: bool = True) -> List[str]:
+        """The one git log call: numstat, renames, mailmap, relative to the scanned folder.
+
+        Without `line_counts` it lists names only, which needs no file contents.
+        """
         # An exact timestamp: a date without a time is completed with the current time of
         # day by git, which gave different results at different hours near the epoch.
         start = int(now - self.settings.days * DAY)
@@ -373,8 +389,7 @@ class HistoryReader:
             "log",
             "--no-merges",
             "--use-mailmap",
-            "-M",
-            "--numstat",
+            *(["-M", "--numstat"] if line_counts else ["--name-only", "--no-renames"]),
             "--relative",
             *window,
             "-n",

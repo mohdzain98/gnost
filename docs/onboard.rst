@@ -139,6 +139,12 @@ It needs ``git`` and the history of the repository. If there is none the section
 - A **shallow clone** (the default checkout in CI) has only one commit. Fetch the history: in GitHub
   Actions use ``actions/checkout`` with ``fetch-depth: 0``.
 - A folder that is not a git repository has nothing to report, and nothing is printed.
+
+A repository given by address (``gnost onboard https://github.com/owner/repo``) is a partial clone, with no
+file contents, so added and removed lines cannot be counted. The table then has no "Lines changed" column
+(``lines_added`` and ``lines_removed`` are ``null`` in ``insights.json``), and a renamed file counts as a
+new file. Commits, authors and dates are counted as usual. The same applies to a partial clone you made
+yourself with ``--filter=blob:none``.
 - If git is not installed, the message says so.
 
 Risky and changing

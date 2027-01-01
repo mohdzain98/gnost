@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **Change hotspots work for a repository given by address.** `gnost onboard https://github.com/owner/repo` cloned without file contents and then asked git for the lines added and removed, which fetched every file one commit at a time and failed ("could not fetch ... from promisor remote"), so flask, express and others showed "Not available". A partial clone is now read by names only: commits, authors and dates are counted, the "Lines changed" column is left out, and `lines_added` and `lines_removed` are `null` in `insights.json` (schema 1.7). Renamed files count as new files there.
+
 - **Mixed import cycles:** report the real import-time groups separately from their larger deferred group. Deferred-only files no longer get an import-time circular dependency caution, and cycle examples and 3D flow links show the corresponding kind.
 
 - **`make check`, `make test` and `make analyze` work without activating `.venv`**, as CONTRIBUTING.md says. The Makefile used the Python of `.venv` but did not put its tools (ruff, mypy, bandit, radon) on `PATH`, so 11 tests failed.

@@ -61,6 +61,17 @@ def test_counts_authors_recent_changes_and_lines() -> None:
     assert a.last_changed == NOW - DAY
 
 
+def test_a_names_only_log_counts_commits_and_authors_but_no_lines() -> None:
+    log = record("Ada", NOW - DAY, "a.py", "b.py") + record(
+        "Grace", NOW - 2 * DAY, "a.py"
+    )
+    h = LogParser(HistorySettings(), NOW, line_counts=False).parse(log)
+    assert h.line_counts is False
+    assert (h.files["a.py"].commits, h.files["a.py"].author_count) == (2, 2)
+    assert (h.files["a.py"].added, h.files["a.py"].removed) == (0, 0)
+    assert h.files["b.py"].commits == 1 and h.commits == 2
+
+
 def test_binary_files_count_as_changes_with_no_lines() -> None:
     h = LogParser(HistorySettings(), NOW).parse(record("Ada", NOW, "-\t-\timage.png"))
     assert h.files["image.png"].commits == 1 and h.files["image.png"].added == 0
@@ -386,11 +397,78 @@ def test_onboard_reports_change_hotspots_in_markdown_json_and_terminal(
     assert "Change Hotspots" in out and "app/service.py" in out
 
     data = json.loads((repo / ".gnost" / "insights.json").read_text())
-    assert data["schema_version"] == "1.6"
+    assert data["schema_version"] == "1.7"
     ch = data["change_history"]
     assert ch["available"] is True and ch["files"][0]["path"] == "app/service.py"
     assert ch["files"][0]["commits"] == 4 and ch["files"][0]["authors"] == 3
 
+    jsonschema = pytest.importorskip("jsonschema")
+    schema = json.loads(Path("gnost/schemas/insights.schema.json").read_text())
+    jsonschema.validate(data, schema)
+
+
+def _partial_clone(origin: Path, target: Path) -> Path:
+    """A `--filter=blob:none` clone of origin, as `gnost onboard <address>` makes."""
+    subprocess.run(
+        ["git", "-C", str(origin), "config", "uploadpack.allowFilter", "true"],
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "clone", "-q", "--filter=blob:none", origin.resolve().as_uri()]
+        + [str(target)],
+        check=True,
+        capture_output=True,
+    )
+    return target
+
+
+@needs_git
+def test_a_partial_clone_is_read_without_asking_for_file_contents(
+    tmp_path: Path,
+) -> None:
+    clone = _partial_clone(_app_repo(tmp_path), tmp_path / "remote-copy")
+    calls = []
+
+    class Recording(GitRunner):
+        def run(self, args, cwd, timeout=None, env=None) -> str:
+            calls.append(args)
+            return super().run(args, cwd, timeout, env)
+
+    reader = HistoryReader(HistorySettings(days=36500), runner=Recording())
+    insights = reader.analyze(str(clone), {"app/service.py", "app/util.py"})
+    log = next(a for a in calls if a[0] == "log")
+    assert "--name-only" in log and "--numstat" not in log and "-M" not in log
+    assert insights.history.available and insights.history.line_counts is False
+    assert insights.hotspots[0].change.path == "app/service.py"
+    assert insights.hotspots[0].change.commits == 4
+
+
+@needs_git
+def test_a_full_repository_still_counts_lines(tmp_path: Path) -> None:
+    repo = _app_repo(tmp_path)
+    insights = HistoryReader(HistorySettings(days=36500)).analyze(
+        str(repo), {"app/service.py"}
+    )
+    assert insights.history.line_counts is True
+    assert insights.hotspots[0].change.added > 0
+
+
+@needs_git
+def test_the_reports_of_a_partial_clone_leave_out_the_line_counts(
+    tmp_path: Path,
+) -> None:
+    clone = _partial_clone(_app_repo(tmp_path), tmp_path / "remote-copy")
+    run(path=str(clone), history=HistorySettings(days=36500))
+    md = (clone / ".gnost" / "ONBOARD.md").read_text(encoding="utf-8")
+    table = md[md.index("## Change Hotspots") :]
+    assert "Lines changed |" not in table and "partial clone" in table
+    assert "| 4 | 3 |" in next(
+        line for line in table.splitlines() if line.startswith("| `app/service.py`")
+    )
+    data = json.loads((clone / ".gnost" / "insights.json").read_text())
+    first = data["change_history"]["files"][0]
+    assert first["lines_added"] is None and first["lines_removed"] is None
     jsonschema = pytest.importorskip("jsonschema")
     schema = json.loads(Path("gnost/schemas/insights.schema.json").read_text())
     jsonschema.validate(data, schema)
