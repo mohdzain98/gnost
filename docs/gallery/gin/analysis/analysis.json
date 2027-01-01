@@ -1,10 +1,10 @@
 {
- "id": "566834a2-dfe9-48a2-9375-468bfb97dbe5",
- "timestamp": "2027-01-01T17:31:22.883142",
+ "id": "c59ba4f8-6cc2-44c0-81c2-719e9d2ed6a8",
+ "timestamp": "2027-01-01T18:29:12.413240",
  "target_path": "https://github.com/gin-gonic/gin",
  "findings": [
   {
-   "id": "37d47aab-b85c-4afb-b02c-196940f68190",
+   "id": "57e63dbd-31e5-454c-81c7-6f361feb7407",
    "title": "Function is too complex",
    "description": "`addRoute` has a cyclomatic complexity of 22 (limit 10)",
    "details": null,
@@ -30,20 +30,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030045",
+   "timestamp": "2027-01-01T18:29:12.545435",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 69.0,
     "cross_references": [
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "d9145af4-cbd5-4784-862d-a44b6e953f86"
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "2707d20e-6493-4667-89d4-c5319981ed72"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -51,7 +51,7 @@
    }
   },
   {
-   "id": "299a8e95-ea26-4967-82c0-f70fd8c7771d",
+   "id": "40c025c7-9ebf-4080-a21e-952ec757ede2",
    "title": "Function is too complex",
    "description": "`getValue` has a cyclomatic complexity of 60 (limit 10)",
    "details": null,
@@ -77,21 +77,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030064",
+   "timestamp": "2027-01-01T18:29:12.545454",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 69.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -99,7 +99,7 @@
    }
   },
   {
-   "id": "ce283a74-1d3a-40b1-9180-30e778b8acc3",
+   "id": "daefee50-12d1-4aa2-bb37-71b25382fda3",
    "title": "Function is too complex",
    "description": "`findCaseInsensitivePathRec` has a cyclomatic complexity of 61 (limit 10)",
    "details": null,
@@ -125,21 +125,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030069",
+   "timestamp": "2027-01-01T18:29:12.545459",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 69.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -147,7 +147,7 @@
    }
   },
   {
-   "id": "67399442-77ef-494b-8f6c-1f94b686fbcc",
+   "id": "6fa4756b-4316-4216-8fef-0e9d388a5c0c",
    "title": "Function is too complex",
    "description": "`cleanPath` has a cyclomatic complexity of 31 (limit 10)",
    "details": null,
@@ -173,10 +173,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030172",
+   "timestamp": "2027-01-01T18:29:12.545559",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
@@ -188,7 +188,7 @@
    }
   },
   {
-   "id": "ace0796f-ed71-4205-9fba-2fc483e5582e",
+   "id": "1a1a0643-8dce-40af-b077-6459759fc472",
    "title": "Function is too complex",
    "description": "`handleHTTPRequest` has a cyclomatic complexity of 21 (limit 10)",
    "details": null,
@@ -214,19 +214,19 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030192",
+   "timestamp": "2027-01-01T18:29:12.545580",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 69.0,
     "cross_references": [
-     "394e9fc9-1d36-4e83-948d-2430409a295e",
-     "e16dd21c-7b58-485a-a7a6-518936ca7ed0",
-     "59f7ad14-68b1-4da1-b493-0fd7e8e0facb"
+     "90935491-8503-4df3-9d29-09a3013cf204",
+     "f8842b4e-7231-4297-86ae-8689fceb5a42",
+     "f33f90c2-1951-42d9-b0a5-c0ae25664e95"
     ],
     "file_issue_count": 4,
     "category_prevalence": 79,
@@ -234,7 +234,7 @@
    }
   },
   {
-   "id": "830de9a3-2089-499f-97d8-57425b136bfd",
+   "id": "ee937b2f-c231-4cfb-9884-9cb13ce75e45",
    "title": "Function is too complex",
    "description": "`setByForm` has a cyclomatic complexity of 27 (limit 10)",
    "details": null,
@@ -260,20 +260,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030230",
+   "timestamp": "2027-01-01T18:29:12.545615",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 69.0,
     "cross_references": [
-     "e4e1620b-9741-4653-86dd-9076f0727577",
-     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
-     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
-     "54d295c9-d3f1-4358-9872-f698d7b73dfc"
+     "61a9d3e9-5e21-49e1-8cc0-5bc0e3e97311",
+     "e6c21782-89a4-49a7-9826-010841d72c00",
+     "4159bfae-fc71-45ec-978c-7798b2ea1592",
+     "428a2395-8666-4e10-9911-090e6ee144b8"
     ],
     "file_issue_count": 9,
     "category_prevalence": 79,
@@ -281,7 +281,7 @@
    }
   },
   {
-   "id": "9bad6a10-45d9-4b28-bf24-d925d9401f7e",
+   "id": "26c3d518-57f9-437c-9e2f-9f9e2e70f814",
    "title": "Function is too complex",
    "description": "`setWithProperType` has a cyclomatic complexity of 25 (limit 10)",
    "details": null,
@@ -307,21 +307,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030234",
+   "timestamp": "2027-01-01T18:29:12.545619",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 69.0,
     "cross_references": [
-     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
-     "54d295c9-d3f1-4358-9872-f698d7b73dfc",
-     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
-     "e4e1620b-9741-4653-86dd-9076f0727577",
-     "830de9a3-2089-499f-97d8-57425b136bfd"
+     "428a2395-8666-4e10-9911-090e6ee144b8",
+     "4159bfae-fc71-45ec-978c-7798b2ea1592",
+     "ee937b2f-c231-4cfb-9884-9cb13ce75e45",
+     "e6c21782-89a4-49a7-9826-010841d72c00",
+     "61a9d3e9-5e21-49e1-8cc0-5bc0e3e97311"
     ],
     "file_issue_count": 9,
     "category_prevalence": 79,
@@ -329,7 +329,7 @@
    }
   },
   {
-   "id": "0598af21-962d-4def-b99b-0bbd390592bb",
+   "id": "ade2beaa-fa6c-4db3-a710-bd989ab4c7bd",
    "title": "Function is too long",
    "description": "`getValue` is 260 lines long (limit 60)",
    "details": null,
@@ -355,7 +355,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030085",
+   "timestamp": "2027-01-01T18:29:12.545475",
    "tags": [
     "go",
     "rule_engine",
@@ -365,11 +365,11 @@
     "language": "go",
     "priority_score": 59.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -377,7 +377,7 @@
    }
   },
   {
-   "id": "c299cdd9-f8bf-4ce5-ab71-229666b545dc",
+   "id": "a339cd63-aed0-4eb7-a4a2-c64453056f0f",
    "title": "Function is too long",
    "description": "`findCaseInsensitivePathRec` is 253 lines long (limit 60)",
    "details": null,
@@ -403,7 +403,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030089",
+   "timestamp": "2027-01-01T18:29:12.545479",
    "tags": [
     "go",
     "rule_engine",
@@ -413,11 +413,11 @@
     "language": "go",
     "priority_score": 59.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -425,7 +425,7 @@
    }
   },
   {
-   "id": "e4225675-1901-4a26-9549-3873fbd335ae",
+   "id": "6139250c-d60a-4a9e-b9ea-6a1b19d09a22",
    "title": "File is too long",
    "description": "The file has 1620 lines (limit 500)",
    "details": null,
@@ -451,7 +451,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030147",
+   "timestamp": "2027-01-01T18:29:12.545535",
    "tags": [
     "go",
     "rule_engine",
@@ -461,10 +461,10 @@
     "language": "go",
     "priority_score": 59.0,
     "cross_references": [
-     "deda214d-e879-4994-923f-52c49edff516",
-     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
-     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
-     "4a094205-fe87-485a-a3ed-817da643d93b"
+     "845c1e0e-950e-4aa6-952e-307e31a73bbe",
+     "5eeeaca9-f329-4bb0-99fd-6b26cd27d965",
+     "ab477c7e-71f6-44e2-b7f8-c39ba93b9ac4",
+     "5153a31e-e616-4da5-9d03-188e47a28b19"
     ],
     "file_issue_count": 6,
     "category_prevalence": 79,
@@ -472,7 +472,7 @@
    }
   },
   {
-   "id": "a6967d78-e571-4bda-a3d8-79bf058f7e95",
+   "id": "428a2395-8666-4e10-9911-090e6ee144b8",
    "title": "Function is too complex",
    "description": "`mapping` has a cyclomatic complexity of 18 (limit 10)",
    "details": null,
@@ -498,20 +498,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030222",
+   "timestamp": "2027-01-01T18:29:12.545606",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 59.0,
     "cross_references": [
-     "e4e1620b-9741-4653-86dd-9076f0727577",
-     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
-     "830de9a3-2089-499f-97d8-57425b136bfd",
-     "54d295c9-d3f1-4358-9872-f698d7b73dfc"
+     "61a9d3e9-5e21-49e1-8cc0-5bc0e3e97311",
+     "4159bfae-fc71-45ec-978c-7798b2ea1592",
+     "e6c21782-89a4-49a7-9826-010841d72c00",
+     "ee937b2f-c231-4cfb-9884-9cb13ce75e45"
     ],
     "file_issue_count": 9,
     "category_prevalence": 79,
@@ -519,7 +519,7 @@
    }
   },
   {
-   "id": "3a6f4d20-dda9-48d3-94da-87681b824c9c",
+   "id": "db9f39c9-88c8-438c-a066-d8779269dae8",
    "title": "Function is too complex",
    "description": "`TestTreeFindCaseInsensitivePath` has a cyclomatic complexity of 19 (limit 10)",
    "details": null,
@@ -545,10 +545,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030159",
+   "timestamp": "2027-01-01T18:29:12.545546",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
@@ -560,7 +560,7 @@
    }
   },
   {
-   "id": "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
+   "id": "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
    "title": "File is too long",
    "description": "The file has 970 lines (limit 500)",
    "details": null,
@@ -586,7 +586,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030098",
+   "timestamp": "2027-01-01T18:29:12.545484",
    "tags": [
     "go",
     "rule_engine",
@@ -596,10 +596,10 @@
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "395b25bd-7284-4660-be19-22193e964cd0"
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -607,7 +607,7 @@
    }
   },
   {
-   "id": "395b25bd-7284-4660-be19-22193e964cd0",
+   "id": "2707d20e-6493-4667-89d4-c5319981ed72",
    "title": "Function is too long",
    "description": "`addRoute` is 116 lines long (limit 60)",
    "details": null,
@@ -633,7 +633,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030075",
+   "timestamp": "2027-01-01T18:29:12.545466",
    "tags": [
     "go",
     "rule_engine",
@@ -643,10 +643,10 @@
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "d9145af4-cbd5-4784-862d-a44b6e953f86"
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -654,7 +654,7 @@
    }
   },
   {
-   "id": "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
+   "id": "601ae88e-6b86-4958-9dc4-db2b894baba2",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -680,20 +680,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946192",
+   "timestamp": "2027-01-01T18:29:12.471922",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "395b25bd-7284-4660-be19-22193e964cd0"
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -701,7 +701,7 @@
    }
   },
   {
-   "id": "d9145af4-cbd5-4784-862d-a44b6e953f86",
+   "id": "dd10eb5f-5c41-4544-8418-4997863561ce",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -727,20 +727,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946210",
+   "timestamp": "2027-01-01T18:29:12.471938",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "395b25bd-7284-4660-be19-22193e964cd0"
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -748,7 +748,7 @@
    }
   },
   {
-   "id": "a6bff4d6-7e29-462c-99fc-7efd0f19f1ab",
+   "id": "dcf9b82c-c20d-45c1-8a8e-d1ed765234bb",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -774,21 +774,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946217",
+   "timestamp": "2027-01-01T18:29:12.471946",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -796,7 +796,7 @@
    }
   },
   {
-   "id": "e12d3082-5456-4b61-91d3-84920c0f08c8",
+   "id": "cb622618-2291-4143-b292-3e6f7a281f01",
    "title": "Function is too complex",
    "description": "`insertChild` has a cyclomatic complexity of 14 (limit 10)",
    "details": null,
@@ -822,21 +822,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030059",
+   "timestamp": "2027-01-01T18:29:12.545449",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -844,7 +844,7 @@
    }
   },
   {
-   "id": "a93e2ab2-da3a-415b-83fb-78925df59232",
+   "id": "577b515a-97f4-4097-a83b-e993a23712b7",
    "title": "Function is too long",
    "description": "`insertChild` is 112 lines long (limit 60)",
    "details": null,
@@ -870,7 +870,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030080",
+   "timestamp": "2027-01-01T18:29:12.545471",
    "tags": [
     "go",
     "rule_engine",
@@ -880,11 +880,11 @@
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -892,7 +892,7 @@
    }
   },
   {
-   "id": "295cadb4-f396-4378-b251-24f7180703ac",
+   "id": "26b1c128-3431-463c-9451-1d06785da35c",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -918,21 +918,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946223",
+   "timestamp": "2027-01-01T18:29:12.471951",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -940,7 +940,7 @@
    }
   },
   {
-   "id": "4d484ceb-b2a8-4c09-9658-ffda7a586f94",
+   "id": "f77f55ba-ec6a-46f5-a087-a8d0286990ce",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -966,21 +966,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946228",
+   "timestamp": "2027-01-01T18:29:12.471956",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -988,7 +988,7 @@
    }
   },
   {
-   "id": "404c0070-7c7f-4164-a929-342cc8ce103a",
+   "id": "39aa9f67-9dda-46a2-87de-a6a5ef18eed8",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1014,21 +1014,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946232",
+   "timestamp": "2027-01-01T18:29:12.471961",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -1036,7 +1036,7 @@
    }
   },
   {
-   "id": "af684c74-2d84-4a6d-8817-25f93f087356",
+   "id": "bc251d11-0476-49d9-8af7-49668e53bb6d",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1062,21 +1062,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946239",
+   "timestamp": "2027-01-01T18:29:12.471967",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -1084,7 +1084,7 @@
    }
   },
   {
-   "id": "b84e8062-757f-46df-9beb-70a93a4ef2df",
+   "id": "a3514f21-c5f2-4d5d-9eff-880fb0717688",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1110,21 +1110,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946244",
+   "timestamp": "2027-01-01T18:29:12.471971",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -1132,7 +1132,7 @@
    }
   },
   {
-   "id": "e3ad03f0-6714-4b36-a7e1-43243a9b03cd",
+   "id": "c69934e9-5fcc-41d4-8798-fb7aef73c563",
    "title": "Code is nested too deeply",
    "description": "`getValue` nests blocks 8 levels deep (limit 4)",
    "details": null,
@@ -1158,21 +1158,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030103",
+   "timestamp": "2027-01-01T18:29:12.545492",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -1180,7 +1180,7 @@
    }
   },
   {
-   "id": "f51437e4-749f-4911-89ee-390f5c6915a6",
+   "id": "16a5c931-1392-4660-985d-6dbbd6e33531",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1206,21 +1206,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946249",
+   "timestamp": "2027-01-01T18:29:12.471975",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -1228,7 +1228,7 @@
    }
   },
   {
-   "id": "42311946-e2e9-44cd-a5ad-b5d2befb44e1",
+   "id": "63d13a78-dcf0-4c7a-904d-acb9e4ed43df",
    "title": "Code is nested too deeply",
    "description": "`findCaseInsensitivePathRec` nests blocks 7 levels deep (limit 4)",
    "details": null,
@@ -1254,21 +1254,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030108",
+   "timestamp": "2027-01-01T18:29:12.545496",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -1276,7 +1276,7 @@
    }
   },
   {
-   "id": "414da827-dbf0-4979-9e38-a983aacd1394",
+   "id": "4223d3b1-1603-4e07-af2d-42197d207e17",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1302,21 +1302,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946253",
+   "timestamp": "2027-01-01T18:29:12.471979",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 79,
@@ -1324,7 +1324,7 @@
    }
   },
   {
-   "id": "c153017a-c73a-4ce9-bb71-b58e8542bca0",
+   "id": "565a7a5f-e9e2-4641-b138-19e1ef0a8c5e",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1350,19 +1350,19 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946271",
+   "timestamp": "2027-01-01T18:29:12.472000",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "6176a57e-c942-4451-ba61-2e61c33a04fd",
-     "05aeae96-7577-4f09-a70e-4c9cc8908a7b",
-     "58b26e40-249d-407b-b071-b8e44c86eec4"
+     "27f04283-9878-405d-adb6-b6111cd505bb",
+     "4249488b-1846-4054-acfc-c79e29c63fcf",
+     "b8e48fa3-29d6-4c22-afe5-982bce5aef7b"
     ],
     "file_issue_count": 4,
     "category_prevalence": 79,
@@ -1370,7 +1370,7 @@
    }
   },
   {
-   "id": "6176a57e-c942-4451-ba61-2e61c33a04fd",
+   "id": "b8e48fa3-29d6-4c22-afe5-982bce5aef7b",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1396,19 +1396,19 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946276",
+   "timestamp": "2027-01-01T18:29:12.472005",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "c153017a-c73a-4ce9-bb71-b58e8542bca0",
-     "05aeae96-7577-4f09-a70e-4c9cc8908a7b",
-     "58b26e40-249d-407b-b071-b8e44c86eec4"
+     "27f04283-9878-405d-adb6-b6111cd505bb",
+     "4249488b-1846-4054-acfc-c79e29c63fcf",
+     "565a7a5f-e9e2-4641-b138-19e1ef0a8c5e"
     ],
     "file_issue_count": 4,
     "category_prevalence": 79,
@@ -1416,7 +1416,7 @@
    }
   },
   {
-   "id": "58b26e40-249d-407b-b071-b8e44c86eec4",
+   "id": "4249488b-1846-4054-acfc-c79e29c63fcf",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1442,19 +1442,19 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946281",
+   "timestamp": "2027-01-01T18:29:12.472009",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "c153017a-c73a-4ce9-bb71-b58e8542bca0",
-     "6176a57e-c942-4451-ba61-2e61c33a04fd",
-     "05aeae96-7577-4f09-a70e-4c9cc8908a7b"
+     "27f04283-9878-405d-adb6-b6111cd505bb",
+     "565a7a5f-e9e2-4641-b138-19e1ef0a8c5e",
+     "b8e48fa3-29d6-4c22-afe5-982bce5aef7b"
     ],
     "file_issue_count": 4,
     "category_prevalence": 79,
@@ -1462,7 +1462,7 @@
    }
   },
   {
-   "id": "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
+   "id": "5153a31e-e616-4da5-9d03-188e47a28b19",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1488,20 +1488,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946292",
+   "timestamp": "2027-01-01T18:29:12.472020",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "e4225675-1901-4a26-9549-3873fbd335ae",
-     "deda214d-e879-4994-923f-52c49edff516",
-     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
-     "4a094205-fe87-485a-a3ed-817da643d93b"
+     "845c1e0e-950e-4aa6-952e-307e31a73bbe",
+     "5eeeaca9-f329-4bb0-99fd-6b26cd27d965",
+     "ab477c7e-71f6-44e2-b7f8-c39ba93b9ac4",
+     "6139250c-d60a-4a9e-b9ea-6a1b19d09a22"
     ],
     "file_issue_count": 6,
     "category_prevalence": 79,
@@ -1509,7 +1509,7 @@
    }
   },
   {
-   "id": "deda214d-e879-4994-923f-52c49edff516",
+   "id": "845c1e0e-950e-4aa6-952e-307e31a73bbe",
    "title": "Function is too complex",
    "description": "`ClientIP` has a cyclomatic complexity of 11 (limit 10)",
    "details": null,
@@ -1535,20 +1535,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030138",
+   "timestamp": "2027-01-01T18:29:12.545526",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "e4225675-1901-4a26-9549-3873fbd335ae",
-     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
-     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
-     "4a094205-fe87-485a-a3ed-817da643d93b"
+     "5eeeaca9-f329-4bb0-99fd-6b26cd27d965",
+     "ab477c7e-71f6-44e2-b7f8-c39ba93b9ac4",
+     "5153a31e-e616-4da5-9d03-188e47a28b19",
+     "6139250c-d60a-4a9e-b9ea-6a1b19d09a22"
     ],
     "file_issue_count": 6,
     "category_prevalence": 79,
@@ -1556,7 +1556,7 @@
    }
   },
   {
-   "id": "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
+   "id": "5eeeaca9-f329-4bb0-99fd-6b26cd27d965",
    "title": "Function takes too many parameters",
    "description": "`SetCookie` takes 7 parameters (limit 5)",
    "details": null,
@@ -1582,20 +1582,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030151",
+   "timestamp": "2027-01-01T18:29:12.545539",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "e4225675-1901-4a26-9549-3873fbd335ae",
-     "deda214d-e879-4994-923f-52c49edff516",
-     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
-     "4a094205-fe87-485a-a3ed-817da643d93b"
+     "845c1e0e-950e-4aa6-952e-307e31a73bbe",
+     "ab477c7e-71f6-44e2-b7f8-c39ba93b9ac4",
+     "5153a31e-e616-4da5-9d03-188e47a28b19",
+     "6139250c-d60a-4a9e-b9ea-6a1b19d09a22"
     ],
     "file_issue_count": 6,
     "category_prevalence": 79,
@@ -1603,7 +1603,7 @@
    }
   },
   {
-   "id": "498eadb8-e98c-40d3-b954-f6b58b715c1d",
+   "id": "8659b97f-3121-4e2b-b9bc-c3736c09301c",
    "title": "Function is too complex",
    "description": "`NegotiateFormat` has a cyclomatic complexity of 11 (limit 10)",
    "details": null,
@@ -1629,21 +1629,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030142",
+   "timestamp": "2027-01-01T18:29:12.545531",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "e4225675-1901-4a26-9549-3873fbd335ae",
-     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
-     "deda214d-e879-4994-923f-52c49edff516",
-     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892",
-     "4a094205-fe87-485a-a3ed-817da643d93b"
+     "845c1e0e-950e-4aa6-952e-307e31a73bbe",
+     "6139250c-d60a-4a9e-b9ea-6a1b19d09a22",
+     "ab477c7e-71f6-44e2-b7f8-c39ba93b9ac4",
+     "5eeeaca9-f329-4bb0-99fd-6b26cd27d965",
+     "5153a31e-e616-4da5-9d03-188e47a28b19"
     ],
     "file_issue_count": 6,
     "category_prevalence": 79,
@@ -1651,7 +1651,7 @@
    }
   },
   {
-   "id": "9b596d60-74b0-4db6-b545-f40fbe669047",
+   "id": "ebdd48e3-bdc5-4873-b829-086e64fa32fc",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1677,20 +1677,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946301",
+   "timestamp": "2027-01-01T18:29:12.472029",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
-     "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
-     "018fb410-b94c-4357-92a2-c67a1a442401",
-     "c4d98d5d-9c99-4490-b119-0b3b329f14df"
+     "035731e3-c29c-4238-92a2-ae877f91d85b",
+     "ab0ad240-d2bb-4e72-9eed-003bbe95a808",
+     "7ee3edc9-2997-4152-8c91-573d1c07b956",
+     "3ec5d1ca-b15c-4754-8c43-ebd835777827"
     ],
     "file_issue_count": 5,
     "category_prevalence": 79,
@@ -1698,7 +1698,7 @@
    }
   },
   {
-   "id": "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
+   "id": "3ec5d1ca-b15c-4754-8c43-ebd835777827",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1724,20 +1724,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946306",
+   "timestamp": "2027-01-01T18:29:12.472033",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
-     "018fb410-b94c-4357-92a2-c67a1a442401",
-     "9b596d60-74b0-4db6-b545-f40fbe669047",
-     "c4d98d5d-9c99-4490-b119-0b3b329f14df"
+     "ab0ad240-d2bb-4e72-9eed-003bbe95a808",
+     "ebdd48e3-bdc5-4873-b829-086e64fa32fc",
+     "7ee3edc9-2997-4152-8c91-573d1c07b956",
+     "035731e3-c29c-4238-92a2-ae877f91d85b"
     ],
     "file_issue_count": 5,
     "category_prevalence": 79,
@@ -1745,7 +1745,7 @@
    }
   },
   {
-   "id": "c4d98d5d-9c99-4490-b119-0b3b329f14df",
+   "id": "7ee3edc9-2997-4152-8c91-573d1c07b956",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1771,20 +1771,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946310",
+   "timestamp": "2027-01-01T18:29:12.472037",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "018fb410-b94c-4357-92a2-c67a1a442401",
-     "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
-     "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
-     "9b596d60-74b0-4db6-b545-f40fbe669047"
+     "035731e3-c29c-4238-92a2-ae877f91d85b",
+     "ab0ad240-d2bb-4e72-9eed-003bbe95a808",
+     "ebdd48e3-bdc5-4873-b829-086e64fa32fc",
+     "3ec5d1ca-b15c-4754-8c43-ebd835777827"
     ],
     "file_issue_count": 5,
     "category_prevalence": 79,
@@ -1792,7 +1792,7 @@
    }
   },
   {
-   "id": "018fb410-b94c-4357-92a2-c67a1a442401",
+   "id": "ab0ad240-d2bb-4e72-9eed-003bbe95a808",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1818,20 +1818,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946314",
+   "timestamp": "2027-01-01T18:29:12.472041",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
-     "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
-     "9b596d60-74b0-4db6-b545-f40fbe669047",
-     "c4d98d5d-9c99-4490-b119-0b3b329f14df"
+     "035731e3-c29c-4238-92a2-ae877f91d85b",
+     "ebdd48e3-bdc5-4873-b829-086e64fa32fc",
+     "7ee3edc9-2997-4152-8c91-573d1c07b956",
+     "3ec5d1ca-b15c-4754-8c43-ebd835777827"
     ],
     "file_issue_count": 5,
     "category_prevalence": 79,
@@ -1839,7 +1839,7 @@
    }
   },
   {
-   "id": "b3e0b6ac-e1bb-40e9-9819-f0e80451bde5",
+   "id": "035731e3-c29c-4238-92a2-ae877f91d85b",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1865,20 +1865,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946318",
+   "timestamp": "2027-01-01T18:29:12.472045",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "018fb410-b94c-4357-92a2-c67a1a442401",
-     "70fb30f1-7dcc-41c2-8d14-5ef89b12dab9",
-     "9b596d60-74b0-4db6-b545-f40fbe669047",
-     "c4d98d5d-9c99-4490-b119-0b3b329f14df"
+     "ab0ad240-d2bb-4e72-9eed-003bbe95a808",
+     "ebdd48e3-bdc5-4873-b829-086e64fa32fc",
+     "7ee3edc9-2997-4152-8c91-573d1c07b956",
+     "3ec5d1ca-b15c-4754-8c43-ebd835777827"
     ],
     "file_issue_count": 5,
     "category_prevalence": 79,
@@ -1886,7 +1886,7 @@
    }
   },
   {
-   "id": "7b32dd50-a165-4c0a-9b79-e30bb15aa4dd",
+   "id": "8bf35fec-22f5-40db-b7f5-cc5e485686bd",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1912,11 +1912,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946326",
+   "timestamp": "2027-01-01T18:29:12.472053",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
@@ -1927,7 +1927,7 @@
    }
   },
   {
-   "id": "dfe2a904-6c2b-44a2-86c6-d9b2f2e2b866",
+   "id": "3cfbcf2e-9e36-4ad3-b0a0-1983e98819f5",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1953,11 +1953,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946360",
+   "timestamp": "2027-01-01T18:29:12.472086",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
@@ -1968,7 +1968,7 @@
    }
   },
   {
-   "id": "b18ad221-8abe-4c17-b91f-bb380c3446b1",
+   "id": "c1b3034e-8d44-48eb-92d1-d1ca22fddea1",
    "title": "panic in library code",
    "description": "`panic` in library code stops the caller's program",
    "details": null,
@@ -1994,11 +1994,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "robustness",
-   "timestamp": "2027-01-01T17:31:22.946367",
+   "timestamp": "2027-01-01T18:29:12.472094",
    "tags": [
-    "error_handling",
     "go",
-    "rule_engine"
+    "rule_engine",
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
@@ -2009,7 +2009,7 @@
    }
   },
   {
-   "id": "bf93a09d-322a-4555-89bd-5ba61742ea1e",
+   "id": "6935c2b8-bd9e-4e7a-9365-5158dd900b54",
    "title": "Function is too long",
    "description": "`cleanPath` is 113 lines long (limit 60)",
    "details": null,
@@ -2035,7 +2035,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030176",
+   "timestamp": "2027-01-01T18:29:12.545563",
    "tags": [
     "go",
     "rule_engine",
@@ -2050,7 +2050,7 @@
    }
   },
   {
-   "id": "92d6cdfe-ee4a-4960-b840-85e4934aebcc",
+   "id": "6b35efc7-dc82-4942-95a1-8876d3e9ffe0",
    "title": "Code is nested too deeply",
    "description": "`cleanPath` nests blocks 5 levels deep (limit 4)",
    "details": null,
@@ -2076,10 +2076,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030181",
+   "timestamp": "2027-01-01T18:29:12.545568",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
@@ -2091,7 +2091,7 @@
    }
   },
   {
-   "id": "59f7ad14-68b1-4da1-b493-0fd7e8e0facb",
+   "id": "f33f90c2-1951-42d9-b0a5-c0ae25664e95",
    "title": "File is too long",
    "description": "The file has 951 lines (limit 500)",
    "details": null,
@@ -2117,7 +2117,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030201",
+   "timestamp": "2027-01-01T18:29:12.545589",
    "tags": [
     "go",
     "rule_engine",
@@ -2127,9 +2127,9 @@
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "394e9fc9-1d36-4e83-948d-2430409a295e",
-     "ace0796f-ed71-4205-9fba-2fc483e5582e",
-     "e16dd21c-7b58-485a-a7a6-518936ca7ed0"
+     "90935491-8503-4df3-9d29-09a3013cf204",
+     "1a1a0643-8dce-40af-b077-6459759fc472",
+     "f8842b4e-7231-4297-86ae-8689fceb5a42"
     ],
     "file_issue_count": 4,
     "category_prevalence": 79,
@@ -2137,7 +2137,7 @@
    }
   },
   {
-   "id": "394e9fc9-1d36-4e83-948d-2430409a295e",
+   "id": "f8842b4e-7231-4297-86ae-8689fceb5a42",
    "title": "Function is too long",
    "description": "`handleHTTPRequest` is 76 lines long (limit 60)",
    "details": null,
@@ -2163,7 +2163,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030197",
+   "timestamp": "2027-01-01T18:29:12.545584",
    "tags": [
     "go",
     "rule_engine",
@@ -2173,9 +2173,9 @@
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "ace0796f-ed71-4205-9fba-2fc483e5582e",
-     "e16dd21c-7b58-485a-a7a6-518936ca7ed0",
-     "59f7ad14-68b1-4da1-b493-0fd7e8e0facb"
+     "90935491-8503-4df3-9d29-09a3013cf204",
+     "1a1a0643-8dce-40af-b077-6459759fc472",
+     "f33f90c2-1951-42d9-b0a5-c0ae25664e95"
     ],
     "file_issue_count": 4,
     "category_prevalence": 79,
@@ -2183,7 +2183,7 @@
    }
   },
   {
-   "id": "e4e1620b-9741-4653-86dd-9076f0727577",
+   "id": "4159bfae-fc71-45ec-978c-7798b2ea1592",
    "title": "File is too long",
    "description": "The file has 610 lines (limit 500)",
    "details": null,
@@ -2209,7 +2209,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030255",
+   "timestamp": "2027-01-01T18:29:12.545641",
    "tags": [
     "go",
     "rule_engine",
@@ -2219,10 +2219,10 @@
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
-     "830de9a3-2089-499f-97d8-57425b136bfd",
-     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
-     "54d295c9-d3f1-4358-9872-f698d7b73dfc"
+     "ee937b2f-c231-4cfb-9884-9cb13ce75e45",
+     "e6c21782-89a4-49a7-9826-010841d72c00",
+     "61a9d3e9-5e21-49e1-8cc0-5bc0e3e97311",
+     "428a2395-8666-4e10-9911-090e6ee144b8"
     ],
     "file_issue_count": 9,
     "category_prevalence": 79,
@@ -2230,7 +2230,7 @@
    }
   },
   {
-   "id": "54d295c9-d3f1-4358-9872-f698d7b73dfc",
+   "id": "61a9d3e9-5e21-49e1-8cc0-5bc0e3e97311",
    "title": "Function is too long",
    "description": "`mapping` is 63 lines long (limit 60)",
    "details": null,
@@ -2256,7 +2256,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030243",
+   "timestamp": "2027-01-01T18:29:12.545628",
    "tags": [
     "go",
     "rule_engine",
@@ -2266,10 +2266,10 @@
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "e4e1620b-9741-4653-86dd-9076f0727577",
-     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
-     "830de9a3-2089-499f-97d8-57425b136bfd",
-     "a6967d78-e571-4bda-a3d8-79bf058f7e95"
+     "ee937b2f-c231-4cfb-9884-9cb13ce75e45",
+     "e6c21782-89a4-49a7-9826-010841d72c00",
+     "4159bfae-fc71-45ec-978c-7798b2ea1592",
+     "428a2395-8666-4e10-9911-090e6ee144b8"
     ],
     "file_issue_count": 9,
     "category_prevalence": 79,
@@ -2277,7 +2277,7 @@
    }
   },
   {
-   "id": "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
+   "id": "e6c21782-89a4-49a7-9826-010841d72c00",
    "title": "Function is too complex",
    "description": "`tryToSetValue` has a cyclomatic complexity of 14 (limit 10)",
    "details": null,
@@ -2303,20 +2303,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030226",
+   "timestamp": "2027-01-01T18:29:12.545611",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "e4e1620b-9741-4653-86dd-9076f0727577",
-     "830de9a3-2089-499f-97d8-57425b136bfd",
-     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
-     "54d295c9-d3f1-4358-9872-f698d7b73dfc"
+     "61a9d3e9-5e21-49e1-8cc0-5bc0e3e97311",
+     "4159bfae-fc71-45ec-978c-7798b2ea1592",
+     "428a2395-8666-4e10-9911-090e6ee144b8",
+     "ee937b2f-c231-4cfb-9884-9cb13ce75e45"
     ],
     "file_issue_count": 9,
     "category_prevalence": 79,
@@ -2324,7 +2324,7 @@
    }
   },
   {
-   "id": "4df48bce-a623-4501-b402-a67fc73b41e8",
+   "id": "9733b72c-15b5-4539-8ed9-2d96cdc020a6",
    "title": "Function is too long",
    "description": "`setByForm` is 83 lines long (limit 60)",
    "details": null,
@@ -2350,7 +2350,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030247",
+   "timestamp": "2027-01-01T18:29:12.545632",
    "tags": [
     "go",
     "rule_engine",
@@ -2360,11 +2360,11 @@
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
-     "54d295c9-d3f1-4358-9872-f698d7b73dfc",
-     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
-     "e4e1620b-9741-4653-86dd-9076f0727577",
-     "830de9a3-2089-499f-97d8-57425b136bfd"
+     "428a2395-8666-4e10-9911-090e6ee144b8",
+     "4159bfae-fc71-45ec-978c-7798b2ea1592",
+     "ee937b2f-c231-4cfb-9884-9cb13ce75e45",
+     "e6c21782-89a4-49a7-9826-010841d72c00",
+     "61a9d3e9-5e21-49e1-8cc0-5bc0e3e97311"
     ],
     "file_issue_count": 9,
     "category_prevalence": 79,
@@ -2372,7 +2372,7 @@
    }
   },
   {
-   "id": "14a0592e-4ac3-435f-8c0e-184f13000bd6",
+   "id": "9d4837b7-9cd9-47c2-837c-452a1d30c26c",
    "title": "Function is too long",
    "description": "`setWithProperType` is 70 lines long (limit 60)",
    "details": null,
@@ -2398,7 +2398,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030251",
+   "timestamp": "2027-01-01T18:29:12.545636",
    "tags": [
     "go",
     "rule_engine",
@@ -2408,11 +2408,11 @@
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
-     "54d295c9-d3f1-4358-9872-f698d7b73dfc",
-     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
-     "e4e1620b-9741-4653-86dd-9076f0727577",
-     "830de9a3-2089-499f-97d8-57425b136bfd"
+     "428a2395-8666-4e10-9911-090e6ee144b8",
+     "4159bfae-fc71-45ec-978c-7798b2ea1592",
+     "ee937b2f-c231-4cfb-9884-9cb13ce75e45",
+     "e6c21782-89a4-49a7-9826-010841d72c00",
+     "61a9d3e9-5e21-49e1-8cc0-5bc0e3e97311"
     ],
     "file_issue_count": 9,
     "category_prevalence": 79,
@@ -2420,7 +2420,7 @@
    }
   },
   {
-   "id": "7c9d5228-58da-42a9-a330-974637327fac",
+   "id": "7cc5b66b-db06-491f-8332-c98721f1aa29",
    "title": "Function is too complex",
    "description": "`setTimeField` has a cyclomatic complexity of 12 (limit 10)",
    "details": null,
@@ -2446,21 +2446,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030238",
+   "timestamp": "2027-01-01T18:29:12.545623",
    "tags": [
-    "go",
     "complexity",
+    "go",
     "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "06ccf7c0-93d9-4116-a19b-4f9ee79328f5",
-     "54d295c9-d3f1-4358-9872-f698d7b73dfc",
-     "a6967d78-e571-4bda-a3d8-79bf058f7e95",
-     "e4e1620b-9741-4653-86dd-9076f0727577",
-     "830de9a3-2089-499f-97d8-57425b136bfd"
+     "428a2395-8666-4e10-9911-090e6ee144b8",
+     "4159bfae-fc71-45ec-978c-7798b2ea1592",
+     "ee937b2f-c231-4cfb-9884-9cb13ce75e45",
+     "e6c21782-89a4-49a7-9826-010841d72c00",
+     "61a9d3e9-5e21-49e1-8cc0-5bc0e3e97311"
     ],
     "file_issue_count": 9,
     "category_prevalence": 79,
@@ -2468,7 +2468,7 @@
    }
   },
   {
-   "id": "2f4f2d1a-0f64-40b2-8ac7-f45b91208b83",
+   "id": "d88d0229-7ba7-436f-838f-f91f1aa07c85",
    "title": "Function is too long",
    "description": "`LoggerWithConfig` is 70 lines long (limit 60)",
    "details": null,
@@ -2494,7 +2494,7 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030121",
+   "timestamp": "2027-01-01T18:29:12.545510",
    "tags": [
     "go",
     "rule_engine",
@@ -2509,7 +2509,7 @@
    }
   },
   {
-   "id": "726fd0c6-51b3-4b54-85a3-ba3f12019db9",
+   "id": "b958288e-0ba8-42a5-b196-8760398bee88",
    "title": "Function takes too many parameters",
    "description": "`testMsgPackBodyBinding` takes 7 parameters (limit 5)",
    "details": null,
@@ -2535,11 +2535,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030271",
+   "timestamp": "2027-01-01T18:29:12.545656",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
@@ -2550,7 +2550,7 @@
    }
   },
   {
-   "id": "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
+   "id": "d220e52b-1181-4e77-ad01-f0619d3f0655",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingEmbeddedStruct` takes 6 parameters (limit 5)",
    "details": null,
@@ -2560,7 +2560,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1014,
+    "line_number": 1025,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -2576,20 +2576,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030295",
+   "timestamp": "2027-01-01T18:29:12.545679",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -2597,7 +2597,7 @@
    }
   },
   {
-   "id": "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
+   "id": "367d2f9b-80a8-4895-9e7e-07b991b6a363",
    "title": "Function takes too many parameters",
    "description": "`testFormBinding` takes 6 parameters (limit 5)",
    "details": null,
@@ -2607,7 +2607,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1030,
+    "line_number": 1041,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -2623,20 +2623,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030300",
+   "timestamp": "2027-01-01T18:29:12.545684",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -2644,7 +2644,7 @@
    }
   },
   {
-   "id": "90e2969b-4cac-4e04-a408-c42fcd9030ba",
+   "id": "f1504d48-e8ea-4b45-a86e-593700da64b3",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingDefaultValue` takes 6 parameters (limit 5)",
    "details": null,
@@ -2654,7 +2654,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1050,
+    "line_number": 1061,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -2670,20 +2670,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030305",
+   "timestamp": "2027-01-01T18:29:12.545689",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -2691,7 +2691,7 @@
    }
   },
   {
-   "id": "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
+   "id": "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingForTime` takes 6 parameters (limit 5)",
    "details": null,
@@ -2701,7 +2701,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1111,
+    "line_number": 1122,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -2717,20 +2717,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030309",
+   "timestamp": "2027-01-01T18:29:12.545693",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -2738,7 +2738,7 @@
    }
   },
   {
-   "id": "2c3260e2-7a27-4e49-9a9b-620e1863e316",
+   "id": "8d43f22a-bd30-438b-ba2e-0f32efffe77d",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingForTimeNotUnixFormat` takes 6 parameters (limit 5)",
    "details": null,
@@ -2748,7 +2748,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1138,
+    "line_number": 1149,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -2764,21 +2764,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030313",
+   "timestamp": "2027-01-01T18:29:12.545697",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -2786,7 +2786,7 @@
    }
   },
   {
-   "id": "3a9060cc-af70-4462-83e1-1d450bbe1fe8",
+   "id": "4fa5dc2c-78b0-46e7-962e-63e6b822c8bd",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingForTimeNotFormat` takes 6 parameters (limit 5)",
    "details": null,
@@ -2796,7 +2796,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1159,
+    "line_number": 1170,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -2812,21 +2812,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030317",
+   "timestamp": "2027-01-01T18:29:12.545701",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -2834,7 +2834,7 @@
    }
   },
   {
-   "id": "40f663f1-050b-4ee3-a05f-c5188b47f5dc",
+   "id": "eb04b40b-847c-44a0-a461-0aff42693aa8",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingForTimeFailFormat` takes 6 parameters (limit 5)",
    "details": null,
@@ -2844,7 +2844,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1177,
+    "line_number": 1188,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -2860,21 +2860,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030321",
+   "timestamp": "2027-01-01T18:29:12.545705",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -2882,7 +2882,7 @@
    }
   },
   {
-   "id": "b4f9ea11-c9b5-4b0d-bf9c-aa6f6506f894",
+   "id": "6342e6ca-25cb-4257-8932-f1822277f706",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingForTimeFailLocation` takes 6 parameters (limit 5)",
    "details": null,
@@ -2892,7 +2892,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1195,
+    "line_number": 1206,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -2908,21 +2908,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030325",
+   "timestamp": "2027-01-01T18:29:12.545709",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -2930,7 +2930,7 @@
    }
   },
   {
-   "id": "394fac17-f007-43c7-ae45-03dda84325e0",
+   "id": "a4192e19-be94-42f4-928c-2b53718f82cd",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingIgnoreField` takes 6 parameters (limit 5)",
    "details": null,
@@ -2940,7 +2940,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1213,
+    "line_number": 1224,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -2956,21 +2956,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030330",
+   "timestamp": "2027-01-01T18:29:12.545717",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -2978,7 +2978,7 @@
    }
   },
   {
-   "id": "5c25923b-fee1-4011-85e0-ee445c18f608",
+   "id": "77ad00b7-460b-449b-90f8-075421718168",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingInvalidName` takes 6 parameters (limit 5)",
    "details": null,
@@ -2988,7 +2988,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1228,
+    "line_number": 1239,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3004,21 +3004,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030335",
+   "timestamp": "2027-01-01T18:29:12.545722",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3026,7 +3026,7 @@
    }
   },
   {
-   "id": "9c496c0d-4424-4fa0-b830-bef3c2857b93",
+   "id": "d832aa4e-c932-49ff-9b50-746020ad9146",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingInvalidName2` takes 6 parameters (limit 5)",
    "details": null,
@@ -3036,7 +3036,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1247,
+    "line_number": 1258,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3052,21 +3052,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030339",
+   "timestamp": "2027-01-01T18:29:12.545726",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3074,7 +3074,7 @@
    }
   },
   {
-   "id": "3edec0b6-ccee-46ae-9827-f9590ad0b935",
+   "id": "14b90804-b254-47d2-9a54-1fc9bb39b687",
    "title": "Function takes too many parameters",
    "description": "`testFormBindingForType` takes 7 parameters (limit 5)",
    "details": null,
@@ -3084,7 +3084,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1265,
+    "line_number": 1276,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3100,21 +3100,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030343",
+   "timestamp": "2027-01-01T18:29:12.545730",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3122,7 +3122,7 @@
    }
   },
   {
-   "id": "262389c1-5ab0-4748-9a83-546bd12d2adf",
+   "id": "a92a36a7-ce00-4be2-ac1f-7f962c0df390",
    "title": "Function takes too many parameters",
    "description": "`testQueryBinding` takes 6 parameters (limit 5)",
    "details": null,
@@ -3132,7 +3132,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1335,
+    "line_number": 1346,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3148,21 +3148,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030347",
+   "timestamp": "2027-01-01T18:29:12.545734",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3170,7 +3170,7 @@
    }
   },
   {
-   "id": "ab67e538-c6f9-46d3-958a-5ea7513e18a3",
+   "id": "53aa1090-2152-45d8-af7f-93dcd56233fd",
    "title": "Function takes too many parameters",
    "description": "`testQueryBindingFail` takes 6 parameters (limit 5)",
    "details": null,
@@ -3180,7 +3180,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1350,
+    "line_number": 1361,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3196,21 +3196,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030351",
+   "timestamp": "2027-01-01T18:29:12.545738",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3218,7 +3218,7 @@
    }
   },
   {
-   "id": "b10d5f60-8436-4a0a-8da1-bbddeac375d5",
+   "id": "c9c3d324-5e5f-45d1-8544-c278ef011819",
    "title": "Function takes too many parameters",
    "description": "`testQueryBindingBoolFail` takes 6 parameters (limit 5)",
    "details": null,
@@ -3228,7 +3228,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1363,
+    "line_number": 1374,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3244,21 +3244,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030356",
+   "timestamp": "2027-01-01T18:29:12.545742",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3266,7 +3266,7 @@
    }
   },
   {
-   "id": "99a31b71-9c31-4bf7-808a-5d2f02f472a1",
+   "id": "47b339c3-f139-42aa-ad7d-95034df94329",
    "title": "Function takes too many parameters",
    "description": "`testBodyBinding` takes 7 parameters (limit 5)",
    "details": null,
@@ -3276,7 +3276,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1376,
+    "line_number": 1387,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3292,21 +3292,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030360",
+   "timestamp": "2027-01-01T18:29:12.545746",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3314,7 +3314,7 @@
    }
   },
   {
-   "id": "28b2fb2c-a6d0-4a85-bac4-038e24c7cf11",
+   "id": "d53410ab-a09a-408b-a966-b08821207ee0",
    "title": "Function takes too many parameters",
    "description": "`testBodyBindingSlice` takes 7 parameters (limit 5)",
    "details": null,
@@ -3324,7 +3324,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1391,
+    "line_number": 1402,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3340,21 +3340,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030364",
+   "timestamp": "2027-01-01T18:29:12.545750",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3362,7 +3362,7 @@
    }
   },
   {
-   "id": "19774ac4-1337-4d0a-beaa-52e815ecddfa",
+   "id": "54a4c562-c288-4486-ac9c-73ab46062771",
    "title": "Function takes too many parameters",
    "description": "`testBodyBindingStringMap` takes 6 parameters (limit 5)",
    "details": null,
@@ -3372,7 +3372,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1405,
+    "line_number": 1416,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3388,21 +3388,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030368",
+   "timestamp": "2027-01-01T18:29:12.545755",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3410,7 +3410,7 @@
    }
   },
   {
-   "id": "1038ee6a-bb0e-4ce2-a5d9-44e7a8ad0489",
+   "id": "edff48af-4d4c-4b68-a912-b22583612108",
    "title": "Function takes too many parameters",
    "description": "`testBodyBindingUseNumber` takes 7 parameters (limit 5)",
    "details": null,
@@ -3420,7 +3420,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1431,
+    "line_number": 1442,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3436,21 +3436,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030424",
+   "timestamp": "2027-01-01T18:29:12.545809",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3458,7 +3458,7 @@
    }
   },
   {
-   "id": "fcdff20b-bb80-41da-b096-17bc61c8dc49",
+   "id": "3c02d133-1e8a-4836-9e71-ad6acc2e0fdc",
    "title": "Function takes too many parameters",
    "description": "`testBodyBindingUseNumber2` takes 7 parameters (limit 5)",
    "details": null,
@@ -3468,7 +3468,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1450,
+    "line_number": 1461,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3484,21 +3484,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030428",
+   "timestamp": "2027-01-01T18:29:12.545814",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3506,7 +3506,7 @@
    }
   },
   {
-   "id": "ed8e5a16-73d3-4a78-8e36-f92228d7ef3a",
+   "id": "70c58af4-fec6-4468-b28e-855c3281f65b",
    "title": "Function takes too many parameters",
    "description": "`testBodyBindingDisallowUnknownFields` takes 6 parameters (limit 5)",
    "details": null,
@@ -3516,7 +3516,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1468,
+    "line_number": 1479,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3532,21 +3532,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030432",
+   "timestamp": "2027-01-01T18:29:12.545817",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3554,7 +3554,7 @@
    }
   },
   {
-   "id": "ec8813e0-2fa1-4ab8-b107-bde804760883",
+   "id": "5f3eb4ed-2a2c-497d-9f0c-808432418efe",
    "title": "Function takes too many parameters",
    "description": "`testBodyBindingFail` takes 7 parameters (limit 5)",
    "details": null,
@@ -3564,7 +3564,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1491,
+    "line_number": 1502,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3580,21 +3580,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030436",
+   "timestamp": "2027-01-01T18:29:12.545821",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3602,7 +3602,7 @@
    }
   },
   {
-   "id": "d2834d6e-4438-4dea-b3b9-2d9c0cde7db5",
+   "id": "5cd94835-e2c4-4b7f-ab07-02fce33b0a42",
    "title": "Function takes too many parameters",
    "description": "`testProtoBodyBinding` takes 7 parameters (limit 5)",
    "details": null,
@@ -3612,7 +3612,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1506,
+    "line_number": 1517,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3628,21 +3628,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030440",
+   "timestamp": "2027-01-01T18:29:12.545825",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3650,7 +3650,7 @@
    }
   },
   {
-   "id": "de850a79-a7f4-4139-91b6-68ba5c49f1e5",
+   "id": "66b2211c-0199-455f-a1cd-c1496a8d3a58",
    "title": "Function takes too many parameters",
    "description": "`testProtoBodyBindingFail` takes 7 parameters (limit 5)",
    "details": null,
@@ -3660,7 +3660,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "binding/binding_test.go",
-    "line_number": 1569,
+    "line_number": 1580,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -3676,21 +3676,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2027-01-01T17:31:23.030444",
+   "timestamp": "2027-01-01T18:29:12.545829",
    "tags": [
+    "design",
     "go",
-    "rule_engine",
-    "design"
+    "rule_engine"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 49.0,
     "cross_references": [
-     "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6",
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba"
+     "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 79,
@@ -3698,7 +3698,7 @@
    }
   },
   {
-   "id": "be260bcd-3ce7-4c70-91cb-ce6733e198a0",
+   "id": "1ef3822c-f550-40f1-91a9-d27a307de80f",
    "title": "Error is checked and neither returned, logged nor used",
    "description": "The error is checked but not returned, logged or used",
    "details": null,
@@ -3724,12 +3724,12 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2027-01-01T17:31:23.082321",
+   "timestamp": "2027-01-01T18:29:12.598147",
    "tags": [
-    "error_handling",
     "logging",
+    "go",
     "rule_engine",
-    "go"
+    "error_handling"
    ],
    "extra_data": {
     "language": "go",
@@ -3740,7 +3740,7 @@
    }
   },
   {
-   "id": "85f99f0b-c0de-490c-a190-7668d4229052",
+   "id": "e90a0e0c-2178-47ce-9904-2e6e8efb6004",
    "title": "Line is too long",
    "description": "The line is 143 characters (limit 120)",
    "details": null,
@@ -3766,21 +3766,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.153935",
+   "timestamp": "2027-01-01T18:29:12.667578",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 37.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 17,
@@ -3788,7 +3788,7 @@
    }
   },
   {
-   "id": "4f0fa313-ca52-4ed4-818a-9e15c29da87f",
+   "id": "1d4988fa-43f0-4054-be89-13af2228bd81",
    "title": "TODO or FIXME comment",
    "description": "A `XXX` comment is left in the code",
    "details": null,
@@ -3814,21 +3814,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.153941",
+   "timestamp": "2027-01-01T18:29:12.667584",
    "tags": [
     "go",
-    "todo",
-    "rule_engine"
+    "rule_engine",
+    "todo"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 37.0,
     "cross_references": [
-     "d9145af4-cbd5-4784-862d-a44b6e953f86",
-     "9d37d4ee-a3ba-476e-bfa4-9f05346c9af6",
-     "37d47aab-b85c-4afb-b02c-196940f68190",
-     "395b25bd-7284-4660-be19-22193e964cd0",
-     "7cbd5b18-a2dc-4598-809c-0b6d110ac84f"
+     "dd10eb5f-5c41-4544-8418-4997863561ce",
+     "804b73d4-bbc0-447e-b76f-70bc72cbaab6",
+     "2707d20e-6493-4667-89d4-c5319981ed72",
+     "601ae88e-6b86-4958-9dc4-db2b894baba2",
+     "57e63dbd-31e5-454c-81c7-6f361feb7407"
     ],
     "file_issue_count": 23,
     "category_prevalence": 17,
@@ -3836,7 +3836,7 @@
    }
   },
   {
-   "id": "05aeae96-7577-4f09-a70e-4c9cc8908a7b",
+   "id": "27f04283-9878-405d-adb6-b6111cd505bb",
    "title": "Line is too long",
    "description": "The line is 137 characters (limit 120)",
    "details": null,
@@ -3862,19 +3862,19 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.153972",
+   "timestamp": "2027-01-01T18:29:12.667616",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 37.0,
     "cross_references": [
-     "c153017a-c73a-4ce9-bb71-b58e8542bca0",
-     "6176a57e-c942-4451-ba61-2e61c33a04fd",
-     "58b26e40-249d-407b-b071-b8e44c86eec4"
+     "4249488b-1846-4054-acfc-c79e29c63fcf",
+     "565a7a5f-e9e2-4641-b138-19e1ef0a8c5e",
+     "b8e48fa3-29d6-4c22-afe5-982bce5aef7b"
     ],
     "file_issue_count": 4,
     "category_prevalence": 17,
@@ -3882,7 +3882,7 @@
    }
   },
   {
-   "id": "4a094205-fe87-485a-a3ed-817da643d93b",
+   "id": "ab477c7e-71f6-44e2-b7f8-c39ba93b9ac4",
    "title": "Line is too long",
    "description": "The line is 121 characters (limit 120) (3 in this file, the first is shown)",
    "details": null,
@@ -3908,20 +3908,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.153998",
+   "timestamp": "2027-01-01T18:29:12.667641",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 37.0,
     "cross_references": [
-     "e4225675-1901-4a26-9549-3873fbd335ae",
-     "deda214d-e879-4994-923f-52c49edff516",
-     "0b52d9fb-53a7-4d16-97a1-7ce83fb391c3",
-     "431c5de8-7c0e-4ec7-9dd4-d314cb1d3892"
+     "845c1e0e-950e-4aa6-952e-307e31a73bbe",
+     "5eeeaca9-f329-4bb0-99fd-6b26cd27d965",
+     "5153a31e-e616-4da5-9d03-188e47a28b19",
+     "6139250c-d60a-4a9e-b9ea-6a1b19d09a22"
     ],
     "file_issue_count": 6,
     "category_prevalence": 17,
@@ -3929,7 +3929,7 @@
    }
   },
   {
-   "id": "e16dd21c-7b58-485a-a7a6-518936ca7ed0",
+   "id": "90935491-8503-4df3-9d29-09a3013cf204",
    "title": "Line is too long",
    "description": "The line is 152 characters (limit 120)",
    "details": null,
@@ -3955,19 +3955,19 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.154046",
+   "timestamp": "2027-01-01T18:29:12.667688",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 37.0,
     "cross_references": [
-     "ace0796f-ed71-4205-9fba-2fc483e5582e",
-     "394e9fc9-1d36-4e83-948d-2430409a295e",
-     "59f7ad14-68b1-4da1-b493-0fd7e8e0facb"
+     "f8842b4e-7231-4297-86ae-8689fceb5a42",
+     "1a1a0643-8dce-40af-b077-6459759fc472",
+     "f33f90c2-1951-42d9-b0a5-c0ae25664e95"
     ],
     "file_issue_count": 4,
     "category_prevalence": 17,
@@ -3975,7 +3975,7 @@
    }
   },
   {
-   "id": "6bf31e11-2ab0-4015-8a95-d98f5e4b6ab8",
+   "id": "9673ba5a-65e5-4d51-ac2d-985dd14b9d2e",
    "title": "Line is too long",
    "description": "The line is 184 characters (limit 120)",
    "details": null,
@@ -4001,11 +4001,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.154005",
+   "timestamp": "2027-01-01T18:29:12.667648",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
@@ -4016,7 +4016,7 @@
    }
   },
   {
-   "id": "99ba5fbd-00c0-4b17-bf2b-a035655cf9a7",
+   "id": "aef2b51c-4a71-45d5-8fb5-bb3794e9f56c",
    "title": "Line is too long",
    "description": "The line is 144 characters (limit 120) (2 in this file, the first is shown)",
    "details": null,
@@ -4042,20 +4042,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.154084",
+   "timestamp": "2027-01-01T18:29:12.667725",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
     "priority_score": 37.0,
     "cross_references": [
-     "15ad3b04-f1fb-4738-ae49-33a1210bbeae",
-     "90e2969b-4cac-4e04-a408-c42fcd9030ba",
-     "ee69b0cb-cecc-4f1f-9833-7dcc93fc6566",
-     "f62e4363-8b8b-4813-a3a8-8b876eb6def6"
+     "9b03d0c4-980d-4443-b75d-a8b7561ebe60",
+     "f1504d48-e8ea-4b45-a86e-593700da64b3",
+     "d220e52b-1181-4e77-ad01-f0619d3f0655",
+     "367d2f9b-80a8-4895-9e7e-07b991b6a363"
     ],
     "file_issue_count": 25,
     "category_prevalence": 17,
@@ -4063,7 +4063,7 @@
    }
   },
   {
-   "id": "66ef4c9c-b31e-44c8-9dc9-016b3ce53676",
+   "id": "c267386e-8bb9-4091-af6f-70c3d0afb87b",
    "title": "Line is too long",
    "description": "The line is 126 characters (limit 120) (2 in this file, the first is shown)",
    "details": null,
@@ -4089,11 +4089,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.153914",
+   "timestamp": "2027-01-01T18:29:12.667558",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
@@ -4104,7 +4104,7 @@
    }
   },
   {
-   "id": "dd560e41-bf08-4970-ae82-a8051d2749a8",
+   "id": "3206b789-8e91-42ac-95b2-29a611a4e24e",
    "title": "Line is too long",
    "description": "The line is 124 characters (limit 120) (2 in this file, the first is shown)",
    "details": null,
@@ -4130,11 +4130,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.153951",
+   "timestamp": "2027-01-01T18:29:12.667594",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
@@ -4145,7 +4145,7 @@
    }
   },
   {
-   "id": "a5bebc96-9d98-4d96-a486-93d61a1dc54c",
+   "id": "d7e25a43-a847-4209-8e0d-2fe2eb347888",
    "title": "Commented-out code",
    "description": "A comment contains code (3 in this file, the first is shown)",
    "details": null,
@@ -4171,11 +4171,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.153961",
+   "timestamp": "2027-01-01T18:29:12.667604",
    "tags": [
     "go",
-    "dead_code",
-    "rule_engine"
+    "rule_engine",
+    "dead_code"
    ],
    "extra_data": {
     "language": "go",
@@ -4186,7 +4186,7 @@
    }
   },
   {
-   "id": "e44bfceb-8519-4e15-90fb-9476157c5875",
+   "id": "3ee85235-c4e4-4923-b7af-3e72ca53bbb1",
    "title": "TODO or FIXME comment",
    "description": "A `TODO` comment is left in the code (2 in this file, the first is shown)",
    "details": null,
@@ -4212,11 +4212,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.153985",
+   "timestamp": "2027-01-01T18:29:12.667629",
    "tags": [
     "go",
-    "todo",
-    "rule_engine"
+    "rule_engine",
+    "todo"
    ],
    "extra_data": {
     "language": "go",
@@ -4227,7 +4227,7 @@
    }
   },
   {
-   "id": "5a9a10c6-4f15-494b-8a38-04ac5416549a",
+   "id": "feae101a-c7db-4d44-b4f8-99c65cb16c59",
    "title": "Line is too long",
    "description": "The line is 276 characters (limit 120)",
    "details": null,
@@ -4253,11 +4253,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.153980",
+   "timestamp": "2027-01-01T18:29:12.667623",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
@@ -4268,7 +4268,7 @@
    }
   },
   {
-   "id": "f40f077b-6968-4e4c-b31d-e647960049af",
+   "id": "47e56041-316e-4cb4-8ea1-502c1292c6f0",
    "title": "Line is too long",
    "description": "The line is 128 characters (limit 120) (2 in this file, the first is shown)",
    "details": null,
@@ -4294,11 +4294,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.154013",
+   "timestamp": "2027-01-01T18:29:12.667656",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
@@ -4309,7 +4309,7 @@
    }
   },
   {
-   "id": "0d6df4eb-7f9b-434d-a489-6842178ce8a6",
+   "id": "8ff003c6-3964-4893-bb5c-53f355b9d653",
    "title": "Line is too long",
    "description": "The line is 128 characters (limit 120) (5 in this file, the first is shown)",
    "details": null,
@@ -4335,11 +4335,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.154029",
+   "timestamp": "2027-01-01T18:29:12.667671",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
@@ -4350,7 +4350,7 @@
    }
   },
   {
-   "id": "f4babab9-0083-41e7-8746-dc5c16ea2f67",
+   "id": "4537c9ee-498d-47e5-88e1-4346c616e8ed",
    "title": "Line is too long",
    "description": "The line is 140 characters (limit 120) (3 in this file, the first is shown)",
    "details": null,
@@ -4376,11 +4376,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.154038",
+   "timestamp": "2027-01-01T18:29:12.667680",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
@@ -4391,7 +4391,7 @@
    }
   },
   {
-   "id": "1d25b24a-dc2a-4f5c-8c54-1ff11fd1e9e5",
+   "id": "2cf20c33-e9e3-41df-a80e-e1b50395fb11",
    "title": "Commented-out code",
    "description": "A comment contains code (2 in this file, the first is shown)",
    "details": null,
@@ -4417,11 +4417,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.154060",
+   "timestamp": "2027-01-01T18:29:12.667702",
    "tags": [
     "go",
-    "dead_code",
-    "rule_engine"
+    "rule_engine",
+    "dead_code"
    ],
    "extra_data": {
     "language": "go",
@@ -4432,7 +4432,7 @@
    }
   },
   {
-   "id": "03a147fc-be63-4a70-a5fc-e33490e10a1a",
+   "id": "ef0f76be-7e83-4124-ac2f-7382ffa809db",
    "title": "Line is too long",
    "description": "The line is 123 characters (limit 120) (2 in this file, the first is shown)",
    "details": null,
@@ -4458,11 +4458,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2027-01-01T17:31:23.154069",
+   "timestamp": "2027-01-01T18:29:12.667710",
    "tags": [
     "go",
-    "formatting",
-    "rule_engine"
+    "rule_engine",
+    "formatting"
    ],
    "extra_data": {
     "language": "go",
@@ -4476,7 +4476,7 @@
  "analysis_metrics": [
   {
    "analyzer_name": "robustness",
-   "execution_time_seconds": 0.06328392028808594,
+   "execution_time_seconds": 0.05891084671020508,
    "files_analyzed": 104,
    "findings_count": 22,
    "error_count": 0,
@@ -4487,7 +4487,7 @@
   },
   {
    "analyzer_name": "maintainability",
-   "execution_time_seconds": 0.08406400680541992,
+   "execution_time_seconds": 0.07366180419921875,
    "files_analyzed": 104,
    "findings_count": 57,
    "error_count": 0,
@@ -4498,7 +4498,7 @@
   },
   {
    "analyzer_name": "observability",
-   "execution_time_seconds": 0.051841020584106445,
+   "execution_time_seconds": 0.05226492881774902,
    "files_analyzed": 104,
    "findings_count": 1,
    "error_count": 0,
@@ -4509,7 +4509,7 @@
   },
   {
    "analyzer_name": "readability",
-   "execution_time_seconds": 0.07170295715332031,
+   "execution_time_seconds": 0.06949806213378906,
    "files_analyzed": 104,
    "findings_count": 17,
    "error_count": 0,
@@ -4519,9 +4519,9 @@
    "capped_by_severity": {}
   }
  ],
- "total_execution_time": 0.2734401226043701,
+ "total_execution_time": 0.25704312324523926,
  "summary": {
-  "timestamp": "2027-01-01T17:31:23.156420",
+  "timestamp": "2027-01-01T18:29:12.670115",
   "target_path": "https://github.com/gin-gonic/gin",
   "analysis_duration": 0.0,
   "total_findings": 97,
@@ -4592,23 +4592,23 @@
   "quick_wins": 0,
   "compliance_issues": {},
   "analyzer_performance": {
-   "total_execution_time": 0.2708919048309326,
-   "average_time_per_analyzer": 0.06772297620773315,
+   "total_execution_time": 0.2543356418609619,
+   "average_time_per_analyzer": 0.06358391046524048,
    "fastest_analyzer": "observability",
    "slowest_analyzer": "maintainability",
    "success_rate": 1.0
   },
   "trend_analysis": {
    "note": "Trend analysis requires historical data",
-   "current_timestamp": "2027-01-01T17:31:22.883142",
+   "current_timestamp": "2027-01-01T18:29:12.413240",
    "baseline_established": true
   },
-  "analyzed_lines": 23183,
+  "analyzed_lines": 23195,
   "final_score": 9.09,
   "score": {
    "method": "density",
    "final_score": 9.09,
-   "analyzed_lines": 23183,
+   "analyzed_lines": 23195,
    "density": 0.576,
    "analyzers": {
     "maintainability": 9.27,

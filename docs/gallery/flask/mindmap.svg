@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-562.9 -557.7 1113.1 1122.3" width="900" height="907" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-614.0 -603.9 1188.9 1188.9" width="512" height="512" role="img" aria-labelledby="t">
 <title id="t">Project map of flask: 35 files</title>
 <style>
   .b { stroke:#4f7cff; stroke-opacity:.35; fill:none }
@@ -6,13 +6,13 @@
   .d { fill:#4f7cff } .c { fill:#4f7cff; fill-opacity:.35; stroke:#4f7cff; stroke-width:1.5 }
   .f { fill:#8b949e } .t { fill:#d29922 } .e { fill:#2da44e; stroke:#2da44e; stroke-width:2 }
   text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-         dominant-baseline:central; paint-order:stroke; stroke:#ffffff; stroke-width:3px;
+         dominant-baseline:central; paint-order:stroke; stroke:#ffffff; stroke-width:4.6px;
          stroke-linejoin:round; fill:#1f2328 }
-  text.fl { font-size:10px; fill:#656d76; stroke-width:0 }
-  text.tl { font-size:12px; font-weight:600; fill:#9a6700; stroke-width:0 }
-  text.el { font-size:13px; font-weight:700; fill:#1a7f37; stroke-width:0 }
-  text.dl { font-size:12px; font-weight:700 }
-  text.rl { font-size:15px; font-weight:700; text-anchor:middle }
+  text.fl { font-size:15.1px; fill:#656d76; stroke-width:0 }
+  text.tl { font-size:18.6px; font-weight:600; fill:#9a6700; stroke-width:0 }
+  text.el { font-size:19.7px; font-weight:700; fill:#1a7f37; stroke-width:0 }
+  text.dl { font-size:19.7px; font-weight:700 }
+  text.rl { font-size:23.2px; font-weight:700; text-anchor:middle }
   @media (prefers-color-scheme: dark) {
     text { stroke:#0d1117; fill:#e6edf3 }
     text.fl { fill:#8b949e } text.tl { fill:#d29922 } text.el { fill:#3fb950 }
@@ -90,7 +90,7 @@
 <circle class="f" cx="-364.1" cy="264.5" r="7.2"/>
 <circle class="f" cx="-418.4" cy="165.7" r="3.0"/>
 <circle class="t" cx="-446.5" cy="56.4" r="8.0"/>
-<text class="rl"><tspan x="0" y="0">flask</tspan></text>
+<text class="rl"><tspan x="0" y="0.0">flask</tspan></text>
 <text class="dl" text-anchor="end" x="-161.8" y="-18.8" transform="rotate(7.20 -148.8 -18.8)">docs</text>
 <text class="fl" text-anchor="end" x="-455.5" y="-56.4" transform="rotate(7.20 -446.5 -56.4)">conf.py</text>
 <text class="dl" text-anchor="end" x="-124.5" y="-102.7" transform="rotate(43.20 -109.3 -102.7)">examples</text>

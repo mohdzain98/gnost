@@ -16,7 +16,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>121 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>9 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>121 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>122 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>159 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>456 files"]
@@ -68,7 +68,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>112 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>9 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>121 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>122 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>159 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>455 files"]
@@ -267,7 +267,7 @@ flowchart LR
   dir_packages_next_codemod_lib["packages/next-codemod/lib<br/>1 file"]
   dir_packages_next_codemod_transforms["packages/next-codemod/transforms<br/>1 file"]
   dir_packages_next__storybook["packages/next/.storybook<br/>4 files"]
-  dir_packages_next_src["packages/next/src<br/>1260 files"]
+  dir_packages_next_src["packages/next/src<br/>1264 files"]
   dir_turbopack_benchmark_apps_date_fns_all["turbopack/benchmark-apps/date-fns-all<br/>2 files"]
   dir_turbopack_benchmark_apps_date_fns_single["turbopack/benchmark-apps/date-fns-single<br/>2 files"]
   dir_turbopack_benchmark_apps_framer_motion_all["turbopack/benchmark-apps/framer-motion-all<br/>2 files"]
@@ -425,7 +425,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>121 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>9 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>121 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>122 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>159 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>456 files"]
@@ -579,14 +579,14 @@ flowchart LR
   dir_packages_next__storybook_decorators["packages/next/.storybook/decorators<br/>2 files"]
   dir_packages_next__storybook_fixtures["packages/next/.storybook/fixtures<br/>1 file"]
   dir_packages_next_src["packages/next/src<br/>1 file"]
-  dir_packages_next_src_api["packages/next/src/api<br/>17 files"]
+  dir_packages_next_src_api["packages/next/src/api<br/>20 files"]
   dir_packages_next_src_bin["packages/next/src/bin<br/>1 file"]
   dir_packages_next_src_cli["packages/next/src/cli<br/>5 files"]
   dir_packages_next_src_client["packages/next/src/client<br/>154 files"]
   dir_packages_next_src_diagnostics["packages/next/src/diagnostics<br/>1 file"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>11 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>9 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>124 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>125 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>183 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>494 files"]
@@ -601,7 +601,7 @@ flowchart LR
   dir_packages_next_src -.-> dir_packages_next_src_client
   dir_packages_next_src -.->|4| dir_packages_next_src_server
   dir_packages_next_src -.-> dir_packages_next_src_shared
-  dir_packages_next_src_api -.->|9| dir_packages_next_src_client
+  dir_packages_next_src_api -.->|12| dir_packages_next_src_client
   dir_packages_next_src_api -->|3| dir_packages_next_src_pages
   dir_packages_next_src_api -->|3| dir_packages_next_src_shared
   dir_packages_next_src_bin -.->|3| dir_packages_next_src_cli
@@ -856,14 +856,14 @@ flowchart LR
   dir_packages_next__storybook_decorators["packages/next/.storybook/decorators<br/>2 files"]
   dir_packages_next__storybook_fixtures["packages/next/.storybook/fixtures<br/>1 file"]
   dir_packages_next_src["packages/next/src<br/>1 file"]
-  dir_packages_next_src_api["packages/next/src/api<br/>14 files"]
+  dir_packages_next_src_api["packages/next/src/api<br/>17 files"]
   dir_packages_next_src_bin["packages/next/src/bin<br/>1 file"]
   dir_packages_next_src_cli["packages/next/src/cli<br/>6 files"]
   dir_packages_next_src_client["packages/next/src/client<br/>153 files"]
   dir_packages_next_src_diagnostics["packages/next/src/diagnostics<br/>1 file"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>11 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>7 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>124 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>125 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>187 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>478 files"]
@@ -876,7 +876,7 @@ flowchart LR
   dir_packages_next_src -.-> dir_packages_next_src_client
   dir_packages_next_src -.->|4| dir_packages_next_src_server
   dir_packages_next_src -.-> dir_packages_next_src_shared
-  dir_packages_next_src_api -.->|8| dir_packages_next_src_client
+  dir_packages_next_src_api -.->|11| dir_packages_next_src_client
   dir_packages_next_src_api -->|3| dir_packages_next_src_pages
   dir_packages_next_src_bin -.->|4| dir_packages_next_src_cli
   dir_packages_next_src_cli -.->|6| dir_packages_next_src_server
@@ -934,7 +934,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>121 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>9 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>121 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>122 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>159 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>453 files"]
@@ -1085,7 +1085,7 @@ flowchart LR
   dir_packages_next__storybook_decorators["packages/next/.storybook/decorators<br/>2 files"]
   dir_packages_next__storybook_fixtures["packages/next/.storybook/fixtures<br/>1 file"]
   dir_packages_next_src["packages/next/src<br/>1 file"]
-  dir_packages_next_src_api["packages/next/src/api<br/>14 files"]
+  dir_packages_next_src_api["packages/next/src/api<br/>17 files"]
   dir_packages_next_src_bin["packages/next/src/bin<br/>1 file"]
   dir_packages_next_src_bundles["packages/next/src/bundles<br/>3 files"]
   dir_packages_next_src_cli["packages/next/src/cli<br/>5 files"]
@@ -1094,7 +1094,7 @@ flowchart LR
   dir_packages_next_src_diagnostics["packages/next/src/diagnostics<br/>1 file"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>11 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>11 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>128 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>129 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>183 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>476 files"]
@@ -1114,7 +1114,7 @@ flowchart LR
   dir_packages_next_src -.-> dir_packages_next_src_client
   dir_packages_next_src -.->|2| dir_packages_next_src_lib
   dir_packages_next_src -.->|3| dir_packages_next_src_server
-  dir_packages_next_src_api -.->|8| dir_packages_next_src_client
+  dir_packages_next_src_api -.->|11| dir_packages_next_src_client
   dir_packages_next_src_api -->|3| dir_packages_next_src_pages
   dir_packages_next_src_api --> dir_packages_next_src_shared
   dir_packages_next_src_bin -.->|4| dir_packages_next_src_cli
@@ -1184,7 +1184,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>121 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>9 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>121 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>122 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>159 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>454 files"]
@@ -1235,7 +1235,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>121 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>9 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>121 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>122 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>159 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>456 files"]
@@ -1300,7 +1300,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>121 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>9 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>120 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>121 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>152 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>453 files"]
@@ -1354,7 +1354,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>121 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>9 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>120 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>121 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>149 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>453 files"]
@@ -1452,7 +1452,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>121 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>9 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>121 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>122 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>183 files"]
   dir_packages_next_src_pages["packages/next/src/pages<br/>3 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>456 files"]
@@ -1690,7 +1690,7 @@ flowchart LR
   dir_packages_next_codemod_lib["packages/next-codemod/lib<br/>1 file"]
   dir_packages_next_codemod_transforms["packages/next-codemod/transforms<br/>2 files"]
   dir_packages_next__storybook["packages/next/.storybook<br/>4 files"]
-  dir_packages_next_src["packages/next/src<br/>1207 files"]
+  dir_packages_next_src["packages/next/src<br/>1211 files"]
   dir_scripts_storm["scripts/storm<br/>1 file"]
   dir_turbo_generators["turbo/generators<br/>2 files"]
   dir_turbopack_benchmark_apps_date_fns_all["turbopack/benchmark-apps/date-fns-all<br/>2 files"]
@@ -1874,7 +1874,7 @@ flowchart LR
   dir_packages_next_codemod_lib["packages/next-codemod/lib<br/>1 file"]
   dir_packages_next_codemod_transforms["packages/next-codemod/transforms<br/>2 files"]
   dir_packages_next__storybook["packages/next/.storybook<br/>4 files"]
-  dir_packages_next_src["packages/next/src<br/>1206 files"]
+  dir_packages_next_src["packages/next/src<br/>1210 files"]
   dir_scripts_storm["scripts/storm<br/>1 file"]
   dir_turbopack_benchmark_apps_date_fns_all["turbopack/benchmark-apps/date-fns-all<br/>2 files"]
   dir_turbopack_benchmark_apps_date_fns_single["turbopack/benchmark-apps/date-fns-single<br/>2 files"]
@@ -1907,7 +1907,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>9 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>6 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>40 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>41 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>75 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>116 files"]
   dir_packages_next_src_shared["packages/next/src/shared<br/>15 files"]
@@ -1952,7 +1952,7 @@ flowchart LR
   dir_packages_next_src_client["packages/next/src/client<br/>12 files"]
   dir_packages_next_src_experimental["packages/next/src/experimental<br/>6 files"]
   dir_packages_next_src_export["packages/next/src/export<br/>2 files"]
-  dir_packages_next_src_lib["packages/next/src/lib<br/>40 files"]
+  dir_packages_next_src_lib["packages/next/src/lib<br/>41 files"]
   dir_packages_next_src_next_devtools["packages/next/src/next-devtools<br/>75 files"]
   dir_packages_next_src_server["packages/next/src/server<br/>118 files"]
   dir_packages_next_src_shared["packages/next/src/shared<br/>12 files"]
@@ -2031,7 +2031,7 @@ flowchart LR
   dir_packages_font_src["packages/font/src<br/>3 files"]
   dir_packages_next_routing_src["packages/next-routing/src<br/>2 files"]
   dir_packages_next__storybook["packages/next/.storybook<br/>4 files"]
-  dir_packages_next_src["packages/next/src<br/>1169 files"]
+  dir_packages_next_src["packages/next/src<br/>1173 files"]
   dir_packages_third_parties_src["packages/third-parties/src<br/>3 files"]
   dir_turbopack_crates_turbopack_node["turbopack/crates/turbopack-node<br/>6 files"]
   dir_examples_cms_enterspeed_components -->|2| dir_examples_cms_enterspeed_types
@@ -2363,7 +2363,7 @@ flowchart LR
   dir_examples_with_typescript_pages["examples/with-typescript/pages<br/>2 files"]
   dir_examples_with_typescript_utils["examples/with-typescript/utils<br/>1 file"]
   dir_packages_next__storybook["packages/next/.storybook<br/>4 files"]
-  dir_packages_next_src["packages/next/src<br/>451 files"]
+  dir_packages_next_src["packages/next/src<br/>454 files"]
   dir_examples_api_routes_apollo_server_and_client_auth_apollo --> dir_examples_api_routes_apollo_server_and_client_auth_lib
   dir_examples_api_routes_apollo_server_and_client_auth_pages -->|2| dir_examples_api_routes_apollo_server_and_client_auth_apollo
   dir_examples_api_routes_apollo_server_pages --> dir_examples_api_routes_apollo_server_shared
@@ -2514,7 +2514,7 @@ flowchart LR
   dir_packages_next_codemod_lib["packages/next-codemod/lib<br/>1 file"]
   dir_packages_next_codemod_transforms["packages/next-codemod/transforms<br/>10 files"]
   dir_packages_next__storybook["packages/next/.storybook<br/>4 files"]
-  dir_packages_next_src["packages/next/src<br/>1166 files"]
+  dir_packages_next_src["packages/next/src<br/>1170 files"]
   dir_packages_react_refresh_utils["packages/react-refresh-utils<br/>3 files"]
   dir_packages_react_refresh_utils_internal["packages/react-refresh-utils/internal<br/>3 files"]
   dir_scripts["scripts<br/>10 files"]
@@ -2551,4 +2551,4 @@ flowchart LR
 
 ---
 
-<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.10.1. Try it on your own code: `npx gnost-cli onboard .`</sub>
+<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.12.0rc1. Try it on your own code: `npx gnost-cli onboard .`</sub>

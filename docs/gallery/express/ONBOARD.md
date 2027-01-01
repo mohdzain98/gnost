@@ -5,20 +5,26 @@ _Generated automatically by <a href='https://gnost.readthedocs.io'>GNOST</a>._
 ## Project Overview
 
 - **Root:** `https://github.com/expressjs/express`
-- **Languages:** javascript (50)
+- **Languages:** javascript (52), typescript (1)
 - **Framework:** Express
 
 ## Summary Table
 
 | Language | Files | LOC |
 |---|---:|---:|
-| JavaScript | 142 | 22046 |
+| CSS | 4 | 45 |
+| HTML | 8 | 46 |
+| JavaScript | 146 | 22642 |
+| TypeScript | 1 | 21 |
 
 ## Stats Table
 
 | Language | Files | Code | Comments | Blanks | LOC |
 |---|---:|---:|---:|---:|---:|
-| JavaScript | 142 | 17543 | 461 | 4042 | 22046 |
+| CSS | 4 | 44 | 0 | 1 | 45 |
+| HTML | 8 | 44 | 0 | 2 | 46 |
+| JavaScript | 146 | 18086 | 473 | 4083 | 22642 |
+| TypeScript | 1 | 7 | 7 | 7 | 21 |
 
 ## Get it running
 
@@ -35,6 +41,10 @@ _Read from this project's own files. Each line names its source; nothing is gues
 **Test**
 
 - `npm test` _(package.json)_
+
+**Check the code**
+
+- `npm run lint` _(.github/workflows/ci.yml)_
 
 ## Entry Points
 
@@ -59,7 +69,9 @@ _Read from this project's own files. Each line names its source; nothing is gues
 - `examples/search/index.js` — Server listen() call
 - `examples/session/index.js` — Server listen() call
 - `examples/session/redis.js` — Server listen() call
+- `examples/ssl/index.js` — Server listen() call
 - `examples/static-files/index.js` — Server listen() call
+- `examples/typescript/index.ts` — Server listen() call
 - `examples/vhost/index.js` — Server listen() call
 - `examples/view-constructor/index.js` — Server listen() call
 - `examples/view-locals/index.js` — Server listen() call
@@ -69,11 +81,11 @@ _Read from this project's own files. Each line names its source; nothing is gues
 
 ## Routes
 
-59 endpoints found. Each row is a URL and the code that handles it.
+60 endpoints found. Each row is a URL and the code that handles it.
 
 | Method | Path | Handler | File |
 |---|---|---|---|
-| GET | `/` | `<inline>` | `examples/auth/index.js:84` |
+| GET | `/` | `<inline>` | `examples/auth/index.js:83` |
 | GET | `/` | `<inline>` | `examples/content-negotiation/index.js:9` |
 | GET | `/` | `<inline>` | `examples/cookie-sessions/index.js:16` |
 | GET | `/` | `<inline>` | `examples/cookies/index.js:24` |
@@ -84,37 +96,37 @@ _Read from this project's own files. Each line names its source; nothing is gues
 | GET | `/` | `<inline>` | `examples/hello-world/index.js:7` |
 | GET | `/` | `<inline>` | `examples/markdown/index.js:32` |
 | GET | `/` | `<inline>` | `examples/multi-router/index.js:10` |
-| GET | `/` | `<inline>` | `examples/online/index.js:50` |
+| GET | `/` | `<inline>` | `examples/online/index.js:51` |
 | GET | `/` | `<inline>` | `examples/params/index.js:47` |
-| GET | `/` | `<inline>` | `examples/resource/index.js:78` |
+| GET | `/` | `<inline>` | `examples/resource/index.js:79` |
 | GET | `/` | `<inline>` | `examples/route-middleware/index.js:70` |
 | GET | `/` | `site.index` | `examples/route-separation/index.js:36` |
-| GET | `/` | `<inline>` | `examples/session/index.js:22` |
-| GET | `/` | `<inline>` | `examples/session/redis.js:27` |
+| GET | `/` | `<inline>` | `examples/session/index.js:15` |
+| GET | `/` | `<inline>` | `examples/session/redis.js:38` |
+| GET | `/` | `<inline>` | `examples/ssl/index.js:15` |
+| GET | `/` | `<inline>` | `examples/typescript/index.ts:16` |
 | GET | `/` | `<inline>` | `examples/vhost/index.js:25` |
-| GET | `/` | `<inline>` | `examples/view-constructor/index.js:32` |
+| GET | `/` | `<inline>` | `examples/view-constructor/index.js:33` |
 | GET | `/` | `<inline>` | `examples/view-locals/index.js:26` |
 | POST | `/` | `<inline>` | `examples/cookies/index.js:39` |
 | GET | `/403` | `<inline>` | `examples/error-pages/index.js:41` |
 | GET | `/500` | `<inline>` | `examples/error-pages/index.js:48` |
 | GET | `/:sub` | `<inline>` | `examples/vhost/index.js:29` |
-| GET | `/Readme.md` | `<inline>` | `examples/view-constructor/index.js:39` |
-| ANY | `/api/*` | `<inline>` | `examples/view-locals/index.js:143` |
-| GET | `/api/repos` | `<inline>` | `examples/web-service/index.js:80` |
-| GET | `/api/user/:name/repos` | `<inline>` | `examples/web-service/index.js:85` |
-| GET | `/api/users` | `<inline>` | `examples/web-service/index.js:75` |
+| GET | `/Readme.md` | `<inline>` | `examples/view-constructor/index.js:40` |
+| GET | `/api/repos` | `<inline>` | `examples/web-service/index.js:83` |
+| GET | `/api/user/:name/repos` | `<inline>` | `examples/web-service/index.js:88` |
+| GET | `/api/users` | `<inline>` | `examples/web-service/index.js:78` |
 | GET | `/api/v1` | `<inline>` | `examples/multi-router/controllers/api_v1.js:7` |
 | GET | `/api/v1/users` | `<inline>` | `examples/multi-router/controllers/api_v1.js:11` |
 | GET | `/api/v2` | `<inline>` | `examples/multi-router/controllers/api_v2.js:7` |
 | GET | `/api/v2/users` | `<inline>` | `examples/multi-router/controllers/api_v2.js:11` |
-| GET | `/client.js` | `<inline>` | `examples/search/index.js:69` |
+| ANY | `/api{/*splat}` | `<inline>` | `examples/view-locals/index.js:137` |
 | GET | `/fail` | `<inline>` | `examples/markdown/index.js:36` |
 | GET | `/files/*file` | `<inline>` | `examples/downloads/index.js:26` |
 | GET | `/forget` | `<inline>` | `examples/cookies/index.js:34` |
-| GET | `/login` | `<inline>` | `examples/auth/index.js:100` |
-| GET | `/logout` | `<inline>` | `examples/auth/index.js:92` |
+| GET | `/login` | `<inline>` | `examples/auth/index.js:99` |
 
-_...and 19 more; the full list is in the insights JSON (`--json`)._
+_...and 20 more; the full list is in the insights JSON (`--json`)._
 
 ## Execution Flow (High Level)
 
@@ -124,7 +136,7 @@ _...and 19 more; the full list is in the insights JSON (`--json`)._
 - `examples/auth/index.js` → `index.js` → `lib/express.js` → `lib/application.js` → `lib/view.js`
 - `examples/content-negotiation/index.js` → `examples/content-negotiation/db.js`
 
-_(108 additional paths omitted for clarity.)_
+_(113 additional paths omitted for clarity.)_
 
 ## Execution Flow (Overview)
 
@@ -154,6 +166,7 @@ flowchart TD
   examples_search_index_js["examples/search/index.js"]
   examples_session_index_js["examples/session/index.js"]
   examples_session_redis_js["examples/session/redis.js"]
+  examples_ssl_index_js["examples/ssl/index.js"]
   examples_static_files_index_js["examples/static-files/index.js"]
   examples_vhost_index_js["examples/vhost/index.js"]
   examples_view_constructor_index_js["examples/view-constructor/index.js"]
@@ -190,6 +203,7 @@ flowchart TD
   examples_search_index_js --> index_js
   examples_session_index_js --> index_js
   examples_session_redis_js --> index_js
+  examples_ssl_index_js --> index_js
   examples_static_files_index_js --> index_js
   examples_vhost_index_js --> index_js
   examples_view_constructor_index_js --> index_js
@@ -221,7 +235,7 @@ flowchart TD
 - `examples/online/index.js`
 - `examples/params/index.js`
 - `examples/resource/index.js`
-- _...and 11 more (closest to an entry point listed first)_
+- _...and 13 more (closest to an entry point listed first)_
 
 ### Core Logic
 
@@ -235,6 +249,7 @@ flowchart TD
 
 ### Supporting / Leaf Code
 
+- `examples/typescript/index.ts`
 - `examples/content-negotiation/db.js`
 - `examples/route-separation/post.js`
 - `examples/route-separation/site.js`
@@ -271,17 +286,47 @@ flowchart TD
 ### `lib/response.js`
 - **Type:** large_file
 - **Severity:** 4
-- **Caution score:** 75/100 (partial: some checks need Python)
-- 908 lines of code; about 153 branches (estimated)
+- **Caution score:** 77.1/100 (partial: some checks need Python)
+- 933 lines of code; about 158 branches (estimated)
 ### `index.js`
 - **Type:** high_impact
 - **Severity:** 4
-- **Caution score:** 70.8/100 (partial: some checks need Python)
-- Imported by 27 files
+- **Caution score:** 73.8/100 (partial: some checks need Python)
+- Imported by 28 files
 
 ## Change Hotspots
 
-_Not available: git log failed: fatal: could not fetch 40b73e6de1666c93b5df5c978dd22020e333d0ba from promisor remote_
+Files that changed most in the last 365 days (60 commits). A file that changes often and is touched by many people is where merge conflicts and regressions tend to start.
+
+| File | Commits | Authors | Last 90 days | Last change |
+|---|---:|---:|---:|---|
+| `lib/response.js` | 13 | 13 | 7 | 2026-12-29 |
+| `lib/request.js` | 9 | 9 | 5 | 2026-12-29 |
+| `examples/route-middleware/index.js` | 6 | 6 | 5 | 2026-12-29 |
+| `examples/resource/index.js` | 4 | 4 | 4 | 2026-12-29 |
+| `examples/web-service/index.js` | 4 | 4 | 4 | 2026-12-29 |
+| `examples/auth/index.js` | 4 | 4 | 3 | 2026-12-29 |
+| `examples/search/index.js` | 4 | 4 | 3 | 2026-12-29 |
+| `lib/application.js` | 4 | 4 | 3 | 2026-12-29 |
+| `examples/cookies/index.js` | 3 | 3 | 3 | 2026-12-29 |
+| `examples/downloads/index.js` | 3 | 3 | 3 | 2026-12-29 |
+| `examples/error-pages/index.js` | 3 | 3 | 3 | 2026-12-29 |
+| `examples/markdown/index.js` | 3 | 3 | 3 | 2026-12-29 |
+| `examples/mvc/controllers/user/index.js` | 3 | 3 | 3 | 2026-12-29 |
+| `examples/mvc/index.js` | 3 | 3 | 3 | 2026-12-29 |
+| `examples/online/index.js` | 3 | 3 | 3 | 2026-12-29 |
+
+_Lines changed are not shown: this copy of the repository has no file contents (a partial clone), so added and removed lines cannot be counted, and a renamed file counts as a new file._
+
+## Risky and Changing
+
+Files that are fragile to change (high caution score) and also change often. Start here when adding tests or reviewing changes. Risk = caution score scaled by how much the file changes.
+
+| File | Risk | Caution | Change activity | Why fragile | Commits | Authors |
+|---|---:|---:|---:|---|---:|---:|
+| `lib/response.js` | 77.1 | 77.1 | 100 | large file, complex code | 13 | 13 |
+| `lib/request.js` | 28.8 | 29.8 | 96.7 | large file | 9 | 9 |
+| `lib/application.js` | 23.7 | 30.1 | 78.9 | large file, complex code | 4 | 4 |
 
 ## 🔁 Circular Dependencies
 
@@ -298,4 +343,4 @@ To understand specific scenarios, see the entry-based execution paths:
 
 ---
 
-<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.8.0. Try it on your own code: `npx gnost-cli onboard .`</sub>
+<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.12.0rc1. Try it on your own code: `npx gnost-cli onboard .`</sub>

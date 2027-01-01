@@ -12,12 +12,16 @@ _Generated automatically by <a href='https://gnost.readthedocs.io'>GNOST</a>._
 
 | Language | Files | LOC |
 |---|---:|---:|
+| CSS | 2 | 135 |
+| HTML | 20 | 362 |
 | Python | 83 | 18392 |
 
 ## Stats Table
 
 | Language | Files | Code | Comments | Blanks | LOC |
 |---|---:|---:|---:|---:|---:|
+| CSS | 2 | 109 | 1 | 25 | 135 |
+| HTML | 20 | 326 | 0 | 36 | 362 |
 | Python | 83 | 13335 | 784 | 4273 | 18392 |
 
 ## Get it running
@@ -130,12 +134,12 @@ _...and 5 more entry points in the insights JSON (`--json`)._
 
 ```mermaid
 flowchart TD
+  dir_examples_celery_src_task_app["examples/celery/src/task_app<br/>2 files"]
+  dir_examples_javascript_js_example["examples/javascript/js_example<br/>2 files"]
   dir_examples_tutorial_flaskr["examples/tutorial/flaskr<br/>4 files"]
   dir_src_flask["src/flask<br/>14 files"]
-  dir_src_flask_sansio["src/flask/sansio<br/>3 files"]
   dir_src_flask_json["src/flask/json<br/>3 files"]
-  dir_examples_javascript_js_example["examples/javascript/js_example<br/>2 files"]
-  dir_examples_celery_src_task_app["examples/celery/src/task_app<br/>2 files"]
+  dir_src_flask_sansio["src/flask/sansio<br/>3 files"]
   dir_examples_celery_src_task_app -->|2| dir_src_flask
   dir_examples_javascript_js_example -->|2| dir_src_flask
   dir_examples_tutorial_flaskr -->|4| dir_src_flask
@@ -219,11 +223,6 @@ flowchart TD
 - **Severity:** 5
 - **Caution score:** 98.6/100
 - Part of an import-time circular dependency; 1,371 lines of code; 4 except blocks that neither log nor re-raise
-### `src/flask/cli.py`
-- **Type:** circular_dependency
-- **Severity:** 5
-- **Caution score:** 98.3/100
-- Part of an import-time circular dependency; 898 lines of code; 7 except blocks that neither log nor re-raise
 ### `src/flask/sansio/app.py`
 - **Type:** circular_dependency
 - **Severity:** 5
@@ -234,11 +233,6 @@ flowchart TD
 - **Severity:** 5
 - **Caution score:** 96.3/100
 - Part of an import-time circular dependency; a function with complexity 23; 572 lines of code
-### `src/flask/helpers.py`
-- **Type:** circular_dependency
-- **Severity:** 5
-- **Caution score:** 94.5/100
-- Part of an import-time circular dependency; 531 lines of code; imported by 9 files
 ### `src/flask/__init__.py`
 - **Type:** circular_dependency
 - **Severity:** 5
@@ -254,32 +248,66 @@ flowchart TD
 - **Severity:** 5
 - **Caution score:** 92.7/100
 - Part of an import-time circular dependency; 404 lines of code; 2 except blocks that neither log nor re-raise
-### `src/flask/globals.py`
-- **Type:** circular_dependency
-- **Severity:** 5
-- **Caution score:** 92.5/100
-- Part of an import-time circular dependency; imported by 12 files
 ### `src/flask/wrappers.py`
 - **Type:** circular_dependency
 - **Severity:** 5
 - **Caution score:** 91.5/100
 - Part of an import-time circular dependency; imported by 9 files
+### `src/flask/templating.py`
+- **Type:** circular_dependency
+- **Severity:** 5
+- **Caution score:** 90.8/100
+- Part of an import-time circular dependency; 2 except blocks that neither log nor re-raise
+### `examples/javascript/js_example/__init__.py`
+- **Type:** circular_dependency
+- **Severity:** 5
+- **Caution score:** 90/100
+- Part of an import-time circular dependency
+### `examples/javascript/js_example/views.py`
+- **Type:** circular_dependency
+- **Severity:** 5
+- **Caution score:** 90/100
+- Part of an import-time circular dependency
 
 ## Change Hotspots
 
-_Not available: git log failed: fatal: could not fetch 20424de48d52f1f1be432064961d8233d70925f9 from promisor remote_
+Files that changed most in the last 365 days (57 commits). A file that changes often and is touched by many people is where merge conflicts and regressions tend to start.
+
+| File | Commits | Authors | Last 90 days | Last change |
+|---|---:|---:|---:|---|
+| `src/flask/app.py` | 11 | 2 | 3 | 2026-10-30 |
+| `src/flask/helpers.py` | 5 | 1 | 1 | 2026-10-07 |
+| `src/flask/sansio/app.py` | 5 | 1 | 1 | 2026-10-07 |
+| `src/flask/ctx.py` | 5 | 1 | 0 | 2026-05-02 |
+| `src/flask/cli.py` | 4 | 1 | 1 | 2026-10-07 |
+| `src/flask/sessions.py` | 3 | 1 | 1 | 2026-10-07 |
+
+_Lines changed are not shown: this copy of the repository has no file contents (a partial clone), so added and removed lines cannot be counted, and a renamed file counts as a new file._
+
+## Risky and Changing
+
+Files that are fragile to change (high caution score) and also change often. Start here when adding tests or reviewing changes. Risk = caution score scaled by how much the file changes.
+
+| File | Risk | Caution | Change activity | Why fragile | Commits | Authors |
+|---|---:|---:|---:|---|---:|---:|
+| `src/flask/app.py` | 98.6 | 98.6 | 100 | circular import, large file | 11 | 2 |
+| `src/flask/sansio/app.py` | 51.3 | 96.7 | 53 | circular import, large file | 5 | 1 |
+| `src/flask/ctx.py` | 35.2 | 92.7 | 38 | circular import, large file | 5 | 1 |
+| `src/flask/helpers.py` | 32.9 | 62.1 | 53 | circular import, large file | 5 | 1 |
+| `src/flask/cli.py` | 29.2 | 88.5 | 33 | large file, errors swallowed silently | 4 | 1 |
 
 ## 🔁 Circular Dependencies
 
-2 import-time, 1 deferred. Import-time cycles load as the modules start and can fail there; deferred ones go through an import inside a function, a type-only import or a dynamic `import()` and are usually intentional.
+2 import-time, 2 deferred. Import-time cycles load as the modules start and can fail there; deferred ones go through an import inside a function, a type-only import or a dynamic `import()` and are usually intentional.
 
 ### Import-time
 
-- `src/flask/__init__.py` → `src/flask/app.py` → `src/flask/__init__.py` _(group of 20 files)_
+- `src/flask/__init__.py` → `src/flask/app.py` → `src/flask/__init__.py` _(group of 9 files)_
 - `examples/javascript/js_example/__init__.py` → `examples/javascript/js_example/views.py` → `examples/javascript/js_example/__init__.py`
 
 ### Deferred
 
+- `src/flask/app.py` → `src/flask/debughelpers.py` → `src/flask/globals.py` → `src/flask/app.py` _(group of 20 files)_
 - `examples/celery/src/task_app/__init__.py` → `examples/celery/src/task_app/views.py` → `examples/celery/src/task_app/__init__.py`
 ## Key Execution Paths
 
@@ -293,4 +321,4 @@ To understand specific scenarios, see the entry-based execution paths:
 
 ---
 
-<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.8.0. Try it on your own code: `uvx gnost onboard .`</sub>
+<sub>Generated by [GNOST](https://gnost.readthedocs.io) 0.12.0rc1. Try it on your own code: `uvx gnost onboard .`</sub>

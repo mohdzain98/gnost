@@ -1,10 +1,10 @@
 {
- "id": "f8c8cce9-6001-4f59-8f95-eaaea53e5f20",
- "timestamp": "2026-11-28T19:32:46.902522",
+ "id": "44b433e6-5c7c-47f9-a409-4c66d2be40e1",
+ "timestamp": "2027-01-01T18:29:02.606627",
  "target_path": "https://github.com/expressjs/express",
  "findings": [
   {
-   "id": "8233715c-9198-441e-b93e-8d38aa71a300",
+   "id": "1c93a189-3ccf-4363-8461-59663c992883",
    "title": "Function is too complex",
    "description": "`send` has a cyclomatic complexity of 23 (limit 10)",
    "details": null,
@@ -14,7 +14,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "lib/response.js",
-    "line_number": 126,
+    "line_number": 125,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -30,20 +30,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.049298",
+   "timestamp": "2027-01-01T18:29:02.706906",
    "tags": [
-    "rule_engine",
     "complexity",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 69.0,
     "cross_references": [
-     "79463b35-6c17-4f96-8594-c495942396c2",
-     "883c2a4a-a1e6-40be-b558-0078c3923e69",
-     "2a0ca206-6a4b-4d2d-812c-0793c6e55de9",
-     "859cf434-0bf3-4562-beea-f1aa5b2a838f"
+     "4897fa39-e645-4948-ae45-7989d4d92abd",
+     "09f8f018-35e4-4389-ac02-253909b29e78",
+     "7e2b33ed-0af5-47a5-8c70-070edd678e17",
+     "eeac9ef1-4de7-4ff7-a72f-02688494d58c"
     ],
     "file_issue_count": 6,
     "category_prevalence": 10,
@@ -51,9 +51,9 @@
    }
   },
   {
-   "id": "79463b35-6c17-4f96-8594-c495942396c2",
+   "id": "4897fa39-e645-4948-ae45-7989d4d92abd",
    "title": "File is too long",
-   "description": "The file has 1050 lines (limit 500)",
+   "description": "The file has 1076 lines (limit 500)",
    "details": null,
    "clubbed": null,
    "category": "quality",
@@ -77,20 +77,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.050603",
+   "timestamp": "2027-01-01T18:29:02.706946",
    "tags": [
-    "rule_engine",
     "size",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 59.0,
     "cross_references": [
-     "859cf434-0bf3-4562-beea-f1aa5b2a838f",
-     "883c2a4a-a1e6-40be-b558-0078c3923e69",
-     "2a0ca206-6a4b-4d2d-812c-0793c6e55de9",
-     "8233715c-9198-441e-b93e-8d38aa71a300"
+     "09f8f018-35e4-4389-ac02-253909b29e78",
+     "1c93a189-3ccf-4363-8461-59663c992883",
+     "7e2b33ed-0af5-47a5-8c70-070edd678e17",
+     "eeac9ef1-4de7-4ff7-a72f-02688494d58c"
     ],
     "file_issue_count": 6,
     "category_prevalence": 10,
@@ -98,7 +98,7 @@
    }
   },
   {
-   "id": "87f33513-6026-4ce7-87b5-9020cdcfe23d",
+   "id": "2e380341-89e3-4520-bdd1-e2ffd0382851",
    "title": "Function is too complex",
    "description": "`<anonymous>` has a cyclomatic complexity of 17 (limit 10)",
    "details": null,
@@ -124,19 +124,19 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.097392",
+   "timestamp": "2027-01-01T18:29:02.707011",
    "tags": [
-    "rule_engine",
     "complexity",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 59.0,
     "cross_references": [
-     "3c2bb404-982e-431e-9c91-662c8bd47c23",
-     "363ca1c4-5197-41d4-9fd2-b1895d180156",
-     "b088e7e0-3253-4f42-96f1-57bbca3b07bc"
+     "44ec84b8-a7e5-408b-8321-2af9f885087a",
+     "5408a01a-f1ca-4cf8-8f69-4920c8b64a5b",
+     "502201ca-c2e0-4583-98e2-c1180a4148af"
     ],
     "file_issue_count": 4,
     "category_prevalence": 10,
@@ -144,9 +144,9 @@
    }
   },
   {
-   "id": "859cf434-0bf3-4562-beea-f1aa5b2a838f",
+   "id": "09f8f018-35e4-4389-ac02-253909b29e78",
    "title": "Function is too long",
-   "description": "`send` is 97 lines long (limit 60)",
+   "description": "`send` is 98 lines long (limit 60)",
    "details": null,
    "clubbed": null,
    "category": "quality",
@@ -154,7 +154,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "lib/response.js",
-    "line_number": 126,
+    "line_number": 125,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -170,20 +170,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.050507",
+   "timestamp": "2027-01-01T18:29:02.706935",
    "tags": [
-    "rule_engine",
     "size",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 49.0,
     "cross_references": [
-     "79463b35-6c17-4f96-8594-c495942396c2",
-     "883c2a4a-a1e6-40be-b558-0078c3923e69",
-     "2a0ca206-6a4b-4d2d-812c-0793c6e55de9",
-     "8233715c-9198-441e-b93e-8d38aa71a300"
+     "4897fa39-e645-4948-ae45-7989d4d92abd",
+     "1c93a189-3ccf-4363-8461-59663c992883",
+     "7e2b33ed-0af5-47a5-8c70-070edd678e17",
+     "eeac9ef1-4de7-4ff7-a72f-02688494d58c"
     ],
     "file_issue_count": 6,
     "category_prevalence": 10,
@@ -191,7 +191,7 @@
    }
   },
   {
-   "id": "2a0ca206-6a4b-4d2d-812c-0793c6e55de9",
+   "id": "eeac9ef1-4de7-4ff7-a72f-02688494d58c",
    "title": "Function is too complex",
    "description": "`download` has a cyclomatic complexity of 13 (limit 10)",
    "details": null,
@@ -201,7 +201,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "lib/response.js",
-    "line_number": 437,
+    "line_number": 448,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -217,20 +217,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.049311",
+   "timestamp": "2027-01-01T18:29:02.706926",
    "tags": [
-    "rule_engine",
     "complexity",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 49.0,
     "cross_references": [
-     "79463b35-6c17-4f96-8594-c495942396c2",
-     "883c2a4a-a1e6-40be-b558-0078c3923e69",
-     "859cf434-0bf3-4562-beea-f1aa5b2a838f",
-     "8233715c-9198-441e-b93e-8d38aa71a300"
+     "4897fa39-e645-4948-ae45-7989d4d92abd",
+     "09f8f018-35e4-4389-ac02-253909b29e78",
+     "1c93a189-3ccf-4363-8461-59663c992883",
+     "7e2b33ed-0af5-47a5-8c70-070edd678e17"
     ],
     "file_issue_count": 6,
     "category_prevalence": 10,
@@ -238,7 +238,7 @@
    }
   },
   {
-   "id": "5894825c-f88c-4838-98c6-a977e8d0ee9d",
+   "id": "21438b93-45f7-4592-bba2-e416e3cde768",
    "title": "Function is too long",
    "description": "`sendfile` is 89 lines long (limit 60)",
    "details": null,
@@ -248,7 +248,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "lib/response.js",
-    "line_number": 924,
+    "line_number": 950,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -264,21 +264,21 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.050513",
+   "timestamp": "2027-01-01T18:29:02.706940",
    "tags": [
-    "rule_engine",
     "size",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 49.0,
     "cross_references": [
-     "8233715c-9198-441e-b93e-8d38aa71a300",
-     "79463b35-6c17-4f96-8594-c495942396c2",
-     "859cf434-0bf3-4562-beea-f1aa5b2a838f",
-     "883c2a4a-a1e6-40be-b558-0078c3923e69",
-     "2a0ca206-6a4b-4d2d-812c-0793c6e55de9"
+     "09f8f018-35e4-4389-ac02-253909b29e78",
+     "4897fa39-e645-4948-ae45-7989d4d92abd",
+     "7e2b33ed-0af5-47a5-8c70-070edd678e17",
+     "eeac9ef1-4de7-4ff7-a72f-02688494d58c",
+     "1c93a189-3ccf-4363-8461-59663c992883"
     ],
     "file_issue_count": 6,
     "category_prevalence": 10,
@@ -286,7 +286,7 @@
    }
   },
   {
-   "id": "363ca1c4-5197-41d4-9fd2-b1895d180156",
+   "id": "44ec84b8-a7e5-408b-8321-2af9f885087a",
    "title": "Function is too long",
    "description": "`module.exports` is 73 lines long (limit 60)",
    "details": null,
@@ -312,19 +312,19 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.097583",
+   "timestamp": "2027-01-01T18:29:02.707016",
    "tags": [
-    "rule_engine",
     "size",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 49.0,
     "cross_references": [
-     "3c2bb404-982e-431e-9c91-662c8bd47c23",
-     "b088e7e0-3253-4f42-96f1-57bbca3b07bc",
-     "87f33513-6026-4ce7-87b5-9020cdcfe23d"
+     "5408a01a-f1ca-4cf8-8f69-4920c8b64a5b",
+     "2e380341-89e3-4520-bdd1-e2ffd0382851",
+     "502201ca-c2e0-4583-98e2-c1180a4148af"
     ],
     "file_issue_count": 4,
     "category_prevalence": 10,
@@ -332,7 +332,7 @@
    }
   },
   {
-   "id": "3c2bb404-982e-431e-9c91-662c8bd47c23",
+   "id": "5408a01a-f1ca-4cf8-8f69-4920c8b64a5b",
    "title": "Function is too long",
    "description": "`<anonymous>` is 69 lines long (limit 60)",
    "details": null,
@@ -358,19 +358,19 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.097589",
+   "timestamp": "2027-01-01T18:29:02.707020",
    "tags": [
-    "rule_engine",
     "size",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 49.0,
     "cross_references": [
-     "363ca1c4-5197-41d4-9fd2-b1895d180156",
-     "b088e7e0-3253-4f42-96f1-57bbca3b07bc",
-     "87f33513-6026-4ce7-87b5-9020cdcfe23d"
+     "44ec84b8-a7e5-408b-8321-2af9f885087a",
+     "2e380341-89e3-4520-bdd1-e2ffd0382851",
+     "502201ca-c2e0-4583-98e2-c1180a4148af"
     ],
     "file_issue_count": 4,
     "category_prevalence": 10,
@@ -378,9 +378,9 @@
    }
   },
   {
-   "id": "dd1ee7e3-a2df-4868-aa70-991aafa92f2e",
+   "id": "38ad84a9-72d2-4dfe-9bc2-185f35f0afbc",
    "title": "File is too long",
-   "description": "The file has 527 lines (limit 500)",
+   "description": "The file has 608 lines (limit 500)",
    "details": null,
    "clubbed": null,
    "category": "quality",
@@ -404,10 +404,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.056917",
+   "timestamp": "2027-01-01T18:29:02.706956",
    "tags": [
-    "rule_engine",
     "size",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
@@ -419,9 +419,9 @@
    }
   },
   {
-   "id": "86e6200d-536e-4dbb-b483-3b96b2baa4da",
+   "id": "4126f30d-bb35-4160-9d2a-6f0d6a4d401a",
    "title": "File is too long",
-   "description": "The file has 631 lines (limit 500)",
+   "description": "The file has 639 lines (limit 500)",
    "details": null,
    "clubbed": null,
    "category": "quality",
@@ -445,10 +445,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "maintainability",
-   "timestamp": "2026-11-28T19:32:47.066718",
+   "timestamp": "2027-01-01T18:29:02.706966",
    "tags": [
-    "rule_engine",
     "size",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
@@ -460,7 +460,7 @@
    }
   },
   {
-   "id": "9f87be64-07f5-4366-86fd-76bf53e736de",
+   "id": "714eafa3-8433-4856-9392-d52c1d577c75",
    "title": "Error is caught and neither logged nor rethrown",
    "description": "The error is caught but not logged, rethrown or used",
    "details": null,
@@ -470,7 +470,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "lib/view.js",
-    "line_number": 202,
+    "line_number": 194,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -486,23 +486,23 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.394072",
+   "timestamp": "2027-01-01T18:29:02.738615",
    "tags": [
-    "rule_engine",
+    "error_handling",
     "logging",
-    "javascript",
-    "error_handling"
+    "rule_engine",
+    "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 41.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "883c2a4a-a1e6-40be-b558-0078c3923e69",
+   "id": "7e2b33ed-0af5-47a5-8c70-070edd678e17",
    "title": "Line is too long",
    "description": "The line is 130 characters (limit 120)",
    "details": null,
@@ -512,7 +512,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "lib/response.js",
-    "line_number": 72,
+    "line_number": 70,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -528,20 +528,20 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2026-11-28T19:32:47.459979",
+   "timestamp": "2027-01-01T18:29:02.773197",
    "tags": [
-    "rule_engine",
     "formatting",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 37.0,
     "cross_references": [
-     "79463b35-6c17-4f96-8594-c495942396c2",
-     "2a0ca206-6a4b-4d2d-812c-0793c6e55de9",
-     "859cf434-0bf3-4562-beea-f1aa5b2a838f",
-     "8233715c-9198-441e-b93e-8d38aa71a300"
+     "4897fa39-e645-4948-ae45-7989d4d92abd",
+     "09f8f018-35e4-4389-ac02-253909b29e78",
+     "1c93a189-3ccf-4363-8461-59663c992883",
+     "eeac9ef1-4de7-4ff7-a72f-02688494d58c"
     ],
     "file_issue_count": 6,
     "category_prevalence": 8,
@@ -549,7 +549,7 @@
    }
   },
   {
-   "id": "98eca675-f090-4e19-b47c-04b2662a2ba1",
+   "id": "28675b53-70c1-4242-b35b-c3d9d73269d6",
    "title": "Commented-out code",
    "description": "A comment contains code",
    "details": null,
@@ -575,11 +575,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2026-11-28T19:32:47.477509",
+   "timestamp": "2027-01-01T18:29:02.773225",
    "tags": [
     "rule_engine",
-    "javascript",
-    "dead_code"
+    "dead_code",
+    "javascript"
    ],
    "extra_data": {
     "language": "javascript",
@@ -590,7 +590,7 @@
    }
   },
   {
-   "id": "6b16ac40-3424-46ac-8fb4-7b04873e53ac",
+   "id": "30e54a1f-377c-4035-b631-43c47ab1c8d5",
    "title": "Commented-out code",
    "description": "A comment contains code (3 in this file, the first is shown)",
    "details": null,
@@ -600,7 +600,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/view-locals/index.js",
-    "line_number": 115,
+    "line_number": 109,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -616,11 +616,11 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2026-11-28T19:32:47.486532",
+   "timestamp": "2027-01-01T18:29:02.773253",
    "tags": [
     "rule_engine",
-    "javascript",
-    "dead_code"
+    "dead_code",
+    "javascript"
    ],
    "extra_data": {
     "language": "javascript",
@@ -631,9 +631,9 @@
    }
   },
   {
-   "id": "c29b6273-fd33-489c-9e28-18e2453f4767",
+   "id": "a5e3e55e-8b06-4fa9-9a3a-383004e39207",
    "title": "Line is too long",
-   "description": "The line is 134 characters (limit 120) (2 in this file, the first is shown)",
+   "description": "The line is 135 characters (limit 120) (2 in this file, the first is shown)",
    "details": null,
    "clubbed": null,
    "category": "readability",
@@ -657,10 +657,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2026-11-28T19:32:47.527308",
+   "timestamp": "2027-01-01T18:29:02.773282",
    "tags": [
-    "rule_engine",
     "formatting",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
@@ -672,9 +672,9 @@
    }
   },
   {
-   "id": "33a13edf-9199-40cf-a1c8-0581247ccfd6",
+   "id": "3de7d3a9-97b8-41f1-8ec8-fae35050da46",
    "title": "Line is too long",
-   "description": "The line is 133 characters (limit 120) (2 in this file, the first is shown)",
+   "description": "The line is 136 characters (limit 120) (2 in this file, the first is shown)",
    "details": null,
    "clubbed": null,
    "category": "readability",
@@ -698,10 +698,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2026-11-28T19:32:47.545115",
+   "timestamp": "2027-01-01T18:29:02.773296",
    "tags": [
-    "rule_engine",
     "formatting",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
@@ -713,9 +713,9 @@
    }
   },
   {
-   "id": "3ff0c58b-1018-46e2-a5a5-89426d99c343",
+   "id": "1f6601f2-892f-4614-80f7-f48bc7fed6f9",
    "title": "Line is too long",
-   "description": "The line is 122 characters (limit 120)",
+   "description": "The line is 124 characters (limit 120)",
    "details": null,
    "clubbed": null,
    "category": "readability",
@@ -739,10 +739,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2026-11-28T19:32:47.550033",
+   "timestamp": "2027-01-01T18:29:02.773304",
    "tags": [
-    "rule_engine",
     "formatting",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
@@ -754,7 +754,7 @@
    }
   },
   {
-   "id": "3a9253a3-857e-4703-a515-ab91acc76474",
+   "id": "ed720134-1a03-4871-8ea0-bb86da5c299c",
    "title": "Line is too long",
    "description": "The line is 131 characters (limit 120)",
    "details": null,
@@ -764,7 +764,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "test/res.cookie.js",
-    "line_number": 257,
+    "line_number": 271,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -780,10 +780,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2026-11-28T19:32:47.579472",
+   "timestamp": "2027-01-01T18:29:02.773322",
    "tags": [
-    "rule_engine",
     "formatting",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
@@ -795,9 +795,9 @@
    }
   },
   {
-   "id": "dcf70e05-8fcd-4f4e-841b-2d60a08e6182",
+   "id": "896af122-0cf1-4e49-b6c9-1f4695d94f08",
    "title": "Line is too long",
-   "description": "The line is 131 characters (limit 120)",
+   "description": "The line is 133 characters (limit 120)",
    "details": null,
    "clubbed": null,
    "category": "readability",
@@ -821,10 +821,10 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "readability",
-   "timestamp": "2026-11-28T19:32:47.622026",
+   "timestamp": "2027-01-01T18:29:02.773348",
    "tags": [
-    "rule_engine",
     "formatting",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
@@ -836,7 +836,7 @@
    }
   },
   {
-   "id": "b088e7e0-3253-4f42-96f1-57bbca3b07bc",
+   "id": "502201ca-c2e0-4583-98e2-c1180a4148af",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output (3 in this file, the first is shown)",
    "details": null,
@@ -862,27 +862,27 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.412530",
+   "timestamp": "2027-01-01T18:29:02.738880",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "cross_references": [
-     "3c2bb404-982e-431e-9c91-662c8bd47c23",
-     "363ca1c4-5197-41d4-9fd2-b1895d180156",
-     "87f33513-6026-4ce7-87b5-9020cdcfe23d"
+     "44ec84b8-a7e5-408b-8321-2af9f885087a",
+     "5408a01a-f1ca-4cf8-8f69-4920c8b64a5b",
+     "2e380341-89e3-4520-bdd1-e2ffd0382851"
     ],
     "file_issue_count": 4,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "c8b72a38-3ad8-4e8e-a71c-5a242b884c36",
+   "id": "14b63a7f-c137-4256-9808-ea955915580b",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -892,7 +892,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/session/index.js",
-    "line_number": 36,
+    "line_number": 29,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -908,22 +908,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.397141",
+   "timestamp": "2027-01-01T18:29:02.738639",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "26529351-8b6e-40d3-b8d1-ae9b05739d3c",
+   "id": "b1074ec2-feb3-4021-ab85-e32edb1ea3aa",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -933,7 +933,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/session/redis.js",
-    "line_number": 39,
+    "line_number": 50,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -949,22 +949,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.397458",
+   "timestamp": "2027-01-01T18:29:02.738648",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "3c0b273e-95bb-495b-b8f8-d85abe8a846c",
+   "id": "cfe30095-6405-4483-a686-cc1fbb25f2ad",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -990,22 +990,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.398203",
+   "timestamp": "2027-01-01T18:29:02.738656",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "e05d54f0-4782-420f-b83f-d184e1ace703",
+   "id": "7645bad7-8087-4817-8582-0efa105a16b9",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1031,22 +1031,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.398618",
+   "timestamp": "2027-01-01T18:29:02.738663",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "eb006b11-9f8f-47ee-94f0-53cf9c1a92bc",
+   "id": "2ad0855d-9635-4c56-bc87-b717b48a1bed",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1072,22 +1072,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.399202",
+   "timestamp": "2027-01-01T18:29:02.738719",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "b92ddd0c-fa31-437b-9530-4e17f853788d",
+   "id": "3672b4c3-b3ff-4d10-a214-d6e272cdf0a1",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1113,22 +1113,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.399550",
+   "timestamp": "2027-01-01T18:29:02.738725",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "2e168fc7-c055-47df-b64d-4d3d8469e58c",
+   "id": "4add1697-dc9e-4cba-99ea-33756b65dbb5",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1154,22 +1154,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.399873",
+   "timestamp": "2027-01-01T18:29:02.738730",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "e65f3779-731f-4f04-aaa0-77bcf72a77bc",
+   "id": "770fe8be-af2f-4d17-a065-10f0c528d95a",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1179,7 +1179,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/resource/index.js",
-    "line_number": 94,
+    "line_number": 95,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -1195,22 +1195,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.400537",
+   "timestamp": "2027-01-01T18:29:02.738736",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "77f54507-4d50-4b9b-b14a-8b0dbff1aaa0",
+   "id": "f2107ec2-ad1b-49ce-999a-e6e668927bdb",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1220,7 +1220,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/online/index.js",
-    "line_number": 60,
+    "line_number": 61,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -1236,22 +1236,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.400905",
+   "timestamp": "2027-01-01T18:29:02.738742",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "2b183fb2-d99b-4cfd-8848-a2a997bc6b79",
+   "id": "edcf6d10-d417-4f0d-8427-66124e9a93fa",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output (5 in this file, the first is shown)",
    "details": null,
@@ -1277,22 +1277,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.401212",
+   "timestamp": "2027-01-01T18:29:02.738758",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 2,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "4eef4d63-c7d4-49b3-b4a0-5cc608ab2af9",
+   "id": "6937557a-bb68-4e88-be0b-544d29eed582",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output (2 in this file, the first is shown)",
    "details": null,
@@ -1318,22 +1318,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.401813",
+   "timestamp": "2027-01-01T18:29:02.738768",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "df635369-c25a-4dc4-8fcd-20eb8774b75f",
+   "id": "81b46c2f-d1d7-470a-8cbb-6cef08d046cd",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1359,22 +1359,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.402322",
+   "timestamp": "2027-01-01T18:29:02.738774",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "fbfff473-4f17-449d-a867-0343ad067882",
+   "id": "dc3507ab-ced4-474c-9f65-f2cdcc792850",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output (2 in this file, the first is shown)",
    "details": null,
@@ -1400,22 +1400,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.402683",
+   "timestamp": "2027-01-01T18:29:02.738782",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "40672b9f-61c5-4195-a463-39c052d86ce4",
+   "id": "8c8a70f0-9414-4e62-b905-08dbcffc5fc6",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1441,22 +1441,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.403251",
+   "timestamp": "2027-01-01T18:29:02.738787",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "dc868be5-c8f0-4f64-b6d3-cd17ae1a3f2d",
+   "id": "22dbd0c5-d4f7-423e-ba6f-0175a2c79eca",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1466,7 +1466,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/web-service/index.js",
-    "line_number": 116,
+    "line_number": 121,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -1482,22 +1482,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.403886",
+   "timestamp": "2027-01-01T18:29:02.738794",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "82e55c4c-d8a4-4665-be06-9609f74f41cc",
+   "id": "f243ddb6-ce19-4308-814e-897765b2ae37",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1507,7 +1507,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/search/index.js",
-    "line_number": 81,
+    "line_number": 68,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -1523,22 +1523,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.404384",
+   "timestamp": "2027-01-01T18:29:02.738800",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "dd7f6b3a-5611-4799-ac5a-92be38097a08",
+   "id": "ab81f67d-1a9d-405b-b47c-6ac80282bd4e",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1564,22 +1564,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.404762",
+   "timestamp": "2027-01-01T18:29:02.738807",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "b65355f0-38b2-4ea5-8f5a-fffdea10529a",
+   "id": "ab5a4494-1465-4203-a575-c3ce4731d490",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1605,22 +1605,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.405099",
+   "timestamp": "2027-01-01T18:29:02.738813",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "08635600-5ed6-4d34-b91a-78155299ec4b",
+   "id": "a9968014-de3d-47c2-93cf-cafb887e6b5e",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1646,22 +1646,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.405338",
+   "timestamp": "2027-01-01T18:29:02.738818",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "70626670-e52f-4d02-8c98-9477e37d2b75",
+   "id": "f751a0d1-c406-4bf7-8a08-5e39d9eb1665",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1687,22 +1687,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.406321",
+   "timestamp": "2027-01-01T18:29:02.738825",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "2c7d5091-b390-46e5-b4a1-7949d15680e2",
+   "id": "89aae7a0-be91-4a4c-98a2-0886d215f5ed",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1712,7 +1712,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/view-constructor/index.js",
-    "line_number": 47,
+    "line_number": 48,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -1728,22 +1728,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.406798",
+   "timestamp": "2027-01-01T18:29:02.738832",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "87fb9c5c-3a6e-4493-b3ab-0f81292f7ac2",
+   "id": "85ff5ab6-731a-424b-9fba-d85c57981204",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1753,7 +1753,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/view-locals/index.js",
-    "line_number": 154,
+    "line_number": 148,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -1769,22 +1769,63 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.408059",
+   "timestamp": "2027-01-01T18:29:02.738839",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 2,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "83ebf79b-d501-41ae-b7a2-d33aa0e75ddb",
+   "id": "5f71da8a-fcf6-4415-a238-86922d19931d",
+   "title": "Console output instead of a logger",
+   "description": "`console.log` is used for output",
+   "details": null,
+   "clubbed": null,
+   "category": "observability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "examples/typescript/index.ts",
+    "line_number": 21,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "OBS-PRINT-LOGGING",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Use a logger with levels (pino, winston, a framework logger) and remove debug output.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "observability",
+   "timestamp": "2027-01-01T18:29:02.738844",
+   "tags": [
+    "logging",
+    "rule_engine",
+    "typescript"
+   ],
+   "extra_data": {
+    "language": "typescript",
+    "priority_score": 36.0,
+    "file_issue_count": 1,
+    "category_prevalence": 30,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "4c83d281-495e-4ef1-b09b-e59bde968779",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1810,22 +1851,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.408282",
+   "timestamp": "2027-01-01T18:29:02.738850",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "483cde6d-0c56-47ac-a7f9-13f6fb7168d6",
+   "id": "49a58281-a56c-4fbf-88c4-2d6104a81204",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1851,22 +1892,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.409012",
+   "timestamp": "2027-01-01T18:29:02.738856",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "9a1cf7e2-047e-4512-9c9d-3b54a36c363e",
+   "id": "0df58d51-ffbe-4985-b41f-ef7912550c65",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output (2 in this file, the first is shown)",
    "details": null,
@@ -1876,7 +1917,7 @@
    "confidence_score": 0.8,
    "location": {
     "file_path": "examples/auth/index.js",
-    "line_number": 61,
+    "line_number": 60,
     "end_line_number": null,
     "column": null,
     "end_column": null,
@@ -1892,22 +1933,22 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.409937",
+   "timestamp": "2027-01-01T18:29:02.738864",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   },
   {
-   "id": "3995e76a-8b60-4d7a-9e64-ab74fda0a515",
+   "id": "f8135838-8316-4840-ab39-114db26066f7",
    "title": "Console output instead of a logger",
    "description": "`console.log` is used for output",
    "details": null,
@@ -1933,17 +1974,58 @@
    "compliance_frameworks": [],
    "owasp_category": null,
    "source_analyzer": "observability",
-   "timestamp": "2026-11-28T19:32:47.410820",
+   "timestamp": "2027-01-01T18:29:02.738870",
    "tags": [
-    "rule_engine",
     "logging",
+    "rule_engine",
     "javascript"
    ],
    "extra_data": {
     "language": "javascript",
     "priority_score": 36.0,
     "file_issue_count": 1,
-    "category_prevalence": 28,
+    "category_prevalence": 30,
+    "complexity_rank": 1
+   }
+  },
+  {
+   "id": "58339d6e-3018-4853-8d4b-f19b8f38a402",
+   "title": "Console output instead of a logger",
+   "description": "`console.log` is used for output",
+   "details": null,
+   "clubbed": null,
+   "category": "observability",
+   "severity": "info",
+   "confidence_score": 0.8,
+   "location": {
+    "file_path": "examples/ssl/index.js",
+    "line_number": 30,
+    "end_line_number": null,
+    "column": null,
+    "end_column": null,
+    "function_name": null,
+    "class_name": null
+   },
+   "rule_id": "OBS-PRINT-LOGGING",
+   "cwe_id": null,
+   "cve_id": null,
+   "code_snippet": null,
+   "remediation_guidance": "Use a logger with levels (pino, winston, a framework logger) and remove debug output.",
+   "remediation_complexity": "simple",
+   "compliance_frameworks": [],
+   "owasp_category": null,
+   "source_analyzer": "observability",
+   "timestamp": "2027-01-01T18:29:02.738886",
+   "tags": [
+    "logging",
+    "rule_engine",
+    "javascript"
+   ],
+   "extra_data": {
+    "language": "javascript",
+    "priority_score": 36.0,
+    "file_issue_count": 1,
+    "category_prevalence": 30,
     "complexity_rank": 1
    }
   }
@@ -1951,8 +2033,8 @@
  "analysis_metrics": [
   {
    "analyzer_name": "robustness",
-   "execution_time_seconds": 0.1416471004486084,
-   "files_analyzed": 142,
+   "execution_time_seconds": 0.04644918441772461,
+   "files_analyzed": 148,
    "findings_count": 0,
    "error_count": 0,
    "warnings_count": 0,
@@ -1962,8 +2044,8 @@
   },
   {
    "analyzer_name": "maintainability",
-   "execution_time_seconds": 0.3414301872253418,
-   "files_analyzed": 142,
+   "execution_time_seconds": 0.053913116455078125,
+   "files_analyzed": 148,
    "findings_count": 10,
    "error_count": 0,
    "warnings_count": 0,
@@ -1973,9 +2055,9 @@
   },
   {
    "analyzer_name": "observability",
-   "execution_time_seconds": 0.07049417495727539,
-   "files_analyzed": 142,
-   "findings_count": 28,
+   "execution_time_seconds": 0.03177690505981445,
+   "files_analyzed": 148,
+   "findings_count": 30,
    "error_count": 0,
    "warnings_count": 0,
    "success": true,
@@ -1984,8 +2066,8 @@
   },
   {
    "analyzer_name": "readability",
-   "execution_time_seconds": 0.17310810089111328,
-   "files_analyzed": 142,
+   "execution_time_seconds": 0.034391164779663086,
+   "files_analyzed": 148,
    "findings_count": 8,
    "error_count": 0,
    "warnings_count": 0,
@@ -1994,12 +2076,12 @@
    "capped_by_severity": {}
   }
  ],
- "total_execution_time": 0.7275869846343994,
+ "total_execution_time": 0.16762709617614746,
  "summary": {
-  "timestamp": "2026-11-28T19:32:47.629990",
+  "timestamp": "2027-01-01T18:29:02.774091",
   "target_path": "https://github.com/expressjs/express",
   "analysis_duration": 0.0,
-  "total_findings": 46,
+  "total_findings": 48,
   "total_analyzers": 4,
   "successful_analyzers": 4,
   "failed_analyzers": 0,
@@ -2008,7 +2090,7 @@
    "high": 1,
    "medium": 2,
    "low": 8,
-   "info": 35
+   "info": 37
   },
   "category_breakdown": {
    "security": 0,
@@ -2017,14 +2099,14 @@
    "performance": 0,
    "testability": 0,
    "readability": 8,
-   "observability": 28,
+   "observability": 30,
    "dependency": 0,
    "maintainability": 0,
    "compliance": 0
   },
-  "risk_score": 11.478260869565219,
+  "risk_score": 11.333333333333334,
   "risk_level": "MINIMAL",
-  "files_with_issues": 36,
+  "files_with_issues": 38,
   "top_problematic_files": [
    {
     "file": "lib/response.js",
@@ -2059,7 +2141,7 @@
   ],
   "remediation_complexity": {
    "trivial": 0,
-   "simple": 46,
+   "simple": 48,
    "moderate": 0,
    "complex": 0,
    "very_complex": 0
@@ -2067,27 +2149,27 @@
   "quick_wins": 0,
   "compliance_issues": {},
   "analyzer_performance": {
-   "total_execution_time": 0.7266795635223389,
-   "average_time_per_analyzer": 0.18166989088058472,
+   "total_execution_time": 0.16653037071228027,
+   "average_time_per_analyzer": 0.04163259267807007,
    "fastest_analyzer": "observability",
    "slowest_analyzer": "maintainability",
    "success_rate": 1.0
   },
   "trend_analysis": {
    "note": "Trend analysis requires historical data",
-   "current_timestamp": "2026-11-28T19:32:46.902522",
+   "current_timestamp": "2027-01-01T18:29:02.606627",
    "baseline_established": true
   },
-  "analyzed_lines": 18004,
+  "analyzed_lines": 18585,
   "final_score": 9.62,
   "score": {
    "method": "density",
    "final_score": 9.62,
-   "analyzed_lines": 18004,
-   "density": 0.208,
+   "analyzed_lines": 18585,
+   "density": 0.207,
    "analyzers": {
-    "maintainability": 9.8,
-    "observability": 9.85,
+    "maintainability": 9.81,
+    "observability": 9.84,
     "readability": 9.96,
     "robustness": 10.0
    }
@@ -2108,5 +2190,5 @@
   "include_low_confidence": false,
   "max_findings_per_analyzer": 1000
  },
- "gallery_note": "Showing the 46 most severe of 46 listed findings; the score (summary.score) counts all of them."
+ "gallery_note": "Showing the 48 most severe of 48 listed findings; the score (summary.score) counts all of them."
 }
