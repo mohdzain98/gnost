@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **Mixed import cycles:** report the real import-time groups separately from their larger deferred group. Deferred-only files no longer get an import-time circular dependency caution, and cycle examples and 3D flow links show the corresponding kind.
+
 - **`make check`, `make test` and `make analyze` work without activating `.venv`**, as CONTRIBUTING.md says. The Makefile used the Python of `.venv` but did not put its tools (ruff, mypy, bandit, radon) on `PATH`, so 11 tests failed.
 
 ### Documentation
