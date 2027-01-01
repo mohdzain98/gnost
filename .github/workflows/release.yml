@@ -424,6 +424,7 @@ jobs:
     if: ${{ needs.meta.outputs.is_rc == 'false' && !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') }}
     needs: [meta, github-release]
     runs-on: ubuntu-24.04
+    environment: go  # shows "go" under Deployments, like pypi and npm
     permissions:
       contents: write
     steps:
@@ -444,7 +445,7 @@ jobs:
 
   verify:
     if: ${{ !cancelled() && !failure() && !contains(needs.*.result, 'cancelled') }}
-    needs: [meta, publish-pypi, publish-docker, publish-npm]
+    needs: [meta, publish-pypi, publish-docker, publish-npm, tag-go]  # tag-go is skipped for a release candidate
     uses: ./.github/workflows/verify-install.yml
     with:
       macos: "false"  # the macos job already ran on macOS; the weekly verify keeps the macOS legs
