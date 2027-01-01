@@ -68,7 +68,7 @@ Pick the channel you already use.
 
       .. code-block:: bash
 
-         mvn io.github.mohdzain98:gnost-maven-plugin:0.11.0:onboard
+         mvn io.github.mohdzain98:gnost-maven-plugin:0.12.0:onboard
 
       Or add the plugin once and use the short form:
 
@@ -77,7 +77,7 @@ Pick the channel you already use.
          <plugin>
            <groupId>io.github.mohdzain98</groupId>
            <artifactId>gnost-maven-plugin</artifactId>
-           <version>0.11.0</version>
+           <version>0.12.0</version>
          </plugin>
 
       .. code-block:: bash

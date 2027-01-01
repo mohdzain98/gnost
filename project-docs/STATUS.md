@@ -87,4 +87,4 @@ See `project-docs/tasks/ROADMAP.md` for the full ladder and `project-docs/tasks/
 - **0.10.0**: released 2026-12-28. `gnost learn` and the style skill for JavaScript and TypeScript, on a faster, more stable core; a "blend" profile role for learning from repositories that are not yours.
 - **0.10.1**: released 2026-12-29. A cancelled job can no longer let a release publish (0.10.0 reached PyPI without its macOS wheels); one macOS job; macOS 11 is the minimum.
 - **0.11.0**: released 2026-12-29. One engine (the older code paths removed after parity), `analyze` rules for JavaScript, TypeScript and Java in the core, the Tailwind and CSS skill (`gnost-ui`); no musl ARM wheel.
-- **0.12.0**: one new full language; Go first, then Kotlin, C#, Rust.
+- **0.12.0**: released 2027-01-01. Go (flow, graph, `analyze`, a Go launcher), import-time and deferred cycles reported apart, hotspots for repositories by address, a Copilot skill writer. Next: Kotlin, C#, Rust.

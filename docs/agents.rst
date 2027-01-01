@@ -65,7 +65,7 @@ Set it up
    pinned ``gnost@VERSION`` and the full project path, which works when the ``gnost`` on your PATH is an old install
    or your editor does not see your shell's PATH::
 
-      claude mcp add gnost -- /full/path/to/uvx gnost@0.11.0 mcp /full/path/to/project
+      claude mcp add gnost -- /full/path/to/uvx gnost@0.12.0 mcp /full/path/to/project
 
    With an up-to-date ``gnost`` on the PATH it is ``claude mcp add gnost -- gnost mcp .``.
 
@@ -73,7 +73,7 @@ Set it up
    this project. ``project`` writes a shared ``.mcp.json`` that you can commit. ``user`` applies to all your
    projects. With ``-s local`` the server starts in the project folder, so ``.`` is enough for the path::
 
-      claude mcp add gnost -s local -- /full/path/to/uvx gnost@0.11.0 mcp .
+      claude mcp add gnost -s local -- /full/path/to/uvx gnost@0.12.0 mcp .
 
 Tools
 -----

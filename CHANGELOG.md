@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+---
+
+## [0.12.0] — 2027-01-01
+
 ### Added
 
 - **Go in `onboard`, `changes` and the line counts:** entry points, the import graph (by `go.mod` module and by the names each file declares, also inside a package), the framework from `go.mod`, and no cycle reports, because Go forbids them. `vendor/`, `testdata/` and `_test.go` files are left out. A Go package in a folder named `build`, `dist`, `out`, `target` or `env` is read unless it is gitignored; other languages still skip those folders. `gnost onboard` has no run commands for Go yet.

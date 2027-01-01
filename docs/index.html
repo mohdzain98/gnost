@@ -80,7 +80,7 @@ figcaption strong { color: var(--ink); }
 <main>
 <header>
   <h1>GNOST overview</h1>
-  <p class="lead">GNOST explains a codebase, scores its quality, reports what a change touches, and serves all of that to coding agents. It reads the code without running it, and works with no account, API key or model. Version 0.11.0.</p>
+  <p class="lead">GNOST explains a codebase, scores its quality, reports what a change touches, and serves all of that to coding agents. It reads the code without running it, and works with no account, API key or model. Version 0.12.0.</p>
   <nav>
     <a href="#commands">Commands</a><a href="#flow">The flow</a><a href="#analysis">The analysis</a><a href="#languages">Languages</a><a href="#built">How it is built</a><a href="#ci">GitHub Action and pre-commit</a><a href="#install">Install</a><a href="#agents">For coding agents</a><a href="#ask">Ask and voice</a><a href="#next">What next</a><a href="#links">Links</a>
   </nav>
@@ -149,14 +149,14 @@ figcaption strong { color: var(--ink); }
 <p>Output is reproducible: the same project gives the same files. On public folders of 2,700 Python and 3,200 Java files, <code>onboard</code> takes about 5 s. Remote repositories are cloned read-only and nothing from the analyzed project is ever run.</p>
 
 <h2 id="ci">GitHub Action and pre-commit</h2>
-<p><strong>GitHub Action.</strong> <code>gnost init --github-action</code> writes the workflow. It runs on pull requests, checks the score, comments what the change touches, and uploads findings to code scanning. It runs GNOST's Docker image, so there is nothing to install; pinning <code>@v0.11.0</code> also pins the GNOST version.</p>
+<p><strong>GitHub Action.</strong> <code>gnost init --github-action</code> writes the workflow. It runs on pull requests, checks the score, comments what the change touches, and uploads findings to code scanning. It runs GNOST's Docker image, so there is nothing to install; pinning <code>@v0.12.0</code> also pins the GNOST version.</p>
 <pre><code>permissions:
   contents: read
   security-events: write       # findings in code scanning
 steps:
   - uses: actions/checkout@v4
     with: { fetch-depth: 0 }   # full history, for the change report
-  - uses: mohdzain98/gnost@v0.11.0
+  - uses: mohdzain98/gnost@v0.12.0
     with:
       fail-under: "7.5"
       baseline: .gnost/baseline.json
@@ -248,7 +248,6 @@ gnost agent off             # forget the choice</code></pre>
 <h2 id="next">What comes next</h2>
 <div class="table-wrap"><table>
 <tr><th>Version</th><th>Theme</th></tr>
-<tr><td>0.12.0</td><td>Go, with a small Go launcher</td></tr>
 <tr><td>0.13.0</td><td><code>gnost ask</code>: tell GNOST what to do in plain words; it shows the command and runs it only after you say yes</td></tr>
 <tr><td>0.14.0</td><td><code>gnost voice</code>: the same by voice, with the optional separate package <code>gnost-voice</code></td></tr>
 <tr><td>0.15.0 to 0.20.0</td><td>Skills for any project (and <code>learn</code> for Go and Java), security checks, Kotlin and C#, performance checks, compliance and supply chain, Rust and PHP</td></tr>
