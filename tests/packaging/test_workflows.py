@@ -84,3 +84,17 @@ def test_a_final_tag_also_tags_the_go_launcher_after_the_release_exists() -> Non
     assert job["needs"] == ["meta", "github-release"]
     assert job["permissions"] == {"contents": "write"}
     assert "TAG: go/v${{ needs.meta.outputs.version }}" in text
+
+
+def test_the_go_tag_job_is_a_deployment_and_its_install_is_verified_after_it() -> None:
+    release = yaml.safe_load(
+        (ROOT / ".github" / "workflows" / "release.yml").read_text()
+    )
+    assert release["jobs"]["tag-go"]["environment"] == "go"
+    assert "tag-go" in release["jobs"]["verify"]["needs"]
+    verify = yaml.safe_load(
+        (ROOT / ".github" / "workflows" / "verify-install.yml").read_text()
+    )
+    job = verify["jobs"]["go"]
+    assert job["if"] == "needs.resolve.outputs.is_rc == 'false'"
+    assert any("go install" in str(step.get("run", "")) for step in job["steps"])

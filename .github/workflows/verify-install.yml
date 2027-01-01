@@ -139,6 +139,37 @@ jobs:
           VERSION="${{ needs.resolve.outputs.version }}"
           [ "$OUT" = "gnost $VERSION" ]
 
+  go:
+    # Final releases only: a release candidate gets no Go tag. The launcher downloads the binary of the
+    # same version from the GitHub Release, so this is the whole path a Go user takes.
+    needs: resolve
+    if: needs.resolve.outputs.is_rc == 'false'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.macos == 'false' && '["ubuntu-24.04","windows-2022"]' || format('["ubuntu-24.04","{0}","windows-2022"]', vars.MACOS_RUNNER || 'macos-15')) }}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.resolve.outputs.version }}
+    steps:
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: go install, retrying while the Go proxy catches up
+        run: |
+          for i in 1 2 3 4 5 6; do
+            go install "github.com/mohdzain98/gnost/go/cmd/gnost@v$VERSION" && break
+            echo "go/v$VERSION not installable yet (try $i of 6); waiting 20s"
+            sleep 20
+          done
+          OUT="$("$(go env GOPATH)/bin/gnost" version)"
+          echo "$OUT"
+          [ "$OUT" = "gnost $VERSION" ]
+
   docker:
     needs: resolve
     runs-on: ubuntu-24.04
